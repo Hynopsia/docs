@@ -1,0 +1,96 @@
+---
+title: "Airline verwalten: Personal"
+description: Bewerbungen prüfen, das Kader verwalten und Personalrollen für eine virtuelle Airline vergeben.
+---
+
+# Airline verwalten: Personal
+
+Nutze **Personal**, um Mitgliedsbewerbungen, das aktive Kader, Personalrollen und Pilotenaktivität zu verwalten. Das ist eine Verwaltungsseite. Der Reiter [Piloten](./airline-pilots) im öffentlichen Profil ist nur lesbar.
+
+## Mitglieder öffnen
+
+1. Öffne eine aktive Airline unter **Airlines**.
+2. Öffne ihr Profil und wähle **Airline verwalten**.
+3. Wähle **Personal**.
+
+Personal nutzt das **gemeinsame Gruppenkader**. Bewerbungen, Piloten und Personalrollen gehören zur Gruppe, wenn die Airline Teil einer Gruppe ist. Jede betreibende Airline behält dennoch ihre eigenen Flugzeuge, Routen, Flugpläne und Flugergebnisse.
+
+Mitglieder steht aktiven Mitgliedern mit Mitgliederzugriff zur Verfügung. Die Rollen Inhaber, Manager und Pilotenmanager haben das normalerweise. Reine Pilotenrollen können Mitglieder nicht verwalten. Mitgliedsaktionen erfordern den Zugriff auf Mitgliederverwaltung, und das Vergeben oder Entziehen von Personalrollen erfordert den Rollenzugriff.
+
+## Pilotenübersicht
+
+Der Reiter **Pilotenübersicht** fasst zusammen:
+
+- aktive Piloten;
+- offene Bewerbungen;
+- Piloten, die 30 Tage oder länger inaktiv sind;
+- Personalmitglieder.
+
+Außerdem kann er die Kaderaktivität, Pilotenwertungen, **Airline-Erfahrung** pro Pilot, die Rangverteilung, den Mitgliedsstatus, den Leistungsverlauf der Piloten und den Teilnahmeverlauf zeigen. Nutze den Zeitraum 30 Tage, 90 Tage, ein Jahr oder seit Gründung, sofern verfügbar. Wertungen und Teilnahme beziehen sich auf angenommene Flüge der virtuellen Airline.
+
+## Bewerbungen
+
+Der Bereich Bewerbungen enthält offene Mitgliedsanfragen. Wähle eine bewerbende Person, um ihr Profil, angenommene Flüge, Blockzeit, Wertung, Strikes, Airline-Erfahrung, aktuellen Bewerbungsrang, Bewerbungsdatum, letzten Flug und Inaktivitätsinformationen zu prüfen.
+
+### Bewerbung annehmen
+
+1. Wähle eine offene Bewerbung.
+2. Prüfe das Profil und die verfügbare Flughistorie.
+3. Wähle **Bewerbung annehmen**.
+4. Bestätige **Pilot aufnehmen**.
+
+Die Annahme aktiviert die Mitgliedschaft, speichert die aktuelle Richtlinienversion, legt die VA-Statistiken des Piloten an, vergibt die Rolle Pilot und sendet die Willkommensnachricht über den Posteingang. Für die Annahme ist kein eigener Grund nötig.
+
+### Bewerbung ablehnen
+
+Wähle **Ablehnen**, gib einen Grund mit mindestens drei Zeichen an und bestätige. Die Bewerbung wird abgelehnt und der Grund gespeichert.
+
+## Kaderaktionen
+
+Das Kader umfasst aktive und gesperrte Mitglieder. Suche nach Name oder Rang und blättere mit **Zurück** und **Weiter** durch jeweils 25 Piloten pro Seite. Die Zahl am Ende jeder Zeile ist **Tage ohne Aktivität**: Tage seit dem letzten Flug oder der letzten Airline-Aktivität des Piloten.
+
+**Airline-Erfahrung** im Profil eines Piloten ist die Erfahrung, die er auf den Flügen dieser Airline gesammelt hat. Migrierte Flüge und Stunden fließen nie hinein.
+
+## Flüge und Stunden migrieren
+
+Willst du deine Airline von Newsky, smartCARS, vAMSYS, phpVMS, VAM oder einem anderen System umziehen? Öffne einen Piloten und wähle **Flüge und Stunden migrieren**. Gib die Anzahl der Flüge, die Stunden oder beides ein, wähle die bisherige Plattform und beschreibe, wie du sie geprüft hast, zum Beispiel über einen Logbuch-Export.
+
+Migrierte Flüge und Stunden zählen für Rang- und Erfolgsvoraussetzungen. Der Pilot wird deshalb direkt in den Rang befördert, den seine Historie verdient. Sie erscheinen getrennt von FlyHub-Flügen („FlyHub · migriert“) und erzeugen nie Flugbucheinträge oder Airline-Erfahrung. Hast du bereits die Stunden eines Piloten migriert, füge eine zweite Migration nur mit den Flügen hinzu.
+
+Personal mit der Berechtigung zur Mitgliederverwaltung kann eine Migration zurücknehmen. Ränge, die der Pilot bereits hat, bleiben erhalten. Muss ein Rang sich ändern, nutze dafür die Rangwerkzeuge.
+
+- **Sperren**: einen aktiven Piloten mit Grund sperren.
+- **Reaktivieren**: einen gesperrten Piloten wieder aktivieren. Die Oberfläche fragt nach einem Grund.
+- **Entfernen**: ein gesperrtes Mitglied mit Grund entfernen.
+
+Die Seite kann verlangen, dass ein aktiver Pilot zuerst gesperrt wird, bevor er entfernt werden kann. Das Beenden einer Mitgliedschaft entzieht alle aktiven Personalrechte.
+
+## Strikes und automatische Moderation
+
+Der Datensatz eines Piloten zeigt **Letzter VA-Flug vor N Tagen** (abgeschlossene oder umgeleitete VA-Flüge in der gesamten Gruppe).
+
+Schaltet die Airline die automatische Moderation ein, zeigt der Datensatz außerdem die Regeln, die für diesen Piloten gelten:
+
+- **Strikes** erscheinen als „N von M“, wobei M der nächste Schritt ist (Sperre oder Entfernung). Ein Strike ist ein angenommener Flug mit einer Wertung unter der Warnbewertung der Airline. Strikes werden jeden UTC-Monat zurückgesetzt. Der Datensatz nennt den gezählten Monat, zum Beispiel Oktober 2026.
+- **Inaktivität**: Der Pilot wird nach der festgelegten Anzahl von Tagen ohne abgeschlossenen VA-Flug automatisch entfernt.
+- **Monatliches Minimum**: Der Datensatz zeigt, wie viele VA-Flüge der Pilot in diesem Monat hat, verglichen mit dem Minimum. Piloten darunter werden zum Monatsende entfernt.
+
+Der Inhaber wird nie automatisch moderiert. Ist die automatische Moderation ausgeschaltet, greift keine dieser Regeln. Eine niedrige Wertung unter [Betrieb](./manage-operations) als geprüft zu markieren, entfernt keinen Strike.
+
+## Ränge und Personalrollen
+
+**Ränge** ist eine reine Leseansicht mit Pilotenzahlen, Flügen, Stunden und durchschnittlicher Wertung pro Rang. Rangvoraussetzungen, Beförderungen, Ehrenränge und Rangsperren werden unter [Belohnungen](./manage-rewards) verwaltet. Nutze **Ränge in Belohnungen bearbeiten**, wenn deine Rolle Belohnungen umfasst.
+
+**Personalrollen** listet jedes aktive Mitglied mit einer Personalrolle auf, mit derselben Summe wie im Reiter, und die Bereiche, die jede Rolle umfasst. Nutzer mit Rollenverwaltung können einem aktiven Mitglied eine berechtigte Rolle **zuweisen** oder **entziehen**. Die Rolle Inhaber lässt sich unter Mitglieder nicht ändern. Die Inhaberschaft wird unter [Eigentum](./manage-ownership) verwaltet.
+
+## Grenzen und Schutzmaßnahmen
+
+Die Standardansicht des Kaders fordert 25 Zeilen an und unterstützt 10–50 Zeilen pro Seite. Ein kostenloses gemeinsames Kader unterstützt bis zu 20 aktive Piloten. Der Gründer muss über den verfügbaren Tarif mehr Kapazität freischalten, bevor die Grenze überschritten werden kann. Die Aufnahme folgt weiterhin den veröffentlichten Anforderungen der Airline.
+
+Aktionen, die Mitgliedschaften oder Rollen ändern, erfordern eine Bestätigung. Entziehungen und endgültige Mitgliedsaktionen erfordern einen Grund. FlyHub schützt vor wiederholten Absendungen. Warte deshalb auf das Ergebnis, bevor du dieselbe Aktion erneut sendest.
+
+## Lade-, Leer- und Fehlerzustände
+
+Ist keine Airline ausgewählt, wähle eine im Verwaltungsbereich. Enthält deine Rolle keinen Zugriff auf Mitglieder, bitte den Gründer oder einen Manager um Zugriff. Jede Liste hat eine eigene Leermeldung, etwa **Keine Bewerbungen offen** oder **Noch kein Personal**. Eine Suche ohne Treffer sagt das ausdrücklich.
+
+Lädt eine Liste oder Historie nicht, aktualisiere die betreffende Ansicht oder lade die Seite neu. Ein vorübergehendes Ladeproblem darf nicht als Mitgliedschaftsentscheidung gelten. Folge der Wiederherstellungsanweisung, die die Seite anzeigt.

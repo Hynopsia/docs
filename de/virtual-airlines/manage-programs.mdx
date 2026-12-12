@@ -1,0 +1,224 @@
+---
+title: "Airline verwalten: Programme"
+description: Betriebsprogramme abschließen, die jeden Flug einträglicher oder günstiger machen, die Rufobergrenze anheben und die Nachhaltigkeit der Airline auf einen Blick ablesen.
+---
+
+# Airline verwalten: Programme
+
+**Programme** sind Betriebsverträge, für die die Airline jeden Tag zahlt. Dafür wird jeder Flug, der abgerechnet wird, während ein Vertrag läuft, einträglicher oder kostet weniger. Programme sind außerdem der einzige Weg, die Rufobergrenze der Airline über 7 zu heben.
+
+Die Seite zeigt außerdem, was die Airline heute bremst, wie lange das Bargeld reicht und wie viel die Standby-Preise sparen.
+
+## Programme öffnen
+
+1. Öffne eine aktive Airline unter **Airlines**.
+2. Öffne ihr Profil und wähle **Airline verwalten**.
+3. Wähle **Programme**.
+
+Programme folgt dem Finanzzugriff. Inhaber, Manager und Finanzpersonal sehen es normalerweise. Du brauchst die Finanzberechtigung, um ein Programm abzuschließen oder zu beenden.
+
+## Nachhaltigkeit
+
+Der obere Bereich der Seite beantwortet die Frage, ob die Airline ihre Verpflichtungen tragen kann.
+
+| Eintrag | Was er zeigt |
+| --- | --- |
+| Was die Airline heute bremst | Der eine Punkt, der die Airline gerade zurückhält, mit einer Schaltfläche zu der Seite, die ihn behebt. |
+| Barmittel reichen für | Bargeld geteilt durch den täglichen Verlust der letzten 30 Tage Flugbetrieb nach Flugeinnahmen und Fixkosten. **Durch Fliegen gedeckt** bedeutet, dass die Airline mindestens so viel verdient, wie sie ausgibt. |
+| Gewinnschwelle | Flüge pro Woche, die nötig sind, um die Fixkosten pro Tag bei deinem durchschnittlichen Nettoertrag pro Flug zu decken, und wie viele du jetzt fliegst. |
+| Ruf | Aktueller Ruf von 10, seine Obergrenze und wie viel Programme zu dem hinzufügen, was Passagiere sehen. |
+| Programmgebühren | Gesamte Programmgebühren pro Tag und der nächste Vertrag, der endet. |
+
+**Barmittel reichen für**, **Gewinnschwelle**, **Fixkosten pro Tag** und **Durchschnittlicher Nettoertrag pro Flug** sind dieselben Zahlen wie unter [Finanzen](./manage-finance).
+
+Die Grenze wird in dieser Reihenfolge geprüft, und die erste zutreffende wird angezeigt:
+
+| Grenze | Wann sie erscheint | Vorgeschlagene Aktion |
+| --- | --- | --- |
+| Bargeld | Das Bargeld reicht bei aktuellem Tempo weniger als 30 Tage. | Ungenutzte Leasingverträge zurückgeben oder Routen schließen, die niemand fliegt. |
+| Aktivität | Keine abgerechneten Flüge in den letzten 30 Tagen. | Piloten wieder zum Fliegen bringen. |
+| Piloten | Flüge liegen unter der Gewinnschwelle, und in 30 Tagen sind weniger als 3 Piloten geflogen. | Piloten anwerben. |
+| Aktivität | Flüge liegen unter der Gewinnschwelle. | Die Flugpläne füllen, für die die Airline bereits bezahlt. |
+| Flotte | Flugzeuge fliegen im Schnitt weniger als einmal pro Woche. | Ungenutzte Leasingverträge zurückgeben. |
+| Netzwerk | Mehr als die Hälfte der Flugpläne steht auf Standby. | Die Frequenz auf weniger Routen bündeln. |
+| Ruf | Der Ruf liegt unter 4, und kein Programm läuft. | Catering, Crew-Training oder eine Kampagne vertraglich vereinbaren. |
+| Wachstum | Der Betrieb deckt seine Kosten. | Die Marge in Programme reinvestieren. |
+
+Derselbe Streifen erscheint in der Verwaltungs-[Übersicht](./manage-overview) und unter [Finanzen](./manage-finance). **Barmittel reichen für** setzt voraus, dass die Airline so weiterfliegt wie bisher. **Wenn niemand fliegt** unter Finanzen ist der schlechteste Fall ohne Flugeinnahmen; siehe [Gemeinsame Zahlen mit Programmen](./manage-finance).
+
+## Seitenleiste
+
+| Bereich | Was er zeigt |
+| --- | --- |
+| Verpflichtungen | Laufende und geplante Verträge, verbleibende Tage und Programmgebühren pro Tag. Verträge mit 14 Tagen oder weniger Restlaufzeit zeigen **Verlängern**. |
+| Kann die Airline mehr tragen? | Bargeld, **Fixkosten pro Tag**, **Durchschnittlicher Nettoertrag pro Flug** und, wenn etwas ungenutzt ist, wie viel der Standby-Preis spart. Ein neues Programm fügt seine tägliche Gebühr zu den Fixkosten hinzu. |
+| Imperiumswertung | Standardmäßig eingeklappt. Siehe Abschnitt Imperiumswertung. |
+
+## Programmzweige
+
+Der Fahrplan hat sechs Zweige. Jede Stufe setzt die Stufe darunter voraus, und höhere Stufen brauchen außerdem echten Flugbetrieb.
+
+### Kabine & Catering
+
+Was Passagiere an Bord spüren.
+
+| Stufe | Wirkung | Zusätzliche Voraussetzungen |
+| --- | --- | --- |
+| 1. Standardservice | +4 % Kabinenumsatz, +0.3 wahrgenommener Ruf | Keine |
+| 2. Signature-Service | +8 % Kabinenumsatz, +0.6 wahrgenommener Ruf | 25 abgerechnete Flüge in 90 Tagen |
+| 3. Premiumkabine | +12 % Kabinenumsatz, +0.9 wahrgenommener Ruf | 100 abgerechnete Flüge in 90 Tagen, Crew-Training Stufe 1 |
+
+### Crew
+
+Training und Standards. Weniger Entschädigungen für Passagiere.
+
+| Stufe | Wirkung | Zusätzliche Voraussetzungen |
+| --- | --- | --- |
+| 1. Wiederkehrendes Training | −30 % Entschädigungen | Keine |
+| 2. Standardabteilung | −50 % Entschädigungen | 25 abgerechnete Flüge in 90 Tagen |
+| 3. Trainingsakademie | −70 % Entschädigungen | 100 abgerechnete Flüge in 90 Tagen, Ruf 4 |
+
+### Wartung
+
+Zuverlässigkeit über die Zeit.
+
+| Stufe | Wirkung | Zusätzliche Voraussetzungen |
+| --- | --- | --- |
+| 1. Linienwartung | −8 % Betriebskosten des Flugzeugs, −25 % ungeplante Reparaturen | Keine |
+| 2. Zuverlässigkeitsprogramm | −14 % Betriebskosten des Flugzeugs, −40 % ungeplante Reparaturen | 3 betriebsbereite Flugzeuge |
+| 3. Partner für schwere Wartung | −20 % Betriebskosten des Flugzeugs, −50 % ungeplante Reparaturen | 6 betriebsbereite Flugzeuge, 60 abgerechnete Flüge in 90 Tagen |
+
+Ein Wartungsprogramm macht außerdem [Befunde](./manage-maintenance) seltener und günstiger zu beheben: bis zu 30 % weniger und 25 % günstiger auf Stufe 3. Der Partner für schwere Wartung behebt außerdem jeden Monat einen Befund kostenlos.
+
+### Bodenbetrieb
+
+Die eigene Abfertigung an Netzwerkstationen.
+
+| Stufe | Wirkung | Zusätzliche Voraussetzungen |
+| --- | --- | --- |
+| 1. Hub-Abfertigung | −6 % Abfertigungs- und Landegebühren | 1 Hub |
+| 2. Netzwerk-Abfertigung | −12 % Abfertigungs- und Landegebühren | 2 Hubs, 40 abgerechnete Flüge in 90 Tagen |
+
+### Vertrieb
+
+Marketingkampagnen, die beeinflussen, wie der Markt die Airline sieht. Kampagnen laufen nur 30 Tage.
+
+| Stufe | Wirkung | Zusätzliche Voraussetzungen |
+| --- | --- | --- |
+| 1. Regionale Kampagne | +0.6 wahrgenommener Ruf | 1 offene Route |
+| 2. Nationale Kampagne | +1.1 wahrgenommener Ruf | 25 abgerechnete Flüge in 90 Tagen |
+| 3. Markenkampagne | +1.5 wahrgenommener Ruf | 80 abgerechnete Flüge in 90 Tagen, Catering Stufe 1 |
+
+### Treibstoff & Risiko
+
+Ausgehandelte Versorgung. Treibstoff ist der größte Kostenblock.
+
+| Stufe | Wirkung | Zusätzliche Voraussetzungen |
+| --- | --- | --- |
+| 1. Bevorzugter Lieferant | −4 % Treibstoffpreis | 2 betriebsbereite Flugzeuge |
+| 2. Mengenvereinbarung | −8 % Treibstoffpreis | 5 betriebsbereite Flugzeuge, 40 abgerechnete Flüge in 90 Tagen |
+
+Jede Stufe bei Catering, Crew, Wartung und Bodenbetrieb erhöht außerdem die Rufobergrenze. Details dazu stehen weiter unten im Abschnitt Rufobergrenze.
+
+## Zustände im Fahrplan
+
+| Zustand | Bedeutung |
+| --- | --- |
+| Gesperrt | Eine Voraussetzung fehlt. Der Knoten zeigt, wie viele. |
+| Verfügbar | Bereit zum Abschluss. Der Knoten zeigt den Preis pro Tag. |
+| Geplant | Abgeschlossen und wartet auf das Startdatum. |
+| Aktiv | Läuft. Der Knoten zeigt die verbleibenden Tage. |
+| Läuft aus | Noch 14 Tage oder weniger. Kann verlängert werden. |
+| Enthalten | Eine niedrigere Stufe, die durch eine höhere aktive Stufe abgedeckt ist. |
+
+## Programm abschließen
+
+1. Wähle eine verfügbare Stufe im Fahrplan.
+2. Prüfe **Was es bewirkt** und **Voraussetzungen**.
+3. Wähle eine Vertragslaufzeit von 30, 60 oder 90 Tagen. Längere Verträge sind mit 4 % für 60 Tage und 8 % für 90 Tage rabattiert.
+4. Prüfe den Preis pro Tag, die Einrichtungsgebühr, die Gesamtsumme über die Laufzeit und den geschätzten Wert pro Monat.
+5. Wähle **Vertrag abschließen und zahlen**.
+
+Um einen Vertrag abzuschließen, braucht die Airline die Einrichtungsgebühr plus 7 Tage der täglichen Gebühr in bar. Reicht das Bargeld nicht, ist die Schaltfläche deaktiviert, und der Dialog nennt den fehlenden Betrag.
+
+Die Einrichtungsgebühr wird beim Abschluss bezahlt. Die tägliche Gebühr wird jede Nacht um 00:10 UTC zusammen mit den anderen Fixkosten der Airline abgebucht, auch wenn das Bargeld ins Minus geht. Ein Vertrag beginnt nach einer kurzen Vorlaufzeit von einem bis vier Tagen, die im Dialog angezeigt wird.
+
+Der Dialog schätzt, ob sich das Programm beim aktuellen Flugbetrieb selbst trägt. Ist die Gebühr höher als der direkte Ertrag, sagt er das. Programme, die die Rufobergrenze heben, können langfristig trotzdem lohnen.
+
+### Preise
+
+Die Preise steigen mit der Größe der Airline (Flugzeuge im Einsatz und Piloten, die in den letzten 30 Tagen geflogen sind). Der Fahrplan zeigt den aktuellen Faktor, zum Beispiel **Preise ×1.23 für 4 Flugzeuge und 6 aktive Piloten**.
+
+Die Preise verschieben sich außerdem wöchentlich leicht mit den Lieferantenpreisen. Der Dialog sagt, ob die Lieferantenpreise diese Woche über, unter oder im normalen Bereich liegen. Unterschreibst du, wenn sie unter dem Normalwert liegen, wird der niedrigere Preis für die gesamte Laufzeit festgeschrieben.
+
+## Verlängern, aufwerten oder beenden
+
+- **Verlängern**: öffnet sich 14 Tage vor dem Ende eines Vertrags. Die Verlängerung beginnt am Tag nach dem aktuellen Vertrag und hat keine Einrichtungsgebühr.
+- **Aufwerten**: Der Abschluss der nächsten Stufe ersetzt den laufenden Vertrag, nachdem die Vorlaufzeit der neuen Stufe abgelaufen ist.
+- **Beenden**: fragt zuerst nach einer Bestätigung. Der Vertrag endet heute Nacht: seine Wirkungen und der Bonus auf die Rufobergrenze enden mit dem heutigen Tag. Ein noch nicht begonnener Vertrag wird storniert und startet nie. Die Einrichtungsgebühr und bereits gezahlte Gebühren werden nicht erstattet.
+
+Läuft ein Vertrag ab, enden seine Wirkungen am selben Tag. Die Airline behält die Stufe 14 Tage, sodass sie die nächste Stufe abschließen oder verlängern kann, ohne die Leiter von vorn zu beginnen.
+
+## Wirkungen
+
+Wirkungen gelten für jeden Flug, der abgerechnet wird, während ein Vertrag läuft. Aus einem Zweig zählt nur die höchste aktive Stufe. Wirkungen aus verschiedenen Zweigen addieren sich.
+
+- **Kabinenumsatz** erhöht den Passagierumsatz jedes Flugs.
+- **Entschädigungen, Reparaturen, Flugzeug, Abfertigung, Landung und Treibstoff** senken diese Kosten in der Flugabrechnung.
+- **Passagiere sehen +N Ruf** addiert N zu dem Ruf, den Passagiere für Nachfrage und Tarife nutzen. Der tatsächliche Rufwert der Airline ändert sich dadurch nicht.
+
+## Rufobergrenze
+
+Der Ruf reicht von 0 bis 10, und jede Airline beginnt bei 1.0. Jeden Montag bewegt er sich auf ein Ziel zu, das sich aus diesen Teilen zusammensetzt:
+
+| Teil | Gewichtung |
+| --- | ---: |
+| Flugqualität | 40 % |
+| Zuverlässigkeit | 20 % |
+| Gewinn der letzten 90 Tage | 15 % |
+| Aktivität | 10 % |
+| Erfolgsbilanz | 15 % |
+
+Er steigt nur in Wochen, in denen die Airline fliegt, um bis zu +0.30 pro Woche, solange er unter 3 liegt, und in jeder höheren Stufe langsamer. Er kann um bis zu 0.40 pro Woche fallen. Siehe [Was den Gesamtruf bewegt](./reputation-and-progress). Höherer Ruf bedeutet mehr Passagiere und bessere Tarife.
+
+Kurz gesagt: Fliege jede Woche saubere, gut bewertete Flüge, um den Ruf zu erhöhen, und betreibe Catering-, Crew-, Wartungs- oder Bodenprogramme, um die Obergrenze zu heben.
+
+Der Ruf einer Airline kann nur bis zu seiner Obergrenze (dem Limit) steigen. Die Basisobergrenze liegt bei **7 von 10**.
+
+Catering-, Crew-Training-, Wartungs- und Bodenabfertigungsstufen erhöhen die Obergrenze, solange sie aktiv sind, bis zu 10. Um die Spitze der Ruf-Skala zu erreichen, braucht es sowohl eine starke Betriebsbilanz als auch Investitionen in Programme.
+
+## Standby-Preise
+
+Flugpläne, Stationen und geleaste Flugzeuge, die 14 Tage oder länger ungenutzt sind, werden bis zum nächsten Flug mit einem Bruchteil ihrer täglichen Kosten belastet. Es ist nichts einzurichten, und sie können weiterhin fliegen.
+
+| Verpflichtung | Standby-Gebühr |
+| --- | --- |
+| Aktiver Flugplan | 25 % seiner täglichen Gebühr |
+| Flughafen oder Hub (nicht der Heimatflughafen) | 25 % seiner täglichen Gebühr; 50 %, solange er in 30 Tagen weniger als 3 Flüge ein- oder ausgehend hat |
+| Geleastes Flugzeug | 40 % seiner täglichen Leasingrate |
+
+Der Heimatflughafen fällt nie auf den Standby-Satz. Ist etwas ungenutzt, zeigt die Seitenleiste, wie viel Standby pro Tag spart und wie viele Flugzeuge, Stationen und Flugpläne zum ungenutzten Satz laufen. Ein einziger Flug stellt den vollen Preis für Flugpläne und Flugzeuge wieder her. Ein Flughafen braucht 3 Flüge in 30 Tagen.
+
+## Imperiumswertung
+
+Die **Imperiumswertung** ist eine Punktzahl für das, was die Airline aufgebaut hat. Sie ist kein Bargeld, kann nicht ausgegeben werden und beeinflusst keine Programme. Öffne sie unten in der Seitenleiste. Sie summiert:
+
+| Teil | Berechnung |
+| --- | --- |
+| Flotte im Einsatz | Tägliche Leasingrate × 60 pro Flugzeug, × 20 für Flugzeuge zum Standby-Satz. |
+| Netzwerk | Eröffnungsgebühren für Flughafenstationen, Hubs und offene Routen. |
+| Ruf und Piloten | Ruf × 20.000 × Piloten, die in den letzten 30 Tagen geflogen sind. |
+| Programme | Tägliche Gebühr × 30 für jedes laufende Programm. |
+
+Nutze sie, um den langfristigen Fortschritt zu verfolgen, wenn Bargeld reinvestiert wird.
+
+## In Finanzen
+
+Programmgebühren erscheinen unter [Finanzen](./manage-finance) als **Programmgebühren** unter **Fixkosten pro Tag** und im Kontobuch als **Programmgebühren** und **Programm-Einrichtungsgebühren**.
+
+## Als Nächstes lesen
+
+- [Wirtschaft und Ticketpreise bei virtuellen Airlines](./economy-and-pricing)
+- [Ruf und Fortschritt der Airline](./reputation-and-progress)
+- [Airline verwalten: Finanzen](./manage-finance)
+- [Airline verwalten: Übersicht](./manage-overview)

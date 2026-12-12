@@ -1,0 +1,62 @@
+---
+title: "Airline verwalten: Verwaltungsverlauf"
+description: Prüfe und filtere den Verwaltungsverlauf einer Virtual Airline.
+---
+
+# Airline verwalten: Verwaltungsverlauf
+
+Der **Verwaltungsverlauf** ist eine schreibgeschützte Aufzeichnung der Verwaltungs- und Systemänderungen an einer Airline. Nutze ihn, um zu verstehen, was sich geändert hat, wann, wer oder was die Änderung ausgelöst hat und warum ein Grund angegeben wurde.
+
+## Verwaltungsverlauf öffnen
+
+1. Öffne eine aktive Airline unter **Airlines**.
+2. Öffne ihr Profil und wähle **Airline verwalten**.
+3. Wähle **Verwaltungsverlauf** in der Verwaltungsleiste.
+
+Der Verwaltungsverlauf ist für aktive Mitglieder der zuständigen Gruppe mit Verlaufszugriff verfügbar. Inhaber, Manager und Pilotenmanager haben ihn normalerweise. Eigene Rollen hängen von ihrem zugewiesenen Zugriff ab. Das ist nicht dasselbe wie das Label **Audit**, das manchmal unter Personal steht, und auch kein Flug- oder Finanzverlauf.
+
+## Einen Verlaufseintrag lesen
+
+Jeder Eintrag ist ein einfacher Satz darüber, was passiert ist, zum Beispiel **Juan angenommen**, **N123FH geleast** oder **Flugplan FH101 pausiert**. Der Pilot, das Flugzeug, der Flug, die Tour oder der Flughafen wird genannt, wenn FlyHub ihn noch finden kann. Unter dem Satz siehst du:
+
+- den Bereich, zu dem er gehört, etwa Piloten, Flotte, Flugpläne oder Flugberichte;
+- den Grund, falls einer angegeben wurde;
+- wer die Änderung vorgenommen hat;
+- Datum und Uhrzeit.
+
+**Wer die Änderung vorgenommen hat** ist der Anzeigename des Mitglieds. Ein Mitglied ohne Anzeigenamen erscheint als **Unbenanntes Mitglied**. **FlyHub-Team** bedeutet, ein FlyHub-Administrator hat die Änderung über FlyHubs eigene Werkzeuge vorgenommen. **FlyHub (automatisch)** bedeutet, ein geplanter Job oder eine Systemkorrektur hat sie ohne Beteiligung einer Person vorgenommen.
+
+Klappe einen Eintrag auf, um **Was sich geändert hat** zu sehen. Jedes geänderte Feld zeigt seinen alten und neuen Wert, zum Beispiel Status: Entwurf → Aktiv. Unveränderte Felder fehlen. Wenn etwas angelegt oder entfernt wurde, gibt es nichts zu vergleichen, deshalb steht dort **Details gespeichert**. Geld wird in FH$ angezeigt, Datums- und Zeitangaben in deinem lokalen Format, Ja/Nein-Einstellungen als Ja oder Nein. Interne Datensatz-IDs sind ausgeblendet.
+
+Betrifft die Änderung einen Piloten, einen Flug, ein Flugzeug, eine Tour oder einen Flughafen, hat der aufgeklappte Eintrag Buttons, die das Pilotenprofil, den Flugbericht im Logbuch, die Flotte, die Tour oder die Flughafenseite öffnen.
+
+Der Verlauf kann Änderungen an Identitäts- und Profilinhalten, Bannern und Dateien, Gruppen und Mitgliedschaften, Rollen und Rängen, Routen und Flugplänen, Flotte und Leasing, Flügen und Ergebnissen, Finanzen und Abrechnungen, Touren und Integrationen umfassen.
+
+## Suchen und filtern
+
+Nutze die verfügbaren Steuerelemente für:
+
+- Suche nach Person oder Grund;
+- Art der Änderung;
+- Startdatum;
+- Enddatum.
+
+Wähle **Anwenden**, um die Filter auszuführen, und **Zurücksetzen**, um zur ungefilterten Liste zurückzukehren. Die Suche nach dem Anzeigenamen eines Mitglieds findet die Änderungen, die dieses Mitglied vorgenommen hat. Die Suche gleicht auch den Grundtext ab.
+
+Das Diagramm **Verwaltungsaktivität** fasst die letzten 30 Tage nach Personen, Betrieb, Flotte, Finanzen, Netzwerk und Sonstiges zusammen. Das Diagramm ist eine eigene Zusammenfassung und ändert sich nicht, wenn die Tabellenfilter angewendet werden.
+
+## Seiten und Grenzen
+
+Die Verlaufsliste zeigt 20 Einträge pro Seite. Mit **Zurück** und **Weiter** blätterst du durch die verfügbaren Datensätze. Suchtext und Aktionsfilter haben eine praktische Längengrenze, und das Aktivitätsdiagramm ist auf sein jüngstes Fenster von 30 Tagen begrenzt.
+
+Die Liste braucht womöglich einen kurzen Moment, bis sie eine neue Änderung zeigt. Die Seite bietet keinen Export als CSV, JSON oder PDF, und für einen Verlaufseintrag gibt es keine Aktionen zum Bearbeiten, Löschen, Prüfen oder Wiederherstellen.
+
+## Gruppen und Geltungsbereich
+
+Einige Verwaltungsdaten werden auf Gruppenebene geteilt, während betreibende Airlines ihre eigenen Flugpläne, Flotten und Leistungen behalten. Die Verlaufsabfrage ist auf die gewählte Airline begrenzt. Sie ist keine gesammelte Prüfung aller betreibenden Airlines einer Gruppe. Prüfe bei gruppenweiten Änderungen jeden relevanten Airline-Kontext einzeln.
+
+## Leere, Lade- und Fehlerzustände
+
+Beim ersten Laden zeigt die Seite Platzhalterzeilen. Passt kein Eintrag zu den aktuellen Filtern, lösche oder erweitere die Filter. Gibt es noch keinen Verlauf, kann derselbe leere Zustand erscheinen.
+
+Kann die Seite nicht laden, kehre zu Airline verwalten zurück, öffne sie erneut oder lade die Seite neu. Eine eigene Wiederholungsschaltfläche für den Verlauf gibt es derzeit nicht. Folge dem Hinweis zur Wiederherstellung, den die Seite anzeigt.

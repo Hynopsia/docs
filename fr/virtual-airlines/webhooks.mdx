@@ -1,0 +1,263 @@
+---
+title: Webhooks des compagnies virtuelles
+description: Envoyez les notifications d’activité de votre compagnie vers Discord et comprenez chaque événement, son contenu et les règles de livraison.
+---
+
+# Webhooks des compagnies virtuelles
+
+Les webhooks des compagnies virtuelles envoient une sélection d’activités de la compagnie vers un salon Discord. Ils sont utiles pour un centre des opérations, une communauté de pilotes, une équipe de direction ou un flux d’activité en direct de la compagnie.
+
+Discord est la destination prise en charge. FlyHub envoie des messages mis en forme de manière asynchrone ; il n’envoie pas de callback JSON générique vers une URL quelconque, et il ne fournit pas de webhook entrant que votre site peut appeler.
+
+Chaque événement ci-dessous présente les informations que vous pouvez voir dans Discord. Utilisez ce guide pour configurer une destination, choisir les événements et comprendre la livraison.
+
+## Ce que vous pouvez créer
+
+Avec une destination Discord, une compagnie peut annoncer :
+
+- les réservations de vols, les annulations, les vols terminés, les rejets et les règlements ;
+- les candidatures de pilotes et les décisions d’adhésion ;
+- les pilotes qui rejoignent, quittent, sont suspendus, rétablis, retirés ou changent de rôle ;
+- les changements de flotte et de programme de vols ;
+- les annonces publiées par la compagnie.
+
+Si vous avez besoin d’un site, d’un tableau de bord ou d’un service privé pour lire les données de la compagnie, utilisez la [Référence de l’API des compagnies virtuelles](./api-reference). Les webhooks sont des notifications, et non un remplacement de l’API.
+
+## Configurer une destination Discord
+
+Depuis FlyHub :
+
+1. Ouvrez la compagnie dans **Compagnies**.
+2. Ouvrez **Gérer la compagnie**.
+3. Sélectionnez **Propriété**.
+4. Ouvrez **Intégrations** et choisissez l’option webhook Discord.
+5. Donnez à la destination un nom qui indique aux responsables où elle mène, comme `Centre des opérations` ou `Annonces pilotes`.
+6. Collez une URL de webhook Discord et choisissez un ou plusieurs types d’événements.
+7. Enregistrez, puis utilisez **Tester** avant de vous y fier pour les opérations.
+
+Seul un propriétaire ou un responsable de la compagnie ayant accès aux Intégrations peut créer, lister, modifier, tester, mettre en pause, reprendre ou supprimer des destinations.
+
+### URL Discord acceptées
+
+FlyHub accepte uniquement une URL de webhook Discord en HTTPS, avec cette structure :
+
+```text
+https://discord.com/api/webhooks/<numeric-id>/<token>
+https://www.discord.com/api/v10/webhooks/<numeric-id>/<token>
+https://discordapp.com/api/webhooks/<numeric-id>/<token>
+```
+
+Les règles exactes sont :
+
+- le protocole doit être `https` ;
+- l’hôte doit être exactement `discord.com`, `www.discord.com` ou `discordapp.com` ;
+- le chemin doit être `/api/webhooks/...` ou `/api/vN/webhooks/...` ;
+- l’identifiant du webhook doit contenir de 5 à 30 chiffres ;
+- le token doit contenir de 20 à 200 lettres, chiffres, points, tirets bas ou tirets ;
+- une barre oblique finale est autorisée ;
+- les chaînes de requête et les fragments sont supprimés avant l’enregistrement.
+
+FlyHub rejette les domaines qui imitent ceux de Discord, les URL HTTP, les adresses locales, les redirections et les points de terminaison externes quelconques. Cela limite les notifications à la seule destination Discord que vous avez choisie.
+
+Traitez une URL de webhook Discord comme un mot de passe. Quiconque obtient l’URL complète peut publier sur cette destination Discord. Après la création, FlyHub n’affiche aux responsables qu’un aperçu, par exemple `discord.com/api/webhooks/…123456`.
+
+Une compagnie peut avoir jusqu’à 10 destinations actives ou en pause. Une destination supprimée ou désactivée automatiquement ne compte pas dans cette limite active, mais elle ne peut pas être restaurée ; créez plutôt une nouvelle destination depuis Intégrations.
+
+## Gérer les destinations
+
+Les propriétaires et les responsables autorisés peuvent gérer les destinations Discord depuis **Gérer la compagnie → Propriété → Intégrations**. Vous pouvez y lister les destinations, en créer une, choisir ses événements, envoyer un test, la mettre en pause ou la reprendre, et la supprimer.
+
+Une fois la destination créée, FlyHub n’affiche qu’un aperçu sûr de son URL. Si l’URL change, créez et testez le remplacement avant de supprimer l’ancienne destination. Une destination supprimée ou désactivée ne peut pas être restaurée depuis la page.
+
+Les exemples d’événements ci-dessous montrent le type de notification qui peut apparaître dans Discord.
+
+## Catalogue des événements
+
+FlyHub associe certaines activités de la compagnie à des noms d’événements publics. Le nom de l’événement figure dans chaque embed Discord normal, dans un champ `Event`.
+
+| Événement | Groupe | Moment de l’envoi | Informations courantes |
+| --- | --- | --- | --- |
+| `flight.booked` | Vols | Une réservation de vol est enregistrée. | Statut, numéro de vol, route, avion, pilote, mode de suivi et chargement si disponibles. |
+| `flight.cancelled` | Vols | Une instance de vol est annulée. | État, motif, numéro de vol, route, avion et horaires prévus si disponibles. |
+| `flight.completed` | Vols | Un résultat de vol est accepté. | Classification du résultat, route, avion, pilote, suivi, chargement, distance, temps de bloc, taux d’atterrissage, score et contexte du règlement si disponibles. |
+| `flight.rejected` | Vols | Un résultat de vol est rejeté. | Classification du résultat, motif du rejet, route, avion, pilote, performances et score si disponibles. |
+| `pilot.applied` | Pilotes | Une candidature de pilote est reçue et reste en attente. | Nom affiché, statut d’adhésion, grade et totaux FlyHub si disponibles. |
+| `pilot.joined` | Pilotes | Un pilote devient actif dans la compagnie. | Nom affiché, statut actif, grade et totaux FlyHub si disponibles. |
+| `pilot.rejected` | Pilotes | Une candidature ou une adhésion est rejetée. | Nom affiché, statut et grade si disponibles. |
+| `pilot.suspended` | Pilotes | Un pilote actif est suspendu. | Nom affiché, statut, grade et totaux FlyHub si disponibles. |
+| `pilot.restored` | Pilotes | Un pilote suspendu redevient actif. | Nom affiché, statut, grade et totaux FlyHub si disponibles. |
+| `pilot.left` | Pilotes | Un pilote quitte la compagnie. | Nom affiché, statut, grade et totaux FlyHub si disponibles. |
+| `pilot.removed` | Pilotes | Un responsable retire un pilote. | Nom affiché, statut, grade et totaux FlyHub si disponibles. |
+| `pilot.role_changed` | Pilotes | Le rôle d’un pilote dans la compagnie change. | Nom affiché, statut, grade et résumé public du changement de rôle si disponibles. |
+| `fleet.changed` | Opérations | Un avion ou son état opérationnel change. | Immatriculation, type, propriété, station, statut, état, état de maintenance, heures et cycles. |
+| `schedule.changed` | Opérations | Une route ou un horaire publié change. | Numéro de vol, route, type d’opération, jours d’exploitation, temps de bloc, avions éligibles et statut. |
+| `finance.flight_settled` | Opérations | Un règlement de vol est enregistré. | Contexte du vol si disponible, résultat net et devise. |
+| `announcement.published` | Communauté | Une annonce est envoyée à tous les membres ou pilotes depuis la VA Inbox, ou un contenu de la compagnie est publié. Les annonces réservées au personnel et aux candidats ne sont pas envoyées. | Titre et texte de l’annonce, ou type de contenu, version et statut de publication. |
+| `community.weekly_bulletin` | Communauté | Une fois par semaine, le lundi matin, pour les compagnies qui ont volé. | Vols, heures, score moyen, pilote de la semaine, Coupe hebdomadaire, duels, départs groupés et plus gros défi remporté. |
+| `community.group_departure` | Communauté | Un pilote lance un départ groupé. | Route (ou aéroport de départ pour les destinations ouvertes), heure de pushback, auteur de l’appel, note et façon de rejoindre. |
+| `competition.cup_won` | Compétition | La compagnie remporte une division de la Coupe hebdomadaire. | Division, route, moyenne de la compagnie, prix, bonus de réputation et pilotes ayant marqué des points. |
+| `competition.duel_finished` | Compétition | Un duel impliquant un pilote de la compagnie se termine. | Route, division, enjeu, les deux scores et toucher des roues, et le vainqueur. |
+| `competition.challenge_streak` | Compétition | Un pilote remporte trois, cinq ou dix défis quotidiens d’affilée. | Pilote, série et succès débloqué. |
+| `maintenance.update` | Opérations | Nouvelles de maintenance : un entretien commence, un avion revient en service ou un avis de flotte arrive. | Immatriculation, type, hangar, type d’entretien et heures prévues, ou état et constats corrigés et reportés. |
+
+La même action peut produire un événement public différent selon l’état qui en résulte. Par exemple, une candidature d’adhésion acceptée immédiatement peut produire `pilot.joined`, tandis qu’une candidature en attente produit `pilot.applied`.
+
+### Exemples d’événements
+
+| Événement | Référence du contenu |
+| --- | --- |
+| `flight.booked` | [flight.booked](https://docs.flyhub.app/virtual-airlines/api/webhooks/flight-booked) |
+| `flight.cancelled` | [flight.cancelled](https://docs.flyhub.app/virtual-airlines/api/webhooks/flight-cancelled) |
+| `flight.completed` | [flight.completed](https://docs.flyhub.app/virtual-airlines/api/webhooks/flight-completed) |
+| `flight.rejected` | [flight.rejected](https://docs.flyhub.app/virtual-airlines/api/webhooks/flight-rejected) |
+| `pilot.applied` | [pilot.applied](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-applied) |
+| `pilot.joined` | [pilot.joined](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-joined) |
+| `pilot.rejected` | [pilot.rejected](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-rejected) |
+| `pilot.suspended` | [pilot.suspended](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-suspended) |
+| `pilot.restored` | [pilot.restored](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-restored) |
+| `pilot.left` | [pilot.left](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-left) |
+| `pilot.removed` | [pilot.removed](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-removed) |
+| `pilot.role_changed` | [pilot.role_changed](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-role-changed) |
+| `fleet.changed` | [fleet.changed](https://docs.flyhub.app/virtual-airlines/api/webhooks/fleet-changed) |
+| `schedule.changed` | [schedule.changed](https://docs.flyhub.app/virtual-airlines/api/webhooks/schedule-changed) |
+| `finance.flight_settled` | [finance.flight_settled](https://docs.flyhub.app/virtual-airlines/api/webhooks/finance-flight-settled) |
+| `announcement.published` | [announcement.published](https://docs.flyhub.app/virtual-airlines/api/webhooks/announcement-published) |
+
+## Le contenu envoyé à Discord
+
+Il s’agit de messages de webhook Discord, et non d’un protocole d’événements JSON propre à FlyHub. FlyHub envoie une requête HTTP `POST` à Discord avec un corps JSON contenant un nom d’utilisateur, des mentions désactivées et un embed.
+
+Exemple représentatif d’un contenu normal :
+
+```json
+{
+  "username": "EXA Operations",
+  "allowed_mentions": {
+    "parse": []
+  },
+  "embeds": [
+    {
+      "title": "✈️ EXA42 completed",
+      "description": "The flight result was accepted in FlyHub.",
+      "color": 2277190,
+      "fields": [
+        {
+          "name": "🧭 Route",
+          "value": "🇨🇴 **SKBO** — Bogotá\\n→ 🇺🇸 **KMIA** — Miami",
+          "inline": false
+        },
+        {
+          "name": "👨‍✈️ Pilot",
+          "value": "Example Pilot",
+          "inline": true
+        },
+        {
+          "name": "🟩 Score",
+          "value": "9.67 / 10",
+          "inline": true
+        },
+        {
+          "name": "Airline",
+          "value": "Example Air (EXA)",
+          "inline": true
+        },
+        {
+          "name": "Event",
+          "value": "flight.completed",
+          "inline": true
+        }
+      ],
+      "footer": {
+        "text": "FlyHub • Event 12345"
+      },
+      "timestamp": "2026-07-21T12:00:00.000Z"
+    }
+  ]
+}
+```
+
+Une notification inclut les détails liés au vol, au pilote, à l’avion, à l’horaire, au règlement ou à la publication, lorsqu’ils sont disponibles. Si un détail est indisponible, FlyHub envoie l’événement avec les informations qu’il peut afficher.
+
+### Sécurité et taille du contenu
+
+- Les mentions Discord sont désactivées avec `allowed_mentions.parse: []`, afin qu’un texte de la compagnie ne puisse pas accidentellement mentionner tout le monde, un rôle ou un utilisateur.
+- Seuls les détails publics de la compagnie et des opérations sont copiés dans le résumé.
+- Un message normal contient un seul embed.
+- Au maximum 25 champs d’embed sont inclus.
+- Les noms de champs d’embed sont limités à 256 caractères et les valeurs à 1 024 caractères.
+- Les textes longs sont raccourcis si nécessaire pour que le message reste lisible dans Discord.
+- Le nom de l’expéditeur est le code OACI de la compagnie suivi de `Operations`.
+
+Ces notifications sont destinées à Discord. Si votre propre service a besoin de données structurées, utilisez l’API VA en lecture seule ou vos outils Discord habituels.
+
+## Comportement de livraison
+
+Les notifications normales sont asynchrones. Lorsqu’une action prise en charge se produit, FlyHub envoie la notification correspondante à toutes les destinations actives abonnées à cet événement. Une destination doit être active au moment où la notification est traitée ; la mettre en pause arrête l’envoi de nouvelles notifications.
+
+Les échecs temporaires peuvent être relancés automatiquement. Le délai de livraison n’est pas garanti : pour interpréter une mise à jour, fiez-vous aux détails de l’événement plutôt qu’à l’heure d’arrivée. Si votre flux Discord déclenche une automatisation, prévoyez qu’une notification en double puisse arriver de temps en temps.
+
+### Désactivation automatique d’une destination
+
+Des échecs de livraison répétés peuvent désactiver automatiquement une destination. Une destination désactivée ne reçoit plus d’événements et ne peut pas être réactivée depuis la page ; corrigez la configuration Discord et créez un remplacement. Une destination en pause peut être reprise depuis Intégrations.
+
+### Tolérance aux doublons
+
+Les notifications ne forment pas un flux garanti à exactement une livraison. Votre flux Discord doit tolérer un doublon occasionnel et ne doit pas considérer l’arrivée d’un message comme la preuve qu’une action sur un vol ou une adhésion a réussi ; utilisez les détails de l’événement et l’API FlyHub lorsque vous devez vérifier un état.
+
+## Ce qui compte comme un envoi réussi
+
+FlyHub envoie une requête de webhook Discord standard avec le contenu décrit ci-dessus. Une notification est considérée comme livrée lorsque Discord accepte la requête. Si Discord ou FlyHub est temporairement indisponible, la notification peut être relancée selon le comportement de livraison décrit plus haut.
+
+## Mettre en pause, reprendre, modifier et renouveler en toute sécurité
+
+### Pause temporaire
+
+Choisissez **Mettre en pause** sur la destination.
+
+Choisissez **Reprendre** lorsque vous voulez que les notifications continuent.
+
+### Modifier la liste des événements
+
+Modifiez la destination et remplacez sa sélection d’événements. La nouvelle sélection devient la liste complète des abonnements.
+
+### Changer de salon Discord
+
+Les URL de webhook Discord ne se modifient pas sur place. Créez la nouvelle destination, envoyez un test, vérifiez que le message est bien arrivé dans le salon prévu, puis supprimez l’ancienne destination.
+
+### Récupérer après une désactivation automatique
+
+Consultez l’aperçu, vérifiez le salon Discord et les permissions du webhook, créez un nouveau webhook Discord si nécessaire, puis créez une nouvelle destination FlyHub. Une destination désactivée est un élément historique et ne peut pas être réactivée.
+
+## Dépannage
+
+- Si FlyHub rejette l’URL, copiez-la à nouveau depuis Discord et vérifiez qu’il s’agit d’une URL de webhook Discord en HTTPS.
+- Si **Tester** échoue, vérifiez que le webhook Discord existe toujours et que le salon de destination accepte les messages.
+- Si aucune notification n’arrive, vérifiez que la destination est active et que l’événement est sélectionné.
+- Si une destination est désactivée après des échecs répétés, créez un remplacement après avoir vérifié le salon Discord et les permissions.
+- Si FlyHub signale un problème temporaire, patientez un instant puis réessayez depuis l’écran Intégrations. Ne créez pas de doublons tant que vous n’avez pas confirmé l’état actuel de la destination.
+
+## Limites et fonctions non disponibles
+
+Les notifications Discord ne proposent pas :
+
+- de destinations HTTP personnalisées quelconques ;
+- de webhooks entrants vers FlyHub ;
+- de callbacks génériques signés ni de configuration de secret de signature ;
+- de page d’historique des envois ;
+- de rejeu d’un événement passé ;
+- de modification sur place d’une URL Discord ;
+- de restauration d’une destination supprimée ou désactivée automatiquement ;
+- de dossiers de compte privés complets ;
+- de livraison garantie à exactement une fois.
+
+Pour des données structurées et consultables, utilisez les six ressources en lecture seule de la [Référence de l’API des compagnies virtuelles](./api-reference). Pour les notifications communautaires en direct, utilisez Discord comme destination de webhook prise en charge.
+
+## Liste de contrôle de sécurité
+
+- Gardez l’URL Discord complète privée.
+- Ne la collez pas dans un ticket public, une capture d’écran, un fichier source ou une URL de navigateur.
+- Utilisez un webhook Discord distinct par salon ou par usage, afin de pouvoir le révoquer sans perturber toutes les notifications.
+- Abonnez-vous uniquement aux événements que le salon doit recevoir.
+- Testez dans un salon d’opérations privé avant d’utiliser un salon communautaire public.
+- Considérez `disabled` comme un problème de configuration ou de santé de la livraison, et non comme une raison de contourner les protections.
+- Gardez à l’esprit que les notifications peuvent contenir des noms affichés de pilotes, des informations de route, des scores, des détails d’avions et des résultats financiers nets. Choisissez le public du salon Discord en conséquence.

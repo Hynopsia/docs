@@ -1,0 +1,142 @@
+---
+title: "Gestionar aerolínea: Operaciones"
+description: Supervisa vuelos, revisa resultados y consulta el historial operativo de una aerolínea virtual.
+---
+
+# Gestionar aerolínea: Operaciones
+
+Usa **Operaciones** para supervisar los vuelos que opera tu aerolínea o tu grupo de aerolíneas. Reúne en un solo espacio la actividad actual, el trabajo próximo, las operaciones cerradas, los resultados con puntuación baja y las tendencias operativas.
+
+Operaciones es una herramienta de revisión y monitoreo. No sirve para reservar un vuelo, crear un OFP, iniciar el seguimiento, recuperar el vuelo de otro piloto, cambiar una ruta ni liquidar un vuelo.
+
+## Abrir Operaciones
+
+1. Abre una aerolínea activa desde **Aerolíneas**.
+2. Abre su perfil y selecciona **Gestionar aerolínea**.
+3. Selecciona **Operaciones**.
+
+Necesitas acceso a Operaciones para ver este espacio. Revisar un resultado con puntuación baja requiere el acceso adicional de gestión de vuelos que asigne tu aerolínea. Las páginas y acciones disponibles dependen de tu rol.
+
+## Elige una vista
+
+Operaciones tiene cinco vistas:
+
+- **Panel de operaciones** — Consulta la carga de trabajo actual, los tipos de vuelo y las puntuaciones de vuelo.
+- **Requiere atención** — Encuentra los vuelos con puntuación inferior a 7.0 en los últimos 30 días que aún no se han revisado. Esta lista es independiente de la regla de strikes de tu aerolínea.
+- **Activos ahora** — Consulta los vuelos que están en curso, interrumpidos o reanudándose.
+- **Próximos** — Consulta los vuelos publicados o reservados que todavía no han comenzado.
+- **Completados** — Consulta los vuelos que ya terminaron de alguna forma: pagados, rechazados, cancelados, abandonados o vencidos.
+
+El resumen de arriba muestra cuántos vuelos requieren atención, están activos, son próximos o están completados. Algunas categorías pueden superponerse. Por ejemplo, un vuelo completado con menos de 7.0 puede seguir en **Requiere atención** hasta que un gestor lo marque como revisado.
+
+## Filtrar y buscar operaciones
+
+Usa el selector de aerolínea operadora cuando esté disponible para ver todo el grupo o una sola aerolínea operadora. Busca por número de vuelo o aeropuerto y envía la búsqueda. Usa los controles de página para ver más resultados.
+
+La vista de grupo mantiene visible la aerolínea operadora, así puedes saber qué aerolínea realizó cada vuelo. Las aerolíneas operadoras cerradas pueden seguir apareciendo en los resultados históricos, aunque ya no acepten operaciones nuevas.
+
+## Leer una operación
+
+Selecciona una fila para abrir sus detalles. Según el vuelo, el panel de detalles puede incluir:
+
+- número de vuelo y ruta;
+- salida planificada y origen del vuelo;
+- estado operativo y estado de seguimiento;
+- matrícula, tipo y posición actual de la aeronave, cuando estén disponibles;
+- piloto y reserva;
+- puntuación y estado del resultado;
+- estado del pago y el mes cuyos resultados cuenta el vuelo;
+- el desenlace, como Completado según lo planeado, Llegó tarde, Desviado o Aterrizaje de emergencia;
+- el destino real;
+- en un vuelo rechazado, por qué fue rechazado y cuánto costó (ver abajo);
+- eventos operativos recientes;
+- botones para abrir el perfil del piloto y el informe de bitácora del vuelo.
+
+La vista de detalle es para inspección. No da al gestor control sobre el vuelo activo de otro piloto.
+
+## Revisar un resultado con puntuación baja
+
+Cuando aparezca un resultado inferior a 7.0 en **Requiere atención**, ábrelo y selecciona **Marcar como revisado**, si esa acción está disponible para ti.
+
+Al marcar un resultado como revisado:
+
+- queda registrado que el equipo lo revisó;
+- sale del contador de pendientes de revisión cuando corresponde;
+- no cambia el resultado, la puntuación, la liquidación ni la entrada de la bitácora;
+- no reabre, valida, corrige ni recupera el vuelo;
+- no quita strikes. Los strikes se cuentan por separado en [Personal](/es/virtual-airlines/manage-people).
+
+La validación del vuelo ocurre al completarlo. Operaciones solo registra la revisión administrativa cuando el resultado ya existe.
+
+## Estadísticas e historial
+
+El **Panel de operaciones** tiene tres gráficos:
+
+- **Carga actual** cuenta cada vuelo según dónde está ahora: requiere atención, activo, próximo o cerrado.
+- **Tipos de vuelo** cuenta los vuelos planificados para salir en los últimos 30 días, según su origen (horario, charter, vuelo libre, etc.).
+- **Puntuaciones de vuelo** cuenta los vuelos revisados en los últimos 30 días en los rangos 9.0–10.0, 8.0–8.9, 7.0–7.9, menos de 7.0, sin puntuación y anulados por incumplir una regla.
+
+Los tipos de vuelo y las puntuaciones siempre cubren los mismos 30 días, sin importar la página de vuelos que estés viendo. Si una aerolínea tiene más de 5,000 vuelos en ese periodo, el panel lo indica y cuenta solo los primeros 5,000.
+
+El panel de historial operativo puede cubrir:
+
+- los últimos 30 días;
+- los últimos 90 días;
+- el último año;
+- todo el periodo disponible.
+
+El gráfico sirve para detectar tendencias. Es independiente del detalle de cada vuelo y no reemplaza las páginas de finanzas, red o historial de gestión.
+
+## Estados y recuperación
+
+Los estados usan etiquetas simples con una breve pista debajo:
+
+| Etiqueta | Significado |
+| --- | --- |
+| En vuelo | En curso. |
+| Interrumpido | El simulador o la app se detuvo en pleno vuelo. La aeronave queda reservada hasta que el piloto reanude o se cierre el vuelo. |
+| Reanudando | El piloto está restaurando la posición guardada. |
+| Verificando | Esperando que se revise el reporte de vuelo. |
+| Pagado | Aceptado y liquidado. |
+| Rechazado | No superó la validación. Sin pago. |
+| Cancelado | Sin pago y sin costo. |
+| Abandonado | Cerrado antes de terminar. Sin pago. |
+| Vencido | Nunca se inició a tiempo. |
+
+Ejecutar y recuperar un vuelo corresponde al piloto asignado en **Mis vuelos** y **Vuelo activo**. Los gestores no pueden reanudar ni recuperar el vuelo de otro piloto desde Operaciones. Cuando aplica un plazo de recuperación a un vuelo interrumpido, la pista muestra hasta cuándo puede reanudarlo el piloto; después de ese plazo, el vuelo se cierra y la aeronave queda liberada. Un intento cerrado no crea un nuevo registro de vuelo ni una nueva liquidación.
+
+### Vuelos rechazados
+
+Un vuelo rechazado muestra **Por qué fue rechazado** una vez, en palabras simples, seguido de lo que costó el rechazo:
+
+- **Accidente** — sin pago ni XP. El detalle muestra el monto que se cargó a la aerolínea, cuántos puntos de condición perdió cada parte de la aeronave y cuándo termina la inmovilización de la aeronave. Estas cifras se leen del resultado guardado, así que siempre coinciden con lo que se aplicó realmente (actualmente FH$1,000,000, 10 puntos y 24 horas).
+- **Incumplimiento de regla** — el registrador detectó una aceleración del tiempo que las reglas de la aerolínea no permiten, o un movimiento de la aeronave que un vuelo real no puede hacer (por ejemplo, desplazamientos bruscos o teletransportación). El vuelo queda anulado: sin puntuación, pago, XP ni desgaste, y la aeronave permanece donde estaba antes del vuelo. Las listas muestran estos vuelos como **Incumplimiento de regla** o **Anulado** en lugar de una puntuación.
+- **Otros rechazos** — por ejemplo, una ruta incorrecta o un reporte sin conexión cuando la aerolínea solo acepta seguimiento en vivo. Sin pago ni XP. La aeronave queda registrada donde aterrizó realmente, cuando se conoce.
+
+## Límites y tiempos
+
+- El espacio de trabajo normalmente muestra 25 operaciones por página.
+- Las búsquedas y los tamaños de página están limitados por los controles actuales del espacio de trabajo.
+- El detalle de un vuelo muestra un conjunto limitado de eventos operativos recientes.
+- La cola de revisión de puntuaciones bajas cubre resultados recientes, normalmente los últimos 30 días.
+- La actividad recién completada o revisada puede tardar un poco en aparecer.
+
+Los controles actuales de la página son la referencia final si estos límites cambian.
+
+## Estados de carga, vacíos y recuperación
+
+Operaciones puede mostrar estados de carga separados para las verificaciones de permisos, la lista de operaciones y los datos históricos. Cada lista tiene su propio mensaje vacío que indica qué aparecería ahí; por ejemplo, **Nadie está volando ahora** en Activos ahora, o una nota para programar un horario o ofrecer un charter en Próximos. Una búsqueda sin coincidencias lo indica y sugiere revisar el número de vuelo o el código del aeropuerto.
+
+Si la lista no puede cargar, usa **Reintentar** o recarga Operaciones. Si una acción de revisión no está disponible, confirma que el resultado es inferior a 7.0, que todavía es elegible para revisión y que tu rol incluye el acceso necesario. Sigue la instrucción de recuperación que muestre la página.
+
+## En qué se diferencia Operaciones de otras páginas
+
+- **Despacho** busca, cotiza y reserva vuelos.
+- **Mis vuelos / Vuelo activo** permite al piloto asignado preparar, seguir, completar, abortar o recuperar un vuelo.
+- **Calendario** organiza tus propios vuelos programados y reservados.
+- **Red** gestiona aeropuertos, rutas, horarios y la elegibilidad de las aeronaves.
+- **Finanzas** muestra efectivo, costos, liquidaciones y compromisos.
+- **Auditoría de mercado** muestra demanda, salud de las rutas y reputación.
+- **Historial de gestión** registra los cambios administrativos y sus motivos.
+
+Usa Operaciones para entender qué pasó operativamente y si un resultado necesita revisión; usa las demás páginas para la acción que sigue.

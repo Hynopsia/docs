@@ -1,0 +1,244 @@
+---
+title: Économie et tarification Virtual Airlines
+description: Comprenez les FH$, la demande, les tarifs, le fret, les coûts, les locations, les aéroports, les routes et la rentabilité des compagnies.
+---
+
+# Économie et tarification Virtual Airlines
+
+L'économie de Virtual Airlines pose une question très concrète : votre compagnie peut-elle offrir un service que les clients veulent, l'exploiter de façon fiable, et garder plus de FH$ qu'elle n'en dépense ?
+
+Vous n'avez pas besoin de calculer chaque valeur à la main. Dispatch vous donne le devis actuel, et Finances donne aux gestionnaires le résultat enregistré. Les notions de cette page expliquent pourquoi ces chiffres bougent, afin que vous preniez de meilleures décisions au lieu de considérer le devis comme un mystère.
+
+## Ce que représentent les FH$
+
+Les FH$ sont la monnaie de Virtual Airlines. Dans le fonctionnement normal d'une compagnie, elles appartiennent à la trésorerie de la compagnie ; la seule exception est la part du pilote qui vole dans la paie de l'équipage, créditée sur son portefeuille personnel. Les recettes de billets, de fret, les revenus annexes, les revenus de contrats, les coûts de vol, les locations, les redevances aéroportuaires et les frais de programme font varier le solde de la compagnie.
+
+Une nouvelle compagnie indépendante standard reçoit actuellement FH$10,000,000 de capital d'ouverture. L'écran de création affiche le solde d'ouverture du cas en cours de création ; les cas de groupe ou initialisés peuvent suivre d'autres règles, et une identité d'exploitation au sein d'un groupe ne génère pas automatiquement une nouvelle dotation d'ouverture.
+
+Le capital d'ouverture est une piste de décollage, pas un bénéfice gratuit. Il doit financer les locations de lancement, les routes, les aéroports, les horaires, les opérations de vol et les résultats imprévus, jusqu'à ce que les recettes récurrentes de la compagnie deviennent fiables.
+
+La progression du pilote est suivie à part, à travers les vols effectués, les heures, le score opérationnel, les XP, le grade et l'historique d'admission. La récompense du pilote apparaît comme paie de l'équipage dans le règlement de la compagnie. Il s'agit du coût de l'ensemble de l'équipage ; le pilote qui vole reçoit une part de ce montant (60% pour le léger, 40% pour le régional et le monocouloir, 25% pour le gros-porteur) sur son portefeuille FH$, utilisable pour le défi quotidien, la Coupe hebdomadaire et les duels. Voir [Salaire pilote et compétition](./competition).
+
+## D'où viennent les recettes de vol
+
+Un vol accepté peut générer plusieurs types de revenus :
+
+| Revenu | Ce qu'il représente |
+| --- | --- |
+| Recettes passagers | Passagers reconnus multipliés par le tarif applicable et les facteurs passagers. |
+| Recettes fret | Poids de fret reconnu et facturable multiplié par le rendement fret et les facteurs applicables. |
+| Recettes annexes | Une petite contribution de service par passager reconnu. |
+| Recettes de contrat | Revenus liés à un contrat, un événement ou une autre opération spéciale éligible. |
+
+Seule la charge utile reconnue ou transportée rapporte des revenus. Les sièges vides, la capacité fret inutilisée et la charge utile que l'opération terminée ne valide pas ne rapportent rien.
+
+## L'entonnoir de la demande
+
+La demande de passagers et de fret ne repose pas uniquement sur la taille maximale de l'avion. FlyHub passe par plusieurs couches :
+
+1. Le marché hebdomadaire crée une demande directionnelle limitée autour de chaque aéroport : un réservoir par direction pour les passagers, et un autre pour le fret.
+2. Toutes les compagnies puisent dans le même réservoir. Il n'existe aucune part privée par route ou par compagnie : quiconque vole dans la direction en prend, et ce qu'une compagnie transporte n'est plus disponible pour les autres cette semaine-là.
+3. Le réservoir s'ouvre progressivement au fil de la semaine (voir [Publication quotidienne](#publication-quotidienne)), si bien que la quantité disponible pour un départ dépend de son jour.
+4. La destination doit pouvoir absorber le trafic : un vol est aussi plafonné par le réservoir de la destination dans le sens inverse.
+5. Les sièges de l'avion, les limites de fret, la masse, l'état et la configuration plafonnent ce qui peut être proposé en sécurité.
+6. Votre prix, votre réputation, l'heure de départ, la cabine et l'état de l'avion déterminent le taux de remplissage du vol. La demande que vous ne vendez pas reste dans le réservoir pour d'autres vols.
+7. Le devis final et la validation du vol déterminent ce qui est réellement reconnu et transporté.
+
+Les huit directions du marché sont nord, nord-est, est, sud-est, sud, sud-ouest, ouest et nord-ouest. La demande par aéroport et par route est directionnelle : un aéroport très fréquenté ne signifie pas que toutes les directions ou toutes les paires de villes sont aussi fortes.
+
+Le marché est partagé. Une compagnie active qui vole souvent dans une direction peut en capter la plus grande partie, et c'est voulu : les compagnies concurrentes doivent fixer de meilleurs prix, programmer mieux et mieux servir pour la reprendre. Sur-offrir sur une route peut aussi réduire son facteur de rendement : ajouter des sièges peut alors dégrader l'économie quand le marché ne peut pas les remplir.
+
+### Publication quotidienne
+
+Chaque réservoir hebdomadaire s'ouvre progressivement, pour qu'un grand départ en début de semaine ne vide pas une direction pour tout le monde :
+
+| Jour (UTC) | Lun | Mar | Mer | Jeu | Ven–Dim |
+| --- | --- | --- | --- | --- | --- |
+| Part de la semaine ouverte | 3/7 (43%) | 4/7 (57%) | 5/7 (71%) | 6/7 (86%) | Tout |
+
+La demande inutilisée reste ouverte pour les jours suivants, si bien que le total hebdomadaire n'est jamais réduit. Le jour qui compte est le plus tôt entre le départ et le moment où vous réservez : réserver un vol du vendredi le lundi ne voit donc que la part de lundi. Le réservoir se réinitialise avec la semaine ISO suivante.
+
+**Exemple :** Bogotá (SKBO) dispose de 6,700 unités de fret par semaine en direction du sud-ouest (Quito, Guayaquil, Cali). Le lundi, 2,870 sont ouvertes à toutes les compagnies. Un avion cargo en prenant 1,300 le lundi laisse 1,570 pour n'importe qui d'autre ce jour-là, et le mardi ouvre 960 de plus.
+
+## Tarif de référence et prix final du billet
+
+Le tarif passager de référence est un point de départ fondé sur la distance. En termes simples, FlyHub part d'un montant de base, ajoute une valeur pour la distance, et réduit la progression sur les très longues routes. Il est borné pour que les routes courtes ne descendent pas sous FH$65 et que les longues routes ne dépassent pas FH$1,200 avant l'application des facteurs ultérieurs.
+
+La courbe de référence actuelle est approximativement :
+
+Tarif de référence = base FH$55 + 0.7 × distance en milles nautiques élevée à une courbe à rendement décroissant
+
+Le devis exact reste la référence. Ces exemples sont des tarifs de référence indicatifs par passager, avant la politique tarifaire de la compagnie, la demande, la cabine, l'avion, la route et les facteurs de charge utile reconnue :
+
+| Distance de la route | Tarif de référence indicatif |
+| ---: | ---: |
+| 0 NM | FH$65 |
+| 50 NM | FH$71 |
+| 100 NM | FH$83 |
+| 250 NM | FH$113 |
+| 500 NM | FH$156 |
+| 1,000 NM | FH$231 |
+| 2,000 NM | FH$361 |
+| 3,000 NM | FH$478 |
+| 5,000 NM | FH$692 |
+| 8,000 NM | FH$983 |
+| 10,000 NM | FH$1,164 |
+
+Le tarif de référence n'est pas ce que chaque passager paie automatiquement. Considérez-le comme l'étalon du marché.
+
+## Votre coefficient de prix
+
+Le coefficient tarifaire de la compagnie varie normalement de 0.50× à 2.00×. Une politique à 1.00× part de la référence du marché. Une politique à 0.75× est une remise de lancement, tandis qu'une politique à 1.50× est un prix premium. Le fret dispose de son propre coefficient, dans la même plage.
+
+Vous les définissez à la création de la compagnie, et vous pouvez les modifier à tout moment dans **Virtual Airlines → Identité et profil → Politiques → Tarification**. Déplacez le curseur **Prix des billets** ou **Prix du fret**, puis sélectionnez **Publier la politique**. Il faut l'autorisation de gérer les politiques ou de gérer le profil de compagnie. Les nouveaux prix s'appliquent aux réservations faites après la publication. Les vols déjà réservés conservent le prix qui leur a été proposé.
+
+Le prix modifie deux choses à la fois :
+
+- Il change le montant gagné par passager ou par unité de fret reconnu.
+- Il change la part du marché qui choisit la compagnie.
+
+Des prix plus bas peuvent améliorer le taux de remplissage, surtout lorsque la réputation est faible, mais chaque client rapporte moins. Des prix plus élevés peuvent augmenter le revenu par client seulement si suffisamment de clients restent. La satisfaction tarifaire contribue aussi à la réputation de l'expérience passager.
+
+Le tableau suivant donne un facteur de demande indicatif avant les contraintes de disponibilité de route, de capacité, de cabine, d'état et d'autres limites. Il ne garantit pas le remplissage final :
+
+| Réputation de la compagnie | 0.75× | 1.00× | 1.25× | 1.50× | 1.75× | 2.00× |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nouvelle / faible, environ 1 | 1.11 | 0.84 | 0.58 | 0.31 | 0.20 | 0.20 |
+| Établie, environ 5 | 1.15 | 1.13 | 0.90 | 0.68 | 0.45 | 0.23 |
+| Très fiable, environ 10 | 1.15 | 1.15 | 1.15 | 1.00 | 0.83 | 0.65 |
+
+Des valeurs supérieures à 1.00 signifient que le prix aide la demande par rapport à la quantité de marché non ajustée ; elles ne créent pas un nombre illimité de passagers. Le modèle plafonne le bénéfice et applique ensuite les limites finales de route et de capacité. Si vous avez besoin d'une réponse exacte pour une route, utilisez son devis Dispatch.
+
+L'écran de création présente la tarification des billets et du fret comme des paramètres de règlement. L'éditeur de politiques du gestionnaire peut exposer un autre ensemble de commandes selon votre rôle et la configuration de la compagnie ; ne supposez donc pas que chaque page de gestion propose un curseur de prix en direct. La politique et le devis Dispatch actuel font foi.
+
+## Classes de cabine et valeur du service
+
+Les avions de ligne peuvent comporter plusieurs classes de cabine. Les sièges occupés en classe premium économique, affaires et première rapportent davantage que les sièges économiques occupés, avec des coefficients de revenu actuels d'environ :
+
+- Premium économique : 1.35 fois l'économique
+- Affaires : 2.2 fois l'économique
+- Première : 3.5 fois l'économique
+
+Ce sont des coefficients de revenu pour les passagers occupés, et non des sièges supplémentaires. Les cabines premium sont aussi plus sensibles à la réputation, à l'état de l'avion et au confort. Une cabine économique pleine peut toujours surpasser une cabine de première vide.
+
+Les sièges premium occupent aussi plus d'espace en cabine : la premium économique utilise 1.25 siège économique d'espace, l'affaires 2 et la première 3 (voir [espace en cabine](./manage-fleet)). Un siège premium rempli rapporte un peu plus par unité d'espace qu'un siège économique : les cabines premium sont donc rentables quand la réputation de la compagnie les remplit, et coûtent de la capacité quand ce n'est pas le cas.
+
+## Tarification et poids du fret
+
+Le rendement du fret croît avec la distance, par tranches. Le rendement de base actuel est d'environ FH$0.85 par kilogramme physique avant l'application des facteurs de distance et de compagnie, avec une borne inférieure et une borne supérieure.
+
+Le poids physique du fret reste la référence pour la sécurité et la manutention. Le poids dimensionnel peut ajouter du poids facturable lorsque le fret occupe plus d'espace que ce que sa masse physique laisserait supposer ; seule une partie de cet excédent est facturée. Dans le modèle actuel, 40% de la prime dimensionnelle au-delà du poids physique est facturable. Cela ne permet pas à une opération de dépasser la charge utile physique ou les limites de manutention de l'avion.
+
+La tarification du fret comporte le même arbitrage que les billets : un coefficient plus bas peut aider la compagnie à capter une plus grande part du réservoir disponible, tandis qu'un coefficient plus élevé rapporte davantage par kilogramme reconnu, à condition que la demande reste présente.
+
+Par-dessus cela, l'envoi de chaque vol (express, périssables, pharmaceutique, etc.), la direction de la liaison et la saison modifient le tarif, et les réclamations de fret peuvent en reprendre une partie. Voir [Opérations cargo](./cargo-operations).
+
+## Opérations VIP
+
+Le VIP est une économie de service à part. Les opérations d'aviation générale et de jets d'affaires utilisent un modèle de service premium à l'avion entier, plutôt que la demande ordinaire de passagers et de fret. Un avion VIP ne remplit pas certains sièges de passagers ordinaires et le reste avec du fret.
+
+Les devis VIP utilisent la courbe de distance normale comme référence, puis appliquent un coefficient premium tenant compte des coûts. Les coefficients VIP actuels sont bornés entre environ 1.8× et 20×, et le taux de remplissage visé augmente avec la réputation de la compagnie sans exiger une cabine pleine. Le VIP consiste donc à servir moins de clients à un prix premium, et non à maximiser le nombre de sièges ordinaires.
+
+Les charters VIP et la politique « Opérations VIP » de la compagnie sont liés sans être identiques. Un charter spécial peut avoir ses propres règles verrouillées, tandis que les opérations VIP ordinaires suivent l'éligibilité de compagnie et d'avion affichée par Dispatch.
+
+## Ce que coûte un vol
+
+Les coûts de règlement d'un vol peuvent comprendre :
+
+| Coût | Quand y penser |
+| --- | --- |
+| Carburant | Fondé sur le carburant nécessaire et le coefficient du prix du carburant actuel. Partir de l'extérieur de votre réseau coûte 25% de carburant en plus et ne donne droit à aucune remise de manutention. |
+| Aéroport et atterrissage | La taille de l'avion, sa masse et le nombre d'atterrissages influencent la redevance. |
+| Manutention passagers | Par passager reconnu. |
+| Manutention fret | Par kilogramme reconnu. |
+| Navigation | Une charge d'exploitation liée à la distance. |
+| Service | Une redevance de service ou de restauration par passager. |
+| Exploitation de flotte | Le coût d'exploitation de l'avion par vol et par heure. |
+| Maintenance | Les heures de bloc et les cycles consomment la réserve de maintenance. |
+| Assurance | Une charge liée au temps, fondée sur la valeur de référence de l'avion. |
+| Environnement | Un coût environnemental proportionnel au carburant. |
+| Rémunération pilote / paie de l'équipage | Ce que coûte l'ensemble de l'équipage de vol à la compagnie. Le pilote qui vole reçoit une part de ce montant (60% pour le léger, 40% pour le régional et le monocouloir, 25% pour le gros-porteur). |
+| Pénalités et indemnisations | Peuvent être ajoutées après un résultat médiocre, perturbé ou ayant affecté les passagers. |
+| Maintenance anormale | Maintenance supplémentaire lorsque l'opération crée un état anormal. |
+
+La location quotidienne n'est pas facturée une seconde fois dans le règlement du vol. La location d'avion, les frais de réseau aéroportuaire, les frais de hub, les frais des horaires actifs et les frais de programme sont des coûts récurrents de la compagnie, enregistrés séparément. Ils sont prélevés sur la trésorerie de la compagnie chaque nuit à 00:10 UTC, même lorsque le solde est déjà négatif. Les écrans de routes et d'horaires affichent le **Bénéfice du vol** avant ces frais quotidiens.
+
+## Coûts récurrents du réseau
+
+### Ouvrir une route et publier un horaire
+
+L'ouverture d'une route coûte actuellement des frais uniques fondés sur la distance. Ils commencent à FH$1,000 et augmentent avec la distance, pour atteindre un plafond de FH$30,000 à 8,000 NM et au-delà.
+
+Un horaire actif entraîne aussi des frais d'exploitation quotidiens, facturés uniquement les jours d'exploitation UTC. La formule actuelle est d'environ 80% de (FH$30 plus FH$0.18 par mille nautique), soit environ FH$24 plus FH$0.144 par NM. Même un horaire très court entraîne une petite charge quotidienne. Les frais d'horaire ne multiplient pas secrètement les recettes et ne créent pas de demande : il s'agit simplement d'un engagement d'exploitation.
+
+Le devis affiché par la page Réseau actuelle fait foi si ces soldes changent.
+
+### Aéroports et hubs
+
+Établir un aéroport et désigner un hub sont deux décisions distinctes. Un hub coûte plus cher à établir, et l'accès au réseau comme le statut de hub ont des coûts quotidiens :
+
+| Taille de l'aéroport | Établissement | Supplément hub | Réseau quotidien | Hub quotidien |
+| --- | ---: | ---: | ---: | ---: |
+| Grand | FH$100,000 | FH$200,000 | FH$800 | FH$2,000 |
+| Moyen | FH$50,000 | FH$100,000 | FH$400 | FH$800 |
+| Petit | FH$20,000 | FH$40,000 | FH$160 | FH$280 |
+
+Ces frais sont des engagements, et non une garantie de passagers. Un aéroport peut être stratégiquement utile alors qu'une route donnée au départ de celui-ci est faible.
+
+### Locations d'avions
+
+Les avions sont loués pour l'exploitation. L'écran de création affiche la location quotidienne, l'effet sur le solde du premier jour et l'engagement de 30 jours. Chaque location de lancement a une durée minimale de 30 jours ; la rendre plus tôt peut quand même entraîner la facturation de l'engagement de 30 jours figé. Les commandes de flotte et le devis de location actuel font foi pour les ajouts ou les modifications ultérieurs.
+
+### Tarif de veille
+
+Les engagements inactifs pendant 14 jours ou plus passent à une charge de veille jusqu'au prochain vol : les horaires actifs et les stations aéroportuaires paient 25% de leur frais quotidien (jamais pour l'aéroport de base), et les avions loués paient 40% de leur location quotidienne. Les stations aéroportuaires ayant moins de 3 vols à l'arrivée ou au départ en 30 jours paient 50%. Rien n'a besoin d'être configuré, et ils peuvent toujours être utilisés. Pour les horaires et les avions, un seul vol rétablit le plein tarif ; un aéroport revient au plein tarif avec 3 vols en 30 jours.
+
+### Programmes d'exploitation
+
+Les programmes sont des contrats quotidiens facultatifs pour la restauration, la formation des équipages, la maintenance, l'assistance au sol, le marketing et l'approvisionnement en carburant. Ils augmentent les recettes ou réduisent les coûts sur chaque vol réglé, et certains relèvent le plafond de réputation. Voir [Gérer la compagnie : Programmes](./manage-programs).
+
+## Résultat d'un vol contre trésorerie de la compagnie
+
+Les gestionnaires doivent distinguer trois notions :
+
+- **Recettes du vol** : le revenu lié à une opération acceptée.
+- **Résultat net du vol** : les recettes de cette opération moins ses coûts de règlement.
+- **Trésorerie de la compagnie** : les résultats des vols, plus les charges récurrentes, les ouvertures de route, les actions aéroportuaires, les locations et les autres mouvements de trésorerie sur la période choisie.
+
+Un vol isolé peut être rentable alors que la compagnie perd de l'argent au total, parce que plusieurs avions, aéroports ou horaires sont payés chaque jour. Finances montre la trésorerie après réserve, **Si personne ne vole** (combien de jours la trésorerie couvre les coûts fixes sans recettes de vol), l'activité du seuil de rentabilité et des projections pour rendre cet écart visible. La vue d'ensemble, Finances et Programmes affichent **Trésorerie disponible**, qui inclut les 30 derniers jours de vols. Voir [Deux chiffres de piste](./manage-finance).
+
+Les projections maintiennent à peu près constants l'activité récente et les engagements actuels. Considérez-les comme des signaux d'alerte et des outils de planification, et non comme des revenus futurs garantis.
+
+## Un exemple simple
+
+Supposons une opération de 500 NM, et que le devis reconnaisse 100 passagers ordinaires. Le tarif passager de référence indicatif est d'environ FH$156. Avec une politique de billets de la compagnie à 0.90×, le signal tarifaire de départ est d'environ FH$140 avant les facteurs de cabine, d'avion, de route, de demande et autres. Les recettes passagers commenceraient autour de FH$14,000, et la contribution annexe serait d'environ FH$800, avant que le devis final et le règlement n'appliquent leurs coefficients exacts.
+
+Cela ne signifie pas que la compagnie gagne FH$14,800. Le carburant, l'aéroport, la manutention, la navigation, le service, la flotte, la maintenance, l'assurance, l'environnement, l'équipage et les coûts récurrents restent à déduire. Si le vol terminé reconnaît moins de passagers que le devis, les recettes baissent d'autant. La ventilation du règlement dans Finances est la réponse finale.
+
+## Bien prendre ses décisions économiques
+
+Pour une nouvelle compagnie :
+
+1. Gardez une flotte assez petite pour que les locations quotidiennes ne consomment pas la piste de décollage.
+2. Commencez près de la référence du marché, ou avec une remise de lancement modérée tant que la réputation est faible.
+3. Gardez les avions en bon état : un état inférieur à 40% exige une maintenance, et un avion en bonne santé bénéficie d'une demande plus forte. Planifiez les [services](./manage-maintenance) dans les créneaux calmes et choisissez l'option la moins chère qui résout le problème.
+4. Surveillez la contribution des routes et le taux de remplissage avant d'ajouter des fréquences, des aéroports ou des hubs.
+5. Gardez une réserve pour les charges récurrentes et une mauvaise semaine.
+6. N'augmentez les prix qu'après que la compagnie a pu démontrer une demande fiable et assez de réputation pour les soutenir.
+
+Il n'existe pas de prix unique idéal pour toutes les routes. Une route courte à forte demande, une longue route peu fréquentée, un couloir fret et un service VIP doivent être évalués séparément.
+
+## Accélération du temps et gains
+
+Lorsque l'accélération du temps est autorisée, les coûts d'exploitation ne disparaissent pas. Les gains positifs et les XP sont réduits pour refléter le temps accéléré, et une opération déjà faible ou vide peut rester déficitaire. Si l'accélération choisie n'est pas autorisée par la compagnie ou l'opération, le résultat peut être rejeté comme invalide, sans règlement normal ni XP.
+
+## À lire ensuite
+
+- [Fonctionnement de Virtual Airlines](./how-virtual-airlines-works)
+- [Du Dispatch au règlement](./flight-lifecycle)
+- [Dispatch](./dispatch)
+- [Gérer la compagnie : Finances](./manage-finance)
+- [Gérer la compagnie : Marché](./manage-market)
+- [Gérer la compagnie : Réseau](./manage-network)
+- [Gérer la compagnie : Aéroports](./manage-airports)
+- [Gérer la compagnie : Flotte](./manage-fleet)

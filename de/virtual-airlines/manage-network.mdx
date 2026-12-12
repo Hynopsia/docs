@@ -1,0 +1,110 @@
+---
+title: "Airline verwalten: Netzwerk"
+description: Erstelle und verwalte Routenpläne für eine Virtual Airline.
+---
+
+# Airline verwalten: Netzwerk
+
+Nutze **Airline-Verwaltung → Netzwerk**, um Routenpläne zu erstellen und zu verwalten. Das unterscheidet sich von dem Tab **Netzwerk** auf dem öffentlichen Profil, der nur zum Ansehen da ist.
+
+## Netzwerk öffnen
+
+1. Öffne eine aktive Airline unter **Airlines**.
+2. Öffne ihr Profil und wähle **Airline verwalten**.
+3. Wähle **Netzwerk**.
+
+In einer Gruppe wählst du eine **Betreibende Airline**, wenn die Auswahl verfügbar ist. Flugpläne und Flotte gehören zur gewählten betreibenden Airline. Flughäfen und Mittel können von der Gruppe geteilt werden.
+
+Der Netzwerkzugriff gilt für Inhaber, Manager, Betrieb, Flugplan-Manager und Netzwerkplaner, je nach zugewiesenem Zugriff. Flugpläne anzulegen oder zu bearbeiten braucht Zugriff auf die Flugplanverwaltung. Eine neue Route zu eröffnen braucht außerdem Routen- und Finanzzugriff.
+
+## Netzwerkübersicht und Liste der Flugpläne
+
+Die Übersichtsleiste zeigt jede Zahl mit ihrem Zeitraum darunter:
+
+| Zahl | Zeitraum | Was sie zählt |
+| --- | --- | --- |
+| **Airline-Guthaben** | Jetzt | Das Guthaben, das deine Airline-Gruppe teilt. |
+| **Fliegend** | Jetzt | Flugpläne, die Flüge veröffentlichen, aus allen Flugplänen inklusive pausierter und stillgelegter. |
+| **Geflogene Flüge** | Gesamt | Abgerechnete Flüge auf Flugplänen, die noch auf dieser Seite stehen. |
+| **Umsatz** | Gesamt | Ticket- und Frachteinnahmen aus diesen Flügen. |
+| **Flug-Gewinn** | Gesamt | Abgerechnete Flugergebnisse, vor der Flugplangebühr, den Flughafengebühren und den Gebühren für die Routeneröffnung. |
+
+Gelöschte Flugpläne fallen aus diesen Summen heraus. Stillgelegte Flugpläne bleiben darin.
+
+Jede Zeile der Flugplanliste zeigt:
+
+- Flugnummer und Status (**Fliegt**, **Pausiert** oder **Stillgelegt**);
+- Route, mit Passagier oder Fracht, Distanz und geschätzter Dauer darunter;
+- Betriebstage (UTC);
+- geeignete Flugzeuge;
+- geflogene Flüge und Umsatz, beides gesamt.
+
+Suche nach Flugnummer, Flughafen oder Flugzeugtyp. Der Statusfilter zeigt standardmäßig **Fliegend und pausiert**, oder nur **Fliegend**, **Pausiert**, **Stillgelegt** oder **Alle Flugpläne**. Sortiere nach Flügen oder Umsatz und nutze die Seitenelemente, um weitere Ergebnisse zu sehen. Passt nichts, sagt die Seite, ob Suche oder Filter die Ursache sind, und bietet **Suche und Filter zurücksetzen** an. Hat das Netzwerk weniger als zwei Flughäfen, verweist dich die Seite zuerst auf die Flughäfen.
+
+Wähle einen Flugplan, um seine Details zu öffnen: Status und nächster Schritt, Betriebstage, Dauer, die Gebühr pro Flugtag, Flüge und Gewinn gesamt, Flugzeugschätzungen und eventuelle kommende Flüge (wartend auf einen Piloten oder gebucht und fliegend).
+
+## Netzwerkkarte
+
+Wechsle von **Flugpläne** zu **Karte**, um das Netzwerk auf einer Karte zu sehen. Sie zeigt jeden aktiven Flughafen im Netzwerk deiner Gruppe, die offenen Routen der gewählten betreibenden Airline und wo ihre Flugzeuge geparkt sind. Schalte **Routen** und **Flotte** ein oder aus, nutze **Netzwerk einpassen**, um alles zu sehen, oder suche nach Flughafen, Stadt, Kennzeichen oder Flugzeugtyp. Wähle einen Flughafen, um seine Verbindungen und Flugzeuge zu sehen. Wähle dann **Flugpläne anzeigen bei**, um zur Flugplanliste zurückzukehren, gefiltert auf diesen Flughafen. Die Karte aktualisiert sich, nachdem du Flugpläne anlegst, änderst, importierst oder löschst.
+
+## Flugplan anlegen oder bearbeiten
+
+1. Wähle **Neuer Flugplan** oder wähle **Bearbeiten** bei einem bestehenden Flugplan.
+2. Wähle unterschiedliche Abflug- und Zielflughäfen, die im Netzwerk deiner Gruppe aktiv sind.
+3. Wähle Passagier oder Fracht.
+4. Lege das Flugnummern-Suffix und die Betriebstage fest. Die Tage sind UTC-Tage.
+5. Wähle Flugzeugtypen, Kategorien, Größen oder dynamische Ein- und Ausschlüsse.
+6. Prüfe die Dauer und die Kostenschätzung.
+7. Speichere den Flugplan.
+
+Zwei Flugpläne können dieselbe Flugnummer teilen, wenn sie unterschiedliche Routen fliegen, zum Beispiel Hin- und Rückflug. Dieselbe Flugnummer auf derselben Route ist nur einmal erlaubt.
+
+Vor dem Speichern prüft FlyHub Flughäfen, Tage, Flugzeugeignung, Status der Airline, Format der Nummer, Distanz und Dauer. Die gespeicherte Dauer wird aus den aktuellen Betriebsregeln neu berechnet. Flugpläne mit offenen Flügen können erst bearbeitet werden, wenn diese Flüge abgeschlossen sind.
+
+## Flugzeugeignung
+
+Passagierflugzeuge können Passagierflugpläne bedienen, Frachtflugzeuge Frachtflugpläne, und Combi-Flugzeuge können beides. Ein Typ mit der Markierung **Sonstige** ist erst nutzbar, wenn er eine gültige Einordnung hat.
+
+Du kannst genaue Flugzeugtypen wählen oder eine ganze Größe oder Kategorie. Bei einer Größe oder Kategorie treten Flugzeuge dieser Art, die du später least, dem Flugplan automatisch bei. Gibt es keine aktiven geeigneten Flugzeuge, lege vor dem Speichern in der [Flotte](./manage-fleet) ein geeignetes Flugzeug an oder konfiguriere eines.
+
+## Routenkosten und Lebenszyklus
+
+Eine bestehende Kombination aus Start, Ziel und Betrieb kann wiederverwendet werden. Eine ausgesetzte Route kannst du wieder öffnen, wenn du Routenzugriff hast. Eine neue Route zu eröffnen braucht ausreichendes Gruppenguthaben und den nötigen Routen- und Finanzzugriff. FlyHub bucht die Eröffnungsgebühr beim Anlegen der Route vom Airline-Guthaben ab. Die Gebühr ist einmalig, richtet sich nach der Distanz und beträgt höchstens FH$30.000. Ist das Guthaben knapp, bleibt der Speichern-Button deaktiviert, und die Seite sagt, wie viel noch fehlt.
+
+Jeder fliegende Flugplan hat außerdem eine Gebühr pro Flugtag. Sie wird um 00:10 UTC nur an seinen UTC-Betriebstagen berechnet, auch wenn das Guthaben unter null liegt. Hat die Route 14 Tage lang keinen abgeschlossenen Flug, sinkt die Gebühr auf 25%, bis jemand wieder fliegt.
+
+Flugpläne sind **Fliegend**, **Pausiert** oder **Stillgelegt**.
+
+- **Pausieren** stoppt neue Flüge und storniert kommende Flüge, die kein Pilot gebucht hat. Gebuchte Flüge starten trotzdem.
+- **Aktivieren** lässt einen pausierten Flugplan wieder fliegen, wenn Airline, Route, Flughäfen und Flugzeuge noch gültig sind.
+- **Stilllegen** beendet den Flugplan endgültig und verschiebt ihn in die Liste der Stillgelegten, wo seine Flüge und Einnahmen erhalten bleiben. Das lässt sich nicht rückgängig machen.
+- **Löschen** entfernt den Flugplan und seine Summen dauerhaft von der Netzwerkseite. Die Logbücher der Piloten behalten die bereits geflogenen Flüge. Nutze das für versehentlich angelegte Flugpläne. Hat ein Flugplan bereits geflogen und du möchtest seinen Eintrag hier behalten, stilllege ihn.
+
+**Stilllegen** und **Löschen** sind beide nicht verfügbar, solange ein Pilot einen gebuchten oder laufenden Flug auf dem Flugplan hat. Warte, bis diese Flüge beendet oder storniert sind. Kommende Flüge, die kein Pilot gebucht hat, werden durch beide Aktionen storniert. Löschst du den letzten Flugplan einer Route, wird die Route pausiert und berechnet keine Gebühr mehr.
+
+## Flughafenregeln
+
+Öffne **Netzwerk > Flughafenregeln**, um einen Flughafen für die gewählte betreibende Airline einzuschränken. Inhaber, Manager, Betriebsmitarbeiter, Netzwerkplaner und Flugplan-Manager können Regeln anlegen.
+
+- **Gilt für**: Abflüge, Ankünfte oder beides.
+- **Wer dort noch fliegen darf**: *Niemand* sperrt den Flughafen (schlechtes Wetter, ein Streik, ein Event). *Nur Piloten eines Rangs* behält ihn für diesen Rang und höher oder für Inhaber eines Ehrenrangs, damit Piloten einen Flughafen haben, auf den sie hinarbeiten können. Rangregeln gelten nur, während Ränge in den Belohnungen aktiviert sind.
+- **Beginn / Ende**: Lass Beginn leer, um sofort zu starten, und Ende leer, um die Regel so lange zu behalten, bis du sie aufhebst. Regeln können im Voraus geplant werden, zum Beispiel für eine Sturmvorhersage für morgen.
+- **Hinweis für Piloten**: optional, wird im Dispatch neben der Regel angezeigt.
+
+Regeln gelten für jede neue Buchung dieser Airline: Flugpläne, Freiflüge, Touren, Events und Charter. Eine Regel blockiert einen Flug, wenn sie zur geplanten Abflugzeit (Abflugseite) oder geplanten Ankunftszeit (Ankunftsseite) aktiv ist. Bereits gebuchte Flüge werden nicht storniert, und Ausweichlandungen sind nicht betroffen. **Aufheben** öffnet den Flughafen sofort wieder. Jede Änderung wird im Verwaltungsverlauf der Airline festgehalten.
+
+## Import und Export
+
+**Exportieren** lädt eine CSV-Datei mit fliegenden und pausierten Flugplänen herunter, inklusive der Größen- oder Kategorieauswahl und der Angaben zur Dauer.
+
+**Importieren** akzeptiert CSV-Dateien von FlyHub und Newsky. Die Seite prüft die gesamte Datei und zeigt eine Vorschau, bevor du bestätigst. Eine Flugnummer kann mehrere Routen fliegen. Identische, doppelte Zeilen werden übersprungen und in der Vorschau gezählt. Dieselbe Flugnummer und Route mit abweichenden Details wird gemeldet, damit du eine davon behalten kannst. Der Import ersetzt die aktuellen Flugpläne der gewählten betreibenden Airline, bewahrt bestehende Reservierungen und abgeschlossene Historie und entfernt künftige, nicht gebuchte Kapazitäten der ersetzten Flugpläne. Andere betreibende Airlines werden nicht verändert.
+
+Der Importdialog prüft die Datei, bevor er sie anwendet. Beachte die Größen- und Flugplangrenzen, die der Dialog anzeigt, und prüfe die Vorschau, bevor du den Austausch bestätigst.
+
+## Grenzen und Wiederherstellung
+
+Die Flugplanliste beginnt mit 25 Zeilen pro Seite und unterstützt größere Seitengrößen innerhalb der Steuerelemente der Seite. Beide Flughäfen müssen im gemeinsamen Netzwerk aktiv sein. Ein Flugplan braucht mindestens einen Betriebstag und ein geeignetes Flugzeug.
+
+Ist das Netzwerk leer, nutze **Neuer Flugplan**, nachdem du Flughäfen und Flotte eingerichtet hast. Lässt sich ein Flugplan nicht speichern, prüfe Flughafenpaar, Betriebstage, Flugzeugeignung, Berechtigungen, verfügbares Guthaben und offene Flüge. Schlägt ein Laden oder eine Aktualisierung fehl, lade die Seite neu und öffne den Bereich erneut. Importe, Stilllegungen und Löschungen haben keine Rückgängig-Aktion.
+
+Die öffentliche Netzwerkkarte im Profil kann keine Flugpläne anlegen oder bearbeiten. Nutze für diese Aktionen diese Verwaltungsseite.

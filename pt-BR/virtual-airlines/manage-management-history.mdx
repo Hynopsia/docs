@@ -1,0 +1,62 @@
+---
+title: Histórico de gestão da companhia
+description: Revise e filtre o histórico administrativo de uma companhia aérea virtual.
+---
+
+# Gerenciar companhia: Histórico de gestão
+
+O **Histórico de gestão** é um registro somente leitura de alterações administrativas e do sistema que afetam uma companhia. Use-o para entender o que mudou, quando mudou, quem ou o que iniciou a mudança e por que um motivo foi registrado.
+
+## Abrir o Histórico de gestão
+
+1. Abra uma companhia ativa em **Companhias**.
+2. Abra o perfil dela e selecione **Gerenciar companhia**.
+3. Selecione **Histórico de gestão** no cabeçalho de gestão.
+
+O Histórico de gestão está disponível para membros ativos do grupo relevante com acesso ao histórico. Proprietários, Gerentes e Gerentes de Pilotos normalmente o recebem. Funções personalizadas dependem do acesso atribuído. Não é o mesmo que o rótulo **Auditoria** às vezes usado em Pessoas, e também não é um histórico de voos ou de finanças.
+
+## Ler uma entrada do histórico
+
+Cada entrada é uma frase simples sobre o que aconteceu, como **Aceitou Juan**, **Arrendou N123FH** ou **Pausou o horário FH101**. O piloto, a aeronave, o voo, o tour ou o aeroporto são citados quando o FlyHub ainda consegue encontrá-los. Abaixo da frase você vê:
+
+- a área a que ela pertence, como Pilotos, Frota, Horários ou Relatórios de voo;
+- o motivo, quando um foi informado;
+- quem fez a alteração;
+- a data e a hora.
+
+**Quem fez a alteração** é o nome de exibição do membro. Um membro sem nome de exibição aparece como **Membro sem nome**. **Equipe do FlyHub** significa que um administrador do FlyHub fez a alteração pelas ferramentas internas do FlyHub. **FlyHub (automático)** significa que uma tarefa agendada ou uma correção do sistema a fez, sem envolvimento de uma pessoa.
+
+Expanda uma entrada para ver **O que mudou**. Cada campo alterado mostra o valor antigo e o novo, por exemplo, Status: Rascunho → Ativo. Campos não alterados são omitidos. Quando algo foi criado ou removido, não há nada para comparar, então a entrada mostra **Detalhes salvos**. Valores monetários aparecem em FH$, datas e horas usam o seu formato local, configurações de sim/não aparecem como Sim ou Não, e os IDs internos dos registros ficam ocultos.
+
+Quando a alteração diz respeito a um piloto, um voo, uma aeronave, um tour ou um aeroporto, a entrada expandida tem botões para abrir o perfil do piloto, o relatório de voo no diário de bordo, a frota, o tour ou a página do aeroporto.
+
+O histórico pode incluir alterações em conteúdo de identidade e perfil, banners e ativos, grupos e vínculos, funções e patentes, rotas e horários, frota e arrendamentos, voos e resultados, financeiro e acertos, tours e integrações.
+
+## Pesquisar e filtrar
+
+Use os controles disponíveis para:
+
+- pesquisar por pessoa ou motivo;
+- tipo de alteração;
+- data de início;
+- data de término.
+
+Selecione **Aplicar** para executar os filtros e **Limpar** para voltar à lista sem filtros. Pesquisar pelo nome de exibição de um membro encontra as alterações feitas por ele. A pesquisa também considera o texto do motivo.
+
+O gráfico **Atividade de gestão** resume os últimos 30 dias por Pessoas, Operações, Frota, Financeiro, Rede e Outros. O gráfico é um resumo separado e não muda quando os filtros da tabela são aplicados.
+
+## Páginas e limites
+
+A lista do histórico mostra 20 entradas por página. Use **Anterior** e **Próximo** para navegar pelos registros disponíveis. O texto de pesquisa e os filtros de ação têm um limite prático de tamanho, e o gráfico de atividade é limitado à sua janela recente de 30 dias.
+
+A lista pode levar um curto período para refletir uma alteração nova. A página não oferece exportação para CSV, JSON ou PDF, e não tem ação de edição, exclusão, revisão ou recuperação para uma entrada do histórico.
+
+## Grupos e escopo
+
+Alguns dados de gestão são compartilhados no nível do grupo, enquanto as companhias operadoras mantêm os próprios horários, frota e desempenho. A consulta do histórico é limitada à companhia selecionada. Ela não é uma auditoria consolidada de todas as companhias operadoras do grupo. Revise o contexto de cada companhia relevante ao investigar uma alteração que afete o grupo inteiro.
+
+## Estados vazios, de carregamento e de erro
+
+Durante o carregamento inicial, a página mostra linhas de espaço reservado. Se nenhuma entrada corresponder aos filtros atuais, limpe-os ou amplie-os. Se ainda não houver histórico, o mesmo estado vazio pode aparecer.
+
+Se a página não carregar, volte para Gerenciar companhia e abra-a novamente ou recarregue a página. Atualmente não há um botão dedicado para tentar o histórico novamente. Siga a instrução de recuperação exibida pela página.

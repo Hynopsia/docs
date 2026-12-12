@@ -1,0 +1,96 @@
+---
+title: Gérer les personnes de la compagnie
+description: Examinez les candidatures, gérez l'effectif et attribuez les rôles du personnel d'une Virtual Airline.
+---
+
+# Gérer la compagnie : Personnes
+
+Utilisez **Personnes** pour gérer les candidatures d'adhésion, l'effectif actif, les rôles du personnel et l'activité des pilotes. Il s'agit d'une page administrative : l'onglet [Pilotes](./airline-pilots) du profil public est en lecture seule.
+
+## Ouvrir Personnes
+
+1. Ouvrez une compagnie active depuis **Compagnies**.
+2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+3. Sélectionnez **Personnes**.
+
+Personnes utilise l'**effectif partagé du groupe**. Lorsque la compagnie fait partie d'un groupe, les candidatures, les pilotes et les rôles du personnel appartiennent au groupe, même si chaque compagnie d'exploitation conserve ses propres appareils, routes, plannings et résultats de vol.
+
+Personnes est accessible aux membres actifs disposant de l'accès Personnes. Les rôles Propriétaire, Responsable et Responsable des pilotes en disposent normalement. Les rôles de pilote seul ne peuvent pas gérer Personnes. Les actions sur les adhésions nécessitent l'accès à la gestion des adhésions, et l'attribution ou la révocation des rôles du personnel nécessite l'accès à la gestion des rôles.
+
+## Vue d'ensemble des pilotes
+
+L'onglet **Vue d'ensemble des pilotes** résume :
+
+- les pilotes actifs ;
+- les candidatures en attente ;
+- les pilotes inactifs depuis 30 jours ou plus ;
+- les membres du personnel.
+
+Il peut aussi afficher l'activité de l'effectif, les notes des pilotes, l'**XP compagnie** par pilote, la répartition des grades, le statut des adhésions, l'historique de performance des pilotes et l'historique de participation. Utilisez la période de 30 jours, de 90 jours, d'un an ou depuis la fondation, lorsqu'elle est disponible. Les notes et la participation reposent sur les vols VA acceptés.
+
+## Candidatures
+
+L'onglet Candidatures contient les demandes d'adhésion en attente. Sélectionnez un candidat pour examiner son profil, ses vols acceptés, son temps de bloc, sa note, ses avertissements, son XP compagnie, son grade actuel de candidat, la date de candidature, son dernier vol et ses informations d'inactivité.
+
+### Accepter une candidature
+
+1. Sélectionnez une candidature en attente.
+2. Examinez le profil du candidat et l'historique de vols disponible.
+3. Sélectionnez **Accepter la candidature**.
+4. Confirmez **Accepter le pilote**.
+
+L'acceptation active l'adhésion, enregistre la version de la politique en vigueur, crée les statistiques VA du pilote, attribue le rôle Pilote et envoie la notification de bienvenue via la Boîte de réception. L'acceptation ne demande aucun motif distinct.
+
+### Refuser une candidature
+
+Sélectionnez **Refuser**, indiquez un motif d'au moins trois caractères, puis confirmez. La candidature passe au statut refusée et le motif est enregistré.
+
+## Actions sur l'effectif
+
+L'effectif comprend les membres actifs et suspendus. Recherchez par nom ou grade, et utilisez **Précédent** et **Suivant** pour parcourir 25 pilotes par page. Le nombre affiché à la fin de chaque ligne correspond aux **jours d'inactivité** : le nombre de jours depuis le dernier vol ou la dernière activité du pilote au sein de la compagnie.
+
+L'**XP compagnie** d'une fiche pilote correspond à l'XP que ce pilote a gagnée sur les vols de cette compagnie. Les vols et les heures migrés n'en ajoutent jamais.
+
+## Migrer des vols et des heures
+
+Vous passez à FlyHub depuis Newsky, smartCARS, vAMSYS, phpVMS, VAM ou un autre système ? Ouvrez la fiche d'un pilote et choisissez **Migrer vols et heures**. Saisissez le nombre de vols, les heures, ou les deux, indiquez la plateforme précédente et précisez comment vous les avez vérifiés, par exemple un export du carnet de vol.
+
+Les vols et heures migrés comptent pour les exigences de grade et de succès. Le pilote est donc promu directement au grade que son historique lui permet d'atteindre. Ils apparaissent séparément des vols FlyHub (« FlyHub · migré ») et ne créent jamais d'entrées de journal de bord ni d'XP compagnie. Si vous avez déjà migré les heures d'un pilote, ajoutez une seconde migration ne contenant que les vols.
+
+Le personnel disposant de l'autorisation de gestion des personnes peut révoquer une migration. Les grades déjà obtenus par le pilote sont conservés ; utilisez les outils de grade si l'un d'eux doit changer.
+
+- **Suspendre** un pilote actif, avec un motif.
+- **Rétablir** un pilote suspendu ; l'interface demande un motif.
+- **Retirer** un membre suspendu, avec un motif.
+
+La page peut exiger qu'un pilote actif soit suspendu avant de pouvoir être retiré. Mettre fin à une adhésion révoque ses délégations de personnel actives.
+
+## Avertissements et modération automatique
+
+La fiche d'un pilote affiche **Dernier vol VA il y a N jours** (vols VA terminés ou déroutés, quel que soit l'appareil dans le groupe).
+
+Lorsque la compagnie active la modération automatique, la fiche affiche aussi les règles qui s'appliquent à ce pilote :
+
+- **Avertissements** apparaissent sous la forme « N sur M », où M correspond à la prochaine étape (suspension ou retrait). Un avertissement correspond à un vol accepté noté sous la note d'avertissement de la compagnie. Les avertissements sont remis à zéro chaque mois UTC ; la fiche indique le mois compté (par exemple octobre 2026).
+- **Inactivité** : le pilote est retiré automatiquement après le nombre de jours défini sans vol VA terminé.
+- **Minimum mensuel** : la fiche indique le nombre de vols VA du pilote ce mois-ci par rapport au minimum ; les pilotes en dessous sont retirés en fin de mois.
+
+Le propriétaire n'est jamais modéré automatiquement. Lorsque la modération automatique est désactivée, aucune de ces règles ne s'applique. Marquer un résultat faible comme examiné dans [Opérations](./manage-operations) ne retire pas d'avertissement.
+
+## Grades et rôles du personnel
+
+**Grades** est une vue en lecture seule qui affiche, par grade, le nombre de pilotes, les vols, les heures et la note moyenne. Les conditions de grade, les promotions, les grades honorifiques et les verrouillages de grade sont gérés dans [Récompenses](./manage-rewards). Utilisez **Modifier les grades dans Récompenses** si votre rôle inclut les Récompenses.
+
+**Rôles du personnel** liste chaque membre actif qui détient un rôle du personnel, avec le même total que celui affiché dans l'onglet, ainsi que les sections incluses dans chaque rôle. Les utilisateurs disposant de l'accès à la gestion des rôles peuvent **Attribuer** ou **Révoquer** un rôle éligible pour un membre actif. Le rôle Propriétaire ne peut pas être modifié depuis Personnes ; la propriété est gérée dans [Propriété](./manage-ownership).
+
+## Limites et garde-fous
+
+La vue standard de l'effectif demande 25 lignes et permet 10 à 50 lignes par page. Un effectif partagé gratuit prend en charge jusqu'à 20 pilotes actifs ; le Fondateur doit débloquer davantage de capacité via le forfait disponible avant de pouvoir dépasser cette limite. L'admission suit toujours les conditions publiées par la compagnie.
+
+Les actions qui modifient les adhésions ou les rôles exigent une confirmation. Les révocations et les actions destructrices sur les adhésions exigent un motif. FlyHub protège contre les envois répétés : attendez le résultat avant de soumettre à nouveau la même action.
+
+## États de vide et d'erreur
+
+Si aucune compagnie n'est sélectionnée, choisissez-en une dans l'espace de gestion. Si votre rôle n'inclut pas Personnes, demandez l'accès au Fondateur ou à un Responsable. Chaque liste a son propre message vide, par exemple **Aucune candidature en attente** ou **Aucun membre du personnel pour l'instant**, et une recherche sans résultat l'indique.
+
+Si une liste ou un historique ne se charge pas, actualisez la vue concernée ou rechargez la page. Un problème de chargement temporaire ne doit pas être interprété comme une décision sur une adhésion. Suivez l'instruction de reprise affichée par la page.

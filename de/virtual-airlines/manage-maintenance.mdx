@@ -1,0 +1,199 @@
+---
+title: "Airline verwalten: Wartung"
+description: Serviceoptionen, Hangarplätze, Befunde, aufgeschobene Punkte, Zuverlässigkeit und der Wartungsplaner.
+---
+
+# Airline verwalten: Wartung
+
+Jeder Flug nutzt dein Flugzeug ab. Bei der Wartung entscheidest du, wann, wo und wie viel repariert wird, und wägst Ausfallzeit gegen Kosten und Zuverlässigkeit ab. Nichts wird berechnet, ohne dass es dir vorher angezeigt wird. Und eine Airline, die die Wartung eine Zeit lang ignoriert, fliegt weiter, nur eben schlechter.
+
+Die Wartung findest du an zwei Stellen:
+
+- **Flotte → Flugzeugsteuerung → Zustand** für ein einzelnes Flugzeug: seine Systeme, Serviceoptionen, Befunde, offene Punkte, wer es abgenutzt hat, und seine Historie.
+- **Flotte → Wartung** für die gesamte Flotte: Hangars, die Warteliste, Entscheidungen, Vorschläge, den 7-Tage-Planer, Zuverlässigkeit und Piloten.
+
+Um zu handeln, brauchst du die Berechtigung **Wartung** oder **Flugzeug**. Hangarplätze zu kaufen und ein Flugzeug wieder in den Betrieb zu nehmen, braucht außerdem **Finanzen**.
+
+## Zustand und Verschleiß
+
+- Der Flugzeugzustand ist ein gewichteter Mix aus vier Systemen: Zelle 32%, Triebwerke 34%, Fahrwerk 19%, Bremsen 15%.
+- Jedes System zeigt **Gut** ab 65%, **Verschleiß** unter 65%, **Wartung fällig** unter 40% und **Am Boden** unter 20%.
+- Jeder Flug nutzt die Systeme ab. Stunden und Zyklen nutzen jedes Flugzeug ab. Landungen mit mehr als 300 fpm verursachen zusätzlichen Verschleiß, je härter sie sind. Niedrige Wertungen und hohe Landegewichte erhöhen den Verschleiß ebenfalls. Ein sanfter Pilot hält einen Verkehrsflieger etwa 75 Flüge über 80%, ein durchschnittlicher etwa 45, und einer, der mit 500 bis 600 fpm landet, etwa 15. **Zustand** zeigt, was den Verschleiß des letzten Flugs verursacht hat.
+- Systeme altern: Wenn ein Flugzeug mehr Zyklen sammelt, nutzt sich jedes System etwas schneller ab, bis zu 50% schneller nach etwa 4.000 Zyklen. Ein Großcheck setzt das zurück.
+- Unter 90% Zustand bekommt das Flugzeug weniger Buchungen und kostet pro Flug mehr. Bei 40% sind es bis zu 34% weniger Passagiere und Fracht und bis zu +35% Flugzeugkosten.
+
+Wartung wird **fällig**, wenn ein System unter 40% fällt, das Flugzeug das nächste Prüflimit erreicht (Stunden oder Zyklen) oder ein aufgeschobener Punkt überfällig wird. Solange sie fällig ist, können Piloten das Flugzeug nicht buchen, es sei denn, du wählst **Trotzdem 7 Tage fliegen** (abgelehnt unter 55% Zustand). Liegt der Gesamtzustand unter 40%, muss das Flugzeug an einem Drehkreuz gewartet werden, oder es muss zuerst leer dorthin überführt werden.
+
+## Serviceoptionen
+
+Wähle **Service planen** im Tab **Zustand** des Flugzeugs. Die Optionen stehen nebeneinander, jeweils mit Preis, Dauer, Zustand jedes Systems danach, nächster Prüfung und der Wahrscheinlichkeit, dass die Crew etwas findet.
+
+| Service | Dauer | Was er tut | Geeignet für |
+| --- | --- | --- | --- |
+| **Schnellcheck** | 6 h | Systeme unter 85% werden auf 85% gebracht. Verlängert das Prüflimit um etwa 50 Stunden oder 20 Zyklen. | Das Flugzeug für die heutigen Flüge wieder fit machen |
+| **Gezielte Reparatur** | 3–10 h (größere Flugzeuge brauchen länger) | Ein System auf 95%. Die anderen bleiben, wie sie sind. | Nur die Bremsen oder das Fahrwerk sind niedrig |
+| **Standardservice** | 24 h | Jedes System auf mindestens 95%. Nächste Prüfung in 200 Stunden oder 60 Zyklen. | Der normale Service |
+| **Großcheck** | 72 h | Alles auf 100%, Alterung zurückgesetzt, nächste Prüfung in 300 Stunden oder 90 Zyklen. | Stark beflogene Flugzeuge und ruhige Wochen |
+
+Ein System verschlechtert sich während der Wartung nie: Ein System, das bereits über dem Ziel liegt, behält seinen Wert.
+
+### Preis
+
+Der Preis richtet sich nach dem Flugzeugtyp und danach, wie viele Zustandspunkte tatsächlich wiederhergestellt werden. Abgenutzte Flugzeuge kosten mehr, kleine Flugzeuge wenig. Ein Service an einer Cessna kostet wenige hundert FH$, ein Standardservice an einer A320 bei 80% Zustand etwa FH$32.000, eine 777 etwa FH$125.000. Services an deiner Wartungsbasis sind 15% günstiger, und der erste Großcheck einer neuen Airline ist kostenlos.
+
+Der Preis wird neu festgelegt, wenn die Arbeiten beginnen. Ein für später gebuchter Service spiegelt daher den Zustand des Flugzeugs zu diesem Zeitpunkt wider. Er wird berechnet, wenn das Flugzeug wieder in den Betrieb geht, zusammen mit allen Befunden, die du beheben wolltest.
+
+### Jetzt starten oder später buchen
+
+- **Jetzt starten** beginnt die Arbeit sofort, wenn das Flugzeug an einem aktiven Drehkreuz steht, für keinen Flug gebucht ist und ein Platz frei ist.
+- **Später buchen** lässt dich eine Zeit bis zu 30 Tage im Voraus und an einem beliebigen aktiven Drehkreuz wählen. Flüge vor dem Service können noch gebucht werden. Flüge, die sich mit dem Servicefenster überschneiden, nicht.
+
+Kann die Arbeit noch nicht beginnen, wartet der Service und startet automatisch, sobald es geht. Die Flugzeugdetails sagen, warum er wartet:
+
+| Wartezeile | Bedeutung |
+| --- | --- |
+| Gebucht für … | Die gebuchte Zeit ist noch nicht da. |
+| Wartet auf einen Platz in … | Alle Plätze an diesem Drehkreuz sind belegt. |
+| Startet, wenn es … erreicht | Das Flugzeug steht noch nicht am Servicedrehkreuz. Fliege es dorthin oder verlege es. |
+| Startet nach seinem gebuchten Flug | Es ist gebucht oder fliegt. |
+| Kann nicht starten: … | Etwas anderes steht im Weg, zum Beispiel ist der Hangar nicht eines deiner aktiven Drehkreuze. |
+
+Du kannst einen gebuchten oder laufenden Service jederzeit abbrechen. Es wird nichts berechnet, und bereits gefundene Befunde bleiben am Flugzeug.
+
+Wenn die Arbeitszeit vorbei ist und alle Befunde entschieden sind, geht das Flugzeug innerhalb einer Minute von selbst wieder in den Betrieb. Du kannst auch **Wieder in Betrieb nehmen** wählen. Kann eine Airline nicht bezahlen, bleibt das Flugzeug im Hangar, bis sie es kann.
+
+## Hangars und deine Wartungsbasis
+
+Jedes aktive Drehkreuz hat Hangarplätze. Ein Platz nimmt ein Flugzeug auf, während daran gearbeitet wird. Plätze werden von allen Airlines einer Gruppe geteilt.
+
+| Drehkreuzgröße | Plätze |
+| --- | ---: |
+| Klein | 1 |
+| Mittel | 2 |
+| Groß | 3 |
+| Deine Wartungsbasis | +1 |
+
+Du kannst bis zu 3 zusätzliche Plätze pro Drehkreuz unter **Flotte → Wartung** kaufen. Jeder kostet mehr als der letzte: FH$40.000 / 60.000 / 90.000 für ein kleines / mittleres / großes Drehkreuz, multipliziert mit der Anzahl bereits gekaufter Plätze plus eins. Plätze sind ein einmaliger Kauf ohne tägliche Gebühr.
+
+Jedes aktive Drehkreuz kann jeden Service erledigen, auch Großchecks. Daher ist jedes Drehkreuz, das du öffnest, zugleich eine Wartungsstation. Deine **Wartungsbasis** ist das Drehkreuz, das du als Hauptstandort wählst: Es hat einen zusätzlichen Platz, und Services dort sind 15% günstiger. Solange du keines wählst, ist dein Heimatflughafen die Basis, sofern er ein Drehkreuz ist. Ändere sie mit **Als Basis festlegen**.
+
+## Befunde
+
+Wenn die Arbeit beginnt, untersucht die Crew das Flugzeug und findet womöglich etwas: bis zu 3 Befunde pro Service, höchstens einer pro System. Großchecks suchen am gründlichsten, finden also am meisten, beheben aber günstig. Schnellchecks und gezielte Reparaturen finden am wenigsten.
+
+Jeder Befund ist eine Zeile mit zwei Optionen:
+
+- **Beheben**: fügt seine Stunden und Kosten dem Service hinzu. Zusätzliche Zeit durch Befunde ist auf 24 Stunden pro Service begrenzt.
+- **Aufschieben**: mit ihm für eine Anzahl Flüge fliegen. Die Zeile sagt genau, was das Aufschieben bewirkt.
+
+Manche Befunde müssen behoben werden. Ein einmotoriges Flugzeug kann nicht mit einem Triebwerksfehler fliegen, und alles Überfällige muss behoben werden. Hinweise sind rein kosmetisch und brauchen keine Entscheidung.
+
+Entscheidest du nicht, wartet das Flugzeug bis zu 24 Stunden nach Abschluss der Arbeit, danach wird jeder offene Befund aufgeschoben. Hat das Flugzeug bereits 3 aufgeschobene Punkte, wird stattdessen behoben.
+
+### Was ein aufgeschobener Punkt bewirkt
+
+| Wirkung | Beispiel |
+| --- | --- |
+| Schnellerer Verschleiß | Verschlissene Bremseinheiten: Bremsen nutzen sich 1,5× ab |
+| Zustandsdeckel | Spiel an den Steuerflächen: Services können die Zelle nicht über 80% anheben |
+| Laufende Kosten | APU außer Betrieb: +2% auf die Kosten jedes Flugs (Bodenstrom) |
+| Etappenlimit | Druckkabinenfehler: Etappen nur unter 2 h |
+| Passagiere bemerken es | Kabinenverschleiß: wirkt sich auf die Zuverlässigkeit aus |
+
+Jeder Flug zählt eine Aufschiebung herunter. Bei 2 verbleibenden Flügen gibt es eine Erinnerung. Ist sie abgelaufen, wird der Punkt **überfällig**, das Flugzeug wird **Wartung fällig**, und der nächste Service muss ihn beheben. Manche Punkte wachsen, wenn man sie zu lange liegen lässt: Eine Bodenschaden-Delle wird zu Korrosion, und Korrosion wird zu einer strukturellen Reparatur.
+
+Ein Flugzeug kann höchstens **3 aufgeschobene Punkte** tragen. Jeder Service kann sie beheben. Eine gezielte Reparatur behebt die Punkte an ihrem eigenen System.
+
+### Ein System für jedes Flugzeug
+
+Befunde funktionieren bei jedem Flugzeug gleich, von der Cessna 152 bis zur A380. Jeder Flugzeugtyp hat ein Profil (Größe, Kolben-, Turboprop- oder Strahltriebwerk, Anzahl der Triebwerke, festes oder einziehbares Fahrwerk, Druckkabine oder nicht, APU, Passagier-, Fracht- oder VIP-Kabine), und jeder Befund erscheint nur bei Flugzeugen, zu denen er passt. Eine Cessna kann verrußte Zündkerzen bekommen, eine A380 einen Endoskop-Befund an Triebwerk Nr. 3. Die Reparaturzeit wächst mit der Größe des Flugzeugs, und die Reparaturkosten folgen dem eigenen Servicepreis des Flugzeugs.
+
+### Was Befunde wahrscheinlicher macht
+
+- Harte Landungen, besonders für Fahrwerk und Bremsen.
+- Viele Zyklen oder Stunden seit dem letzten Service.
+- Hohe Gesamtzyklen (Alter).
+- Ein Absturz in den letzten 180 Tagen.
+- Sehr kurze oder sehr lange Etappen.
+- Bereits aufgeschobene Punkte.
+
+Sorgfältiges Fliegen zeigt sich: Ein sanft geflogenes Flugzeug findet weniger Befunde. Nach einem Service ohne Befunde hast du beim nächsten etwas mehr Glück; ein Befund setzt das zurück.
+
+Das Programm **Wartungspartner** macht Befunde seltener und günstiger zu beheben. Stufe 3 (Großwartungspartner) behebt außerdem einmal im Monat einen Befund kostenlos. Siehe [Programme](./manage-programs).
+
+### Berichte von Piloten
+
+Zwischen den Services tauchen manchmal Befunde auf:
+
+- Eine **schwere** Landung (2,8 g oder mehr oder 1.200 fpm oder mehr) erzeugt eine **Prüfung nach hartem Landen**: Prüfe das Fahrwerk innerhalb von 2 Flügen.
+- Eine **harte** Landung (über 600 fpm oder 2,0 g) wird nur protokolliert. Sie erdet das Flugzeug nie, aber das Fahrwerk verschleißt bis zum nächsten Service, der die Fahrwerksprüfung abdeckt, etwas schneller. Eine dritte harte Landung vorher erfordert die Prüfung.
+- Selten schreibt ein Pilot nach einem Flug etwas auf, zum Beispiel einen Vogelschlag, einen Blitzschlag oder eine ausgefallene APU.
+
+Der Befund nennt den Piloten und die Landerate. Wird der Flug später gelöscht, verschwindet auch sein Bericht.
+
+### Flottenhinweise
+
+Etwa alle zwei Monate kann FlyHub einen Flottenhinweis herausgeben, zum Beispiel eine Fahrwerksprüfung bei Flugzeugen mit vielen Zyklen oder eine Triebwerksaufhängungsprüfung bei Turbinenflugzeugen. Er betrifft jedes passende Flugzeug und gibt etwa 20 Flüge Zeit zur Erledigung. Jeder Service kann ihn beheben.
+
+## Zuverlässigkeit
+
+Zuverlässigkeit ist der Anteil der Flüge deines Flugzeugs, die in ordnungsgemäßem Zustand flogen, über die letzten 30 und 90 Tage. Folgendes senkt sie:
+
+| Bei einem Flug | Zählt als |
+| --- | --- |
+| Geflogen, während Wartung fällig war (trotzdem fliegen) | 1 verlorener Flug |
+| Geflogen mit einem überfälligen Punkt | 1 verlorener Flug |
+| Ein Mayday | 3 verlorene Flüge |
+| Geflogen mit verschlissener Kabine | ¼ eines Fluges |
+| Geflogen mit aufgeschobenen Punkten | ⅒ eines Fluges |
+
+Die Zuverlässigkeit fließt in den [Ruf](./reputation-and-progress) deiner Airline ein: Der Zuverlässigkeitswert des Rufs kann nicht höher sein als die Wartungszuverlässigkeit, und niedrige Zuverlässigkeit kürzt den Flugqualitätsanteil des Rufs (90% zuverlässig kostet 0,2 Punkte, 50% kostet 1 Punkt, höchstens 2).
+
+## Planungswerkzeuge
+
+**Flotte → Wartung** bringt alles zusammen:
+
+- **Hangars**: die Plätze jedes Drehkreuzes, was in ihnen steht, wann jedes Flugzeug bereit ist, und die Warteliste.
+- **Wartet auf dich**: Befunde, die eine Entscheidung brauchen.
+- **Vorschläge**: Flugzeuge, die Aufmerksamkeit brauchen, mit dem Service, der es am günstigsten löst, zum Beispiel eine gezielte Reparatur, wenn ein System zurückbleibt, oder ein Schnellcheck für einen überfälligen Punkt. Vorschläge handeln nie von selbst.
+- **Prognose**: wie viele Flugzeuge in den nächsten 7 Tagen im aktuellen Tempo fällig werden, verglichen mit deinen Plätzen.
+- **7-Tage-Planer**: gebuchte Flüge und Services auf einer Zeitleiste pro Flugzeug, damit du Services in ruhige Lücken legen kannst.
+- **Aufgeschobene und überfällige Punkte** in der gesamten Flotte.
+- **Sanfteste Lander**: Piloten, sortiert danach, wie viel Verschleiß sie pro Flug verursachen, mit ihrer durchschnittlichen Landung und den harten Landungen der letzten 30 Tage. Der Tab **Zustand** jedes Flugzeugs hat dieselbe Tabelle als **Wer es abgenutzt hat**.
+
+Flugzeuge verdienen außerdem **Meilensteine**, zum Beispiel 1.000 Zellenstunden, 500 Zyklen, Großcheck Nr. 2 oder mehrere saubere Services hintereinander.
+
+## Autopilot
+
+Optional. Unter **Flotte → Wartung**, **Autopilot → Einstellungen** (braucht Zugriff auf Wartung oder Flugzeuge). Er prüft alle 10 Minuten und bucht über deine normalen Hangars und Preise. Was er bucht, erscheint im Hangar und kann wie deine eigenen Buchungen abgebrochen werden.
+
+- **Services buchen**: **Aus**, **Nur Sicherheit** (bucht nur, was ohne Service nicht fliegen kann: überfällige Punkte, fällige Prüfungen, unter der Sicherheitsgrenze) oder **Flotte gesund halten** (zusätzlich, was innerhalb der von dir gewählten Tage fällig wird, Aufschiebungen, die bald auslaufen, und ein schwaches System). Er wählt den günstigsten Service, der das Problem löst, zum Beispiel eine Fahrwerksreparatur für eine überfällige Fahrwerksprüfung.
+- **Befunde für mich entscheiden**: behebt Befunde bis zu dem Betrag, den du festlegst, und schiebt teurere auf, wenn sie warten können. Punkte, die behoben werden müssen, werden immer behoben. Du kannst jede Entscheidung trotzdem ändern.
+- **Leitplanken**: ein Monatsbudget, ein Guthaben, unter das er nie fällt, die Drehkreuze, die er nutzen darf, und eine Option, einen Platz für deine eigenen Buchungen frei zu halten. Er bucht nie einen Großcheck und nimmt nie ein Flugzeug mit gebuchtem Flug.
+- **Überführungsaufträge**: Wenn ein Flugzeug ein Drehkreuz braucht, bekommt jeder Pilot einen Auftrag im Posteingang, es zum nächsten erlaubten Drehkreuz zu fliegen. Der erste Pilot, der diese Route mit diesem Flugzeug bucht, übernimmt sie, und die anderen erfahren, wer es übernommen hat. Gibt dieser Pilot ihn ab, öffnet sich der Auftrag wieder. Bewegt sich das Flugzeug anders, schließt der Auftrag, und die Piloten werden informiert. Fällige Flugzeuge brauchen deine Risikobestätigung für den Flug, daher lässt der Autopilot diese dir.
+- **Montagszusammenfassung**: eine wöchentliche Nachricht im Posteingang an alle mit Wartungszugriff: was gebucht und entschieden wurde, was die Wartung gekostet hat, was auf dich wartet, harte und schwere Landungen und welches Drehkreuz Flugzeuge auf einen Platz warten ließ, mit dem Preis eines weiteren Platzes dort.
+
+## Warnungen
+
+Verwalter mit Wartungszugriff erhalten Benachrichtigungen im Posteingang, wenn:
+
+- Befunde eine Entscheidung brauchen;
+- Arbeiten erledigt sind, Befunde aber noch offen;
+- ein gebuchter Service startet oder ein Flugzeug wieder in den Betrieb geht;
+- ein Pilot etwas aufschreibt;
+- ein aufgeschobener Punkt noch 2 Flüge hat, überfällig wird oder zu etwas Größerem anwächst;
+- ein Flottenhinweis eingeht.
+
+Jede Benachrichtigung öffnet das Flugzeug oder die Ansicht Wartung. Discord-Kanäle können außerdem **Wartungsnachrichten** erhalten (Service gestartet, wieder in Betrieb, Flottenhinweise). Siehe [Webhooks](./webhooks).
+
+## Fragen
+
+**Warum hat sich mein Preis zwischen Buchung und Start geändert?** Der Preis wird neu festgelegt, wenn die Arbeit startet, anhand des Zustands des Flugzeugs zu diesem Zeitpunkt und des Drehkreuzes, an dem es gewartet wird.
+
+**Warum kann ich diesen Befund nicht aufschieben?** Er ist Pflicht (ein einmotoriges Flugzeug kann einen Triebwerksfehler nicht aufschieben), er ist überfällig, oder das Flugzeug trägt bereits 3 aufgeschobene Punkte.
+
+**Warum geht mein Flugzeug nicht wieder in den Betrieb?** Die Arbeitszeit ist noch nicht vorbei, ein Befund ist unentschieden, oder die Airline kann noch nicht bezahlen. Der Tab **Zustand** sagt, welcher Fall zutrifft.
+
+**Warum wartet mein gebuchter Service noch?** Lies die Wartezeile: Alle Plätze sind belegt, das Flugzeug steht nicht am Drehkreuz, oder es ist in einem Flug. Kaufe einen Platz, verlege das Flugzeug oder warte; er startet automatisch.
+
+**Warum können Piloten keinen langen Flug buchen?** Ein aufgeschobener Punkt begrenzt die Etappenlänge. Behebe ihn beim nächsten Service.

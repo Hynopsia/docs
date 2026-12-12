@@ -1,0 +1,113 @@
+---
+title: Gérer la propriété de la compagnie
+description: Gérez le forfait de la compagnie, les connexions de site, les notifications Discord et le retrait définitif.
+---
+
+# Gérer la compagnie : Propriété
+
+**Propriété** est l'espace de gestion du forfait de la compagnie, des connexions de site, des notifications Discord et du retrait définitif. Les contrôles du forfait et du retrait sont réservés au propriétaire. Les contrôles des connexions et des notifications sont accessibles aux propriétaires et aux responsables disposant de l'accès Intégrations requis. Cette page ne permet ni de transférer la propriété ni de gérer les pilotes.
+
+## Ouvrir Propriété
+
+1. Ouvrez une compagnie active depuis **Compagnies**.
+2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+3. Sélectionnez **Propriété**.
+
+Seul le propriétaire actuel peut gérer le forfait ou retirer la compagnie. Les propriétaires et les responsables disposant de l'accès Intégrations peuvent gérer les connexions de site et les notifications Discord. Le fondateur est la personne qui a créé la compagnie à l'origine. FlyHub ne propose pas de transfert de propriété en libre-service, de système de copropriétaires ni d'action de récupération de propriété.
+
+Pour un groupe, le contexte de gestion habituel est la compagnie principale. Le forfait couvre l'effectif partagé du groupe. Vérifiez le nom de la compagnie ou du groupe affiché en haut avant de modifier la facturation ou de retirer une compagnie d'exploitation.
+
+## Forfait de la compagnie
+
+Le forfait permet un effectif de pilotes actifs plus important :
+
+- les 20 premiers pilotes actifs sont inclus sans frais ;
+- lorsque l'effectif atteint 20, la compagnie peut continuer à opérer, mais le 21e pilote nécessite le forfait ;
+- avec plus de 20 pilotes actifs et sans forfait actif, toutes les compagnies du groupe sont suspendues : aucun nouveau vol ni aucune admission tant que le forfait n'est pas rétabli ou que l'effectif ne repasse pas à 20 ;
+- le prix actuel du forfait est de **15 USD par mois**, taxes applicables en sus ;
+- un seul forfait couvre l'effectif partagé du groupe de compagnies, au lieu d'être facturé séparément pour chaque compagnie d'exploitation.
+
+La page peut afficher les pilotes actifs, les pilotes inclus, l'état de facturation actuel, la fin de la période en cours, le prix du forfait et toute action requise. Un forfait peut être affiché comme actif, en essai, nécessitant un paiement, suspendu, terminé, remboursé, en pause, exonéré ou géré par FlyHub.
+
+Un paiement en retard bénéficie d'un délai de grâce de sept jours. S'il se termine sans être réglé, toutes les compagnies du groupe sont suspendues. Un forfait en pause, annulé ou remboursé ne donne aucune capacité au-delà de l'effectif inclus. Les compagnies système et les compagnies explicitement exonérées peuvent suivre d'autres règles.
+
+### Démarrer ou gérer le forfait
+
+Utilisez l'action proposée sur la page pour souscrire au forfait mensuel. Le paiement ouvre le passage en caisse de facturation externe, puis Propriété vérifie la confirmation avant de mettre à jour le statut de la compagnie.
+
+Le portail de facturation permet de mettre à jour le moyen de paiement et d'accéder à d'autres contrôles du compte. Propriété n'affiche pas forcément de bouton d'annulation distinct. Si le forfait appartient à un autre payeur, contactez le support FlyHub. Il s'agit d'un problème de compte de facturation, et non d'un transfert de propriété.
+
+Si le statut du forfait ne se met pas à jour immédiatement, attendez la fin de la confirmation, puis rechargez Propriété. Ne lancez pas un autre passage en caisse tant qu'un paiement est déjà en attente.
+
+## Connexions de site
+
+Les connexions de site permettent à un site externe approuvé de lire certaines informations de la compagnie. Vous pouvez :
+
+- créer une clé de connexion ;
+- lui donner un nom descriptif ;
+- choisir des périmètres en lecture seule, comme le profil, les pilotes, les vols, la flotte, les plannings et les statistiques ;
+- ajouter facultativement le périmètre **Rapport financier** (`finance:read`), qui rend visibles le chiffre d'affaires, les coûts, le bénéfice et la trésorerie de la compagnie partout où la clé est utilisée. Il est désactivé tant que vous ne le cochez pas ;
+- choisir une expiration de 30 jours, 90 jours, un an, ou aucune expiration ;
+- copier le secret une seule fois ;
+- révoquer une clé.
+
+Vous pouvez avoir jusqu'à 10 clés actives. Chaque clé peut lire 5 000 lignes par heure, et toutes les clés d'une même compagnie partagent un plafond de 15 000 lignes par heure. Ajouter des clés n'augmente donc pas la quantité de données que la compagnie peut lire. Le secret n'est affiché qu'une seule fois : enregistrez-le avant de fermer la boîte de dialogue. Conservez-le sur le serveur de votre site, jamais dans le code du navigateur, dans un code source public ou sur Discord. Une clé révoquée cesse de fonctionner immédiatement, ne peut pas être restaurée depuis Propriété et ne fonctionne plus pour une compagnie fermée.
+
+Pour le catalogue complet des points d'accès, la structure des réponses, les périmètres, les règles de pagination et la procédure sûre de rotation des clés, voir [Référence de l'API Virtual Airlines](./api-reference). Pour les types d'événements Discord, les charges utiles, les nouvelles tentatives et le dépannage, voir [Webhooks des Virtual Airlines](./webhooks).
+
+## Notifications Discord
+
+Ajoutez une destination Discord pour envoyer certains événements de la compagnie vers un webhook Discord HTTPS valide. Vous pouvez choisir des événements tels que :
+
+- vols réservés, annulés, terminés, rejetés ou réglés ;
+- candidatures reçues ou traitées ;
+- pilotes qui rejoignent, quittent, sont suspendus, rétablis, retirés ou changent de rôle ;
+- modifications de la flotte ou des plannings ;
+- annonces publiées.
+
+La compagnie peut avoir jusqu'à 10 destinations actives ou en pause. Vous pouvez tester une destination, la mettre en pause, la reprendre ou la supprimer. Une destination qui échoue à plusieurs reprises peut être désactivée automatiquement. La page ne permet pas de modifier directement l'URL d'un webhook : supprimez l'ancienne destination et créez-en une nouvelle lorsque l'URL change.
+
+Supprimer une destination arrête les envois futurs, et cette action est irréversible. Les intégrations sont désactivées lorsque la compagnie est retirée définitivement.
+
+## Retirer définitivement une compagnie
+
+Le retrait est irréversible depuis FlyHub. Lisez l'intégralité du résumé d'impact avant de continuer. Selon que vous retirez une compagnie indépendante ou une compagnie d'exploitation, le résumé peut inclure :
+
+- les routes et plannings qui seront fermés ;
+- les appareils loués qui seront restitués ;
+- les paiements de location qui cesseront ;
+- les appareils possédés qui seront retirés ;
+- les réservations en cours qui seront annulées ;
+- l'historique des vols terminés qui restera disponible ;
+- les membres qui perdront l'accès à une compagnie indépendante.
+
+La phrase de confirmation doit correspondre exactement :
+
+- Compagnie indépendante : `I want to delete my airline`
+- Compagnie d'exploitation : `I want to retire this operating airline`
+
+Le retrait peut annuler des travaux publiés ou réservés, mettre fin aux locations, retirer des appareils, fermer les routes et les plannings, et nettoyer le contenu actif de la compagnie. Les vols terminés, les carnets de vol, les règlements et l'attribution historique restent disponibles lorsque la page indique qu'ils seront conservés.
+
+Le retrait d'une compagnie d'exploitation ne dissout pas l'employeur, l'effectif, les aéroports, la trésorerie, les admissions ni la modération partagés du groupe. Il met fin à l'identité, à la flotte, aux routes, aux plannings et aux opérations en cours de cette seule compagnie d'exploitation. Une compagnie principale ne peut pas être retirée tant que des compagnies d'exploitation actives subsistent, et une compagnie qui a un vol en cours doit attendre la fin de cette opération.
+
+Propriété ne propose ni restauration, ni annulation, ni transfert de propriété, ni copropriétaire, ni réactivation en libre-service. Les compagnies d'exploitation peuvent aussi proposer une action de retrait compacte depuis **Groupe** ; examinez attentivement le même impact.
+
+## Propriété et les autres pages de gestion
+
+- **Groupe** gère la compagnie principale, les compagnies d'exploitation, l'effectif partagé, les aéroports et la trésorerie du groupe.
+- **Identité et profil** gère le nom, les codes, l'aéroport d'attache, l'image de marque et le profil publié.
+- **Personnes** gère les candidatures, les changements d'effectif, les suspensions et les rôles du personnel.
+- **Finances** gère la vue en FH$ de la compagnie : trésorerie, règlements, coûts et engagements.
+- **Propriété** gère le forfait externe de la compagnie, les connexions, les notifications et le retrait définitif.
+
+La trésorerie FH$ de la compagnie est distincte du forfait de facturation mensuel.
+
+## États de chargement, vides et de reprise
+
+Propriété peut afficher des états de chargement, d'absence de compagnie, de facturation, de paiement en cours, de confirmation de paiement, d'intégrations, de secret à usage unique, de résultat de test et de confirmation de retrait.
+
+Si la facturation, une intégration ou le résumé de retrait ne se charge pas, utilisez **Réessayer** ou rechargez l'espace de travail avant de recommencer. Si le retrait est bloqué, résolvez le vol actif ou l'élément indiqué dans le résumé d'impact. Un échec de confirmation ne prouve pas que la compagnie a été modifiée : rouvrez Propriété et vérifiez son état actuel.
+
+## Annulation et enregistrements conservés
+
+Les paiements en retard bénéficient de sept jours de grâce. Une annulation programmée conserve la couverture jusqu'à sa date de fin effective. Avec 20 membres actifs ou moins, le forfait gratuit reste disponible. Au-delà de 20 sans couverture, toutes les compagnies du groupe sont suspendues et les nouvelles réservations et admissions sont bloquées. Les membres existants, les candidatures en attente, les soldes, la réputation, l'historique et les réservations acceptées restent soumis à leurs règles habituelles. Consultez [le guide complet de facturation](./billing) avant de modifier le forfait.

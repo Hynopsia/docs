@@ -1,0 +1,149 @@
+---
+title: Effets de la notation en Carrière
+description: Comprenez comment les notes de vol influencent la formation, la réputation, les contrôles en ligne, les avertissements, la fatigue et la progression de carrière.
+---
+
+Le Mode Carrière utilise la notation des vols de FlyHub dans sa progression.
+
+Pour le guide complet de la notation, lisez [Notation et XP](/fr/scoring-xp). Cette page explique ce que la note influence spécifiquement en Mode Carrière.
+
+## Ce que la note de carrière peut influencer
+
+La note d'un vol de carrière peut influencer :
+
+- La progression de formation.
+- La réussite ou l'échec d'une qualification de type.
+- Les évaluations hebdomadaires de performance.
+- Les avertissements.
+- Les résultats des contrôles en ligne.
+- La réputation.
+- La préparation aux promotions.
+- L'attrait pour le Marché de l'emploi.
+- Les futures offres.
+- L'historique du carnet de vol de carrière.
+
+Pour les seuils et pénalités exacts de réputation, voir [Réputation en Carrière](/fr/career-reputation).
+
+## Formation
+
+Les contrats de formation exigent une note moyenne minimale.
+
+Si votre moyenne de formation est inférieure à l'exigence du contrat, vous pouvez échouer au programme de formation.
+
+Vérifiez toujours le contrat avant de commencer. La difficulté de départ et le type d'offre peuvent modifier la moyenne requise.
+
+Voir [Qualifications de type et formation en Carrière](/fr/career-type-ratings-training).
+
+## Performance hebdomadaire
+
+Le vol de carrière en service actif est évalué chaque semaine.
+
+Si la moyenne hebdomadaire est inférieure à 7,5/10, vous pouvez recevoir un avertissement. Deux avertissements dans un même mois peuvent conduire à un licenciement, sauf si une protection s'applique.
+
+Voir [Conformité en Carrière](/fr/career-compliance).
+
+## Contrôles en ligne
+
+Les contrôles en ligne sont plus stricts que les vols normaux.
+
+Un contrôle en ligne doit obtenir une note supérieure à 9,0/10 pour être réussi.
+
+Un commandant examinateur vole sur un vol après chaque tranche de 20 vols de carrière. Si ce vol d'évaluation est insuffisant, le commandant examinateur revole sur votre vol suivant, sans frais. Un second échec vous immobilise jusqu'à ce que vous payiez un contre-contrôle sur simulateur. Voir [Conformité en Carrière](/fr/career-compliance).
+
+## Pénalités de fatigue
+
+Si vous effectuez trop de vols de carrière en peu de temps, FlyHub peut appliquer une pénalité de fatigue.
+
+La fatigue de carrière repose sur la durée de vol réelle suivie, l'activité de carrière récente, le repos dans le monde réel et l'usage de l'accélération du simulateur. Une utilisation élevée de l'accélération peut ajouter de la pression, car de grands services de carrière sont compressés en sessions plus courtes dans le monde réel.
+
+Les pénalités de fatigue n'affectent que la notation de carrière et sont plafonnées à 4 points. FlyHub n'applique pas de pénalité séparée et stricte basée sur le nombre de vols ; les vols récents comptent à travers le score de fatigue lui-même.
+
+Cela peut nuire à la formation, aux contrôles en ligne, à la performance hebdomadaire et à la réputation. Lorsqu'un commandant examinateur doit voler sur votre prochain vol, reposez-vous d'abord.
+
+Pour des exemples et les détails de récupération, voir [Fatigue en Carrière](/fr/career-fatigue).
+
+## Ponctualité au départ
+
+Le Mode Carrière peut aussi noter si vous êtes parti à l'heure.
+
+FlyHub compare l'heure OUT planifiée du dossier de vol SimBrief au départ réel détecté par FlyHub.
+
+Cette vérification utilise l'heure UTC réelle. Elle n'utilise pas l'horloge du simulateur.
+
+Les départs bénéficient d'une marge de 15 minutes de chaque côté de l'heure OUT du dossier de vol.
+
+Si vous partez plus de 15 minutes avant ou après l'heure OUT du dossier de vol, FlyHub ne note que les minutes complètes au-delà de cette tolérance, à raison de 0,05 point par minute.
+
+La pénalité de ponctualité au départ est plafonnée à 2,50 points.
+
+Exemple :
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1944Z
+Deviation: 14 minutes
+Scored minutes: 0 minutes
+Penalty: 0.00 points
+```
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1946Z
+Late departure: 16 minutes
+Scored minutes: 1 minute
+Penalty: 0.05 points
+```
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1914Z
+Early departure: 16 minutes
+Scored minutes: 1 minute
+Penalty: 0.05 points
+```
+
+Cela signifie que vous devez générer ou importer le dossier de vol avant le vol, vérifier l'heure OUT planifiée et lancer le vol proche de cette heure.
+
+Pour l'explication complète de la notation opérationnelle, y compris le poids du dossier de vol, le carburant, les réserves et les contrôles de roulage, voir [Notation et XP](/fr/scoring-xp).
+
+## Suivi hors ligne
+
+Les vols de carrière hors ligne exigent tout de même les pointages et les informations de débriefing requis.
+
+La notation hors ligne dépend des informations que vous saisissez, des points de contrôle requis, de la plausibilité, de la ponctualité et de la confiance.
+
+Pour le guide complet, voir [Mode manuel et hors ligne](/fr/manual-mode).
+
+## Suivi en ligne
+
+Le suivi en ligne fournit à FlyHub les données de télémétrie issues des configurations de simulateur prises en charge.
+
+Cette télémétrie peut noter le vol avec davantage de détails, notamment la configuration des volets propre à l'avion, la configuration à l'atterrissage, le contact de la queue, le contact de l'aile ou de la nacelle, le vent arrière, le vent de travers, la manipulation de l'avion, l'atterrissage, la vitesse, l'altitude, les feux, l'altimètre, le comportement sur la route et d'autres événements de vol. Les mêmes règles de notation sont partagées avec le Mode Vol libre ; le Mode Carrière ajoute ensuite ses propres effets de progression et de conformité.
+
+Pour la configuration et l'utilisation, voir [Suivi en ligne](/fr/online-tracking).
+
+## Bonnes habitudes pour une bonne note de carrière
+
+- Utilisez le bon mode de suivi.
+- Effectuez les pointages hors ligne requis si vous volez hors ligne.
+- Générez ou importez le dossier de vol lorsque c'est nécessaire.
+- Partez proche de l'heure OUT planifiée du dossier de vol.
+- Commencez près de l'aéroport d'origine.
+- Ne vous précipitez pas pour la préparation.
+- Évitez les pénalités de fatigue.
+- Traitez les vols de formation et les contrôles en ligne comme de véritables évaluations.
+- Consultez la fiche de vol après la fin du vol pour voir ce qui a influencé la note.
+
+## Où consulter la note de carrière
+
+Ouvrez la fiche du vol terminé depuis le profil de carrière ou le carnet de vol de carrière.
+
+La fiche de vol peut afficher :
+
+- La note.
+- La répartition de la note.
+- La télémétrie enregistrée.
+- La route et l'avion.
+- Les données de temps.
+- Les événements de vol.
+- Les effets de carrière.

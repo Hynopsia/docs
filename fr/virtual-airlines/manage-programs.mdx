@@ -1,0 +1,224 @@
+---
+title: Gérer les programmes de la compagnie
+description: Souscrivez des programmes d'exploitation qui rendent chaque vol plus rentable ou moins coûteux, relevez le plafond de réputation et lisez la durabilité de la compagnie d'un coup d'œil.
+---
+
+# Gérer la compagnie : Programmes
+
+Les **Programmes** sont des contrats d'exploitation que la compagnie paie chaque jour. En contrepartie, chaque vol réglé pendant qu'un contrat est en cours rapporte davantage ou coûte moins cher. Les programmes sont aussi le seul moyen de relever le plafond de réputation de la compagnie au-delà de 7.
+
+La page indique aussi ce qui limite la compagnie aujourd'hui, combien de temps la trésorerie tient et combien la tarification en veille fait économiser.
+
+## Ouvrir Programmes
+
+1. Ouvrez une compagnie active depuis **Compagnies**.
+2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+3. Sélectionnez **Programmes**.
+
+Programmes suit l'accès Finances. Les propriétaires, les responsables et le personnel financier y accèdent normalement. Vous devez disposer de l'autorisation financière pour souscrire ou mettre fin à un programme.
+
+## Durabilité
+
+La partie supérieure de la page indique si la compagnie peut honorer ses engagements.
+
+| Élément | Ce qu'il affiche |
+| --- | --- |
+| Ce qui limite la compagnie aujourd'hui | Le seul élément qui retient la compagnie à cet instant, avec un bouton vers la page qui permet de le corriger. |
+| La trésorerie tient | La trésorerie divisée par la perte quotidienne des 30 derniers jours de vol, après les revenus de vol et les coûts fixes. **Couvert par les vols** signifie que la compagnie gagne au moins autant qu'elle dépense. |
+| Seuil de rentabilité | Le nombre de vols par semaine nécessaire pour payer les coûts fixes par jour, au regard de votre revenu net moyen par vol, et le nombre de vols que vous effectuez actuellement. |
+| Réputation | La réputation actuelle sur 10, son plafond et l'effet des programmes sur ce que voient les passagers. |
+| Frais de programme | Le total des frais de programme par jour et le prochain contrat à arriver à échéance. |
+
+**La trésorerie tient**, **Seuil de rentabilité**, **Coûts fixes par jour** et **Revenu net moyen par vol** sont les mêmes chiffres que dans [Finances](./manage-finance).
+
+La limite est vérifiée dans cet ordre, et la première qui s'applique est affichée :
+
+| Limite | Quand elle apparaît | Action suggérée |
+| --- | --- | --- |
+| Trésorerie | La trésorerie s'épuise en moins de 30 jours au rythme actuel. | Rendre les locations inutilisées ou fermer les routes que personne ne vole. |
+| Activité | Aucun vol réglé au cours des 30 derniers jours. | Faire voler à nouveau les pilotes. |
+| Pilotes | Les vols sont en dessous du seuil de rentabilité et moins de 3 pilotes ont volé en 30 jours. | Recruter des pilotes. |
+| Activité | Les vols sont en dessous du seuil de rentabilité. | Remplir les plannings que la compagnie paie déjà. |
+| Flotte | Les appareils effectuent en moyenne moins d'un vol par semaine chacun. | Rendre les locations inutilisées. |
+| Réseau | Plus de la moitié des plannings sont en veille. | Concentrer la fréquence sur moins de routes. |
+| Réputation | La réputation est inférieure à 4 et aucun programme n'est actif. | Souscrire un service de restauration, une formation d'équipage ou une campagne. |
+| Croissance | L'exploitation couvre ses coûts. | Réinvestir la marge dans des programmes. |
+
+La même bande apparaît dans l'[Aperçu](./manage-overview) de gestion et dans [Finances](./manage-finance). **La trésorerie tient** suppose que la compagnie continue de voler comme elle le fait. **Si personne ne vole** dans Finances correspond au pire scénario, sans aucun revenu de vol ; voir [Chiffres partagés avec Programmes](./manage-finance).
+
+## Panneau latéral
+
+| Section | Ce qu'elle affiche |
+| --- | --- |
+| Engagements | Les contrats en cours et programmés, les jours restants et les frais de programme par jour. Les contrats qui ont 14 jours ou moins à courir affichent **Renouveler**. |
+| La compagnie peut-elle en porter davantage ? | La trésorerie, les **Coûts fixes par jour**, le **Revenu net moyen par vol** et, lorsqu'un élément est inutilisé, le montant économisé par la tarification en veille. Un nouveau programme ajoute ses frais quotidiens aux coûts fixes. |
+| Score d'empire | Replié par défaut. Voir la section Score d'empire ci-dessous. |
+
+## Branches de programmes
+
+La feuille de route comporte six branches. Chaque niveau nécessite le niveau inférieur, et les niveaux supérieurs exigent aussi des vols réels.
+
+### Cabine et restauration
+
+Ce que ressentent les passagers à bord.
+
+| Niveau | Effet | Conditions supplémentaires |
+| --- | --- | --- |
+| 1. Service standard | +4 % de revenus cabine, +0,3 de réputation perçue | Aucune |
+| 2. Service signature | +8 % de revenus cabine, +0,6 de réputation perçue | 25 vols réglés sur 90 jours |
+| 3. Cabine premium | +12 % de revenus cabine, +0,9 de réputation perçue | 100 vols réglés sur 90 jours, formation d'équipage niveau 1 |
+
+### Équipage
+
+Formation et normes. Moins de dédommagements aux passagers.
+
+| Niveau | Effet | Conditions supplémentaires |
+| --- | --- | --- |
+| 1. Formation récurrente | −30 % de dédommagements | Aucune |
+| 2. Département des normes | −50 % de dédommagements | 25 vols réglés sur 90 jours |
+| 3. Académie de formation | −70 % de dédommagements | 100 vols réglés sur 90 jours, réputation 4 |
+
+### Maintenance
+
+La fiabilité dans la durée.
+
+| Niveau | Effet | Conditions supplémentaires |
+| --- | --- | --- |
+| 1. Maintenance en ligne | −8 % de coût d'exploitation de la cellule, −25 % de réparations non programmées | Aucune |
+| 2. Programme de fiabilité | −14 % de coût d'exploitation de la cellule, −40 % de réparations non programmées | 3 appareils en exploitation |
+| 3. Partenaire de maintenance lourde | −20 % de coût d'exploitation de la cellule, −50 % de réparations non programmées | 6 appareils en exploitation, 60 vols réglés sur 90 jours |
+
+Un programme de maintenance rend aussi les [constats](./manage-maintenance) moins fréquents et moins coûteux à corriger : jusqu'à 30 % de constats en moins et 25 % moins chers au niveau 3. Le Partenaire de maintenance lourde corrige aussi gratuitement un constat par mois.
+
+### Opérations au sol
+
+Votre propre assistance dans les escales du réseau.
+
+| Niveau | Effet | Conditions supplémentaires |
+| --- | --- | --- |
+| 1. Assistance de plateforme | −6 % de frais d'assistance et d'atterrissage | 1 plateforme |
+| 2. Assistance réseau | −12 % de frais d'assistance et d'atterrissage | 2 plateformes, 40 vols réglés sur 90 jours |
+
+### Commercial
+
+Des campagnes marketing qui améliorent l'image de la compagnie auprès du marché. Les campagnes ne durent que 30 jours.
+
+| Niveau | Effet | Conditions supplémentaires |
+| --- | --- | --- |
+| 1. Campagne régionale | +0,6 de réputation perçue | 1 route ouverte |
+| 2. Campagne nationale | +1,1 de réputation perçue | 25 vols réglés sur 90 jours |
+| 3. Campagne de marque | +1,5 de réputation perçue | 80 vols réglés sur 90 jours, restauration niveau 1 |
+
+### Carburant et risques
+
+Approvisionnement négocié. Le carburant est le premier poste de coût.
+
+| Niveau | Effet | Conditions supplémentaires |
+| --- | --- | --- |
+| 1. Fournisseur privilégié | −4 % de prix du carburant | 2 appareils en exploitation |
+| 2. Accord de volume | −8 % de prix du carburant | 5 appareils en exploitation, 40 vols réglés sur 90 jours |
+
+Chaque niveau de restauration, d'équipage, de maintenance et d'opérations au sol relève aussi le plafond de réputation. Voir la section Plafond de réputation ci-dessous.
+
+## États de la feuille de route
+
+| État | Signification |
+| --- | --- |
+| Verrouillé | Une condition manque. Le nœud indique combien. |
+| Disponible | Prêt à être souscrit. Le nœud indique le prix par jour. |
+| Programmé | Souscrit et en attente de sa date de début. |
+| Actif | En cours. Le nœud indique les jours restants. |
+| Expire bientôt | 14 jours ou moins restants. Il peut être renouvelé. |
+| Inclus | Un niveau inférieur couvert par un niveau supérieur actif. |
+
+## Souscrire un programme
+
+1. Sélectionnez un niveau disponible sur la feuille de route.
+2. Examinez **Ce que cela fait** et les **Conditions**.
+3. Choisissez une durée de contrat de 30, 60 ou 90 jours. Les contrats plus longs bénéficient d'une remise de 4 % pour 60 jours et de 8 % pour 90 jours.
+4. Examinez le prix par jour, les frais d'installation, le total sur la durée et la valeur estimée par mois.
+5. Sélectionnez **Souscrire et payer**.
+
+Pour souscrire, la compagnie doit disposer en trésorerie des frais d'installation et de 7 jours de frais quotidiens. Si la trésorerie est insuffisante, le bouton est désactivé et la boîte de dialogue indique le montant manquant.
+
+Les frais d'installation sont payés à la signature. Les frais quotidiens sont prélevés chaque nuit à 00 h 10 UTC avec les autres coûts fixes de la compagnie, même si la trésorerie passe en dessous de zéro. Un contrat commence après un court délai de un à quatre jours, indiqué dans la boîte de dialogue.
+
+La boîte de dialogue estime si le programme se rentabilise au rythme de vols actuel de la compagnie. Si les frais dépassent le rendement direct, elle l'indique. Les programmes qui relèvent le plafond de réputation peuvent toutefois valoir le coup à long terme.
+
+### Prix
+
+Les prix augmentent avec la taille de la compagnie (appareils en service et pilotes ayant volé au cours des 30 derniers jours). La feuille de route affiche le multiplicateur actuel, par exemple **Prix ×1,23 pour 4 appareils et 6 pilotes actifs**.
+
+Les prix évoluent aussi légèrement chaque semaine avec ceux des fournisseurs. La boîte de dialogue indique si les prix des fournisseurs sont au-dessus, en dessous ou dans la normale cette semaine. Souscrire lorsqu'ils sont en dessous de la normale fige le prix inférieur pour toute la durée du contrat.
+
+## Renouveler, améliorer ou mettre fin à un contrat
+
+- **Renouveler** : disponible 14 jours avant la fin d'un contrat. Le renouvellement commence le lendemain du contrat en cours et n'a pas de frais d'installation.
+- **Améliorer** : souscrire au niveau suivant remplace le contrat en cours après le délai de démarrage du nouveau niveau.
+- **Mettre fin** : demande d'abord une confirmation. Le contrat s'arrête ce soir : ses effets et son bonus de plafond de réputation prennent fin aujourd'hui. Un contrat qui n'a pas encore commencé est annulé et ne démarre jamais. Les frais d'installation et les frais déjà payés ne sont pas remboursés.
+
+Lorsqu'un contrat expire, ses effets cessent le jour même. La compagnie conserve le niveau pendant 14 jours : elle peut donc souscrire le niveau suivant ou renouveler sans reprendre toute l'échelle depuis le début.
+
+## Effets
+
+Les effets s'appliquent à chaque vol réglé pendant la durée du contrat. Pour une même branche, seul le niveau actif le plus élevé compte. Les effets de branches différentes se cumulent.
+
+- **Revenus cabine** augmentent les revenus passagers de chaque vol.
+- Les effets sur les **dédommagements, réparations, cellule, assistance, atterrissage et carburant** réduisent ces coûts dans le règlement du vol.
+- **Passagers voient +N de réputation** ajoute N à la réputation utilisée pour la demande et les tarifs. Cela ne modifie pas le score de réputation réel de la compagnie.
+
+## Plafond de réputation
+
+La réputation va de 0 à 10, et chaque compagnie commence à 1,0. Chaque lundi, elle se rapproche d'une cible construite à partir de :
+
+| Élément | Poids |
+| --- | ---: |
+| Qualité des vols | 40 % |
+| Fiabilité | 20 % |
+| Bénéfice sur 90 jours | 15 % |
+| Activité | 10 % |
+| Historique | 15 % |
+
+Elle ne progresse que pendant les semaines où la compagnie vole, de +0,30 par semaine au maximum tant qu'elle est inférieure à 3, puis plus lentement à chaque palier supérieur. Elle peut baisser de 0,40 par semaine au maximum. Voir [Ce qui fait évoluer la réputation globale](./reputation-and-progress). Une réputation plus élevée signifie plus de passagers et de meilleurs tarifs.
+
+En bref : volez proprement, avec des vols bien notés, chaque semaine pour relever la réputation, et faites tourner des programmes de restauration, d'équipage, de maintenance ou d'opérations au sol pour relever le plafond.
+
+La réputation de la compagnie ne peut monter que jusqu'à son plafond. Le plafond de base est de **7 sur 10**.
+
+Les niveaux de restauration, de formation d'équipage, de maintenance et d'assistance au sol relèvent le plafond tant qu'ils sont actifs, jusqu'à 10. Atteindre le haut de l'échelle de réputation demande à la fois un historique d'exploitation solide et des investissements dans les programmes.
+
+## Tarification en veille
+
+Les plannings, les escales et les appareils loués inactifs depuis 14 jours ou plus sont facturés à une fraction de leur coût quotidien jusqu'au prochain vol. Aucun réglage n'est nécessaire, et ils peuvent toujours voler.
+
+| Engagement | Frais en veille |
+| --- | --- |
+| Planning actif | 25 % de ses frais quotidiens |
+| Aéroport ou plateforme (pas l'aéroport d'attache) | 25 % de ses frais quotidiens ; 50 % tant qu'il compte moins de 3 vols entrants ou sortants en 30 jours |
+| Appareil loué | 40 % de sa location quotidienne |
+
+L'aéroport d'attache ne passe jamais au tarif de veille. Lorsque des éléments sont inutilisés, le panneau latéral indique combien la veille économise par jour et combien d'appareils, d'escales et de plannings sont au tarif réduit. Un vol suffit à rétablir le plein tarif pour les plannings et les appareils ; un aéroport nécessite 3 vols en 30 jours.
+
+## Score d'empire
+
+Le **Score d'empire** est un score en points qui reflète ce que la compagnie a bâti. Ce n'est ni de l'argent, ni une somme dépensable, et il n'a aucun effet sur les programmes. Ouvrez-le depuis le bas du panneau latéral. Il additionne :
+
+| Élément | Mode de calcul |
+| --- | --- |
+| Flotte en service | Location quotidienne × 60 par appareil, × 20 pour les appareils au tarif de veille. |
+| Réseau | Frais d'ouverture payés pour les stations d'aéroport, les plateformes et les routes ouvertes. |
+| Réputation et pilotes | Réputation × 20 000 × pilotes ayant volé au cours des 30 derniers jours. |
+| Programmes | Frais quotidiens × 30 pour chaque programme en cours. |
+
+Utilisez-le pour suivre la progression à long terme lorsque la trésorerie est réinvestie.
+
+## Dans Finances
+
+Les frais de programme apparaissent dans [Finances](./manage-finance) sous **Frais de programme**, dans la rubrique **Coûts fixes par jour**, et dans le registre sous **Frais de programme** et **Frais d'installation des programmes**.
+
+## À lire ensuite
+
+- [Économie et tarification des Virtual Airlines](./economy-and-pricing)
+- [Réputation et progression de la compagnie](./reputation-and-progress)
+- [Gérer la compagnie : Finances](./manage-finance)
+- [Gérer la compagnie : Aperçu](./manage-overview)

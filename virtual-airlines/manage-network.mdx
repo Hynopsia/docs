@@ -43,6 +43,10 @@ Search by flight number, airport, or aircraft type. The status filter shows **Fl
 
 Select a schedule to open its details: its status and what to do next, operating days, duration, the fee per flying day, all-time flights and profit, aircraft estimates, and any upcoming flights (waiting for a pilot, or booked and flying).
 
+## Network map
+
+Switch from **Schedules** to **Map** to see the network on a map. It shows every active airport in your group's network, the open routes of the selected operating airline, and where that airline's aircraft are parked. Turn **Routes** and **Fleet** on or off, use **Fit network** to see everything, or search by airport, city, registration, or aircraft type. Select an airport to see its connections and aircraft, then choose **Show schedules at** to go back to the schedule list filtered to that airport. The map updates after you create, change, import, or delete schedules.
+
 ## Create or edit a schedule
 
 1. Select **New schedule** or choose **Edit** on an existing schedule.
@@ -77,6 +81,17 @@ Schedules are **Flying**, **Paused**, or **Retired**.
 - **Delete** removes the schedule and its totals from the Network page for good. Pilots' logbooks keep the flights they already flew. Use it for schedules created by mistake; retire a schedule that has flown if you want to keep its record here.
 
 Retire and Delete are both unavailable while a pilot has a booked or in-progress flight on the schedule. Wait until those flights finish or are cancelled. Upcoming flights that no pilot has booked are cancelled by either action. If you delete the last schedule on a route, the route is paused and stops charging.
+
+## Airport rules
+
+Open **Network > Airport rules** to restrict an airport for the selected operating airline. Owners, managers, operations staff, network planners and schedules managers can add rules.
+
+- **Applies to**: departures, arrivals, or both.
+- **Who can still fly there**: *Nobody* closes the airport (bad weather, a strike, an event). *Only pilots of a rank* keeps it for that rank and above, or for holders of an honorary rank, so pilots have an airport to work toward. Rank rules only apply while ranks are on in Rewards.
+- **Starts / Ends**: leave Starts empty to begin now and Ends empty to keep the rule until you lift it. Rules can be planned ahead, for example for a storm forecast tomorrow.
+- **Note for pilots**: optional, shown in Dispatch next to the rule.
+
+Rules apply to every new booking of that airline: schedules, free flights, tours, events and charters. A rule blocks a flight when it is active at the flight's planned departure (departure side) or planned arrival (arrival side). Flights already booked are not cancelled, and diversions are not affected. **Lift** reopens the airport right away. Every change is kept in the airline's audit history.
 
 ## Import and export
 

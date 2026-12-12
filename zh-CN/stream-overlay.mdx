@@ -1,0 +1,338 @@
+---
+title: "直播叠加层"
+description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠加层。"
+---
+
+直播叠加层会为 OBS 或 Streamlabs 等直播软件创建一个本地浏览器源叠加层。
+
+当你希望观众在直播中看到 FlyHub 的飞行数据时，请使用它。
+
+## 打开直播叠加层设置
+
+1. 打开 FlyHub Desktop。
+2. 进入设置。
+3. 选择模拟器。
+4. 找到直播叠加层。
+5. 点击配置。
+
+## 启动叠加层
+
+<Frame>
+  ![Image](/images/image.png)
+</Frame>
+
+1. 打开直播叠加层设置。
+2. 打开立即运行叠加层。
+3. 等待浏览器源 URL 出现。
+4. 复制浏览器源 URL。
+
+默认的本地叠加层 URL 使用端口 `41987`。
+
+## 添加到 OBS
+
+1. 打开 OBS。
+2. 添加一个新的浏览器源。
+3. 粘贴来自 FlyHub 的浏览器源 URL。
+4. 设置你想要的宽度和高度。
+5. 保存该源。
+
+如果 OBS 与 FlyHub 在同一台电脑上，请使用浏览器源 URL。
+
+## 添加到 Streamlabs
+
+1. 打开 Streamlabs。
+2. 添加一个浏览器源。
+3. 粘贴来自 FlyHub 的浏览器源 URL。
+4. 设置源的尺寸。
+5. 保存该源。
+
+## 随 FlyHub 启动
+
+如果你希望在 FlyHub Desktop 打开时自动启动直播叠加层服务器，请打开随 FlyHub 启动。
+
+如果你经常直播，并且不想每次都手动启动叠加层，这个选项会很有用。
+
+## 双机或局域网访问
+
+<Frame>
+  ![Dual Pc](/images/dual-pc.png)
+</Frame>
+
+<Frame>
+</Frame>
+
+只有当你的直播软件运行在同一私有网络中的另一台电脑上时，才使用双机 / 局域网访问。
+
+<Frame>
+  ![Theme Overlay](/images/theme-overlay.png)
+</Frame>
+
+1. 打开立即运行叠加层。
+2. 打开双机 / 局域网访问。
+3. 复制直播电脑 URL。
+4. 把该 URL 粘贴到直播电脑上的 OBS 或 Streamlabs 中。
+
+如果 FlyHub 提示未找到私有局域网地址，请确保两台电脑位于同一私有网络中。
+
+## 轮换局域网 URL
+
+如果你使用双机 / 局域网访问，FlyHub 会在 URL 中生成一个访问令牌。
+
+点击轮换可以生成新的 URL。轮换之后，请在直播电脑上更新浏览器源。
+
+如果你不小心分享了该 URL，或者想让旧的直播电脑 URL 失效，请使用轮换。
+
+## 修改本地端口
+
+只有当其他应用已经占用了默认叠加层端口时，才需要修改本地端口。
+
+1. 输入 1024 到 65535 之间的端口号。
+2. 点击应用。
+3. 复制新的浏览器源 URL。
+4. 更新 OBS 或 Streamlabs。
+
+## 选择主题
+
+主题设置会改变叠加层的外观。
+
+<Frame>
+  ![Theme Overlay](/images/theme-overlay.png)
+</Frame>
+
+| 主题 | 适用场景 |
+| --- | --- |
+| 主要 | 默认的 FlyHub 深色直播风格。 |
+| 日间模式 | 较浅的直播风格。 |
+| 自定义 | 自定义颜色、自定义 CSS 以及布局设计器的编辑。 |
+
+## 自定义颜色
+
+<Frame>
+  ![Custom Colors](/images/custom-colors.png)
+</Frame>
+
+只有当主题设置为自定义时，自定义颜色才会生效。
+
+你可以修改：
+
+- 主背景。
+- 主文字。
+- 主边框。
+- 次背景。
+- 次文字。
+- 强调色。
+
+如果你想恢复默认的自定义颜色，请点击重置自定义。
+
+## 自定义 CSS
+
+自定义 CSS 允许高级用户为 OBS 修改叠加层样式。
+
+1. 将主题设置为自定义。
+2. 编辑自定义 CSS 文本框。
+3. FlyHub 会在这台电脑上自动保存更改。
+
+使用查看默认可以查看默认 CSS。使用示例可以插入一个入门示例。
+
+自定义 CSS 示例\>
+
+<Frame>
+  ![Overlay Custom Css](/images/overlay-custom-css.png)
+</Frame>
+
+```text
+/*
+  FlyHub Stream Overlay — "Techwear Brutalism" Theme
+  -------------------------------------------------------
+  An aggressive, esports-inspired UI featuring chamfered 
+  corners, tactical caution stripes, and high-impact fonts.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=JetBrains+Mono:wght@800&display=swap');
+
+/* 1. Tactical Color Palette */
+.fh-overlay[data-theme="custom"] {
+  /* Matte dark gray/black */
+  --fh-bg: #0f1115; 
+  /* Off-white "paper" text */
+  --fh-text: #ece8e1; 
+  /* High-energy Esports Red */
+  --fh-primary: #ff4655; 
+  --fh-accent: #ff4655;
+  --fh-border: #2b2e36;
+  --fh-muted: #8b8f98;
+  --fh-panel-soft: transparent;
+}
+
+/* 2. The Container (Chamfered "Cut" Edges) */
+.fh-overlay[data-theme="custom"] .fh-display-grid {
+  border: 1px solid var(--fh-border);
+  /* Thick red accent line anchoring the bottom */
+  border-bottom: 4px solid var(--fh-primary);
+  border-radius: 0;
+  /* CSS magic to cut off the top-left and bottom-right corners */
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: none;
+}
+
+/* 3. Panel Textures (Subtle Warning Stripes) */
+.fh-overlay[data-theme="custom"] .fh-telemetry {
+  position: relative;
+  border-right: 2px solid var(--fh-border);
+  /* Faint diagonal lines in the background */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 70, 85, 0.04),
+    rgba(255, 70, 85, 0.04) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.fh-overlay[data-theme="custom"] .fh-ident {
+  border-left: 2px solid var(--fh-border);
+}
+
+/* 4. High-Impact Typography */
+/* Tiny tags become blocky and mechanical */
+.fh-overlay[data-theme="custom"] .fh-tag,
+.fh-overlay[data-theme="custom"] .fh-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--fh-muted);
+}
+
+/* Data fields use a tall, compressed, aggressive font */
+.fh-overlay[data-theme="custom"] .fh-data {
+  font-family: 'Teko', sans-serif;
+  font-size: 26px; /* Teko needs to be larger to read well */
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: -4px; /* Adjusts Teko's natural baseline */
+}
+
+/* Airport codes get massive presence */
+.fh-overlay[data-theme="custom"] .fh-point strong {
+  font-family: 'Teko', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--fh-text);
+  margin-top: -6px;
+}
+
+/* 5. Progress Bar (Hazard Tape Style) */
+.fh-overlay[data-theme="custom"] .fh-progress-container {
+  height: 8px;
+  border-radius: 0;
+  background: #1e2127;
+  border: 1px solid var(--fh-border);
+}
+
+.fh-overlay[data-theme="custom"] .fh-progress-fill {
+  background: var(--fh-primary);
+  /* Adds black diagonal slashes over the red bar */
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(15, 17, 21, 0.6) 10px,
+    rgba(15, 17, 21, 0.6) 20px
+  );
+  transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1); /* Snappy animation */
+}
+
+/* 6. Inverted "Sticker" Badges for specific data */
+.fh-overlay[data-theme="custom"] .fh-data-wide {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--fh-text);
+  color: var(--fh-bg); /* Inverted text */
+  padding: 4px 10px;
+  /* Another angled cut for the badge itself */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  text-transform: uppercase;
+}
+
+.fh-overlay[data-theme="custom"] [data-field="phase"] {
+  color: var(--fh-primary);
+}
+```
+
+## 布局设计器
+
+<Frame>
+  ![Canvas Overlay](/images/canvas-overlay.png)
+</Frame>
+
+布局设计器可以让你构建自定义的 16:9 叠加层画布。
+
+你可以添加：
+
+- 数据图层。
+- 文字图层。
+- 图片图层。
+- 色块。
+
+你可以移动、调整大小、重新排序和删除图层。
+
+## 数据字段
+
+数据图层可以显示实时的飞行数值，例如：
+
+- 呼号。
+- 网络。
+- 机型。
+- 出发地和目的地。
+- 地速。
+- 高度。
+- 航向。
+- 垂直速度。
+- 进度。
+- ETA。
+- 状态。
+- 阶段。
+
+在 FlyHub 接收飞行数据时，这些数值会持续更新。
+
+## 添加数据图层
+
+1. 打开布局设计器。
+2. 点击数据。
+3. 选择新添加的图层。
+4. 选择模拟器变量 / 数据字段。
+5. 调整位置、大小、字体、颜色和后缀。
+
+## 添加图片
+
+1. 打开布局设计器。
+2. 点击图片。
+3. 选择图片图层。
+4. 点击导入图片。
+5. 选择 PNG、JPEG、WEBP 或 GIF。
+6. 调整适配方式、大小和位置。
+
+导入的图片会保存在本地直播叠加层中。
+
+<Frame>
+  ![Canvas Example](/images/canvas-example.png)
+</Frame>
+
+## 应用更改
+
+修改主要叠加层设置后，请点击应用。部分设计器和样式更改会自动推送，但点击应用是确保叠加层服务器拥有最新配置的最可靠方式。
+
+## 实时状态
+
+实时状态面板会显示：
+
+- 叠加层是否正在运行。
+- 当前地址。
+- 局域网访问状态。
+- 是否正在接收飞行数据。
+- 叠加层的任何错误。
+
+如果显示等待飞行数据，请开始或恢复一次 FlyHub 飞行。

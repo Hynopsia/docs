@@ -1,0 +1,124 @@
+---
+title: "Netzwerk-Setup"
+description: "Betreibe deinen Simulator auf einem PC und FlyHub Desktop auf einem anderen."
+---
+
+FlyHub Desktop kann einen Simulator verfolgen, der auf einem anderen PC in deinem Heimnetzwerk läuft. Das ist nützlich bei Dual-PC-Setups, zum Beispiel wenn ein zweiter PC für Streaming, Diagramme oder FlyHub genutzt wird.
+
+Das Netzwerk-Setup funktioniert mit:
+
+- Microsoft Flight Simulator 2020 und 2024
+- Prepar3D
+- X-Plane 11 und 12
+
+## Bevor du anfängst
+
+- Beide PCs müssen im selben lokalen Netzwerk sein.
+- Du brauchst die IP-Adresse des Simulator-PCs. Öffne auf dem Simulator-PC die Eingabeaufforderung, führe `ipconfig` aus und notiere die **IPv4-Adresse** (zum Beispiel `192.168.1.20`).
+- Eine feste IP-Adresse für den Simulator-PC wird empfohlen. Sonst kann sich die Adresse nach einem Router-Neustart ändern.
+
+## Microsoft Flight Simulator und Prepar3D
+
+Diese Simulatoren nutzen ihren eigenen SimConnect-Server. Auf dem Simulator-PC ist daher keine FlyHub-Software nötig.
+
+### 1. SimConnect auf dem Simulator-PC einrichten
+
+Öffne `SimConnect.xml` auf dem Simulator-PC mit einem Texteditor. Übliche Speicherorte:
+
+| Simulator | Datei |
+| --- | --- |
+| MSFS 2020 (Microsoft Store) | `%LOCALAPPDATA%\Packages\Microsoft.FlightSimulator_8wekyb3d8bbwe\LocalCache\SimConnect.xml` |
+| MSFS 2020 (Steam) | `%APPDATA%\Microsoft Flight Simulator\SimConnect.xml` |
+| MSFS 2024 (Microsoft Store) | `%LOCALAPPDATA%\Packages\Microsoft.Limitless_8wekyb3d8bbwe\LocalCache\SimConnect.xml` |
+| MSFS 2024 (Steam) | `%APPDATA%\Microsoft Flight Simulator 2024\SimConnect.xml` |
+| Prepar3D | `%APPDATA%\Lockheed Martin\Prepar3D v5\SimConnect.xml` (nutze deinen Versionsordner) |
+
+Füge diesen Eintrag innerhalb des Elements `<SimBase.Document>` ein. Ersetze die Adresse durch die IP-Adresse des Simulator-PCs. Port `500` ist nur ein Beispiel. Jeder freie Port funktioniert.
+
+```xml
+<SimConnect.Comm>
+    <Descr>Static IP4 port</Descr>
+    <Protocol>IPv4</Protocol>
+    <Scope>global</Scope>
+    <Address>192.168.1.20</Address>
+    <Port>500</Port>
+    <MaxClients>64</MaxClients>
+    <MaxRecvSize>41088</MaxRecvSize>
+</SimConnect.Comm>
+```
+
+Speichere die Datei und starte den Simulator neu. Wenn die Windows-Firewall nachfragt, erlaube dem Simulator den Zugriff in privaten Netzwerken.
+
+Existiert die Datei noch nicht, erstelle sie mit dem Standard-Wrapper `SimBase.Document`. Siehe die offizielle SimConnect.xml-Dokumentation für [MSFS 2020](https://docs.flightsimulator.com/html/Programming_Tools/SimConnect/SimConnect_XML_Definition.htm) und [MSFS 2024](https://docs.flightsimulator.com/msfs2024/retail/programming-apis/simconnect/simconnect-xml-definition/index.md). Prepar3D nutzt dasselbe Format.
+
+### 2. FlyHub verbinden
+
+Auf dem PC, auf dem FlyHub Desktop läuft:
+
+1. Öffne **Einstellungen > Simulator**.
+2. Aktiviere unter **Netzwerk-Setup** die Option **Simulator auf einem anderen PC**.
+3. Wähle deinen Simulator.
+4. Gib die IP-Adresse des Simulator-PCs und den Port aus `SimConnect.xml` ein.
+5. Klicke auf **Verbindung speichern**.
+
+FlyHub verbindet sich, sobald der Simulator läuft.
+
+## X-Plane
+
+X-Plane braucht das FlyHub-Telemetrie-Plugin auf dem Simulator-PC, mit aktiviertem Netzwerkmodus. FlyHub liest das geladene Flugzeug aus dem Plugin, du brauchst also keine Netzwerkfreigabe oder zugeordnete Laufwerke.
+
+### 1. Plugin auf dem Simulator-PC installieren
+
+Am einfachsten lässt du FlyHub das Plugin vorbereiten:
+
+1. Öffne auf dem PC mit FlyHub Desktop **Einstellungen > Simulator**.
+2. Aktiviere unter **Netzwerk-Setup** die Option **Simulator auf einem anderen PC** und wähle **X-Plane 11 / 12**.
+3. Klicke auf **Plugin speichern** und wähle einen Ordner, zum Beispiel einen USB-Stick oder einen freigegebenen Ordner.
+4. Kopiere auf dem Simulator-PC den gespeicherten Ordner `FlyHubTelemetry` in `X-Plane 12\Resources\plugins` (oder `X-Plane 11\Resources\plugins`). Ersetze einen vorhandenen Ordner `FlyHubTelemetry`.
+5. Starte X-Plane. Fragt die Windows-Firewall nach X-Plane, erlaube den Zugriff in **privaten Netzwerken**.
+
+Die gespeicherte Kopie hat den Netzwerkmodus bereits aktiviert.
+
+<Note>
+Ist FlyHub Desktop auch auf dem Simulator-PC installiert, kannst du das Plugin stattdessen unter **Einstellungen > Simulator > X-Plane-Installationen** installieren. Aktiviere dann den Netzwerkmodus in X-Plane unter **Plugins > FlyHub > FlyHub auf einem anderen PC erlauben**. Der Netzwerkmodus bleibt nach Plugin-Updates aktiv.
+</Note>
+
+### 2. Netzwerkmodus in X-Plane prüfen
+
+Öffne in X-Plane das Menü **Plugins** und dann **FlyHub**. **FlyHub auf einem anderen PC erlauben (Port 52000)** sollte aktiviert sein. Der hier angezeigte Port ist der, den FlyHub braucht.
+
+### 3. FlyHub verbinden
+
+Auf dem PC mit FlyHub Desktop:
+
+1. Öffne **Einstellungen > Simulator**.
+2. Stelle sicher, dass unter **Netzwerk-Setup** **X-Plane 11 / 12** ausgewählt ist.
+3. Gib die IP-Adresse des Simulator-PCs und den Port `52000` ein.
+4. Klicke auf **Verbindung speichern**.
+
+FlyHub verbindet sich, sobald X-Plane einen Flug geladen hat.
+
+### Flug mit X-Plane wiederherstellen
+
+Um das Flugzeug nach einem Absturz wieder in Position zu bringen, sendet FlyHub eine Nachricht an den Netzwerkport von X-Plane selbst. Öffne auf dem Simulator-PC in X-Plane **Einstellungen > Netzwerk**, aktiviere unten auf der Seite den Schalter für eingehende Verbindungen (**Eingehende Verbindungen akzeptieren**) und lass den Empfangsport auf `49000`.
+
+## Zurück zu einem PC
+
+Deaktiviere **Simulator auf einem anderen PC** und klicke auf **Verbindung speichern**. FlyHub sucht den Simulator dann wieder auf demselben PC.
+
+## Wichtige Hinweise
+
+- Du kannst die Verbindung während eines Flugs nicht ändern. Beende oder schließe den Flug zuerst.
+- FlyHub kann den Simulator-Prozess auf dem anderen PC nicht sehen. Bricht die Verbindung mitten im Flug ab, wartet FlyHub, bis sie zurückkommt, und bietet Flug wiederherstellen an, wenn das nicht geschieht.
+- Der [Scenery Scanner](/de/scenery-scanner) scannt den PC, auf dem FlyHub Desktop läuft, nicht den Simulator-PC.
+
+## Fehlerbehebung
+
+Wenn FlyHub nicht verbindet:
+
+- Prüfe IP-Adresse und Port. Die Adresse des Simulator-PCs kann sich nach einem Neustart ändern.
+- Stelle sicher, dass beide PCs im selben Netzwerk sind und nicht im Gastnetzwerk.
+- Prüfe, ob die Windows-Firewall auf dem Simulator-PC den Simulator (MSFS, Prepar3D oder X-Plane) in privaten Netzwerken zulässt.
+- Prüfe bei MSFS und Prepar3D, ob `SimConnect.xml` im richtigen Ordner liegt, und starte den Simulator nach einer Änderung neu.
+- Prüfe bei X-Plane, ob **Plugins > FlyHub > FlyHub auf einem anderen PC erlauben** aktiviert ist und ein Flug geladen ist.
+- Auch Antivirensoftware kann die Verbindung blockieren. Erlaube dort den Simulator ebenfalls.

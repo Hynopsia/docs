@@ -1,0 +1,357 @@
+---
+title: Fadiga na Carreira
+description: Entenda como a fadiga da Carreira se acumula, se recupera e afeta a pontuação.
+---
+
+O Modo Carreira inclui um sistema de fadiga criado para simular a carga de trabalho operacional e desencorajar a maratona irreal, sem deixar de permitir que pilotos ativos voem com frequência.
+
+A fadiga se acumula aos poucos conforme você conclui voos da Carreira e diminui naturalmente quando você se afasta dos voos da Carreira.
+
+O sistema foi pensado para funcionar de forma justa para:
+
+- Pilotos de curta distância.
+- Pilotos de longo curso.
+- Operações mistas.
+- Usuários de taxa de simulação.
+- Usuários casuais.
+- Usuários muito ativos.
+
+As penalidades de fadiga afetam apenas a pontuação da Carreira e são limitadas a no máximo 4 pontos.
+
+## Como a fadiga funciona
+
+Cada voo de Carreira concluído adiciona pressão de fadiga.
+
+O ganho de fadiga depende de fatores como:
+
+- Tempo de voo real rastreado.
+- Taxa média de simulação usada.
+- Quantidade de voos recentes.
+- Giros curtos entre voos.
+- Carga total de serviço recente.
+
+A fadiga não pune o usuário de imediato após uma única sessão intensa. Em vez disso, a pressão aumenta gradualmente ao longo do tempo.
+
+O FlyHub atualmente usa estas regras principais de fadiga:
+
+- Cada voo de Carreira adiciona uma quantidade base de fadiga a partir do tempo real rastreado.
+- Giros curtos adicionam fadiga extra apenas quando o descanso entre voos de Carreira é muito curto.
+- A taxa de simulação adiciona pressão quando uma grande jornada programada é comprimida em menos horas reais rastreadas.
+- Serviço recente intenso pode adicionar pressão quando as últimas 24 horas contêm uma grande quantidade de serviço real ou programado.
+- O descanso longe dos voos de Carreira remove fadiga na taxa base de 0,8 ponto por hora real, aumentada pelos benefícios de acomodação e de refeições.
+
+## Melhorias de recuperação
+
+Os bônus de recuperação multiplicam a taxa base. Um multiplicador como ×1,62 significa 62% de recuperação mais rápida, não 1,62 ponto por hora.
+
+| Melhoria | Multiplicador de recuperação | Onde se aplica |
+| --- | --- | --- |
+| Aluguel premium | ×1,35 | Na base |
+| Casa própria | ×1,50 | Na sua base correspondente |
+| Hotel premium | ×1,35 | Longe da base |
+| Refeições confiáveis | ×1,10 | Na base e fora dela |
+| Refeições premium | ×1,20 | Na base e fora dela |
+
+Acomodação e refeições se multiplicam entre si. Os bônus de casa e de hotel não se acumulam: o local onde você descansa determina qual acomodação se aplica. Hotéis premium oferecidos pelo empregador dão o mesmo benefício de recuperação que as melhorias pagas. Os benefícios pagos de refeição e de hotel se aplicam durante os períodos cobertos.
+
+Acomodação premium mais refeições premium resultam em **0,8 × 1,35 × 1,20 ≈ 1,30 ponto por hora**, em vez de 0,80. Sem mais voos da Carreira ou mudanças nos benefícios, 15 de fadiga são eliminados em cerca de **11,5 horas**, contra **18,75 horas** na taxa base.
+
+Casa, hotel e refeições juntos chegam a no máximo ×1,80, e sempre contam por inteiro. As habilidades de recuperação (Planejamento de recuperação, Hotel de escala, Rotina de escala) se multiplicam sobre isso. Qualquer recuperação acima de ×1,80 conta pela metade do valor, até ×2,00, ou ×2,20 com Planejamento de recuperação nível 2. Assim, uma casa, um hotel ou um plano de refeições melhor nunca deixa de ajudar, mesmo para um piloto com todas as habilidades de recuperação.
+
+| Piloto | Aluguel básico, refeições básicas | Casa própria, refeições básicas | Casa própria, refeições premium | Hotel premium, refeições premium |
+| --- | ---: | ---: | ---: | ---: |
+| Sem habilidades de recuperação | ×1,00 | ×1,50 | ×1,80 | ×1,62 |
+| Todas as habilidades de recuperação | ×1,35 | ×1,91 | ×2,12 | ×1,99 |
+
+Doenças podem reduzir a recuperação. Se os benefícios mudarem durante um período de descanso, o cálculo de recuperação considera o tempo em que cada benefício esteve ativo; a taxa usada nesse período pode ser diferente do multiplicador da sua configuração atual. O painel mostra os pontos por hora com duas casas decimais, e a Vida pessoal também explica o multiplicador atual.
+
+A pressão de giro curto é intencionalmente tolerante para rotações normais de companhia aérea:
+
+| Descanso entre voos de Carreira | Fadiga extra |
+| --- | --- |
+| Menos de 20 minutos | +1,0 |
+| 20-44 minutos | +0,5 |
+| 45-89 minutos | +0,25 |
+| 90 minutos ou mais | 0 |
+
+Não há uma penalidade separada rígida por quantidade de voos. Os voos recentes importam porque aumentam a própria pontuação de fadiga.
+
+## Quando as penalidades se aplicam
+
+As deduções de fadiga se baseiam na sua condição quando o voo de Carreira começa.
+
+Se você partir estando Apto para o serviço, aquele voo não recebe dedução de fadiga só porque o próprio voo o leva a um estado de fadiga mais alto. A fadiga ganha com esse voo é aplicada depois da conclusão e afeta os próximos voos da Carreira até você descansar.
+
+Exemplo:
+
+- Você inicia um voo de longo curso estando Apto para o serviço.
+- O voo de longo curso acrescenta fadiga suficiente para levá-lo a Fadiga elevada ou Fadigado após o pouso.
+- Esse voo concluído mantém a condição de partida com que começou.
+- A pontuação futura da Carreira pode ser afetada se você continuar voando sem descanso suficiente.
+
+Isso mantém a fadiga previsível: a condição que você vê no painel antes da partida é a condição usada para a pontuação de fadiga daquele voo.
+
+## Tempo real e taxa de simulação
+
+A folha de pagamento do FlyHub usa o tempo de voo real rastreado, não o tempo de bloco simulado.
+
+O sistema de fadiga segue o mesmo princípio, mas também considera a compressão pela taxa de simulação.
+
+Usar a taxa de simulação não cria penalidades diretamente. No entanto, comprimir grandes jornadas simuladas em sessões reais curtas pode aumentar a pressão de fadiga.
+
+Exemplo:
+
+- Longo curso de 18h em velocidade normal = alta pressão de fadiga.
+- Longo curso de 18h em taxa de 6x = pressão de fadiga menor do que em velocidade normal, mas ainda maior do que a de um voo curto.
+
+Isso evita que a taxa de simulação se torne um desvio completo da fadiga, mantendo o sistema justo para usuários de longo curso.
+
+## O que aumenta a fadiga mais rápido
+
+A fadiga aumenta mais depressa quando:
+
+- Muitos voos são concluídos em um curto período.
+- Vários giros extremamente curtos são feitos.
+- Taxas de simulação muito altas são usadas repetidamente.
+- Grandes quantidades de tempo de serviço são comprimidas em sessões reais curtas.
+- Atividade excessiva da Carreira acontece em vários dias seguidos.
+- Você se convoca do sobreaviso. O primeiro trecho dessa convocação adiciona 4 pontos extras de fadiga.
+
+Esperar que a Operações convoque você do sobreaviso funciona ao contrário: o primeiro trecho dessa convocação adiciona 2 pontos a menos de fadiga. Veja [Sobreaviso na Carreira](/pt-BR/career-reserve).
+
+**Descansou em casa** dá o mesmo alívio. Se você descansar pelo menos 10 horas na sua base antes de uma partida, aquele voo adiciona 2 pontos a menos de fadiga. Isso não se acumula com a apresentação de sobreaviso descansado, e nunca leva a fadiga de um voo abaixo de zero. Os detalhes de fadiga do voo mostram **Descansou em casa** como o motivo. Veja [Descansou em casa](/pt-BR/career-base-location).
+
+## Recuperação e descanso
+
+A fadiga diminui naturalmente com o tempo real quando nenhum voo da Carreira está sendo feito.
+
+Pausas mais longas recuperam mais fadiga.
+
+Exemplos:
+
+- 6h de descanso = recuperação parcial significativa.
+- 12h de descanso = recuperação forte.
+- 24h de descanso = recuperação grande ou total para a maioria das sessões normais.
+- 48h longe dos voos da Carreira = recuperação total, mesmo após fadiga extrema.
+
+Isso permite que pilotos ativos continuem voando com regularidade, ao mesmo tempo que incentiva um ritmo realista.
+
+As escolhas da Vida de piloto podem tornar a recuperação mais fácil sem criar um segundo sistema de fadiga. Uma casa, um hotel, um plano de refeições ou um trajeto melhor podem melhorar a recuperação, o estresse ou o ganho de fadiga; o painel ainda usa uma única pontuação de fadiga. O tratamento médico encerra uma suspensão por doença, mas não apaga a fadiga existente.
+
+Para a visão completa de dinheiro e de prontidão, veja [Vida de piloto e Operações pessoais](/pt-BR/career-pilot-life).
+
+## Limites de fadiga
+
+As penalidades de fadiga são graduais.
+
+A dedução cresce um pouco a cada ponto de fadiga, em vez de saltar em pontos inteiros. Abaixo de 16 não há nenhuma. A partir de 16, ela é (fadiga − 15) ÷ 6 pontos, arredondada para uma casa decimal, até 4.
+
+| Pressão de fadiga | Efeito na pontuação da Carreira |
+| --- | --- |
+| 0-10 | Sem penalidade |
+| 10-16 | Apenas aviso |
+| 16 | -0,2 ponto |
+| 18 | -0,5 ponto |
+| 21 | -1,0 ponto |
+| 27 | -2,0 pontos |
+| 33 | -3,0 pontos |
+| 39+ | -4,0 pontos (o máximo) |
+
+A Gestão de risco de fadiga começa tudo isso dois pontos depois.
+
+As penalidades de fadiga se aplicam apenas aos sistemas de pontuação da Carreira, como:
+
+- Pontuação de voo.
+- Treinamento.
+- Checagens em rota.
+- Desempenho semanal.
+- Cálculos de reputação.
+- Avaliações da companhia.
+
+## Habilidades de fadiga das fases finais
+
+Habilidades de bem-estar como Higiene do sono, Gestão circadiana, Ritmo de longo curso ou de curto curso, Programa de condicionamento e Operações noturnas fazem cada voo adicionar menos fadiga. Elas se acumulam, mas com retornos decrescentes: os primeiros 15% contam por inteiro, o que exceder isso conta pela metade, e o total nunca passa de 35%.
+
+Um piloto com todas as habilidades de fadiga pode voar cerca de metade a mais antes de uma dedução começar. Eles nunca ficam totalmente imunes.
+
+| Padrão | Sem habilidades: primeira dedução | Com todas as habilidades de fadiga: primeira dedução |
+| --- | ---: | ---: |
+| 20 saltos de 30 min, giros de 10 min | Trecho 10 | Trecho 14-15 |
+| Os mesmos saltos em uma Linha de jornada | Trecho 10 | Trecho 16-17 |
+| 6 longos cursos de 14 h a 4x de taxa de simulação, giros de 30 min | Trecho 4 | Trecho 6 |
+| Um longo curso de 14 h por dia, 10 h de escala | Nunca | Nunca, e muito mais descansado (pico de cerca de 7 em vez de 22) |
+
+## Atividade recente
+
+O FlyHub não aplica mais uma penalidade separada e rígida só porque você ultrapassou um número fixo de voos em 48 horas.
+
+Os voos recentes ainda importam porque aumentam a pontuação de fadiga por meio do tempo real rastreado, do descanso curto, do serviço comprimido pela taxa de simulação e da carga de serviço recente intensa.
+
+A penalidade total de fadiga nunca pode passar de 4 pontos.
+
+## Exemplos
+
+Estes exemplos usam valores aproximados da calibragem atual de fadiga. O resultado exato pode variar um pouco conforme o tempo de voo, a taxa de simulação, os horários reais de partida e chegada e o histórico de serviço recente.
+
+### Piloto casual
+
+Cenário:
+
+Um voo de Carreira de 2 horas por dia durante 3 dias.
+
+Resultado:
+
+| Dia | Fadiga na partida | Fadiga após o voo | Penalidade |
+| --- | ---: | ---: | ---: |
+| 1 | 0,0 | 2,0 | 0 |
+| 2 | 0,0 | 2,0 | 0 |
+| 3 | 0,0 | 2,0 | 0 |
+
+O descanso entre os dias elimina totalmente a pequena quantidade de fadiga. Voar casualmente não é punido.
+
+### Dia regional normal
+
+Cenário:
+
+6 voos de uma hora em um dia, com giros de 45 minutos.
+
+Resultado:
+
+| Ponto do dia | Fadiga aproximada |
+| --- | ---: |
+| Após o trecho 1 | 1,5 |
+| Após o trecho 3 | 3,8 |
+| Após o trecho 6 | 7,3 |
+
+Penalidade:
+
+0 pontos.
+
+Um dia regional movimentado ainda deve ser viável. A fadiga sobe, mas permanece abaixo da faixa de apenas aviso.
+
+### Dia regional apertado
+
+Cenário:
+
+8 voos curtos de 45 minutos com giros de 25 minutos.
+
+Resultado:
+
+| Ponto do dia | Fadiga aproximada |
+| --- | ---: |
+| Após o trecho 2 | 3,0 |
+| Após o trecho 4 | 6,0 |
+| Após o trecho 6 | 9,1 |
+| Após o trecho 8 | 12,2 |
+
+Penalidade:
+
+0 pontos.
+
+Este é um dia exigente, então o piloto chega à faixa de aviso, mas o sistema ainda dá espaço suficiente para operações realistas de curta distância.
+
+### Acúmulo de saltos curtos
+
+Cenário:
+
+14 voos de trinta minutos com giros de 10 minutos.
+
+Resultado:
+
+| Ponto da sessão | Fadiga aproximada |
+| --- | ---: |
+| Após o trecho 4 | 8,9 |
+| Após o trecho 8 | 17,9 |
+| Após o trecho 12 | 24,6 |
+| Após o trecho 14 | 28,8 |
+
+Penalidade:
+
+Os voos posteriores recebem deduções de fadiga que começam pequenas e chegam a cerca de -2,3 pontos no último trecho.
+
+Esse é o tipo de padrão que a fadiga existe para desencorajar: muitos voos curtos com quase nenhum descanso entre eles.
+
+### Um longo curso por dia
+
+Cenário:
+
+Um longo curso de 14 horas por dia durante 5 dias.
+
+Resultado:
+
+| Dia | Descanso antes do voo | Fadiga na partida | Fadiga após o voo | Penalidade |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | - | 0,0 | 10,0 | 0 |
+| 2 | 10h | 2,0 | 13,0 | 0 |
+| 3 | 10h | 5,0 | 16,0 | 0 |
+| 4 | 10h | 8,0 | 19,0 | 0 |
+| 5 | 10h | 11,0 | 22,0 | 0 |
+
+Resultado:
+
+Nenhuma dedução de fadiga durante a semana de 5 dias.
+
+O piloto claramente acumula fadiga até o fim da semana, mas um longo curso por dia continua jogável. Um fim de semana normal de folga elimina totalmente esse tipo de fadiga.
+
+### Um longo curso por dia com taxa de simulação
+
+Cenário:
+
+Um longo curso programado de 14 horas por dia, a 4x de taxa de simulação, durante 5 dias.
+
+Resultado:
+
+| Dia | Tempo real rastreado | Descanso antes do próximo dia | Fadiga na partida | Fadiga após o voo | Penalidade |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 3,5h | 20,5h | 0,0 | 4,8 | 0 |
+| 2 | 3,5h | 20,5h | 0,0 | 5,8 | 0 |
+| 3 | 3,5h | 20,5h | 0,0 | 5,8 | 0 |
+| 4 | 3,5h | 20,5h | 0,0 | 5,8 | 0 |
+| 5 | 3,5h | 20,5h | 0,0 | 5,8 | 0 |
+
+A taxa de simulação adiciona pressão porque 14 horas programadas são comprimidas em 3,5 horas reais. No entanto, o longo descanso antes do dia seguinte elimina essa pressão.
+
+### Dois longos cursos com taxa de simulação por dia
+
+Cenário:
+
+Dois longos cursos programados de 14 horas por dia, a 4x de taxa de simulação, espaçados em cerca de 12 horas.
+
+Resultado após 7 dias:
+
+- Fadiga final: cerca de 19,4.
+- Partidas penalizadas: 0 de 14.
+- O piloto termina a semana na faixa de fadiga, então continuar sem descanso se torna arriscado.
+
+Se esses mesmos dois longos cursos diários com taxa de simulação forem feitos um atrás do outro todos os dias, em vez de espaçados, a fadiga é bem maior:
+
+- Fadiga final: cerca de 32,2.
+- Partidas penalizadas: 3 de 14.
+- Os voos posteriores recebem deduções que crescem de algumas décimas até quase -3 pontos.
+
+O espaçamento importa. A taxa de simulação é permitida, mas empilhar serviço comprimido de longo curso sem descanso ainda cria fadiga.
+
+### Acúmulo extremo de longo curso
+
+Cenário:
+
+Dois longos cursos de 14 horas todos os dias, em velocidade normal.
+
+Resultado:
+
+Isso não é fisicamente possível dentro de um dia normal, porque exige 28 horas reais rastreadas por dia.
+
+Se feito um atrás do outro como 14 voos consecutivos de 14 horas:
+
+- Tempo total decorrido: cerca de 196 horas reais.
+- Partidas penalizadas: 12 de 14.
+- A fadiga alcança a faixa de penalidade máxima de -4.
+
+Esse é o tipo de carga de trabalho contra o qual o sistema de fadiga foi criado para atuar.
+
+## Notas importantes
+
+- A fadiga não existe para impedir que os usuários voem.
+- O sistema foi criado para gerar consequências operacionais leves, e não restrições rígidas.
+- A recuperação da fadiga depende totalmente do tempo real longe dos voos da Carreira.
+- O sistema pode continuar evoluindo conforme o Modo Carreira se expande.

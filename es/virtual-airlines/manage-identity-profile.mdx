@@ -1,0 +1,85 @@
+---
+title: Identidad y perfil de la aerolínea
+description: Configura la identidad, la marca, el perfil público y las políticas para pilotos de una aerolínea.
+---
+
+# Gestionar aerolínea: Identidad y perfil
+
+Usa **Identidad y perfil** para mantener la identidad pública de la aerolínea, su marca, el contenido de bienvenida, los requisitos para pilotos y sus políticas operativas.
+
+## Campos de identidad
+
+Puedes configurar:
+
+- nombre de la aerolínea: de 3 a 120 caracteres;
+- nombre corto: de 2 a 32 caracteres;
+- código ICAO: tres letras o números, que se muestran en mayúsculas;
+- indicativo de radio: de 2 a 32 letras, números o espacios;
+- aeropuerto base: un código de aeropuerto válido de cuatro letras en la red compartida;
+- resumen público: hasta 2,000 caracteres;
+- logo redondo y logo ancho.
+
+El país que se muestra en el perfil público se deriva del aeropuerto base seleccionado. No es un campo separado que se pueda editar.
+
+## Marca y contenido público
+
+El perfil puede incluir un banner, un logo redondo, un logo ancho, una página de inicio publicada, requisitos para pilotos y un mensaje de bienvenida. Usa el Editor básico para el formato y los medios compatibles. El editor de HTML y CSS está disponible para la página de inicio y los requisitos cuando necesitas más control.
+
+Antes de publicar, FlyHub sanea el contenido y elimina scripts, formularios, manejadores y enlaces no seguros. Los enlaces válidos deben usar HTTPS o mailto, y las imágenes deben provenir de fuentes aprobadas.
+
+## Guardar y publicar
+
+- Usa **Guardar identidad** para guardar los campos de identidad.
+- Sube un logo o un logo ancho para reemplazar su vista previa actual.
+- Cambia la **Base principal** a través del paso de confirmación. Cambiarla cuesta FH$1,000,000 y el aeropuerto debe estar en la red compartida. Consulta la sección de cambios de base más abajo.
+- Usa **Publicar** para hacer visible a los pilotos una nueva revisión del contenido.
+- Usa **Publicar política** para publicar la política de vuelos, admisión y moderación en conjunto.
+- Cambiar de HTML y CSS al Editor básico elimina, tras confirmar, la estructura y los estilos avanzados.
+
+La posición del banner se puede ajustar desde el perfil público con los controles de posición. La página no ofrece una acción visible para eliminar los recursos de marca ni un historial completo de borradores o de reversiones.
+
+### Cambios de base
+
+El nuevo aeropuerto base se agrega a Aeropuertos como hub (o se reactiva) y empieza a pagar las cuotas diarias de aeropuerto y de hub. El antiguo aeropuerto base permanece en tu red como hub y sigue pagando, salvo que ya tengas 10 hubs; en ese caso, pasa a ser un aeropuerto normal.
+
+### Política de vuelos y moderación
+
+Las reglas de vuelo y las reglas para pilotos se guardan juntas con **Publicar política**.
+
+- **Vuelos libres por piloto cada mes**: un límite para los vuelos libres de pasajeros, carga y VIP. Deja un campo en blanco para no tener límite, o ingresa 0 para cerrar ese tipo. Cada tramo cuenta como un vuelo. Las reservas canceladas o vencidas devuelven el vuelo. Los tours, eventos, charters, intentos de la Copa semanal, tramos de duelo y traslados de mantenimiento nunca cuentan. Los conteos se reinician el día 1 de cada mes (UTC).
+  - **Sin límite para**: elige un rango (ese rango y los superiores) o un rango honorario (sus titulares) cuyos pilotos vuelen todos los vuelos libres que quieran. Esto requiere tener los rangos activados en Recompensas.
+- **Dónde deben estar las aeronaves**: la regla base para todos los vuelos. Una aeronave reservada o en vuelo nunca está disponible.
+  - **La aeronave debe estar en el aeropuerto de salida**: cada vuelo necesita una aeronave libre estacionada en su aeropuerto de salida, incluidos charters y eventos. Si no hay ninguna, los pilotos no pueden reservarla.
+  - **Solo charters y eventos pueden empezar en cualquier lugar**: los charters y eventos pueden usar cualquier aeronave libre y dejarla donde estaba estacionada. Cualquier otro vuelo necesita la aeronave en su aeropuerto de salida.
+  - **Las aeronaves pueden empezar en cualquier lugar**: cualquier aeronave libre puede iniciar cualquier vuelo en cualquier aeropuerto.
+- **Excepciones**: vuelos que pueden empezar en cualquier lugar sin mover la aeronave, sin importar la regla base.
+  - **Los vuelos libres pueden empezar en cualquier lugar**: vuelos libres de pasajeros, carga y VIP. La aeronave permanece estacionada donde estaba, así que los vuelos programados aún la encuentran allí.
+  - **Los tramos de tours pueden empezar en cualquier lugar**: lo mismo para los tramos de tour. La aeronave debe seguir libre y permitida para el tour.
+- **Qué obtienen los pilotos**: un resumen bajo estos ajustes que muestra dónde puede empezar cada tipo de vuelo y dónde termina la aeronave.
+- Los charters y eventos nunca mueven la aeronave, en ningún modo.
+- **Observaciones del plan de vuelo**: texto que se imprime en el plan de vuelo de SimBrief (OFP) de cada nueva reserva.
+- **Vuelos mínimos**, **Horas mínimas** y **Puntuación media mínima**: lo que un piloto necesita en todas las aerolíneas virtuales de FlyHub antes de poder postularse. 0 significa sin mínimo.
+- **Moderación automática**: las reglas de sanciones y actividad que aparecen abajo solo se ejecutan cuando está activada.
+- **Vuelos mínimos mensuales**: los pilotos por debajo de este número en un mes UTC terminado se eliminan automáticamente y pierden sus roles. Los nuevos miembros omiten su primer mes. Ingresa 0 para desactivar.
+- **Última actividad**: los pilotos sin ningún vuelo VA completado en esta cantidad de días se eliminan automáticamente y pierden sus roles. Los pilotos que nunca volaron cuentan desde que se unieron. Ingresa 0 para desactivar.
+
+Solo cuentan para estas reglas los vuelos VA completados. El dueño nunca se elimina automáticamente.
+
+## Permisos y grupos
+
+Ver la sección requiere acceso de visualización del perfil. Editar la identidad, la marca y el contenido requiere acceso de gestión del perfil; editar políticas también requiere acceso de gestión de políticas. Los dueños y gerentes reciben acceso al perfil por defecto, mientras que los roles especializados no lo reciben automáticamente.
+
+En un grupo, una aerolínea operadora conserva su propia identidad, código ICAO, indicativo de radio, logo, flota, rutas y horarios. La aerolínea principal comparte con el grupo el perfil del empleador, las políticas, los requisitos, el mensaje de bienvenida y la página de inicio pública.
+
+## Límites
+
+- Imágenes PNG, JPEG y WebP de hasta 5 MiB.
+- El texto alternativo es obligatorio y tiene entre 1 y 300 caracteres.
+- Las imágenes de entrada pueden tener hasta 40 millones de píxeles.
+- Los logos anchos deben tener al menos 600×200 píxeles con una proporción entre 1.5:1 y 5:1.
+- El contenido fuente y el HTML están limitados a 512 KiB; el CSS, a 128 KiB.
+- Los mensajes de bienvenida están limitados a 16,000 caracteres y usan el Editor básico.
+
+## Si falla el guardado o la carga
+
+Revisa el formato de los campos, la disponibilidad del ICAO, la elegibilidad del aeropuerto base, el saldo, los límites de contenido y los requisitos de moderación. Vuelve a cargar la sección si permanece en estado de carga, y luego sigue la acción que muestre la página.

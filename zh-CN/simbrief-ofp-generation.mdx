@@ -1,0 +1,99 @@
+---
+title: "生成 SimBrief OFP"
+description: "从我的飞行生成 OFP，并让 FlyHub 保存你的 SimBrief 飞行员 ID。"
+---
+
+FlyHub 可以在“我的飞行”中生成 SimBrief OFP。
+
+当 SimBrief 流程成功完成后，FlyHub 可以从新生成的 OFP 中读取你的 SimBrief 飞行员 ID，并自动保存到设置中。
+
+## 开始之前
+
+请确保你已具备：
+
+- 一个 FlyHub 账号。
+- 在“我的飞行”中已预订的航班。
+- 一个 SimBrief 账号。
+
+## 生成 OFP
+
+1. 打开 FlyHub Desktop。
+2. 进入我的飞行。
+3. 打开你想规划的飞行。
+4. 选择 SimBrief 或 OFP 生成选项。
+   <Frame>
+     ![Ofp](/images/ofp.png)
+   </Frame>
+5. SimBrief 窗口打开后，登录 SimBrief。
+   <Frame>
+     ![Screenshot 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
+   </Frame>
+   <Frame>
+     ![Screenshot 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
+   </Frame>
+   <Frame>
+     ![Screenshot 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
+   </Frame>
+6. 查看生成的计划。
+   <Frame>
+     ![Screenshot 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
+   </Frame>
+7. 流程完成后，保存或返回 FlyHub。
+
+OFP 生成完成后，FlyHub 会把 OFP 数据保存到该预订中。
+
+## 自定义机型配置
+
+如果你在 FlyHub 中保存过自定义 SimBrief 机型配置，FlyHub 可能会在生成 OFP 之前询问你要使用哪个机型配置。
+
+选择“默认”即可使用普通的机型 ICAO，例如 `A320` 或 `B738`。
+
+有少数机型代码在 SimBrief 中没有对应的机型类型。对于这些机型，FlyHub 会发送同一种机身对应的 SimBrief 类型，这样 OFP 就不会被拒绝：
+
+| 预订的机型 | 发送给 SimBrief 的类型 |
+| --- | --- |
+| `E75L`、`E75S`（Embraer 175） | `E175` |
+| `E45X`（ERJ-145XR） | `E145` |
+| `B74D`（747-400 国内型） | `B744` |
+| `C130`（C-130 Hercules） | `C30J` |
+
+你的预订会保留原始的机型代码。
+
+如果你想改用某个已保存的配置，请选择它，这样就会使用该 SimBrief 机型的内部 ID。这对于同一机型的不同模拟器变体很有用，例如 Fenix A320 CFM、ToLiss A320 IAE、PMDG 737 各变体，或其他模拟器专用配置。
+
+设置说明请参阅 [SimBrief 自定义机型配置](/zh-CN/simbrief-custom-profiles)。
+
+## 飞行员 ID 自动填写
+
+如果设置中的 SimBrief 飞行员 ID 为空，FlyHub 可以在 OFP 成功生成后自动填写。
+
+这是因为生成的 OFP 中包含 SimBrief 用户 ID。FlyHub 会读取该值，并保存到你的个人资料中，供之后的飞行计划使用。
+
+## 使用邮箱和密码登录
+
+如果 SimBrief 或 Navigraph 在 FlyHub Desktop 内打开了登录窗口，请使用邮箱和密码登录。
+
+在桌面应用的登录窗口中，Google、Apple、Microsoft 或其他 OAuth 登录方式可能会失败。通常邮箱和密码登录可以正常使用。
+
+这是 Navigraph 登录窗口的问题，而不是 FlyHub 的问题。
+
+## 如果 OFP 生成没有关联到你的账号
+
+请尝试以下步骤：
+
+1. 打开设置。
+2. 进入通用。
+3. 检查 SimBrief 飞行员 ID。
+4. 如果为空，请重新生成 OFP，并确保在 SimBrief 流程中登录。
+5. 如有需要，手动输入你的数字 SimBrief 飞行员 ID。
+6. 点击保存更改。
+
+## OFP 生成使用的单位
+
+FlyHub 使用你在“设置 > 通用”中设置的 SimBrief 单位。
+
+如果你希望计划使用特定的单位制，请在生成 OFP 之前选择公斤（KGS）或磅（LBS）。
+
+<Frame>
+  ![Screenshot 2026 05 02 201923](/images/Screenshot-2026-05-02-201923.png)
+</Frame>

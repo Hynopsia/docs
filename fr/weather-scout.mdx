@@ -1,0 +1,294 @@
+---
+title: "Weather Scout"
+description: "Trouvez des routes FlyHub selon la météo METAR actuelle, les conditions VFR, les arrivées difficiles, la scènerie, les TAF et des fiches de route classées par météo."
+---
+
+Weather Scout vous aide à choisir une route FlyHub en fonction de la météo actuelle des aéroports.
+
+Utilisez-le lorsque vous ne voulez pas seulement une compagnie ou un aéroport précis, mais un vol qui correspond à la météo dans laquelle vous avez envie de voler.
+
+Exemples :
+
+- Un départ VFR propre avec une arrivée plus difficile.
+- Une route courte vers des conditions IFR ou une faible visibilité.
+- Une route avec rafales, vent de travers, brouillard, neige, pluie ou orage.
+- Un vol VFR panoramique qui touche des aéroports de votre Scenery Scanner.
+- Une route VIP en manuel avec une météo plus intéressante.
+
+Weather Scout utilise les données METAR actuelles, les routes FlyHub, vos filtres, les données de scènerie facultatives et l’avion sélectionné pour classer les routes correspondantes.
+
+## Où le trouver
+
+Weather Scout apparaît à plusieurs endroits de FlyHub :
+
+| Page | Où il apparaît | Source des routes |
+| --- | --- | --- |
+| [Horaires des vols](/fr/schedules) | Modes de route Vol libre | Horaires officiels FlyHub actuels |
+| [Routes historiques](/fr/historical-routes) | Modes de route historiques | Catalogue premium de routes historiques |
+| [VIP Ops](/fr/vip-ops) | Onglet VIP Flight manuel | Horaires VIP en enchères manuelles |
+
+L’expérience est globalement la même partout. La différence tient au type de route recherché.
+
+## Accès
+
+Weather Scout suit les règles d’accès de la page depuis laquelle vous l’utilisez.
+
+| Emplacement | Accès |
+| --- | --- |
+| Horaires des vols | Les utilisateurs gratuits peuvent utiliser les compagnies disponibles en rotation gratuite. Les utilisateurs premium peuvent utiliser toutes les compagnies officielles éligibles. |
+| Routes historiques | Nécessite Captain. |
+| VIP Ops | Nécessite Captain. |
+
+Dans Horaires des vols, les utilisateurs gratuits suivent les mêmes règles d’accès aux compagnies que Manual Bid et Scheduler. Les compagnies réservées aux abonnés premium sont verrouillées.
+
+## Fonctionnement de Weather Scout
+
+Weather Scout part des routes FlyHub que vous pouvez réellement réserver, puis classe les routes correspondantes selon la météo à l’origine et à destination.
+
+Par exemple :
+
+1. Vous choisissez des filtres comme la compagnie, l’avion, l’origine, la destination, la distance ou le temps de bloc.
+2. FlyHub trouve les routes réservables correspondantes.
+3. FlyHub vérifie la météo actuelle des aéroports de départ et d’arrivée.
+4. FlyHub classe ces routes selon votre profil météo, votre cible météo, les règles de conditions, votre préférence de scènerie et les filtres d’avion.
+5. Weather Scout affiche jusqu’à 10 fiches de route classées.
+
+Ainsi, la fonction reste centrée sur les vols que vous pouvez réserver, et non sur des aéroports aléatoires sans route FlyHub associée.
+
+## Profils météo
+
+Le profil météo contrôle le style général du classement.
+
+| Profil | À utiliser quand |
+| --- | --- |
+| Équilibré | Vous voulez un mélange de dispatch normal. Il prend en compte le VFR, l’IMC, le vent, le plafond, la visibilité et la variété des routes. |
+| Chasse météo | Vous voulez une météo plus difficile. Il accorde plus de poids à l’IFR, au LIFR, à la faible visibilité, à la RVR, aux rafales, au vent, aux orages et à des signaux similaires. |
+| Fenêtre VFR | Vous voulez un vol plus propre. Il privilégie le VFR, une meilleure visibilité, des plafonds plus hauts, des vents plus faibles et moins de dangers. |
+| VFR au départ / Défi à l’arrivée | Vous voulez un départ propre vers une destination plus exigeante. |
+
+Les profils classent les résultats. Ils ne sont pas des filtres stricts.
+
+Si vous choisissez Fenêtre VFR et exigez aussi de la neige, FlyHub essaiera de trouver les routes les plus propres qui correspondent tout de même à la neige. Il peut ne rien renvoyer, car les deux objectifs se contredisent.
+
+## Cible météo
+
+La cible météo indique quel côté de la route compte le plus.
+
+| Cible | Ce que cela signifie |
+| --- | --- |
+| Les deux extrémités | La météo de l’origine et celle de l’arrivée comptent. |
+| Origine | La météo du départ compte le plus. La météo d’arrivée reste affichée à titre de contexte. |
+| Arrivée | La météo de destination compte le plus. La météo d’origine reste affichée à titre de contexte. |
+
+Utilisez cette option lorsque vous recherchez un type de difficulté précis.
+
+Exemples :
+
+- Choisissez Arrivée si vous voulez une approche difficile.
+- Choisissez Origine si vous voulez un départ difficile.
+- Choisissez Les deux extrémités si vous voulez une météo intéressante sur toute la route.
+
+## Filtres de conditions strictes
+
+Les filtres de conditions strictes sont plus exigeants que les profils.
+
+Chaque condition peut être réglée sur :
+
+| Réglage | Signification |
+| --- | --- |
+| `-` | Ignorer cette condition. |
+| `Oui` | Exiger cette condition. |
+| `Non` | Rejeter les routes avec cette condition. |
+
+Les règles de condition disponibles peuvent inclure :
+
+- Orage.
+- Fortes précipitations.
+- Neige.
+- Brouillard.
+- IFR.
+- MVFR.
+- RVR.
+- Vent.
+- Rafales.
+- Vent de travers.
+- VFR.
+
+Utilisez les filtres stricts avec prudence. Ils peuvent facilement retirer toutes les routes s’ils sont combinés à un profil qui pointe dans la direction opposée.
+
+Exemples :
+
+| Configuration | Ce qui peut se produire |
+| --- | --- |
+| Fenêtre VFR + exiger Neige | FlyHub cherche les routes les plus propres qui ont tout de même de la neige. Les résultats peuvent être rares. |
+| Chasse météo + exclure IFR, MVFR, vent, rafales et RVR | Chasse météo a moins de signaux météo à classer, donc les résultats peuvent être légers ou vides. |
+| Exiger Orage + distance courte + une paire d’aéroports précise | Il n’existe peut-être simplement aucune route actuelle avec cette météo. |
+
+## Filtres de Manual Bid
+
+Weather Scout utilise aussi des filtres de route semblables à ceux de Manual Bid.
+
+Selon la page, ils peuvent inclure :
+
+- La compagnie ou l’opérateur VIP.
+- La version historique de la compagnie.
+- L’avion.
+- L’aéroport d’origine.
+- L’aéroport de destination.
+- La plage de distance.
+- La plage de temps de bloc.
+- L’année historique.
+
+Les filtres d’aéroport acceptent les codes OACI complets et les préfixes.
+
+Exemples :
+
+- `KJFK` recherche un aéroport précis.
+- `EG` recherche les aéroports dont le code OACI commence par `EG`.
+
+## Préférence de scènerie
+
+Weather Scout peut utiliser les aéroports de votre [Scenery Scanner](/fr/scenery-scanner).
+
+| Option | Signification |
+| --- | --- |
+| Désactivé | Ne pas utiliser la scènerie comme facteur de route. |
+| Préféré | Privilégier les routes touchant des aéroports de scènerie scannés ou ajoutés manuellement. |
+| Uniquement | Ne garder que les routes touchant au moins un aéroport de votre liste de scènerie. |
+
+Les profils météo ne tiennent pas compte de la scènerie. La scènerie est gérée uniquement par la section Préférence de scènerie.
+
+Si Uniquement retire trop de routes, passez sur Préféré.
+
+## Aéroports météo en vedette
+
+Aéroports météo en vedette affiche les aéroports ayant une météo notable en ce moment.
+
+Il existe deux modes principaux :
+
+| Mode | Ce qu’il met en avant |
+| --- | --- |
+| Pire météo | Les aéroports avec des signaux météo plus forts, comme IFR, LIFR, faible visibilité, RVR, rafales, vent, orages, brouillard, neige ou plusieurs dangers. |
+| Meilleure météo | Les aéroports avec des conditions de vol plus propres, comme VFR, bonne visibilité, plafond élevé ou absent, vents faibles, pas de rafales, pas de brouillard, pas de phénomènes convectifs et METAR récents. |
+
+Cliquer sur un aéroport permet de l’utiliser comme :
+
+- Origine.
+- Destination.
+
+Cela transforme rapidement un aéroport météo en filtre de route.
+
+## Compte à rebours d’actualisation
+
+Aéroports météo en vedette comprend un compte à rebours d’actualisation.
+
+Lorsque le compte à rebours atteint la fenêtre d’actualisation pendant que vous êtes dans le menu Weather Scout, FlyHub vérifie automatiquement les nouvelles données du classement météo.
+
+## Fiches de route
+
+Weather Scout affiche des fiches de route plutôt qu’une simple grille.
+
+Chaque fiche de route montre :
+
+- Le numéro de rang.
+- Le numéro de vol ou le libellé VIP/enchère manuelle.
+- Le logo de la compagnie ou de l’opérateur VIP.
+- L’origine et la destination.
+- Un briefing de route en langage clair.
+- La distance.
+- Le temps de bloc.
+- Le statut de scènerie.
+- Le résumé météo du départ.
+- Le résumé météo de l’arrivée.
+- Le METAR complet de l’origine.
+- Le METAR complet de l’arrivée.
+- Les commandes de chargement des TAF.
+- La sélection d’avion.
+- L’action Réserver.
+
+Les résumés de départ et d’arrivée vous aident à voir quel aéroport présente la météo qui a fait remonter la route dans le classement.
+
+## METAR et TAF
+
+Weather Scout utilise les METAR pour le classement météo actuel.
+
+Les fiches de route affichent le METAR complet des deux aéroports, ainsi que des informations analysées comme :
+
+- La catégorie de vol.
+- Le vent.
+- La visibilité.
+- Le plafond.
+- La RVR.
+- L’heure d’observation.
+- Les avertissements de METAR périmé.
+
+Les TAF sont disponibles depuis les fiches de route lorsque vous voulez un contexte de prévision.
+
+## Fraîcheur de la météo
+
+La météo peut vieillir.
+
+Weather Scout affiche des indicateurs de fiabilité comme :
+
+- L’heure de mise à jour.
+- L’heure d’observation.
+- Les avertissements de METAR périmé.
+- Le compte à rebours d’actualisation du classement.
+
+Si un METAR est périmé, considérez le classement météo comme une indication, et non comme une garantie.
+
+## Aucun résultat et messages de blocage
+
+Si Weather Scout ne renvoie aucune route, FlyHub explique ce qui a bloqué la recherche.
+
+Exemples :
+
+- Aucune route ne correspond à Neige + Fenêtre VFR.
+- Aucun opérateur VIP sélectionné ne correspond à l’avion choisi.
+- La scènerie seule a retiré la plupart ou la totalité des routes.
+- Aucune route ne correspond aux aéroports, à la distance, au temps de bloc, aux compagnies ou à l’avion sélectionnés.
+- Les règles de conditions strictes actuelles ont rejeté les routes disponibles.
+- Certains aéroports correspondants n’ont pas pu être placés sur la carte.
+- La route existe, mais la météo actuelle ne correspond pas assez fortement au profil choisi.
+
+Utilisez ces messages comme guide pour l’action suivante.
+
+Corrections courantes :
+
+- Retirer une règle de condition stricte.
+- Passer de Fenêtre VFR à Équilibré ou Chasse météo.
+- Passer la scènerie de Uniquement à Préféré.
+- Retirer un filtre de compagnie/opérateur ou d’avion.
+- Élargir la plage de distance ou de temps de bloc.
+- Supprimer un préfixe d’aéroport.
+- Relancer la recherche plus tard, lorsque les METAR changeront.
+
+## Réserver depuis Weather Scout
+
+Weather Scout réserve via le même système de réservation que la page depuis laquelle vous l’avez ouvert.
+
+| Emplacement | Résultat de la réservation |
+| --- | --- |
+| Horaires des vols | Crée une réservation Vol libre normale. |
+| Routes historiques | Crée une réservation historique. |
+| VIP Ops | Crée une réservation VIP en enchère manuelle. |
+
+Après la réservation, ouvrez [Mes vols](/fr/my-flights) pour démarrer le vol.
+
+## Conseils
+
+- Utilisez Chasse météo + Arrivée pour des approches difficiles.
+- Utilisez Fenêtre VFR + Les deux extrémités pour un vol panoramique plus propre.
+- Utilisez VFR au départ / Défi à l’arrivée lorsque vous voulez un départ gérable et une destination plus exigeante.
+- Commencez par Aéroports météo en vedette si vous cherchez de l’inspiration.
+- N’utilisez les règles de conditions strictes qu’une fois le profil de base fonctionnel.
+- Essayez Préféré avant Uniquement pour la scènerie.
+- Si vous n’obtenez aucun résultat, lisez les messages de blocage avant de modifier des filtres au hasard.
+
+## Guides associés
+
+- [Horaires des vols](/fr/schedules)
+- [Routes historiques](/fr/historical-routes)
+- [VIP Ops](/fr/vip-ops)
+- [Scenery Scanner](/fr/scenery-scanner)
+- [Mes vols](/fr/my-flights)

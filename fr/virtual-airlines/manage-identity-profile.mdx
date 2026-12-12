@@ -1,0 +1,85 @@
+---
+title: Gérer l'identité et le profil de la compagnie
+description: Configurer l'identité, l'image de marque, le profil public et les politiques de la compagnie destinées aux pilotes.
+---
+
+# Gérer la compagnie : Identité et profil
+
+Utilisez **Identité et profil** pour maintenir l'identité publique de la compagnie, son image de marque, son contenu d'accueil, les exigences envers les pilotes et ses politiques d'exploitation.
+
+## Champs d'identité
+
+Vous pouvez configurer :
+
+- le nom de la compagnie : 3 à 120 caractères ;
+- le nom court : 2 à 32 caractères ;
+- le code OACI : trois lettres ou chiffres, affichés en majuscules ;
+- l'indicatif : 2 à 32 lettres, chiffres ou espaces ;
+- l'aéroport d'attache : un code d'aéroport valide de quatre lettres dans le réseau partagé ;
+- le résumé public : jusqu'à 2 000 caractères ;
+- le logo rond et le logo large.
+
+Le pays affiché sur le profil public est déduit de l'aéroport d'attache sélectionné. Ce n'est pas un champ modifiable séparément.
+
+## Image de marque et contenu public
+
+Le profil peut inclure une bannière, un logo rond, un logo large, une page d'accueil publiée, des exigences pour les pilotes et un message de bienvenue. Utilisez l'éditeur de base pour la mise en forme et les médias pris en charge. L'éditeur HTML et CSS est disponible pour la page d'accueil et les exigences lorsque vous avez besoin d'un contrôle plus poussé.
+
+Avant publication, FlyHub nettoie le contenu et supprime les scripts, formulaires, gestionnaires et liens non sûrs. Les liens valides doivent utiliser HTTPS ou mailto, et les images doivent provenir de sources approuvées.
+
+## Enregistrer et publier
+
+- Utilisez **Enregistrer l'identité** pour enregistrer les champs d'identité.
+- Importez un logo ou un logo large pour remplacer son aperçu actuel.
+- Modifiez l'**Aéroport d'attache** via l'étape de confirmation. Ce changement coûte FH$1 000 000 et l'aéroport doit faire partie du réseau partagé. Voir Changements d'aéroport d'attache ci-dessous.
+- Utilisez **Publier** pour rendre visible aux pilotes une nouvelle révision du contenu.
+- Utilisez **Publier la politique** pour publier ensemble la politique de vols, d'admission et de modération.
+- Passer de l'éditeur HTML et CSS à l'éditeur de base supprime, après confirmation, la structure et la mise en forme avancées.
+
+La position de la bannière peut être ajustée depuis le profil public à l'aide des commandes de position. La page ne propose pas d'action visible pour supprimer les éléments graphiques, ni d'historique complet des brouillons ou de retour en arrière.
+
+### Changements d'aéroport d'attache
+
+Le nouvel aéroport d'attache est ajouté aux Aéroports comme hub (ou réactivé) et commence à payer les frais quotidiens d'aéroport et de hub. L'ancien aéroport d'attache reste dans votre réseau comme hub et continue de payer, sauf si vous disposez déjà de 10 hubs ; il devient alors un aéroport ordinaire.
+
+### Politique de vols et de modération
+
+Les règles de vol et les règles des pilotes sont enregistrées ensemble avec **Publier la politique**.
+
+- **Vols gratuits par pilote et par mois** : une limite pour les vols gratuits passagers, fret et VIP. Laissez une case vide pour aucune limite, ou saisissez 0 pour fermer ce type. Chaque tronçon compte pour un vol. Les réservations annulées ou expirées rendent le vol. Les tours, événements, charters, tentatives de la Coupe hebdomadaire, tronçons de duel et convoyages de maintenance ne comptent jamais. Les compteurs se réinitialisent le 1er de chaque mois (UTC).
+  - **Aucune limite pour** : choisissez un grade (ce grade et au-dessus) ou un grade honorifique (ses titulaires) dont les pilotes peuvent faire autant de vols gratuits qu'ils le souhaitent. Cela nécessite l'activation des grades dans Récompenses.
+- **Où doivent se trouver les avions** : la règle de base pour chaque vol. Un avion réservé ou en vol n'est jamais disponible.
+  - **L'avion doit se trouver à l'aéroport de départ** : chaque vol nécessite un avion libre stationné à son aéroport de départ, charters et événements compris. Si aucun avion n'est présent, les pilotes ne peuvent pas le réserver.
+  - **Seuls les charters et événements peuvent partir de n'importe où** : les charters et événements peuvent utiliser n'importe quel avion libre et le laisser là où il était stationné. Tous les autres vols nécessitent l'avion à leur aéroport de départ.
+  - **Les avions peuvent partir de n'importe où** : tout avion libre peut effectuer tout vol depuis n'importe quel aéroport.
+- **Exceptions** : vols qui peuvent partir de n'importe où sans déplacer l'avion, quelle que soit la règle de base.
+  - **Les vols gratuits peuvent partir de n'importe où** : vols gratuits passagers, fret et VIP. L'avion reste stationné là où il était, de sorte que les vols programmés le retrouvent à cet endroit.
+  - **Les vols de tour peuvent partir de n'importe où** : même principe pour les tronçons de tour. L'avion doit toujours être libre et autorisé pour le tour.
+- **Ce que reçoivent les pilotes** : un résumé sous ces paramètres indiquant où chaque type de vol peut commencer et où finit l'avion.
+- Les charters et événements ne déplacent jamais l'avion, quel que soit le mode.
+- **Remarques du plan de vol** : texte imprimé sur le plan de vol SimBrief (OFP) de chaque nouvelle réservation.
+- **Nombre minimum de vols**, **Nombre minimum d'heures** et **Score moyen minimum** : ce dont un pilote a besoin sur l'ensemble des compagnies virtuelles FlyHub avant de pouvoir postuler. 0 signifie aucun minimum.
+- **Modération automatique** : les règles de sanctions et d'activité ci-dessous ne s'appliquent que lorsqu'elle est activée.
+- **Nombre minimum de vols par mois** : les pilotes en dessous de ce nombre sur un mois UTC terminé sont retirés automatiquement et perdent leurs rôles. Les nouveaux membres ne sont pas concernés pendant leur premier mois. Saisissez 0 pour désactiver.
+- **Dernière activité** : les pilotes sans vol VA terminé depuis ce nombre de jours sont retirés automatiquement et perdent leurs rôles. Les pilotes qui n'ont jamais volé sont comptés à partir de leur adhésion. Saisissez 0 pour désactiver.
+
+Seuls les vols VA terminés comptent pour ces règles. Le propriétaire n'est jamais retiré automatiquement.
+
+## Permissions et groupes
+
+Consulter la section nécessite l'accès à la consultation du profil. Modifier l'identité, l'image de marque et le contenu nécessite l'accès à la gestion du profil ; la modification de la politique nécessite également l'accès à la gestion des politiques. Les propriétaires et les gestionnaires reçoivent l'accès au profil par défaut, tandis que les rôles spécialisés ne le reçoivent pas automatiquement.
+
+Dans un groupe, une compagnie d'exploitation conserve sa propre identité, son code OACI, son indicatif, son logo, sa flotte, ses routes et ses horaires. La compagnie amirale partage avec le groupe le profil employeur, les politiques, les exigences, le message de bienvenue et la page d'accueil publique.
+
+## Limites
+
+- Images PNG, JPEG et WebP jusqu'à 5 MiB.
+- Le texte alternatif est obligatoire et compte 1 à 300 caractères.
+- Les images d'entrée peuvent contenir jusqu'à 40 millions de pixels.
+- Les logos larges doivent faire au moins 600 × 200 pixels, avec un ratio de 1,5:1 à 5:1.
+- Le contenu source et le HTML sont limités à 512 KiB ; le CSS est limité à 128 KiB.
+- Les messages de bienvenue sont limités à 16 000 caractères et utilisent l'éditeur de base.
+
+## Si l'enregistrement ou le chargement échoue
+
+Vérifiez le format des champs, la disponibilité du code OACI, l'éligibilité de l'aéroport d'attache, le solde, les limites de contenu et les exigences de modération. Rechargez la section si elle reste en état de chargement, puis suivez l'action affichée par la page.

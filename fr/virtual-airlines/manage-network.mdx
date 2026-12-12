@@ -1,0 +1,110 @@
+---
+title: Gérer le réseau de la compagnie
+description: Créer et gérer les horaires de routes d'une compagnie virtuelle.
+---
+
+# Gérer la compagnie : Réseau
+
+Utilisez **Gestion de la compagnie → Réseau** pour créer et gérer les horaires de routes. Ce n'est pas la même chose que l'onglet **Réseau** du profil public, qui est en lecture seule.
+
+## Ouvrir Réseau
+
+1. Ouvrez une compagnie active depuis **Compagnies**.
+2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+3. Sélectionnez **Réseau**.
+
+Dans un groupe, choisissez une **Compagnie d'exploitation** lorsque le sélecteur est disponible. Les horaires et la flotte appartiennent à la compagnie d'exploitation sélectionnée ; les aéroports et les fonds peuvent être partagés par le groupe.
+
+L'accès au Réseau est ouvert aux propriétaires, aux gestionnaires, aux Opérations, aux responsables des horaires et aux planificateurs de réseau, selon l'accès qui leur est attribué. La création ou la modification d'horaires nécessite l'accès à la gestion des horaires. Ouvrir une nouvelle route nécessite également l'accès aux routes et aux finances.
+
+## Résumé du réseau et liste des horaires
+
+La barre de résumé affiche chaque chiffre avec sa période en dessous :
+
+| Chiffre | Période | Ce qu'il compte |
+| --- | --- | --- |
+| **Trésorerie de la compagnie** | Maintenant | La trésorerie partagée par votre groupe de compagnies. |
+| **Vols en service** | Maintenant | Les horaires qui publient des vols, parmi tous les horaires, y compris suspendus et retirés. |
+| **Vols effectués** | Depuis le début | Les vols réglés sur les horaires encore listés sur cette page. |
+| **Revenus** | Depuis le début | Revenus billetterie et fret de ces vols. |
+| **Bénéfice des vols** | Depuis le début | Résultats des vols réglés, avant les frais d'horaire, les frais d'aéroport et les frais d'ouverture de routes. |
+
+Les horaires supprimés sortent de ces totaux ; les horaires retirés y restent.
+
+Chaque ligne d'horaire affiche :
+
+- le numéro de vol et le statut (**En service**, **Suspendu** ou **Retiré**) ;
+- la route, avec passagers ou fret, la distance et la durée estimée en dessous ;
+- les jours d'exploitation (UTC) ;
+- les avions éligibles ;
+- les vols effectués et les revenus, tous deux depuis le début.
+
+Recherchez par numéro de vol, aéroport ou type d'avion. Le filtre de statut affiche par défaut **En service et suspendus**, ou seulement **En service**, **Suspendus**, **Retirés** ou **Tous les horaires**. Triez par vols ou revenus et utilisez les commandes de pagination pour parcourir davantage de résultats. Lorsque rien ne correspond, la page indique si la recherche ou le filtre en est la cause et propose **Effacer la recherche et le filtre**. Si le réseau compte moins de deux aéroports, elle vous oriente d'abord vers les Aéroports.
+
+Sélectionnez un horaire pour ouvrir son détail : son statut et ce qu'il faut faire ensuite, ses jours d'exploitation, sa durée, les frais par jour de vol, les vols et le bénéfice depuis le début, les estimations d'avions, ainsi que les prochains vols éventuels (en attente d'un pilote, ou réservés et en vol).
+
+## Carte du réseau
+
+Passez de **Horaires** à **Carte** pour voir le réseau sur une carte. Elle affiche chaque aéroport actif du réseau de votre groupe, les routes ouvertes de la compagnie d'exploitation sélectionnée, ainsi que l'endroit où stationnent les avions de cette compagnie. Activez ou désactivez **Routes** et **Flotte**, utilisez **Ajuster au réseau** pour tout voir, ou recherchez par aéroport, ville, immatriculation ou type d'avion. Sélectionnez un aéroport pour voir ses liaisons et ses avions, puis choisissez **Afficher les horaires à** pour revenir à la liste des horaires filtrée sur cet aéroport. La carte se met à jour après chaque création, modification, importation ou suppression d'horaire.
+
+## Créer ou modifier un horaire
+
+1. Sélectionnez **Nouvel horaire** ou choisissez **Modifier** sur un horaire existant.
+2. Sélectionnez des aéroports de départ et d'arrivée différents, actifs dans le réseau du groupe.
+3. Choisissez passagers ou fret.
+4. Définissez le suffixe du numéro de vol et les jours d'exploitation. Les jours sont des jours UTC.
+5. Choisissez les types d'avions, les catégories, les tailles, ou les inclusions et exclusions dynamiques.
+6. Vérifiez la durée et l'estimation de coût.
+7. Enregistrez l'horaire.
+
+Deux horaires peuvent partager un numéro de vol lorsqu'ils desservent des routes différentes, par exemple un aller et un retour. Le même numéro de vol sur la même route n'est autorisé qu'une seule fois.
+
+Avant l'enregistrement, FlyHub vérifie les aéroports, les jours, l'éligibilité des avions, l'état de la compagnie, le format du numéro, la distance et la durée. La durée enregistrée est recalculée selon les règles d'exploitation actuelles. Les horaires comportant des vols en cours ne peuvent pas être modifiés tant que ces vols ne sont pas réglés.
+
+## Éligibilité des avions
+
+Les avions passagers peuvent assurer les horaires passagers, les avions cargo peuvent assurer les horaires fret, et les avions Combi peuvent assurer les deux. Un type marqué **Autre** n'est pas utilisable tant qu'il n'a pas reçu une classification valide.
+
+Vous pouvez choisir des types d'avions précis, ou une taille ou une catégorie entière. Avec une taille ou une catégorie, les avions de ce type que vous louerez plus tard rejoignent automatiquement l'horaire. Si aucun avion actif n'est éligible, ajoutez ou configurez un avion éligible dans la [Flotte](./manage-fleet) avant d'enregistrer.
+
+## Coût et cycle de vie des routes
+
+Une combinaison existante origine–destination–opération peut être réutilisée. Une route suspendue peut être rouverte si vous disposez de l'accès aux routes. Ouvrir une nouvelle route nécessite des fonds suffisants dans le groupe et l'accès requis aux routes et aux finances ; FlyHub prélève les frais d'ouverture sur la trésorerie de la compagnie lors de la création de la route. Ces frais sont uniques et calculés selon la distance, jusqu'à FH$30 000. Si la trésorerie est insuffisante, le bouton d'enregistrement reste désactivé et la page indique le montant manquant.
+
+Chaque horaire en service a aussi des frais par jour de vol, prélevés à 00 h 10 UTC uniquement les jours d'exploitation UTC, même si la trésorerie est négative. Si la route ne compte aucun vol terminé depuis 14 jours, les frais tombent à 25 % jusqu'à ce qu'un vol reprenne.
+
+Les horaires sont **En service**, **Suspendus** ou **Retirés**.
+
+- **Suspendre** arrête les nouveaux vols et annule les vols à venir qu'aucun pilote n'a réservés. Les vols réservés partent toujours.
+- **Activer** remet en service un horaire suspendu lorsque la compagnie, la route, les aéroports et les avions sont toujours valides.
+- **Retirer** arrête définitivement l'horaire et le déplace dans la liste des Retirés, où ses vols et ses revenus restent consignés. Cette action est irréversible.
+- **Supprimer** retire définitivement l'horaire et ses totaux de la page Réseau. Les carnets de bord des pilotes conservent les vols déjà effectués. Utilisez cette action pour les horaires créés par erreur ; retirez un horaire qui a déjà volé si vous souhaitez conserver son historique ici.
+
+Retirer et Supprimer sont tous deux indisponibles tant qu'un pilote a un vol réservé ou en cours sur l'horaire. Attendez que ces vols se terminent ou soient annulés. Les vols à venir qu'aucun pilote n'a réservés sont annulés par l'une ou l'autre action. Si vous supprimez le dernier horaire d'une route, la route est suspendue et cesse de facturer.
+
+## Règles d'aéroport
+
+Ouvrez **Réseau > Règles d'aéroport** pour restreindre un aéroport pour la compagnie d'exploitation sélectionnée. Les propriétaires, gestionnaires, membres des opérations, planificateurs de réseau et responsables des horaires peuvent ajouter des règles.
+
+- **S'applique à** : départs, arrivées, ou les deux.
+- **Qui peut encore y voler** : *Personne* ferme l'aéroport (mauvais temps, grève, événement). *Seulement les pilotes d'un grade* le garde ouvert pour ce grade et au-dessus, ou pour les titulaires d'un grade honorifique, afin que les pilotes aient un aéroport vers lequel progresser. Les règles de grade ne s'appliquent que lorsque les grades sont activés dans Récompenses.
+- **Début / Fin** : laissez Début vide pour commencer maintenant et Fin vide pour conserver la règle jusqu'à ce que vous la leviez. Les règles peuvent être planifiées à l'avance, par exemple pour une tempête prévue demain.
+- **Note pour les pilotes** : facultative, affichée dans Dispatch à côté de la règle.
+
+Les règles s'appliquent à chaque nouvelle réservation de la compagnie : horaires, vols libres, tours, événements et charters. Une règle bloque un vol lorsqu'elle est active à l'heure de départ prévue (côté départ) ou à l'heure d'arrivée prévue (côté arrivée). Les vols déjà réservés ne sont pas annulés, et les déroutements ne sont pas affectés. **Lever** rouvre immédiatement l'aéroport. Chaque modification est conservée dans l'historique d'audit de la compagnie.
+
+## Import et export
+
+**Exporter** télécharge un CSV des horaires en service et suspendus, y compris les choix de taille ou de catégorie et les informations de durée.
+
+**Importer** accepte les fichiers CSV de FlyHub et de Newsky. La page valide l'intégralité du fichier et affiche un aperçu avant votre confirmation. Un même numéro de vol peut desservir plusieurs routes ; les lignes répétées identiques sont ignorées et comptées dans l'aperçu. Le même numéro de vol et la même route avec des détails différents sont signalés afin que vous puissiez en conserver un. L'importation remplace les horaires actuels de la compagnie d'exploitation sélectionnée, conserve les réservations existantes et l'historique terminé, et retire les places futures non réservées des horaires remplacés. Elle ne modifie pas les autres compagnies d'exploitation.
+
+La boîte de dialogue d'importation valide le fichier avant de l'appliquer. Respectez les limites de taille et d'horaires affichées dans la boîte de dialogue, et vérifiez l'aperçu avant de confirmer le remplacement.
+
+## Limites et récupération
+
+La liste des horaires affiche 25 lignes par page et prend en charge des tailles de page plus grandes dans les limites des commandes de la page. Les deux aéroports doivent être actifs dans le réseau partagé. Un horaire doit compter au moins un jour d'exploitation et un avion éligible.
+
+Si le Réseau est vide, utilisez **Nouvel horaire** après avoir configuré les Aéroports et la Flotte. Si un horaire ne peut pas être enregistré, vérifiez la paire d'aéroports, les jours d'exploitation, l'éligibilité des avions, les permissions, le solde disponible et les vols en cours. Si un chargement ou une mise à jour échoue, actualisez la page et rouvrez la section. Les imports, les retraits et les suppressions n'ont pas d'action d'annulation.
+
+La page Carte du réseau du profil public ne permet pas de créer ni de modifier des horaires. Utilisez cette page de gestion pour ces actions.

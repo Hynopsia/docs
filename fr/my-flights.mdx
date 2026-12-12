@@ -1,0 +1,153 @@
+---
+title: "Mes vols"
+description: "Gérez votre file de vol libre, démarrez les vols, récupérez les vols interrompus, réorganisez les dispatchs et annulez les réservations."
+---
+
+Mes vols est votre file de dispatch du Vol libre.
+
+Chaque route réservée depuis les Horaires, le Planificateur, les Routes historiques, les Tours, VIP Ops ou les Vols manuels apparaît ici avant d'être volée.
+
+<Frame>
+  ![Screenshot 2026 05 02 203041](/images/Screenshot-2026-05-02-203041.png)
+</Frame>
+
+## À quoi sert Mes vols
+
+Utilisez Mes vols pour :
+
+- Consulter les réservations à venir.
+- Démarrer le prochain vol.
+- Reprendre un vol actif.
+- Récupérer un vol interrompu.
+- Annuler un dispatch.
+- Réorganiser votre file de Vol libre si vous avez l'accès premium.
+- Vider votre file de Vol libre lorsque c'est autorisé.
+
+## Disposition de la page
+
+Mes vols comporte trois zones principales :
+
+| Zone | Ce qu'elle affiche |
+| --- | --- |
+| En-tête | Nombre de dispatchs, commandes Réorganiser et Tout effacer. |
+| Carte | La route active, ou la première route en file si aucun vol n'est actif. |
+| Tableau des dispatchs | Vos vols à venir et actifs, dans l'ordre de la file. |
+
+Le tableau peut afficher la route, le numéro de vol, la compagnie, l'avion, le statut et les actions.
+
+## Ordre de la file
+
+FlyHub traite Mes vols comme une file ordonnée.
+
+Seule la première réservation exploitable peut être démarrée.
+
+La réservation principale est :
+
+- Le vol actif, s'il existe.
+- Sinon, le premier vol à venir.
+
+Les réservations suivantes attendent derrière la réservation en cours et peuvent afficher En attente du précédent.
+
+## État vide
+
+S'il n'y a aucune réservation, Mes vols affiche un message d'horaires vides.
+
+Utilisez Trouver des vols pour ouvrir les Horaires et réserver une route.
+
+## Démarrer un vol
+
+1. Ouvrez Mes vols.
+2. Repérez la première réservation à venir.
+3. Développez la ligne si nécessaire.
+4. Cliquez sur Démarrer le vol.
+5. Choisissez En ligne ou Hors ligne si FlyHub vous le demande.
+6. Vous pouvez enregistrer ce choix comme mode de suivi par défaut.
+7. FlyHub active la réservation et ouvre Vol actif.
+
+Si vous avez déjà enregistré un mode de suivi par défaut, FlyHub peut l'utiliser directement.
+
+Générez le plan de vol SimBrief (OFP) depuis Vol actif une fois la réservation ouverte. Si l'avion dispose de profils d'avion personnalisés SimBrief enregistrés, FlyHub vous demande si vous voulez utiliser le profil par défaut ou l'un de vos profils enregistrés avant de générer le plan de vol. Voir [Profils d'avion personnalisés SimBrief](/fr/simbrief-custom-profiles).
+
+## Vol en ligne ou hors ligne
+
+| Mode de suivi | Utilisez-le lorsque |
+| --- | --- |
+| En ligne | Vous volez sur PC avec la télémétrie de MSFS ou X-Plane. |
+| Hors ligne | Vous volez sur console ou voulez terminer le vol manuellement. |
+
+Voir [Méthodes de suivi](/fr/tracking-methods) pour la comparaison complète.
+
+## Reprendre un vol
+
+Si une réservation est déjà active, Mes vols affiche Reprendre le vol.
+
+Cliquez sur Reprendre le vol pour revenir à Vol actif.
+
+Utilisez cette option si vous avez réduit FlyHub, quitté la page ou êtes revenu dans l'application pendant un vol.
+
+## Actions de récupération
+
+Si un vol en ligne actif possède un instantané de récupération récent, Mes vols peut afficher :
+
+- Récupérer le vol.
+- Recommencer depuis le début.
+
+Récupérer le vol ouvre l'Assistant de récupération et tente de poursuivre le vol interrompu.
+
+Recommencer depuis le début efface l'état de récupération, remet la réservation dans les vols à venir et vous permet de repartir du début.
+
+Les instantanés de récupération expirent après un délai limité. Voir [Assistant de récupération](/fr/recovery-wizard).
+
+## Réorganiser les vols
+
+Les utilisateurs premium peuvent réorganiser la file du Vol libre.
+
+1. Cliquez sur Réorganiser.
+2. Glissez les réservations dans l'ordre souhaité.
+3. Cliquez sur Enregistrer.
+
+Les utilisateurs gratuits peuvent voir un message premium lorsqu'ils essaient de réorganiser la file.
+
+Certaines réservations en chaîne VIP doivent rester dans l'ordre de leur chaîne.
+
+## Tout effacer
+
+Tout effacer supprime votre file de Vol libre visible.
+
+Cette option n'est pas disponible pendant que le suivi actif enregistre.
+
+Utilisez-la uniquement si vous êtes certain de vouloir retirer les vols en file.
+
+## Annuler un dispatch
+
+Utilisez Annuler le dispatch pour retirer une seule réservation.
+
+1. Développez la réservation.
+2. Cliquez sur Annuler le dispatch.
+3. Confirmez l'annulation.
+
+La réservation est retirée de la file visible.
+
+Les chaînes VIP peuvent nécessiter d'annuler toute la chaîne plutôt qu'une seule étape.
+
+## Badges des réservations
+
+Mes vols peut afficher des badges tels que :
+
+- Actif.
+- Suivant.
+- Historique.
+- Tour.
+- VIP.
+- Chaîne.
+- Statut d'avion immatriculé ou privé.
+
+Les badges indiquent d'où vient la réservation et si elle possède des règles particulières.
+
+## Erreurs courantes
+
+- Essayer de démarrer un vol ultérieur avant d'avoir terminé le vol en cours.
+- Annuler une chaîne VIP sans réaliser que toute la chaîne peut être touchée.
+- Vider la file alors que vous vouliez annuler un seul dispatch.
+- Démarrer en hors ligne alors que vous vouliez la télémétrie en ligne.
+- Oublier de récupérer le vol avant la fin de la fenêtre de récupération.

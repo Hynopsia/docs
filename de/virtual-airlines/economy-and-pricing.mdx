@@ -1,0 +1,245 @@
+---
+title: Wirtschaft und Ticketpreise der Virtual Airlines
+description: Verstehe FH$, Nachfrage, Tarife, Fracht, Kosten, Leasing, Flughäfen, Routen und die Rentabilität der Airline.
+---
+
+# Wirtschaft und Ticketpreise der Virtual Airlines
+
+Die Wirtschaft der Virtual Airlines stellt eine praktische Frage: Kann deine Airline einen Service anbieten, den Kunden wollen, ihn zuverlässig betreiben und mehr FH$ behalten, als sie ausgibt?
+
+Du musst nicht jeden Wert von Hand berechnen. Dispatch liefert dir das aktuelle Angebot, und Finance zeigt Managern das erfasste Ergebnis. Die Konzepte auf dieser Seite erklären, warum sich diese Zahlen bewegen, damit du bessere Entscheidungen treffen kannst, statt das Angebot als Rätsel zu sehen.
+
+## Was FH$ bedeutet
+
+FH$ ist die Währung der Virtual Airlines. Im normalen Airline-Betrieb gehört sie der Kasse der Airline; die einzige Ausnahme ist der Anteil des fliegenden Piloten an der Crew-Gehaltsabrechnung, der auf seine persönliche Wallet gutgeschrieben wird. Passagiertarife, Frachteinnahmen, Nebeneinnahmen, Vertragseinnahmen, Flugkosten, Leasing, Flughafengebühren und Planungsgebühren bewegen den Kontostand der Airline.
+
+Eine neue, eigenständige Airline erhält derzeit FH$10.000.000 Startkapital. Der Erstellungsbildschirm zeigt den Eröffnungsstand für den Fall, den du gerade anlegst; Gruppen oder vorbereitete Fälle können anderen Regeln folgen, und eine operative Identität innerhalb einer Gruppe erzeugt nicht automatisch einen weiteren Startbetrag.
+
+Das Startkapital ist finanzieller Spielraum, kein freier Gewinn. Es muss Startleasing, Routen, Flughäfen, Pläne, Flugbetrieb und unerwartete Ergebnisse finanzieren, bis die wiederkehrenden Einnahmen der Airline verlässlich sind.
+
+Der Pilotenfortschritt wird getrennt verfolgt, über abgeschlossene Flüge, Stunden, operative Wertung, XP, Rang und Zulassungsverlauf. Die Pilotenbelohnung erscheint als Crew-Gehaltsabrechnung in der Abrechnung der Airline. Das sind die Gesamtkosten der Crew; der fliegende Pilot erhält davon einen Anteil (60 % leicht, 40 % Regional und Narrowbody, 25 % Widebody) auf seine FH$-Wallet, wo er für die Tageschallenge, den Weekly Cup und Duelle genutzt werden kann. Siehe [Pilotenverdienst und Wettbewerb](./competition).
+
+## Woher Flugeinnahmen kommen
+
+Ein angenommener Flug kann mehrere Einnahmearten erzeugen:
+
+| Einnahme | Was sie darstellt |
+| --- | --- |
+| Passagiereinnahmen | Erfasste Passagiere multipliziert mit dem gültigen Tarif und den Passagierfaktoren. |
+| Frachteinnahmen | Erfasstes und abrechenbares Frachtgewicht multipliziert mit dem Frachtertrag und den gültigen Faktoren. |
+| Nebeneinnahmen | Ein kleiner Serviceanteil pro erfasstem Passagier. |
+| Vertragseinnahmen | Einnahmen aus einem berechtigten Vertrag, Event oder einer anderen Sonderoperation. |
+
+Nur erfasste oder beförderte Nutzlast bringt Einnahmen. Leere Sitze, ungenutzte Frachtkapazität und Nutzlast, die der abgeschlossene Einsatz nicht bestätigt, bringen keinen Umsatz.
+
+## Der Nachfrage-Trichter
+
+Passagier- und Frachtnachfrage beruht nicht nur auf der maximalen Größe des Flugzeugs. FlyHub durchläuft mehrere Stufen:
+
+1. Der wöchentliche Markt erzeugt begrenzte gerichtete Nachfrage rund um jeden Flughafen: einen Pool pro Richtung für Passagiere und einen für Fracht.
+2. Jede Airline schöpft aus demselben Pool. Es gibt keinen privaten Anteil pro Route oder pro Airline: Wer die Richtung fliegt, nimmt daraus, und was eine Airline befördert, steht den anderen in dieser Woche nicht mehr zur Verfügung.
+3. Der Pool öffnet sich über die Woche (siehe unten, Tägliche Freigabe), daher hängt die einem Abflug verfügbare Menge von seinem Wochentag ab.
+4. Das Ziel muss den Verkehr aufnehmen können: Ein Flug ist auch durch den Pool des Ziels in der Gegenrichtung begrenzt.
+5. Sitzplätze, Frachtgrenzen, Gewicht, Zustand und Konfiguration begrenzen, was sicher angeboten werden kann.
+6. Dein Preis, deine Reputation, deine Abflugzeit, die Kabine und der Zustand des Flugzeugs bestimmen, wie voll sich der Flug verkauft. Nicht verkaufte Nachfrage bleibt im Pool für andere Flüge.
+7. Das endgültige Angebot und die Flugprüfung bestimmen, was tatsächlich erfasst und befördert wird.
+
+Die acht Marktrichtungen sind Norden, Nordosten, Osten, Südosten, Süden, Südwesten, Westen und Nordwesten. Nachfrage an Flughäfen und auf Routen ist richtungsabhängig, daher bedeutet ein belebter Flughafen nicht, dass jede Richtung oder jedes Städtepaar gleich stark ist.
+
+Der Markt ist geteilt. Eine aktive Airline, die eine Richtung häufig fliegt, kann den größten Teil davon gewinnen, und das ist beabsichtigt: Konkurrierende Airlines müssen besser preisen, planen und bedienen, um ihn zurückzugewinnen. Eine Route zu überversorgen kann außerdem ihren Ertragsfaktor senken, was bedeutet, dass zusätzliche Sitze die Wirtschaftlichkeit verschlechtern können, wenn der Markt sie nicht füllen kann.
+
+### Tägliche Freigabe
+
+Jeder wöchentliche Pool öffnet sich schrittweise, damit ein einzelner großer Abflug früh in der Woche nicht eine Richtung für alle leert:
+
+| Tag (UTC) | Mo | Di | Mi | Do | Fr–So |
+| --- | --- | --- | --- | --- | --- |
+| Anteil der Woche offen | 3/7 (43 %) | 4/7 (57 %) | 5/7 (71 %) | 6/7 (86 %) | Alles |
+
+Nicht genutzte Nachfrage bleibt für spätere Tage offen, daher wird die Wochensumme nie reduziert. Maßgeblich ist der frühere Zeitpunkt von Abflug und Buchung, daher sieht ein Freitagsflug, am Montag gebucht, nur den Anteil von Montag. Der Pool wird mit der nächsten ISO-Woche zurückgesetzt.
+
+**Beispiel:** Bogotá (SKBO) hat wöchentlich 6.700 Frachteinheiten Richtung Südwesten (Quito, Guayaquil, Cali). Am Montag sind 2.870 für jede Airline offen. Ein Frachter, der am Montag 1.300 nimmt, lässt 1.570 für alle anderen an diesem Tag übrig, und am Dienstag öffnen sich weitere 960.
+
+## Referenztarif gegenüber dem endgültigen Ticketpreis
+
+Der Passagier-Referenztarif ist ein entfernungsbasierter Ausgangspunkt. Einfach gesagt beginnt FlyHub mit einem Grundbetrag, fügt einen Wert für die Entfernung hinzu und verlangsamt den Anstieg auf sehr langen Routen. Er ist begrenzt, damit kurze Routen nicht unter FH$65 und lange Routen nicht über FH$1.200 fallen, bevor spätere Faktoren wirken.
+
+Die aktuelle Referenzkurve lautet ungefähr:
+
+Referenztarif = Grundbetrag FH$55 + 0,7 × Entfernung in Seemeilen, angehoben mit abnehmendem Ertrag
+
+Das genaue Angebot bleibt maßgeblich. Diese Beispiele sind illustrative Referenztarife pro Passagier, bevor Preispolitik der Airline, Nachfrage, Kabine, Flugzeug, Route und erfasste Nutzlast berücksichtigt werden:
+
+| Streckenentfernung | Illustrativer Referenztarif |
+| ---: | ---: |
+| 0 NM | FH$65 |
+| 50 NM | FH$71 |
+| 100 NM | FH$83 |
+| 250 NM | FH$113 |
+| 500 NM | FH$156 |
+| 1.000 NM | FH$231 |
+| 2.000 NM | FH$361 |
+| 3.000 NM | FH$478 |
+| 5.000 NM | FH$692 |
+| 8.000 NM | FH$983 |
+| 10.000 NM | FH$1.164 |
+
+Der Referenztarif ist nicht das, was jeder Passagier automatisch zahlt. Betrachte ihn als Maßstab des Marktes.
+
+## Dein Preismultiplikator
+
+Der Ticket-Preismultiplikator der Airline liegt normalerweise zwischen 0,50× und 2,00×. Eine Preispolitik von 1,00× startet beim Markt-Referenzwert. Eine Preispolitik von 0,75× ist ein Einführungsrabatt, während eine Preispolitik von 1,50× ein Premiumpreis ist. Fracht hat einen eigenen Multiplikator mit demselben Bereich.
+
+Du legst beide beim Erstellen der Airline fest und kannst sie jederzeit unter **Virtual Airlines → Identität & Profil → Richtlinien → Preise** ändern. Bewege den Regler **Ticketpreise** oder **Frachtpreise** und wähle dann **Richtlinie veröffentlichen**. Du brauchst die Berechtigung Richtlinien verwalten oder Airline-Profil verwalten. Neue Preise gelten für Buchungen, die nach der Veröffentlichung erfolgen. Bereits gebuchte Flüge behalten den Preis, zu dem sie angeboten wurden.
+
+Preisänderungen wirken gleichzeitig in zwei Richtungen:
+
+- Sie ändern den Betrag, der pro erfasstem Passagier oder pro Frachteinheit eingenommen wird.
+- Sie ändern, wie viel vom Markt bereit ist, die Airline zu wählen.
+
+Niedrigere Preise können die Auslastung verbessern, besonders solange die Reputation niedrig ist, aber jeder Kunde trägt weniger bei. Höhere Preise können den Ertrag pro Kunde steigern, aber nur, wenn genug Kunden bleiben. Preiszufriedenheit trägt außerdem zur Reputation im Passagier-Erlebnis bei.
+
+Die folgende Tabelle zeigt einen illustrativen Nachfragefaktor vor Routenverfügbarkeit, Kapazität, Kabine, Zustand und anderen Einschränkungen. Sie ist kein Versprechen für die endgültige Auslastung:
+
+| Airline-Reputation | 0,75× | 1,00× | 1,25× | 1,50× | 1,75× | 2,00× |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Neu / niedrig, etwa 1 | 1,11 | 0,84 | 0,58 | 0,31 | 0,20 | 0,20 |
+| Etabliert, etwa 5 | 1,15 | 1,13 | 0,90 | 0,68 | 0,45 | 0,23 |
+| Hoch vertraut, etwa 10 | 1,15 | 1,15 | 1,15 | 1,00 | 0,83 | 0,65 |
+
+Werte über 1,00 bedeuten, dass der Preis die Nachfrage im Verhältnis zur unangepassten Marktmenge fördert; sie erzeugen keine unbegrenzte Zahl an Passagieren. Das Modell begrenzt den Vorteil und wendet danach die endgültigen Routen- und Kapazitätsgrenzen an. Wenn du für eine Route eine exakte Antwort brauchst, nutze ihr Angebot bei Dispatch.
+
+Der Erstellungsablauf stellt Ticket- und Frachtpreise als Abrechnungsgrößen dar. Der Richtlinien-Editor für Manager kann je nach deiner Rolle und Airline-Einrichtung eine andere Auswahl an Reglern zeigen, daher solltest du nicht davon ausgehen, dass jede Managerseite einen Live-Preisregler bietet. Die Richtlinie und das aktuelle Dispatch-Angebot sind maßgeblich.
+
+## Kabinenklassen und Servicewert
+
+Gewöhnliche Passagierflugzeuge können mehrere Kabinenklassen haben. Belegte Premium-Economy-, Business- und First-Class-Sitze bringen mehr Passagiereinnahmen als ein belegter Economy-Sitz, mit aktuellen Ertragsgewichten von etwa:
+
+- Premium Economy: 1,35-fach Economy
+- Business: 2,2-fach Economy
+- First: 3,5-fach Economy
+
+Das sind Ertragsgewichte für belegte Passagiere, keine zusätzlichen Sitze. Premium-Kabinen reagieren außerdem empfindlicher auf Reputation, Zustand des Flugzeugs und Komfort. Eine volle Economy-Kabine kann trotzdem eine leere First Class übertreffen.
+
+Premium-Sitze brauchen auch mehr Kabinenfläche: Premium Economy nutzt 1,25 Economy-Sitzplätze, Business 2 und First 3 (siehe [Flotte](./manage-fleet)). Ein belegter Premium-Sitz bringt pro Flächeneinheit etwas mehr als Economy, daher zahlen sich Premium-Kabinen aus, wenn die Reputation der Airline sie füllt, und kosten Kapazität, wenn sie es nicht tut.
+
+## Frachtpreise und Gewicht
+
+Der Frachtertrag wächst mit der Entfernung in Stufen. Der aktuelle Grundertrag liegt bei etwa FH$0,85 pro physischem Kilogramm, bevor Entfernungs- und Airline-Faktoren angewendet werden, mit einer begrenzten unteren und oberen Grenze.
+
+Das physische Frachtgewicht bleibt maßgeblich für Sicherheit und Handhabung. Das Volumengewicht kann abrechenbares Gewicht hinzufügen, wenn Fracht mehr Platz einnimmt, als ihre physische Masse vermuten lässt; nur ein Teil des Überschusses wird berechnet. Im aktuellen Modell sind 40 % des Volumenaufschlags über dem physischen Gewicht abrechenbar. Das erlaubt keinem Einsatz, die physische Nutzlast oder die Handhabungsgrenzen des Flugzeugs zu überschreiten.
+
+Bei der Fracht gilt derselbe Zielkonflikt wie bei Tickets: Ein niedrigerer Multiplikator kann der Airline helfen, mehr vom verfügbaren Pool zu gewinnen, während ein höherer Multiplikator pro erfasstem Kilogramm mehr einbringt, aber nur, wenn die Nachfrage bestehen bleibt.
+
+Außerdem verändern die Sendungsart jedes Fluges (Express, verderbliche Waren, Pharma und so weiter), die Richtung der Strecke und die Saison den Satz, und Frachtforderungen können einen Teil davon zurückholen. Siehe [Frachtbetrieb](./cargo-operations).
+
+## VIP-Einsätze
+
+VIP ist eine eigene Service-Wirtschaft. Allgemeine Luftfahrt und Geschäftsreiseflugzeuge nutzen ein Premium-Modell mit dem ganzen Flugzeug als Service, nicht die gewöhnliche Passagier- und Frachtnachfrage. Ein VIP-Flugzeug füllt nicht einige Sitze mit gewöhnlichen Passagieren und den Rest mit Fracht.
+
+VIP-Angebote nutzen die normale Entfernungskurve als Referenz und wenden danach einen Premium-Multiplikator an, der die Kosten berücksichtigt. Aktuelle VIP-Multiplikatoren liegen ungefähr zwischen 1,8× und 20×, und die Zielauslastung wächst mit der Reputation der Airline, ohne dass eine volle Kabine nötig ist. VIP bedeutet daher, weniger Kunden zu einem Premiumpreis zu bedienen, nicht die Maximierung gewöhnlicher Sitzzahlen.
+
+VIP-Charter und die VIP-Operations-Richtlinie der Airline hängen zusammen, sind aber nicht identisch. Ein Sondercharter kann eigene festgelegte Regeln haben, während gewöhnliche VIP-Einsätze der Berechtigung von Airline und Flugzeug folgen, die Dispatch anzeigt.
+
+## Was ein Flug kostet
+
+Die Flugabrechnung kann folgende Kosten enthalten:
+
+| Kosten | Wann du daran denken solltest |
+| --- | --- |
+| Treibstoff | Abhängig vom benötigten Treibstoff und dem aktuellen Treibstoffpreis-Multiplikator. Abflug von außerhalb deines Netzwerks kostet 25 % mehr Treibstoff und gibt keinen Abfertigungsrabatt. |
+| Flughafen und Landung | Größe, Gewicht und Anzahl der Landungen des Flugzeugs beeinflussen die Gebühr. |
+| Passagierabfertigung | Pro erfasstem Passagier. |
+| Frachtabfertigung | Pro erfasstem Kilogramm. |
+| Navigation | Eine entfernungsabhängige Betriebsgebühr. |
+| Service | Eine Gebühr pro Passagier für Service oder Verpflegung. |
+| Flottenbetrieb | Die Betriebskosten des Flugzeugs pro Flug und pro Stunde. |
+| Wartung | Blockstunden und Zyklen verbrauchen die Wartungsrückstellung. |
+| Versicherung | Eine zeitabhängige Gebühr, die an den Referenzwert des Flugzeugs gebunden ist. |
+| Umwelt | Eine treibstoffabhängige Umweltkosten-Gebühr. |
+| Pilotenbelohnung / Crew-Gehaltsabrechnung | Was die gesamte Crew die Airline kostet. Der fliegende Pilot erhält davon einen Anteil (60 % leicht, 40 % Regional und Narrowbody, 25 % Widebody). |
+| Strafen und Entschädigung | Können nach einem schlechten, gestörten oder passagierbeeinträchtigenden Ergebnis hinzukommen. |
+| Außerplanmäßige Wartung | Zusätzliche Wartung, wenn der Einsatz einen außergewöhnlichen Zustand erzeugt. |
+
+Die Tagesmiete wird in der Flugabrechnung nicht ein zweites Mal berechnet. Flugzeugleasing, Netzwerkgebühren für Flughäfen, Drehkreuzgebühren, Gebühren für aktive Pläne und Programmgebühren sind wiederkehrende Airline-Kosten, die separat erfasst werden. Sie werden jede Nacht um 00:10 UTC vom Airline-Konto abgebucht, auch wenn der Kontostand bereits unter null liegt. Die Routen- und Planbildschirme zeigen **Flugergebnis** vor diesen Tagesgebühren.
+
+## Wiederkehrende Netzwerkkosten
+
+### Eine Route eröffnen und einen Plan veröffentlichen
+
+Das Eröffnen einer Route kostet derzeit eine einmalige, entfernungsbasierte Gebühr. Sie beginnt bei FH$1.000 und steigt mit der Entfernung, bis sie bei 8.000 NM und darüber eine Obergrenze von FH$30.000 erreicht.
+
+Ein aktiver Plan hat außerdem eine tägliche Betriebsgebühr, die nur an seinen UTC-Betriebstagen anfällt. Die aktuelle Formel lautet ungefähr 80 % von (FH$30 plus FH$0,18 pro Seemeile), also etwa FH$24 plus FH$0,144 pro Seemeile. Schon ein sehr kurzer Plan hat eine kleine Tagesgebühr. Die Planungsgebühr vervielfacht Einnahmen nicht heimlich und erzeugt keine Nachfrage; sie ist einfach eine Betriebsverpflichtung.
+
+Das Angebot auf der aktuellen Netzwerkseite ist maßgeblich, falls sich diese Werte ändern.
+
+### Flughäfen und Drehkreuze
+
+Einen Flughafen einzurichten und ihn als Drehkreuz festzulegen sind getrennte Entscheidungen. Ein Drehkreuz kostet mehr in der Einrichtung, und sowohl Netzwerkzugang als auch Drehkreuzstatus haben tägliche Kosten:
+
+| Flughafengröße | Einrichten | Drehkreuz-Aufschlag | Tägliches Netzwerk | Tägliches Drehkreuz |
+| --- | ---: | ---: | ---: | ---: |
+| Groß | FH$100.000 | FH$200.000 | FH$800 | FH$2.000 |
+| Mittel | FH$50.000 | FH$100.000 | FH$400 | FH$800 |
+| Klein | FH$20.000 | FH$40.000 | FH$160 | FH$280 |
+
+Diese Gebühren sind Verpflichtungen, keine Garantie für Passagiere. Ein Flughafen kann strategisch nützlich sein, während eine bestimmte Route von ihm aus schwach ist.
+
+### Flugzeugleasing
+
+Flugzeuge werden für den Betrieb geleast. Der Erstellungsablauf zeigt die Tagesmiete, die Auswirkung auf den Kontostand am ersten Tag und die 30-Tage-Verpflichtung. Jedes Startleasing hat eine Mindestlaufzeit von 30 Tagen; wird es früher zurückgegeben, kann weiterhin die eingefrorene 30-Tage-Verpflichtung berechnet werden. Für spätere Ergänzungen oder Änderungen sind die Flottensteuerung und das aktuelle Leasingangebot maßgeblich.
+
+### Standby-Preise
+
+Verpflichtungen, die 14 Tage oder länger ungenutzt sind, fallen bis zum nächsten Flug auf eine Standby-Gebühr: Aktive Pläne und Flughafenstationen zahlen 25 % ihrer Tagesgebühr (nie für den Heimatflughafen), und geleaste Flugzeuge zahlen 40 % ihrer Tagesmiete. Flughafenstationen mit weniger als 3 Ein- oder Abflügen in 30 Tagen zahlen 50 %. Du musst nichts einstellen, und sie können trotzdem geflogen werden. Bei Plänen und Flugzeugen stellt ein einziger Flug den vollen Preis wieder her; ein Flughafen kehrt bei 3 Flügen in 30 Tagen zum vollen Preis zurück.
+
+### Betriebsprogramme
+
+Programme sind optionale tägliche Verträge für Catering, Crew-Training, Wartung, Bodenabfertigung, Marketing und Treibstoffversorgung. Sie erhöhen Einnahmen oder senken Kosten bei jedem abgerechneten Flug, und einige erhöhen die Reputationsobergrenze. Siehe [Airline verwalten: Programme](./manage-programs).
+
+## Flugergebnis gegenüber Cashflow der Airline
+
+Manager sollten drei Begriffe trennen:
+
+- **Flugeinnahmen**: das Einkommen, das zu einem angenommenen Einsatz gehört.
+- **Flugergebnis netto**: die Einnahmen dieses Einsatzes abzüglich seiner Abrechnungskosten.
+- **Cashflow der Airline**: Flugergebnisse plus wiederkehrende Gebühren, Routeneröffnungen, Flughafenmaßnahmen, Leasing und andere Kassenbewegungen im gewählten Zeitraum.
+
+Ein einzelner Flug kann profitabel sein, während die Airline insgesamt Geld verliert, weil mehrere Flugzeuge, Flughäfen oder Pläne jeden Tag bezahlt werden. Finance zeigt den Kassenbestand nach Reserve, **Wenn niemand fliegt** (wie viele Tage der Kassenbestand die Fixkosten ohne Flugeinnahmen deckt), die Gewinnschwelle für Flugaktivität und Prognosen, um diesen Unterschied sichtbar zu machen. Übersicht, Finance und Programme zeigen **Kasse reicht bis**, was die letzten 30 Tage Flugbetrieb einschließt. Siehe [Finance](./manage-finance).
+
+Prognosen halten die jüngste Aktivität und die aktuellen Verpflichtungen ungefähr konstant. Betrachte sie als Warnungen und Planungswerkzeuge, nicht als garantierte künftige Einnahmen.
+
+## Ein einfaches Rechenbeispiel
+
+Angenommen, ein Einsatz hat 500 NM, und das Angebot erfasst 100 gewöhnliche Passagiere. Der illustrative Passagier-Referenztarif liegt bei etwa FH$156. Mit einer Ticket-Preispolitik von 0,90× beginnt das Tarifsignal bei etwa FH$140, bevor Kabine, Flugzeug, Route, Nachfrage und andere Faktoren wirken. Die Passagiereinnahmen würden etwa bei FH$14.000 beginnen, der Nebenbeitrag bei etwa FH$800, bevor das endgültige Angebot und die Abrechnung ihre genauen Modifikatoren anwenden.
+
+Das heißt nicht, dass die Airline FH$14.800 verdient. Treibstoff, Flughafen, Abfertigung, Navigation, Service, Flotte, Wartung, Versicherung, Umwelt, Crew und wiederkehrende Kosten müssen noch abgezogen werden. Wenn der abgeschlossene Flug weniger Passagiere erfasst als das Angebot, sinken die Einnahmen entsprechend. Die Abrechnungsübersicht in Finance ist die endgültige Antwort.
+
+## So triffst du gute wirtschaftliche Entscheidungen
+
+Für eine neue Airline:
+
+1. Halte die Flotte klein genug, dass die täglichen Leasingraten nicht deinen Spielraum aufbrauchen.
+2. Starte nahe dem Markt-Referenzwert oder mit einem moderaten Einführungsrabatt, solange die Reputation niedrig ist.
+4. Halte die Flugzeuge in gutem Zustand; ein Zustand unter 40 % erfordert Wartung, und ein gesundes Flugzeug zieht stärkere Nachfrage an. Buche [Services](./manage-maintenance) in ruhige Lücken und wähle die günstigste Option, die das Problem löst.
+4. Halte die Flugzeuge in gutem Zustand; ein Zustand unter 40 % erfordert Wartung, und ein gesundes Flugzeug zieht stärkere Nachfrage an.
+5. Behalte den Blick auf den Routenbeitrag und die Auslastung, bevor du Frequenz, Flughäfen oder Drehkreuze hinzufügst.
+6. Lege eine Reserve für wiederkehrende Gebühren und eine schlechte Woche an.
+7. Erhöhe Preise erst, nachdem die Airline verlässliche Nachfrage und genug Reputation zeigen kann, um sie zu tragen.
+
+Es gibt nicht den einen besten Preis für jede Route. Eine kurze Route mit hoher Nachfrage, eine dünne Langstrecke, ein Frachtkorridor und ein VIP-Service sollten jeweils getrennt bewertet werden.
+
+## Zeitbeschleunigung und Einnahmen
+
+Wenn Zeitbeschleunigung erlaubt ist, verschwinden die Betriebskosten nicht. Positive Einnahmen und XP werden verringert, um die beschleunigte Zeit widerzuspiegeln, und ein bereits schwacher oder leerer Einsatz kann unrentabel bleiben. Wenn die gewählte Beschleunigung von der Airline oder dem Einsatz nicht erlaubt ist, kann das Ergebnis als ungültig abgelehnt werden, ohne normale Abrechnung oder XP.
+
+## Weiterlesen
+
+- [So funktionieren Virtual Airlines](./how-virtual-airlines-works)
+- [Vom Dispatch bis zur Abrechnung](./flight-lifecycle)
+- [Dispatch](./dispatch)
+- [Airline verwalten: Finance](./manage-finance)
+- [Airline verwalten: Marktprüfung](./manage-market)
+- [Airline verwalten: Netzwerk](./manage-network)
+- [Airline verwalten: Flughäfen](./manage-airports)
+- [Airline verwalten: Flotte](./manage-fleet)

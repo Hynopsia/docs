@@ -1,0 +1,60 @@
+---
+title: Mes vols des Virtual Airlines
+description: Démarrez, suivez, récupérez et terminez vos vols Virtual Airlines.
+---
+
+# Mes vols
+
+**Mes vols** est la file opérationnelle de vos vols Virtual Airlines. La vue VA utilise le même espace de travail de vol que le reste de FlyHub, tout en conservant la compagnie, la route, l'appareil et le contexte d'activité rattachés à chaque opération.
+
+## La file
+
+Les vols peuvent apparaître avec les statuts suivants :
+
+- **Actif** : le vol est en cours.
+- **Suivant** : le prochain vol de votre file.
+- **Précédent en attente** : un vol antérieur doit d'abord être terminé ou réglé.
+- **En attente** : réservé et en attente de sa fenêtre d'exploitation.
+
+La file peut aussi afficher la météo et le contexte de compagnie de l'opération. Un vol actif peut inclure l'appareil, la charge marchande, la masse sans carburant, la masse au décollage, le plan de vol opérationnel et l'état de suivi.
+
+## Démarrer ou reprendre un vol
+
+1. Ouvrez le vol depuis la file.
+2. Examinez la route, l'appareil, la charge marchande et la journée d'exploitation.
+3. Générez, importez ou saisissez le plan de vol opérationnel.
+4. Choisissez **Suivi en ligne** ou **Compte rendu hors ligne**.
+5. Sélectionnez **Démarrer** ou **Reprendre**, puis suivez le déroulement du vol.
+
+Le suivi en ligne relie l'opération au flux de télémétrie pris en charge. Le compte rendu hors ligne vous permet de saisir le résultat après le vol. Les commandes disponibles dépendent de l'état du vol et de la méthode de suivi.
+
+## Récupération et autres actions
+
+Utilisez **Récupérer** lorsque FlyHub identifie une opération interrompue qui peut encore être récupérée. Examinez les détails de récupération avant de continuer. Vous ne pouvez redémarrer ou annuler que lorsque l'état actuel le permet.
+
+Pendant qu'un vol est interrompu, l'appareil de la compagnie reste réservé pour vous : personne d'autre ne peut le réserver tant que vous ne reprenez pas le vol ou que celui-ci n'est pas clôturé. Lorsqu'un délai de récupération s'applique, les responsables de la compagnie le voient sous forme de compte à rebours ; une fois ce délai écoulé, le vol est clôturé et l'appareil libéré.
+
+Vous pouvez retirer un vol de la file ou réordonner les vols en attente lorsque la file le permet. Les itinéraires sont conservés dans l'ordre prévu et ne peuvent pas être réorganisés comme des vols indépendants.
+
+Un plan de vol opérationnel pour la prochaine réservation expire au bout de deux heures s'il n'est pas utilisé, soit la même fenêtre dont vous disposez pour démarrer le suivi d'une réservation confirmée. Les vérifications de journée d'exploitation se font en UTC, et vous ne pouvez pas créer une route active en double lorsqu'une autre opération en conflit est déjà ouverte.
+
+## Terminer ou abandonner
+
+Ne clôturez le vol qu'une fois celui-ci terminé et les informations requises enregistrées. Si vous abandonnez ou clôturez une opération, examinez le résultat affiché par FlyHub avant d'en démarrer une autre.
+
+**MAYDAY** est une action d'urgence. Elle est irréversible et n'attribue ni note de vol, ni XP, ni progression, ni règlement pour cette opération. Utilisez-la uniquement lorsque le vol ne peut vraiment pas se poursuivre.
+
+## Limites et dépannage
+
+- La file initiale peut contenir jusqu'à 100 vols.
+- Un planificateur peut ajouter jusqu'à 25 vols en file.
+- Un itinéraire Dispatch peut comporter de 1 à 12 étapes, selon le type d'opération.
+- La fenêtre du plan de vol opérationnel du prochain vol est limitée ; préparez-le donc au moment où vous comptez voler.
+
+Si une action échoue, gardez le vol ouvert et examinez son état actuel avant de réessayer. Rechargez Mes vols si un vol nouvellement réservé n'est pas visible, puis suivez l'instruction de reprise affichée par la page.
+
+## Ce qui se passe après Terminer
+
+Terminer un vol lance la validation ; cela ne garantit pas instantanément un règlement réussi. FlyHub vérifie la route, l'appareil, le timing, la charge marchande, la note opérationnelle et la conformité aux règles. Un résultat accepté est réglé une seule fois dans le registre de la compagnie, tandis qu'un résultat invalide ou d'urgence peut être clôturé sans la note, l'XP ou le règlement habituels de la compagnie.
+
+Voir [De Dispatch au règlement](./flight-lifecycle) pour le cycle de vie complet, et [Économie et tarification des Virtual Airlines](./economy-and-pricing) pour la différence entre charge marchande reconnue, revenus, coûts et trésorerie de la compagnie.

@@ -1,0 +1,87 @@
+---
+title: "Airline verwalten: Flughäfen"
+description: Baue das gemeinsame Flughafennetz einer Virtual Airline auf und pflege es.
+---
+
+# Airline verwalten: Flughäfen
+
+Nutze **Flughäfen**, um das Flughafennetz aufzubauen, das deine Airline für Routen und Flugpläne verwenden kann. In einer Airline-Gruppe ist das Flughafennetz gemeinsam: Wenn du eine Station hinzufügst, steht sie allen betreibenden Airlines der Gruppe zur Verfügung. Jede betreibende Airline behält aber ihre eigene Identität, Flotte, Routen und Flugpläne.
+
+## Flughäfen öffnen
+
+1. Öffne eine aktive Airline unter **Airlines**.
+2. Öffne ihr Profil und wähle **Airline verwalten**.
+3. Wähle **Flughäfen**.
+
+Für die Flughafenverwaltung brauchst du den passenden Netzwerk- und Finanzzugang. Die Seite ist schreibgeschützt für Leute, die das Netzwerk zwar sehen, aber nicht ändern dürfen. Bevor du eine Station hinzufügst oder änderst, brauchst du eine aktive Airline oder einen Gruppenkontext.
+
+## Übersicht des Flughafennetzes
+
+Die Zusammenfassung zeigt aktive Flughäfen, genutzte Drehkreuze von 10, **Flughafengebühren** (was die nächste nächtliche Abbuchung ausmacht, nach den ermäßigten Sätzen für Flughäfen mit wenig Verkehr und ruhige Flughäfen, daneben der volle Satz) und dein aktuelles Airline-Guthaben.
+
+Direkt darunter erklären drei kurze Hinweise, was jede Rolle dir bringt: ein Flughafen in deinem Netzwerk, ein Drehkreuz und der Heimatflughafen.
+
+Jede Zeile der Liste zeigt:
+
+- **Code**: dein eigenes Kürzel für den Flughafen;
+- ICAO-Code, Name, Stadt und Land;
+- **Größe**: klein, mittel oder groß, was die Kosten unten festlegt;
+- **Flüge, 30 Tage**: abgeschlossene Abflüge und Ankünfte am Flughafen durch beliebige Airlines deiner Gruppe in den letzten 30 Tagen;
+- **Gebühr pro Nacht**: was der Flughafen tatsächlich berechnet bekommt. Ein Flughafen mit wenig Verkehr zeigt „Wenig Verkehr · 50%“, ein ruhiger Flughafen „Ruhig · 25% vom“ vollen Satz;
+- **Rolle**: Heimat, Drehkreuz oder Entfernt.
+
+Filtere nach Flughafenname, ICAO, IATA oder deinem Code und wähle aktive Flughäfen, nur Drehkreuze, entfernte Flughäfen oder alle. Die Liste zeigt 20 Flughäfen pro Seite. Über die Zeile eines Flughafens öffnest du seine Statistiken oder Gate-Zuweisungen. Du kannst bis zu 10 Drehkreuze haben.
+
+## Flughafenstation hinzufügen
+
+1. Wähle **Flughafen hinzufügen**.
+2. Suche nach dem Flughafen und wähle ihn aus. FlyHub trägt den nächsten freien Code ein; du kannst ihn ändern.
+3. Prüfe, ob er die Heimatbasis oder ein Drehkreuz wird.
+4. Prüfe die Einrichtung und die wiederkehrenden Kosten.
+5. Bestätige die Hinzufügung.
+
+Der Code ist ein kurzes Kürzel, das du selbst wählst: 2 bis 4 Buchstaben oder Ziffern, innerhalb der Gruppe eindeutig. Er erscheint in der Spalte Code und funktioniert im Filter. Der Flughafen muss für das aktuelle Netzwerk gültig sein und die Prüfungen der Seite bestehen. Eine neue Station kostet die aktuelle Einrichtungsgebühr; wenn du sie als Drehkreuz einstellst, kommt die Drehkreuz-Gebühr dazu.
+
+Aktuelle Kostenstufen:
+
+| Flughafengröße | Einrichtung | Zusätzliche Drehkreuz-Kosten | Tägliche Stationskosten | Tägliche Drehkreuz-Kosten |
+| --- | ---: | ---: | ---: | ---: |
+| Klein | FH$20,000 | FH$40,000 | FH$160 | FH$280 |
+| Mittel | FH$50,000 | FH$100,000 | FH$400 | FH$800 |
+| Groß | FH$100,000 | FH$200,000 | FH$800 | FH$2,000 |
+
+Tägliche Stations- und Drehkreuzkosten werden jede Nacht um 00:10 UTC vom Airline-Guthaben abgebucht, auch wenn es ins Minus geht. Jeder Flughafen außer dem Heimatflughafen zahlt abhängig davon, wie stark deine Gruppe ihn nutzt. Gezählt werden abgeschlossene Abflüge und Ankünfte:
+
+| Nutzung | Nächtliche Gebühr |
+| --- | ---: |
+| 3 oder mehr Flüge ein- oder ausgehend in den letzten 30 Tagen | Voll |
+| Weniger als 3 in den letzten 30 Tagen | 50% |
+| Keiner in den letzten 14 Tagen (Flughafen seit mehr als 14 Tagen im Netzwerk) | 25% |
+
+Die Spalte Gebühr pro Nacht und die Zahl der Flughafengebühren berücksichtigen das bereits. Als Faustregel braucht ein Flughafen etwa 3 Flüge im Monat, um seine nächtliche Gebühr zu decken, und deutlich mehr, um die Einrichtungsgebühr zurückzuverdienen. Eröffne deshalb nur Flughäfen, die du ohnehin in deine Flugpläne einplanst.
+
+Wenn du dir eine Änderung nicht leisten kannst oder das Drehkreuz-Limit erreicht hast, bleibt der Bestätigungsbutton deaktiviert, und die Seite sagt dir warum, inklusive wie viel Guthaben fehlt. Das Formular ist maßgeblich, falls sich die aktuelle Wirtschaft oder die Kontoregeln ändern.
+
+## Station bearbeiten, entfernen oder wiederherstellen
+
+Öffne einen Flughafen und wähle **Bearbeiten**, um Netzwerkdetails oder den Drehkreuz-Status zu ändern. Eine Heimatbasis muss eine aktive Station im gemeinsamen Netzwerk sein, bevor sie als Heimatflughafen der Airline ausgewählt werden kann.
+
+Wähle **Entfernen** nur, wenn der Flughafen nicht mehr gebraucht wird. Das geht nur, wenn kein fliegender oder pausierter Flugplan ihn nutzt. Pausiere oder lösche diesen Flugplan zuerst im Netzwerk. Vergangene Flüge und Freiflüge zu oder von dem Flughafen blockieren das Entfernen nicht. Das Entfernen beendet die nächtliche Gebühr und behält vergangene Flüge und Statistiken bei.
+
+Entfernst du einen Flughafen innerhalb von 30 Tagen, nachdem du bezahlt hast, um ihn zu eröffnen (oder zum Drehkreuz zu machen), und hat seitdem kein abgeschlossener Flug ihn genutzt, fließt die Hälfte des Betrags zurück ins Airline-Guthaben. Der Dialog zum Entfernen zeigt den Betrag, wenn das zutrifft. Importierte Flughäfen werden nicht erstattet.
+
+Um einen entfernten Flughafen wieder hinzuzufügen, blende **Entfernte Flughäfen** ein, bearbeite ihn und bezahle die einmalige Gebühr erneut zum aktuellen Preis.
+
+## Gruppenverhalten und verwandte Seiten
+
+**Flughafengebühren** meint die Abfertigungsgebühr beim Abflug und die Landegebühr bei der Ankunft. Ein Flughafen in deinem Netzwerk spart 12% bei den Flughafengebühren. Ein Drehkreuz spart 25% bei den Flughafengebühren und 15% bei den Treibstoffkosten für den Abflug. Ein Abflug von einem Flughafen außerhalb deines Netzwerks kostet 25% mehr Treibstoff und bekommt keinen Rabatt.
+
+Flughäfen und ihre finanziellen Auswirkungen teilt sich die Gruppe. Routen und Flugpläne verwaltest du weiterhin für eine einzelne betreibende Airline unter [Netzwerk](./manage-network). Nutze [Identität und Profil](./manage-identity-profile), um die Heimatbasis einer Airline zu ändern, nachdem die nötige Station existiert. Die neue Heimat wird ein Drehkreuz, und die alte Heimat bleibt ein bezahltes Drehkreuz, außer du hast bereits 10 Drehkreuze.
+
+Das Hinzufügen oder Bearbeiten einer Station kann Netzwerk- und Finanzzugang brauchen, auch wenn das Formular vor allem wie eine Netzwerkaufgabe aussieht. Eine Stationsänderung erstellt nicht automatisch Routen oder Flugzeugzuweisungen.
+
+## Leere Zustände und Wiederherstellung
+
+Wenn keine Flughäfen eingerichtet sind, füge eine gültige Station hinzu, bevor du Routen oder eine betreibende Airline anlegst, die einen gemeinsamen Heimatflughafen braucht. Liefert die Suche keine Treffer, probiere den vollen Flughafennamen oder den Code und entferne jeden Statusfilter.
+
+Wenn ein Flughafen nicht hinzugefügt oder bearbeitet werden kann, prüfe Code, verfügbares Gruppenguthaben, nötige Berechtigungen, den aktiven Gruppenstatus und ob die Station bereits von einem aktuellen Flugplan genutzt wird. Schlägt eine Änderung fehl, lade Flughäfen neu und prüfe den Status der Station, bevor du es erneut versuchst. Nimm nicht an, dass eine fehlgeschlagene Bestätigung das Netzwerk verändert hat.

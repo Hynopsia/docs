@@ -1,0 +1,104 @@
+---
+title: "X-Plane 插件"
+description: "为 X-Plane 12 安装、更新和排查 FlyHub 遥测插件的问题。"
+---
+
+X-Plane 需要 FlyHub 遥测插件才能进行在线追踪。
+
+Microsoft Flight Simulator 不需要此插件。MSFS 使用 SimConnect。
+
+<Frame>
+  ![插件配置](/images/plugin-config.png)
+</Frame>
+
+## 插件的作用
+
+该插件让 FlyHub Desktop 可以读取 X-Plane 遥测数据，例如位置、高度、速度、飞机状态、接地数据和飞行阶段信号。
+
+没有该插件，FlyHub 无法为 X-Plane 航班进行完整的在线遥测追踪。
+
+## 安装插件
+
+1. 打开 FlyHub Desktop。
+2. 进入设置。
+3. 选择模拟器。
+4. 找到 X-Plane 12 插件。
+5. 点击选择 X-Plane。
+6. 选择你的 X-Plane 根目录。
+7. 点击安装。
+8. 重新启动 X-Plane。
+
+请选择 X-Plane 的主文件夹。它应该包含 X-Plane 可执行文件或 `Resources` 文件夹。
+
+## 更新插件
+
+选择 X-Plane 路径后，FlyHub 会检查已安装插件的版本。
+
+如果有可用更新：
+
+1. 打开设置。
+2. 选择模拟器。
+3. 找到 X-Plane 12 插件。
+4. 点击更新。
+5. 重新启动 X-Plane。
+
+必须重新启动 X-Plane，因为 X-Plane 会在模拟器启动时加载插件。
+
+## 手动检查更新
+
+如果已安装插件，X-Plane 插件部分会出现一个刷新按钮。
+
+使用它可以检查你安装的插件是否为最新版本。
+
+## 更改 X-Plane 路径
+
+如果你移动了 X-Plane，或选错了文件夹，请使用“更改路径”。
+
+1. 打开设置。
+2. 选择模拟器。
+3. 点击更改路径。
+4. 选择正确的 X-Plane 根目录。
+5. 如有需要，重新安装或更新插件。
+
+## 在 X-Plane 中验证插件
+
+1. 启动 X-Plane。
+2. 打开 X-Plane 的插件菜单。
+3. 打开插件管理器。
+4. 查找 FlyHub Telemetry。
+
+如果它出现并已启用，FlyHub 应该就能使用 X-Plane 遥测数据。
+
+## 安装失败时
+
+请尝试以下修复方法：
+
+- 安装或更新前关闭 X-Plane。
+- 确认你选择的是 X-Plane 根目录。
+- 如果 X-Plane 安装在 Program Files 中，请以管理员身份运行 FlyHub Desktop。
+- 检查你的 X-Plane 文件夹是否可写。
+- 再次尝试安装。
+
+## FlyHub 提示插件缺失时
+
+1. 在设置中确认 X-Plane 路径。
+2. 点击安装。
+3. 重新启动 X-Plane。
+4. 重新开始你的 FlyHub 航班。
+
+## FlyHub 提示需要更新时
+
+1. 进入设置 \> 模拟器。
+2. 在 X-Plane 12 插件部分点击更新。
+3. 重新启动 X-Plane。
+4. 重新开始你的 FlyHub 航班。
+
+当插件缺失或过时时，FlyHub 可能会阻止 X-Plane 在线追踪。这样可以避免航班因遥测数据不完整而受到影响。
+
+## 防火墙说明
+
+该插件与 FlyHub Desktop 在本机通信。如果遥测数据没有出现，请确认 Windows 防火墙或杀毒软件没有阻止 X-Plane 或 FlyHub Desktop。
+
+## 在另一台电脑上运行 X-Plane
+
+插件也可以把遥测数据发送到另一台电脑上的 FlyHub Desktop。请参阅[联网设置](/zh-CN/networked-setup)。

@@ -1,0 +1,357 @@
+---
+title: Fatiga en Carrera
+description: Entiende cómo se acumula y se recupera la fatiga de Carrera y cómo afecta a la puntuación.
+---
+
+El Modo Carrera incluye un sistema de fatiga diseñado para simular la carga operativa y desalentar el uso excesivo de vuelos, sin dejar de permitir que los pilotos activos vuelen con frecuencia.
+
+La fatiga se acumula de forma gradual a medida que completas vuelos de Carrera y disminuye de manera natural cuando te tomas un tiempo sin volar en Carrera.
+
+El sistema está diseñado para funcionar de forma justa para:
+
+- Pilotos de corto recorrido.
+- Pilotos de largo recorrido.
+- Operaciones mixtas.
+- Usuarios de velocidad de simulación.
+- Usuarios casuales.
+- Usuarios muy activos.
+
+Las penalidades por fatiga solo afectan la puntuación de Carrera y están limitadas a un máximo de 4 puntos.
+
+## Cómo funciona la fatiga
+
+Cada vuelo de Carrera completado suma presión de fatiga.
+
+La ganancia de fatiga se basa en factores como:
+
+- El tiempo de vuelo real rastreado.
+- La velocidad de simulación promedio usada.
+- La cantidad de vuelos recientes.
+- Los giros cortos entre vuelos.
+- La carga total de servicio reciente.
+
+La fatiga no castiga de inmediato después de una sola sesión intensa. En cambio, la presión se acumula de forma progresiva con el tiempo.
+
+FlyHub usa actualmente estas reglas principales de fatiga:
+
+- Cada vuelo de Carrera suma una cantidad base de fatiga según el tiempo real rastreado.
+- Los giros cortos suman fatiga extra solo cuando el descanso entre vuelos de Carrera es muy corto.
+- La velocidad de simulación suma presión cuando un servicio grande programado se comprime en menos horas reales rastreadas.
+- Un servicio reciente pesado puede sumar presión cuando las últimas 24 horas contienen una gran cantidad de servicio real o programado.
+- El descanso lejos del vuelo de Carrera reduce la fatiga a una tasa base de 0.8 puntos por hora real, aumentada por los beneficios de alojamiento y comidas.
+
+## Mejoras de recuperación
+
+Los bonos de recuperación multiplican la tasa base. Un multiplicador como ×1.62 significa 62% más rápido de recuperación, no 1.62 puntos por hora.
+
+| Mejora | Multiplicador de recuperación | Dónde aplica |
+| --- | --- | --- |
+| Alquiler premium | ×1.35 | En la base |
+| Casa propia | ×1.50 | En su base correspondiente |
+| Hotel premium | ×1.35 | Fuera de la base |
+| Comidas confiables | ×1.10 | En la base y fuera de ella |
+| Comidas premium | ×1.20 | En la base y fuera de ella |
+
+El alojamiento y las comidas se multiplican entre sí. Los bonos de casa y de hotel no se acumulan: tu lugar de descanso determina qué alojamiento aplica. Los hoteles premium que da el empleador ofrecen el mismo beneficio de recuperación que las mejoras premium pagadas. Los beneficios pagados de comidas y hotel aplican durante sus períodos cubiertos.
+
+El alojamiento premium más comidas premium da **0.8 × 1.35 × 1.20 ≈ 1.30 puntos/hora**, en lugar de 0.80. Sin más vuelos de Carrera ni cambios en los beneficios, 15 puntos de fatiga se eliminan en unas **11.5 horas**, frente a **18.75 horas** con la tasa base.
+
+Casa, hotel y comidas juntos alcanzan como máximo ×1.80, y siempre cuentan por completo. Las habilidades de recuperación (Planificación de recuperación, Hotel en escala, Rutina en escala) se multiplican sobre eso. Cualquier recuperación por encima de ×1.80 cuenta a la mitad de su valor, hasta ×2.00, o ×2.20 con Planificación de recuperación de rango 2. Por eso, un mejor plan de casa, hotel o comidas siempre ayuda, incluso a un piloto con todas las habilidades de recuperación.
+
+| Piloto | Alquiler básico, comidas básicas | Casa propia, comidas básicas | Casa propia, comidas premium | Hotel premium, comidas premium |
+| --- | ---: | ---: | ---: | ---: |
+| Sin habilidades de recuperación | ×1.00 | ×1.50 | ×1.80 | ×1.62 |
+| Todas las habilidades de recuperación | ×1.35 | ×1.91 | ×2.12 | ×1.99 |
+
+La enfermedad puede reducir la recuperación. Si los beneficios cambian durante un período de descanso, el cálculo de recuperación tiene en cuenta el tiempo que estuvo activo cada beneficio; la tasa usada para ese período puede ser diferente del multiplicador de tu configuración actual. El panel muestra los puntos por hora con dos decimales, y Operaciones personales también explica el multiplicador actual.
+
+La presión por giros cortos es intencionalmente indulgente con las rotaciones normales de aerolínea:
+
+| Descanso entre vuelos de Carrera | Fatiga extra |
+| --- | --- |
+| Menos de 20 minutos | +1.0 |
+| 20-44 minutos | +0.5 |
+| 45-89 minutos | +0.25 |
+| 90 minutos o más | 0 |
+
+No existe una penalidad rígida aparte por cantidad de vuelos. Los vuelos recientes importan porque elevan el propio puntaje de fatiga.
+
+## Cuándo aplican las penalidades
+
+Las deducciones por fatiga se basan en tu condición cuando empieza el vuelo de Carrera.
+
+Si sales estando Apto para el servicio, ese vuelo no recibe una deducción por fatiga solo porque el vuelo en sí te lleve a un estado de fatiga más alto. La fatiga que genera ese vuelo se aplica al terminarlo y afecta a los vuelos de Carrera futuros hasta que descanses.
+
+Ejemplo:
+
+- Empiezas un vuelo de largo recorrido estando Apto para el servicio.
+- El largo recorrido suma suficiente fatiga para pasarte a Fatiga elevada o a Fatigado después del aterrizaje.
+- Ese vuelo completado conserva la condición de salida con la que empezó.
+- La puntuación de Carrera futura puede verse afectada si sigues volando sin descanso suficiente.
+
+Esto mantiene la fatiga predecible: la condición del panel que ves antes de salir es la que se usa para la puntuación de fatiga de ese vuelo.
+
+## Tiempo real y velocidad de simulación
+
+El pago de FlyHub usa el tiempo de vuelo real rastreado, no el tiempo de bloque simulado.
+
+El sistema de fatiga sigue el mismo principio, pero también considera la compresión por velocidad de simulación.
+
+Usar la velocidad de simulación no genera penalidades directamente. Sin embargo, comprimir servicios simulados grandes en sesiones reales cortas puede aumentar la presión de fatiga.
+
+Ejemplo:
+
+- Un largo recorrido de 18 h a velocidad normal = presión de fatiga alta.
+- Un largo recorrido de 18 h a 6× de velocidad de simulación = presión de fatiga más baja que a velocidad normal, pero todavía mayor que la de un vuelo corto.
+
+Esto evita que la velocidad de simulación sea un atajo total para la fatiga, sin dejar de mantener el sistema justo para los usuarios de largo recorrido.
+
+## Qué aumenta la fatiga más rápido
+
+La fatiga se acumula más rápido cuando:
+
+- Se completan muchos vuelos en poco tiempo.
+- Se hacen varios giros extremadamente cortos seguidos.
+- Se usan velocidades de simulación muy altas de forma repetida.
+- Grandes cantidades de tiempo de servicio se comprimen en sesiones reales cortas.
+- Hay una actividad excesiva de Carrera durante varios días seguidos.
+- Te llamas tú mismo desde la reserva. El primer tramo de esa llamada suma 4 puntos extra de fatiga.
+
+Esperar a que Operaciones te llame desde la reserva funciona al revés: el primer tramo de esa llamada suma 2 puntos menos de fatiga. Consulta [Reserva en Carrera](/es/career-reserve).
+
+**Descansado en casa** da el mismo alivio. Si descansas al menos 10 horas en tu base antes de salir, ese vuelo suma 2 puntos menos de fatiga. No se acumula con un reporte de reserva descansado, y nunca lleva la fatiga de un vuelo por debajo de cero. Los detalles de fatiga del vuelo muestran **Descansado en casa** como motivo. Consulta [Descansado en casa](/es/career-base-location).
+
+## Recuperación y descanso
+
+La fatiga disminuye de forma natural con el tiempo real cuando no vuelas vuelos de Carrera.
+
+Las pausas más largas recuperan más fatiga.
+
+Ejemplos:
+
+- 6 h de descanso = recuperación parcial significativa.
+- 12 h de descanso = recuperación fuerte.
+- 24 h de descanso = recuperación importante o total en la mayoría de las sesiones normales.
+- 48 h sin volar en Carrera = recuperación total, incluso después de una fatiga extrema.
+
+Esto permite que los pilotos activos sigan volando con regularidad y, al mismo tiempo, fomenta un ritmo realista.
+
+Las decisiones de Vida del piloto pueden facilitar la recuperación sin crear un segundo sistema de fatiga. Una mejor casa, hotel, plan de comidas o traslado puede mejorar la recuperación, el estrés o la ganancia de fatiga; el panel sigue usando un único puntaje de fatiga. El tratamiento médico levanta una retención por enfermedad, pero no borra la fatiga existente.
+
+Para la vista completa de dinero y disponibilidad, consulta [Vida del piloto y Operaciones personales](/es/career-pilot-life).
+
+## Umbrales de fatiga
+
+Las penalidades por fatiga son graduales.
+
+La deducción crece un poco con cada punto de fatiga, en lugar de saltar en puntos enteros. Por debajo de 16 no hay ninguna. Desde 16 es (fatiga − 15) ÷ 6 puntos, redondeado a un decimal, hasta 4.
+
+| Presión de fatiga | Efecto en la puntuación de Carrera |
+| --- | --- |
+| 0-10 | Sin penalidad |
+| 10-16 | Solo advertencia |
+| 16 | -0.2 puntos |
+| 18 | -0.5 puntos |
+| 21 | -1.0 punto |
+| 27 | -2.0 puntos |
+| 33 | -3.0 puntos |
+| 39 o más | -4.0 puntos (el máximo) |
+
+La Gestión de riesgo por fatiga empieza todo esto dos puntos más tarde.
+
+Las penalidades por fatiga solo aplican a los sistemas de puntuación de Carrera, como:
+
+- Puntuación de vuelo.
+- Capacitación.
+- Chequeos en línea.
+- Desempeño semanal.
+- Cálculos de reputación.
+- Evaluaciones de la aerolínea.
+
+## Habilidades de fatiga de etapa avanzada
+
+Las habilidades de bienestar, como Higiene del sueño, Gestión circadiana, Ritmo de largo o de corto recorrido, Programa de acondicionamiento y Operaciones nocturnas, hacen que cada vuelo sume menos fatiga. Se acumulan, pero con rendimientos decrecientes: el primer 15% cuenta completo, lo que pase de ahí cuenta a la mitad, y el total nunca supera 35%.
+
+Un piloto con todas las habilidades de fatiga puede volar aproximadamente la mitad más antes de que empiece una deducción. Nunca son totalmente inmunes.
+
+| Patrón | Sin habilidades: primera deducción | Todas las habilidades de fatiga: primera deducción |
+| --- | ---: | ---: |
+| 20 saltos de 30 min, giros de 10 min | Tramo 10 | Tramo 14-15 |
+| Los mismos saltos en una Línea de servicio | Tramo 10 | Tramo 16-17 |
+| 6 largos recorridos de 14 h a 4× de velocidad, giros de 30 min | Tramo 4 | Tramo 6 |
+| Un largo recorrido de 14 h al día, 10 h de escala | Nunca | Nunca, y mucho más descansado (pico de alrededor de 7 en lugar de 22) |
+
+## Actividad reciente
+
+FlyHub ya no aplica una penalidad rígida aparte solo porque superaste una cantidad fija de vuelos en 48 horas.
+
+Los vuelos recientes siguen importando porque construyen el puntaje de fatiga a través del tiempo real rastreado, los descansos cortos, el servicio comprimido por velocidad de simulación y la carga reciente pesada.
+
+La penalidad total por fatiga nunca puede superar 4 puntos.
+
+## Ejemplos
+
+Estos ejemplos usan valores aproximados del ajuste actual de la fatiga. El resultado exacto puede variar un poco según el tiempo de vuelo, la velocidad de simulación, las horas reales de salida y llegada y el historial reciente de servicio.
+
+### Piloto casual
+
+Escenario:
+
+Un vuelo de Carrera de 2 horas por día durante 3 días.
+
+Resultado:
+
+| Día | Fatiga de salida | Fatiga después del vuelo | Penalidad |
+| --- | ---: | ---: | ---: |
+| 1 | 0.0 | 2.0 | 0 |
+| 2 | 0.0 | 2.0 | 0 |
+| 3 | 0.0 | 2.0 | 0 |
+
+El descanso entre días elimina por completo la pequeña cantidad de fatiga. Volar de forma casual no recibe penalidad.
+
+### Día regional normal
+
+Escenario:
+
+6 vuelos de una hora en un día con giros de 45 minutos.
+
+Resultado:
+
+| Punto del día | Fatiga aprox. |
+| --- | ---: |
+| Después del tramo 1 | 1.5 |
+| Después del tramo 3 | 3.8 |
+| Después del tramo 6 | 7.3 |
+
+Penalidad:
+
+0 puntos.
+
+Un día regional ocupado debería seguir siendo viable. La fatiga sube, pero se mantiene por debajo del rango de solo advertencia.
+
+### Día regional apretado
+
+Escenario:
+
+8 vuelos cortos de 45 minutos con giros de 25 minutos.
+
+Resultado:
+
+| Punto del día | Fatiga aprox. |
+| --- | ---: |
+| Después del tramo 2 | 3.0 |
+| Después del tramo 4 | 6.0 |
+| Después del tramo 6 | 9.1 |
+| Después del tramo 8 | 12.2 |
+
+Penalidad:
+
+0 puntos.
+
+Es un día exigente, así que el piloto llega al rango de advertencia, pero el sistema todavía da suficiente margen para operaciones realistas de corto recorrido.
+
+### Acumulación pesada de vuelos cortos
+
+Escenario:
+
+14 vuelos de treinta minutos con giros de 10 minutos.
+
+Resultado:
+
+| Punto de la sesión | Fatiga aprox. |
+| --- | ---: |
+| Después del tramo 4 | 8.9 |
+| Después del tramo 8 | 17.9 |
+| Después del tramo 12 | 24.6 |
+| Después del tramo 14 | 28.8 |
+
+Penalidad:
+
+Los vuelos posteriores reciben deducciones de fatiga que empiezan pequeñas y crecen hasta unos -2.3 puntos en el último tramo.
+
+Este es el tipo de patrón que la fatiga busca desalentar: muchos vuelos cortos con casi ningún descanso entre ellos.
+
+### Un largo recorrido por día
+
+Escenario:
+
+Un largo recorrido de 14 horas por día durante 5 días.
+
+Resultado:
+
+| Día | Descanso antes del vuelo | Fatiga de salida | Fatiga después del vuelo | Penalidad |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | - | 0.0 | 10.0 | 0 |
+| 2 | 10 h | 2.0 | 13.0 | 0 |
+| 3 | 10 h | 5.0 | 16.0 | 0 |
+| 4 | 10 h | 8.0 | 19.0 | 0 |
+| 5 | 10 h | 11.0 | 22.0 | 0 |
+
+Resultado:
+
+No hay deducción por fatiga durante la semana de 5 días.
+
+El piloto claramente acumula fatiga hacia el final de la semana, pero un largo recorrido por día sigue siendo jugable. Un fin de semana normal de descanso elimina por completo este tipo de fatiga.
+
+### Un largo recorrido por día a velocidad de simulación
+
+Escenario:
+
+Un largo recorrido programado de 14 horas por día a 4× de velocidad de simulación durante 5 días.
+
+Resultado:
+
+| Día | Tiempo real rastreado | Descanso antes del siguiente día | Fatiga de salida | Fatiga después del vuelo | Penalidad |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 3.5 h | 20.5 h | 0.0 | 4.8 | 0 |
+| 2 | 3.5 h | 20.5 h | 0.0 | 5.8 | 0 |
+| 3 | 3.5 h | 20.5 h | 0.0 | 5.8 | 0 |
+| 4 | 3.5 h | 20.5 h | 0.0 | 5.8 | 0 |
+| 5 | 3.5 h | 20.5 h | 0.0 | 5.8 | 0 |
+
+La velocidad de simulación sí agrega presión porque 14 horas programadas se comprimen en 3.5 horas reales. Sin embargo, el largo descanso antes del siguiente día elimina esa presión.
+
+### Dos largos recorridos por día a velocidad de simulación
+
+Escenario:
+
+Dos largos recorridos programados de 14 horas por día a 4× de velocidad de simulación, separados por unas 12 horas.
+
+Resultado después de 7 días:
+
+- Fatiga final: alrededor de 19.4.
+- Salidas penalizadas: 0 de 14.
+- El piloto termina la semana en el rango de fatiga, así que seguir sin descansar se vuelve arriesgado.
+
+Si esos mismos dos largos recorridos diarios a velocidad de simulación se vuelan seguidos cada día en lugar de espaciados, la fatiga es mucho mayor:
+
+- Fatiga final: alrededor de 32.2.
+- Salidas penalizadas: 3 de 14.
+- Los vuelos posteriores reciben deducciones que crecen desde unas pocas décimas hasta casi -3 puntos.
+
+El espaciado importa. La velocidad de simulación está permitida, pero acumular servicios comprimidos de largo recorrido sin descanso sigue generando fatiga.
+
+### Acumulación extrema de largos recorridos
+
+Escenario:
+
+Dos largos recorridos de 14 horas todos los días a velocidad normal.
+
+Resultado:
+
+Esto no es físicamente posible dentro de un día normal, porque requiere 28 horas reales rastreadas por día.
+
+Si se vuelan seguidos, como 14 largos recorridos consecutivos de 14 horas:
+
+- Tiempo total transcurrido: alrededor de 196 horas reales.
+- Salidas penalizadas: 12 de 14.
+- La fatiga llega al rango de penalidad máxima de -4.
+
+Este es el tipo de carga de trabajo que el sistema de fatiga está diseñado para frenar.
+
+## Notas importantes
+
+- La fatiga no está pensada para impedir que los usuarios vuelen.
+- El sistema está diseñado para crear consecuencias operativas suaves, no restricciones rígidas.
+- La recuperación de la fatiga se basa por completo en el tiempo real fuera de los vuelos de Carrera.
+- El sistema puede seguir evolucionando con el tiempo a medida que el Modo Carrera se expande.

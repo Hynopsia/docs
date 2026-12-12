@@ -1,0 +1,268 @@
+---
+title: Assistente de recuperação
+description: Recupere um voo interrompido da FlyHub após uma queda do simulador, uma falha do app, uma queda de energia ou uma reinicialização do PC.
+---
+
+O Assistente de recuperação ajuda você a continuar um voo da FlyHub depois que algo o interrompe.
+
+Use-o se o seu simulador travar e fechar, se a FlyHub fechar, se o PC reiniciar ou se você perder energia durante um voo online ativo.
+
+## O que a recuperação pode fazer
+
+A recuperação pode restaurar sua aeronave próxima ao último estado salvo do voo interrompido.
+
+A FlyHub pode restaurar:
+
+- Última posição salva.
+- Altitude.
+- Proa.
+- Arfagem e inclinação.
+- Velocidade indicada.
+- Razão de subida ou descida.
+- Movimento de dados do X-Plane pelo plugin da FlyHub para o X-Plane.
+
+A recuperação também mantém o voo vinculado à mesma reserva ativa, para que você possa continuar e encerrar o voo normalmente.
+
+## Quando a recuperação aparece
+
+A recuperação aparece apenas quando a FlyHub tem um ponto de recuperação recente para um voo ativo.
+
+Você pode ver Recuperar voo em:
+
+- Painel.
+- Meus voos.
+- Voo ativo.
+
+O botão normalmente aparece depois que a FlyHub detecta que o simulador ou a sessão de voo foi interrompida.
+
+## Limite de tempo para recuperação
+
+Os pontos de recuperação expiram após cerca de 6 horas.
+
+Se mais de 6 horas tiverem passado desde o último ponto de recuperação salvo, a FlyHub trata o voo como abandonado. Nesse caso, inicie o voo de novo desde o início.
+
+### Voos de companhias aéreas virtuais
+
+Um voo de VA interrompido mantém a aeronave da companhia reservada: ninguém mais pode reservá-la até que você retome o voo ou ele seja encerrado. Quando um prazo de recuperação se aplica, a tela Frota da sua companhia mostra uma contagem regressiva; depois dela, a tentativa é descartada e a aeronave é liberada.
+
+## Limites importantes
+
+A recuperação não está disponível em todas as situações.
+
+A recuperação normalmente exige que:
+
+- O voo tenha sido iniciado na FlyHub.
+- O voo estivesse usando telemetria online.
+- A FlyHub tivesse tempo suficiente após a decolagem para salvar um ponto de recuperação.
+- A reserva ainda esteja ativa.
+- O ponto de recuperação tenha menos de 6 horas.
+
+Se o voo nunca tiver começado, nunca tiver se conectado ou nunca tiver salvo um ponto de recuperação, o assistente não consegue restaurá-lo.
+
+## Depois de uma queda ou falta de energia
+
+Faça isto primeiro:
+
+1. Reinicie o PC, se necessário.
+2. Abra o FlyHub Desktop.
+3. Entre na mesma conta da FlyHub.
+4. Inicie o seu simulador.
+5. Carregue a mesma aeronave ou uma equivalente próxima.
+6. Abra o Painel, Meus voos ou o Voo ativo.
+7. Clique em Recuperar voo, se ele aparecer.
+
+Não cancele a reserva, a menos que queira abandonar o voo.
+
+## Passo 1: Sincronização do simulador
+
+O primeiro passo do assistente verifica se o simulador está em execução e enviando uma posição válida.
+
+Você verá uma comparação entre:
+
+- Último conhecido: o ponto de recuperação salvo.
+- Simulador atual: o que o seu simulador está informando agora.
+
+Antes de clicar em Próximo:
+
+1. Certifique-se de que o simulador está aberto.
+2. Certifique-se de que a FlyHub está conectada ao simulador.
+3. Apareça perto da área do último conhecido, se possível.
+4. Aguarde até que Simulador atual mostre coordenadas válidas.
+5. Clique em Próximo.
+
+Se o assistente disser que não há coordenadas válidas, reconecte o simulador primeiro.
+
+## Passo 2: Verificação de combustível e peso
+
+O segundo passo verifica o combustível e o peso sem combustível.
+
+Isso é importante porque a FlyHub precisa que a aeronave recuperada esteja próxima do estado de voo salvo. Se o combustível ou a carga forem muito diferentes, o voo recuperado pode não ser realista nem justo.
+
+O assistente verifica:
+
+- ZFW: peso sem combustível.
+- Combustível: peso atual do combustível.
+
+Ajuste o combustível e a carga da aeronave no simulador ou no EFB da aeronave até que os valores fiquem verdes.
+
+## O que é ZFW
+
+ZFW significa peso sem combustível (zero fuel weight). É o peso da aeronave sem o combustível utilizável.
+
+Em termos simples, representa a aeronave, os passageiros, a carga e a carga paga antes de o combustível ser contado.
+
+Tente igualar o ZFW salvo o mais próximo possível.
+
+## Combustível para recuperação no solo
+
+Se o ponto de recuperação salvo estava no solo, iguale o combustível salvo o mais próximo possível.
+
+Quando o ZFW e o combustível estiverem dentro do intervalo, clique em Próximo.
+
+## Combustível para recuperação em voo
+
+Se o ponto de recuperação salvo estava no ar, a FlyHub permite combustível extra.
+
+Isso acontece porque você pode precisar decolar, subir e estabilizar antes que a FlyHub o restaure à posição salva. Esse voo curto de preparação consome combustível, então o assistente permite e recomenda uma reserva de combustível para a recuperação.
+
+Siga a recomendação de combustível mostrada no assistente. Não carregue muito mais combustível do que o intervalo permitido.
+
+## Passo 3: Restaurar estado
+
+O terceiro passo restaura a aeronave.
+
+O que você faz depende de onde o voo interrompido foi salvo.
+
+## Se o voo foi salvo no solo
+
+Se o último ponto de recuperação estava no solo:
+
+1. Carregue a aeronave em um aeroporto próximo ou em uma posição de estacionamento.
+2. Certifique-se de que o simulador está conectado.
+3. Conclua a verificação de combustível e ZFW.
+4. Clique em Restaurar estado.
+
+A FlyHub restaura a posição e o estado salvos.
+
+## Se o voo foi salvo no ar
+
+Se o último ponto de recuperação estava no ar, o assistente mostra os valores do piloto automático para pré-ajustar.
+
+Você pode ver valores como:
+
+- IAS.
+- HDG.
+- ALT.
+- VS.
+
+Antes de restaurar:
+
+1. Decole normalmente.
+2. Recolha o trem de pouso e os flapes quando apropriado.
+3. Suba acima de 1,500 ft AGL.
+4. Estabilize a aeronave.
+5. Ajuste a IAS, a proa, a altitude e a razão de subida mostradas, se a sua aeronave permitir.
+6. Clique em Restaurar estado.
+
+A FlyHub exige que a recuperação em voo esteja acima de 1,500 ft AGL, com trem de pouso e flapes recolhidos, antes de restaurar. Isso evita restaurar a partir de uma configuração perigosa em baixa altitude.
+
+### Restaurando uma aproximação
+
+A FlyHub só mantém pontos de recuperação em voo em que a aeronave estava limpa (trem de pouso e flapes recolhidos) e a pelo menos 2,500 ft AGL. Se o seu simulador travou na aproximação depois que você começou a configurar para o pouso, ou abaixo de 2,500 ft, a FlyHub restaura você para o último ponto limpo anterior a isso. Você voa novamente os últimos minutos da aproximação, com tempo para configurar e pousar.
+
+## Depois da restauração
+
+Depois de uma restauração bem-sucedida, a FlyHub mostra Posição restaurada.
+
+Logo após a restauração, a pontuação é pausada para que você possa controlar a aeronave:
+
+- A pausa sempre dura os primeiros 30 segundos.
+- Depois disso, ela termina quando a aeronave estiver estável por 10 segundos: no ar, sem alerta de estol ou de velocidade excessiva, inclinação de 30° ou menos e razão de subida ou descida de 2,000 fpm ou menos.
+- Nunca dura mais de 2 minutos.
+- Depois dos primeiros 30 segundos, ela não cobre voo abaixo de 1,000 ft AGL nem em solo. Um pouso ou um acidente após uma restauração sempre é pontuado.
+
+Quando a pausa terminar, as regras normais de pontuação voltam a valer.
+
+Se você voar sem o autothrottle, ajuste o empuxo de cruzeiro logo após o deslocamento para que a aeronave mantenha a velocidade.
+
+Continue voando normalmente e encerre o voo na FlyHub após o pouso.
+
+## Notas sobre o Microsoft Flight Simulator
+
+No Microsoft Flight Simulator, a FlyHub restaura a aeronave pelo SimConnect.
+
+A FlyHub restaura a sua velocidade verdadeira na altitude salva, então uma aeronave restaurada em nível de cruzeiro mantém uma velocidade de cruzeiro realista em vez de chegar lenta demais. A FlyHub verifica se a posição e a velocidade foram aplicadas. Se a velocidade não se mantiver, a FlyHub a envia novamente algumas vezes antes de retomar o rastreamento.
+
+Certifique-se de que:
+
+- O Microsoft Flight Simulator está em execução.
+- O FlyHub Desktop está conectado.
+- A aeronave está carregada.
+- Você está pronto antes de clicar em Restaurar estado.
+
+## Notas sobre o X-Plane
+
+No X-Plane, a FlyHub usa o plugin do X-Plane para a recuperação.
+
+Certifique-se de que:
+
+- O X-Plane está em execução.
+- O plugin da FlyHub para o X-Plane está instalado e atualizado.
+- O X-Plane não está pausado.
+- O FlyHub Desktop está conectado ao X-Plane.
+
+Se a restauração não funcionar no X-Plane, atualize o plugin da FlyHub para o X-Plane em Configurações > Simulador e reinicie o X-Plane.
+
+## Se Recuperar voo não aparecer
+
+Recuperar voo pode não aparecer se:
+
+- O voo não foi iniciado na FlyHub.
+- O voo foi offline/manual.
+- O simulador desconectou antes de a FlyHub salvar um ponto de recuperação.
+- A reserva foi concluída ou cancelada.
+- O ponto de recuperação tem mais de 6 horas.
+- Você está conectado com uma conta diferente.
+
+Abra Meus voos e confirme se a reserva ainda está ativa.
+
+## Se o assistente disser que a recuperação expirou
+
+Se o assistente disser que a recuperação expirou, o ponto de recuperação salvo é antigo demais.
+
+Inicie o voo de novo desde o início. O ponto de recuperação antigo não pode ser usado.
+
+## Se o combustível ou o ZFW não ficarem verdes
+
+Tente isto:
+
+1. Confirme que você carregou a mesma aeronave ou uma equivalente próxima.
+2. Ajuste primeiro a carga e os passageiros.
+3. Ajuste o combustível em seguida.
+4. Verifique se o EFB da aeronave usa quilogramas ou libras.
+5. Aguarde alguns segundos para que a telemetria atualize na FlyHub.
+
+Se o modelo da aeronave for muito diferente, igualar o ZFW pode ser difícil.
+
+## Se a restauração falhar
+
+Tente isto:
+
+1. Mantenha o assistente aberto.
+2. Confirme que o simulador ainda está conectado.
+3. Confirme que a aeronave está carregada e não pausada.
+4. Na recuperação em voo, confirme que você está acima de 1,500 ft AGL com trem de pouso e flapes recolhidos.
+5. No X-Plane, confirme que o plugin está instalado e atualizado.
+6. Clique em Restaurar estado novamente.
+
+Se ainda falhar, feche o assistente, reabra Recuperar voo e tente de novo antes que a janela de 6 horas expire.
+
+## Boas práticas
+
+- Mantenha o FlyHub Desktop aberto durante voos online.
+- Inicie o voo na FlyHub antes da partida.
+- Não cancele a reserva após uma queda, a menos que queira abandoná-la.
+- Reabra a FlyHub o mais rápido possível após uma queda ou falta de energia.
+- Use a mesma aeronave ao recuperar.
+- Iguale o combustível e a carga com cuidado.
+- Depois da restauração, voe normalmente e encerre o voo na FlyHub após a chegada.

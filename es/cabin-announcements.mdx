@@ -1,0 +1,728 @@
+---
+title: "Anuncios de cabina"
+description: "Configura los anuncios de cabina automáticos, crea paquetes de sonido personalizados y controla la reproducción desde la barra lateral de Vuelo activo."
+---
+
+Los anuncios de cabina son una función de escritorio que reproduce audio de megafonía al estilo de una aerolínea durante un vuelo con seguimiento. FlyHub observa tu vuelo activo, la telemetría del simulador, la aeronave seleccionada, el código de la aerolínea, el tipo de operación, el estado de GSX cuando está disponible y tus ajustes de anuncios para elegir qué reproducir a continuación.
+
+La función está pensada para paquetes de audio locales. Puedes usar el paquete predeterminado incluido, apuntar FlyHub a una carpeta de anuncios personalizada o crear paquetes para aerolíneas concretas, operaciones de carga, operaciones VIP, familias de aeronaves, aeropuertos y momentos del día.
+
+El sistema de paquetes personalizados de FlyHub se inspira en el estilo de carpetas y nombres de eventos descrito en la [Guía de anuncios de cabina de Fenix](https://support.fenixsim.com/hc/en-us/articles/12374580682383-Cabin-Announcements-Guide), pero FlyHub tiene sus propias reglas de selección de paquetes, carpetas de operación, tipos de archivo admitidos, etiquetas y disparadores automáticos. Usa la guía de Fenix como referencia para la idea general de la carpeta `Announcements`, y luego sigue las reglas de FlyHub de abajo al crear o adaptar un paquete.
+
+## Requisitos
+
+Los anuncios de cabina requieren:
+
+- FlyHub Desktop.
+- Un vuelo activo con seguimiento en la página Vuelo activo.
+- Anuncios de cabina activados desde la barra lateral de Vuelo activo.
+- Una carpeta de anuncios legible con archivos de audio compatibles.
+- Telemetría del simulador: MSFS mediante SimConnect o X-Plane mediante el plugin de FlyHub.
+
+Formatos de audio admitidos:
+
+| Formato | Notas |
+| --- | --- |
+| `.ogg` | Recomendado para los paquetes. Debe ser un archivo Ogg/Vorbis real, no un archivo renombrado. |
+| `.wav` | Admitido. Los archivos grandes ocupan más espacio en disco. |
+| `.mp3` | Admitido por el reproductor de audio de la aplicación de escritorio. |
+
+FlyHub ignora los archivos no admitidos, demasiado grandes, situados fuera de la carpeta seleccionada o sin un nombre de anuncio conocido. Cada archivo de audio debe pesar 50 MB o menos.
+
+## Activar los anuncios
+
+Primero, asegúrate de que los anuncios de cabina estén activados en los ajustes de la aplicación.
+
+<Frame>
+  ![Ajustes de anuncios](/images/settings-announcements.png)
+</Frame>
+
+1. Abre FlyHub Desktop.
+2. Inicia o abre un vuelo activo.
+3. Abre la barra lateral derecha de la página Vuelo activo.
+4. Abre el panel Anuncios de cabina.
+   <Frame>
+     ![Overlay 3](/images/overlay-3.png)
+   </Frame>
+5. Activa Anuncios de cabina.
+   <Frame>
+     ![Overlay 4](/images/overlay-4.png)
+   </Frame>
+6. Abre la pestaña Archivos y selecciona tu carpeta raíz de anuncios si usas un paquete personalizado.
+7. Abre la pestaña Audio y elige el dispositivo de salida y el volumen.
+
+Si no seleccionas ninguna carpeta personalizada, FlyHub usa la carpeta de anuncios incluida.
+
+## Uso del overlay
+
+Los anuncios de cabina se pueden gestionar desde la barra lateral de Vuelo activo mientras vuelas. El overlay del simulador de escritorio también ofrece controles rápidos dentro del simulador para Reproducir siguiente, Saltar, pausar/reanudar, disparadores manuales, silenciar y volumen. Usa la barra lateral para la configuración, la selección del paquete de sonido, el escaneo de archivos, la selección de dispositivo y los ajustes detallados.
+
+Flujo recomendado:
+
+1. Inicia el vuelo activo en FlyHub Desktop.
+2. Abre el overlay del simulador si lo usas para ver el estado dentro del simulador.
+3. Mantén Anuncios de cabina activado en la barra lateral de Vuelo activo.
+4. Usa la barra lateral para cambiar de paquete, forzar fases, previsualizar archivos o detener la reproducción.
+5. Usa el overlay para seguir el vuelo de forma pasiva.
+
+El overlay no sustituye a la barra lateral de anuncios. La barra lateral es donde están el escaneo de archivos, la selección de dispositivo, la reproducción manual, los interruptores por anuncio, los ajustes finos y la configuración de GSX.
+
+Desde el overlay puedes controlar la reproducción básica.
+
+<Frame>
+  ![Overlay 1](/images/overlay-1.png)
+</Frame>
+
+<Frame>
+  ![Overlay 2](/images/overlay-2.png)
+</Frame>
+
+## Cómo funciona la reproducción
+
+FlyHub mantiene una sesión de anuncios para el vuelo activo actual. Durante el vuelo comprueba:
+
+- La fase de vuelo actual.
+- Si la aeronave está en tierra o en el aire.
+- La altitud sobre el nivel del suelo (AGL).
+- La velocidad sobre el suelo y la detección de despegue o aterrizaje.
+- El estado de los motores, el freno de estacionamiento, la baliza, la luz de aterrizaje, el estroboscópico, el cinturón de seguridad y la vista o cámara, cuando estén disponibles.
+- Los datos del plan de vuelo de SimBrief, incluidos aerolínea, número de vuelo, ICAO de la aeronave, origen y destino.
+- El tipo de operación: pasaje, carga o VIP.
+- El estado de embarque y desembarque de GSX cuando la integración con MSFS está activa.
+- El estado activado o desactivado de cada anuncio según tus ajustes.
+
+Normalmente, los anuncios se reproducen en este orden:
+
+| Etapa | Anuncios habituales |
+| --- | --- |
+| Embarque | `BoardingWelcome`, `BoardingWelcomePilot`, `BoardingMusic`, `DepartureDelayed`, `BoardingComplete` |
+| Puertas y seguridad | `ArmDoors`, `PreSafetyBriefing`, `SafetyBriefing` |
+| Despegue | `CabinDimTakeoff`, `CrewSeatsTakeoff`, `CallCabinSecureTakeoff` |
+| Ascenso y crucero | `AfterTakeoff`, `TopOfClimbPilot`, `FastenSeatbelt`, `CruiseElapsed` |
+| Descenso y aproximación | `TopOfDescentPilot`, `DescentSeatbelts`, `CrewSeatsLanding`, `CallCabinSecureLanding` |
+| Aterrizaje y llegada | `AfterLanding`, `AfterLandingMusic`, `DisarmDoors`, `DisembarkStarted` |
+
+Puedes reproducir, saltar, detener, reanudar o forzar fases manualmente desde la barra lateral. Las acciones manuales solo afectan a la sesión actual.
+
+## Estados de GSX
+
+El soporte de GSX es para MSFS. Cuando la integración con GSX está activa:
+
+| Estado de GSX | Comportamiento de FlyHub |
+| --- | --- |
+| Estado de embarque `5` | Considera que el embarque ha empezado o está en curso y puede disparar `BoardingWelcome`. |
+| Estado de embarque `6` | Considera que el embarque está completo y puede disparar `BoardingComplete`. |
+| Estado de desembarque `4` o `5` | Puede iniciar el flujo de desembarque después de la llegada. |
+| Estado de desembarque `6` | Considera que el desembarque está completo y borra el estado de sesión de llegada. |
+
+GSX no sustituye la lógica normal de vuelo. Solo ofrece a FlyHub señales de embarque y desembarque más fiables cuando están disponibles.
+
+## Comportamiento con X-Plane
+
+X-Plane no tiene un equivalente a GSX.
+
+Algunas aeronaves no exponen datarefs de luces o de cabina fiables. Si el embarque automático no arranca en X-Plane, usa los controles manuales del panel de la barra lateral de Anuncios de cabina.
+
+## Barra lateral de Vuelo activo
+
+Abre la página Vuelo activo y usa el panel Anuncios de cabina de la barra lateral derecha.
+
+### Pestaña Estado
+
+Usa Estado para ver y controlar la sesión de anuncios actual.
+
+| Control | Qué hace |
+| --- | --- |
+| Activar anuncios de cabina | Activa o desactiva la función para la reproducción en escritorio. |
+| Reproducir siguiente | Reproduce de inmediato el siguiente anuncio elegible. |
+| Saltar | Salta el siguiente anuncio elegible en la sesión actual. |
+| Detener / Reanudar | Detiene la reproducción actual o reanuda la reproducción pausada. |
+| Reproducción manual | Te permite elegir un anuncio concreto y reproducirlo cuando quieras. |
+| Botones de fase | Fuerza la sesión de anuncios a una fase como Embarque, Crucero, Descenso o Postvuelo. |
+| Métricas | Muestra el estado de la conexión, la fase, el estado de reproducción, el siguiente anuncio, la aeronave, la aerolínea, la operación y el paquete de sonido seleccionado. |
+| Esperando a | Muestra por qué el siguiente anuncio automático todavía no se ha disparado. |
+| Próximos | Muestra los próximos anuncios y los saltados. |
+
+Usa los controles de fase manuales cuando la telemetría o los datos de la aeronave estén incompletos.
+
+### Pestaña Audio
+
+Usa Audio para controlar dónde se reproducen los anuncios y su volumen.
+
+| Ajuste | Qué hace |
+| --- | --- |
+| Dispositivo de audio | Selecciona el altavoz, los auriculares, el cable virtual o la salida predeterminada del sistema. |
+| Actualizar | Vuelve a buscar los dispositivos de salida disponibles. |
+| Añadir dispositivo | Abre el selector de dispositivos de salida del sistema operativo cuando lo admite el entorno de escritorio. |
+| Volumen de anuncios | Volumen general de los anuncios hablados. |
+| Volumen de música | Volumen separado para la música de embarque y de después del aterrizaje. |
+| Silenciar | Silencia la reproducción de anuncios sin desactivar la función. |
+| Solo con foco | Reproduce los anuncios solo mientras FlyHub Desktop tiene el foco. |
+| Volumen de cámara | Cambia el volumen de reproducción según el estado de la cámara de cabina, interior o exterior, cuando el simulador lo expone. |
+| Volumen de vista interior | Volumen usado en vistas de cabina o interiores cuando está activado el Volumen de cámara. |
+| Volumen de vista exterior | Volumen usado en vistas exteriores cuando está activado el Volumen de cámara. |
+| Reanudar música | Reanuda la música de embarque o de llegada pausada cuando termina un anuncio hablado. |
+
+Los ajustes del dispositivo de audio se guardan entre sesiones.
+
+### Pestaña Archivos
+
+Usa Archivos para seleccionar e inspeccionar la carpeta del paquete de sonido.
+
+| Control | Qué hace |
+| --- | --- |
+| Carpeta raíz | Muestra la carpeta de anuncios que FlyHub está escaneando. |
+| Seleccionar carpeta | Abre un selector de carpetas para tu raíz de anuncios personalizada. |
+| Volver a escanear | Vuelve a escanear la carpeta seleccionada en busca de archivos de audio válidos. |
+| Lista de paquetes de sonido | Muestra las carpetas de paquete detectadas y el paquete seleccionado. |
+| Lista de archivos | Muestra los archivos de anuncios válidos que encontró FlyHub. |
+| Previsualizar | Reproduce un archivo directamente para que pruebes el audio. |
+
+Selecciona la carpeta del paquete personalizado que quieras que FlyHub escanee. Esa carpeta puede contener carpetas de paquete como `PAX`, `Cargo`, `VIP`, `AAL` o `UAE_Cargo`, o puede contener directamente los archivos de anuncios.
+
+Si estás adaptando un paquete descargado de estilo Fenix, la carpeta útil suele ser la carpeta `Announcements` dentro de la descarga. Los paquetes de estilo Fenix suelen tener esta forma:
+
+```text
+Any folder name/
+  Announcements/
+    AIRLINE/
+      BoardingWelcome.ogg
+      SafetyBriefing.ogg
+```
+
+Para esa estructura, selecciona `Announcements`. Para tus propios paquetes personalizados, selecciona la carpeta que contenga los paquetes o archivos que quieras que FlyHub use.
+
+### Pestaña Anuncios
+
+Usa Anuncios para elegir qué eventos de anuncio pueden reproducirse.
+
+| Ajuste | Qué hace |
+| --- | --- |
+| Paquete de sonido | Selecciona manualmente un paquete detectado en lugar de usar la coincidencia automática por aerolínea u operación. |
+| Usar el paquete predeterminado de la operación si faltan archivos del paquete seleccionado | Permite que FlyHub recurra al paquete predeterminado de la operación correspondiente, como `PAX`, `Cargo` o `VIP`, cuando el paquete manual o de aerolínea y operación no tiene un archivo coincidente. El recurso automático de Carga y VIP se mantiene dentro de los predeterminados de Carga/VIP para que no se usen por error los audios de cabina de pasaje. |
+| Interruptores de anuncios | Activa o desactiva eventos concretos como `SafetyBriefing`, `AfterLanding` o `DisembarkStarted`. |
+
+Desactivar un anuncio significa que FlyHub omitirá ese evento aunque el archivo exista.
+
+### Pestaña Ajustes finos
+
+Usa Ajustes finos cuando tu simulador, tu aeronave o tu complemento expongan las señales de forma distinta.
+
+| Ajuste | Qué cambia |
+| --- | --- |
+| Repetición de embarque | Con qué frecuencia puede repetirse la lógica de bienvenida o de música de embarque mientras el embarque sigue en curso. |
+| AGL de detección de despegue | Altitud sobre el suelo que se usa para detectar que el despegue ya ha ocurrido. |
+| AGL de detección de descenso | Altitud sobre el suelo que se usa para los anuncios relacionados con el descenso. |
+| AGL de tripulación en aterrizaje | Altitud sobre el suelo para el aviso de tripulación en posición para el aterrizaje. |
+| Umbral de retraso de salida | Minutos después de la salida programada antes de que `DepartureDelayed` pueda reproducirse durante el embarque. |
+| Retraso tras aterrizar | Retraso después del aterrizaje antes de que puedan reproducirse los anuncios de llegada. |
+| Omitir la primera BoardingWelcome | Omite la primera bienvenida de embarque de la sesión. |
+| Armado automático de puertas | Reproduce automáticamente `ArmDoors` después de completar el embarque si faltan los movimientos normales de la aeronave o las señales de motores. |
+| Luces de aterrizaje para despegue | Usa las luces de aterrizaje en lugar de las estroboscópicas para el disparador de tripulación en posición para el despegue. |
+| Ignorar luces incompatibles de la aeronave | Permite los disparadores basados en luces aunque la aeronave actual no se sepa que exponga estados de luz compatibles. |
+
+### Pestaña Integraciones
+
+Usa Integraciones para los complementos del simulador.
+
+| Ajuste | Qué hace |
+| --- | --- |
+| Integración con GSX | Activa las señales de embarque y desembarque de GSX para MSFS. |
+| Estado actual de GSX | Muestra los estados actuales de embarque y desembarque cuando FlyHub puede leerlos. |
+
+La pestaña Integraciones está oculta en X-Plane porque GSX no está disponible allí.
+
+## Persistencia de ajustes
+
+FlyHub guarda los ajustes de Anuncios de cabina en la carpeta de datos de la aplicación de escritorio. La carpeta raíz de anuncios seleccionada se guarda por separado de los ajustes de audio, anuncios, ajustes finos e integraciones.
+
+Los ajustes guardados incluyen:
+
+- Dispositivo de audio seleccionado.
+- Volumen y silencio.
+- Comportamiento del volumen de cámara.
+- Comportamiento de reanudar música.
+- Anuncios activados y desactivados.
+- Modo de paquete de sonido seleccionado o automático.
+- Recurso al predeterminado de la operación.
+- Valores de los ajustes finos.
+- Estado de la integración con GSX.
+- Carpeta raíz de anuncios personalizada.
+
+Estos ajustes se mantienen entre sesiones de escritorio.
+
+## Estructura de la carpeta del paquete de sonido
+
+Una raíz de paquete de sonido es la carpeta que escanea FlyHub. Elige una carpeta fácil de gestionar y coloca dentro una o más carpetas de paquete.
+
+La carpeta raíz puede tener cualquier nombre. Esta wiki usa `Announcements` en los ejemplos porque muchos paquetes de anuncios de la comunidad usan ese nombre. Lo importante es que FlyHub apunte a la carpeta que contiene tus carpetas de paquete o tus archivos de audio.
+
+### Qué seleccionar
+
+Selecciona la carpeta que contiene los paquetes que quieres que FlyHub escanee.
+
+Selecciones correctas:
+
+```text
+Announcements/
+  PAX/
+  AAL/
+  UAE_Cargo/
+```
+
+```text
+My FlyHub Cabin Packs/
+  PAX/
+  VIP/
+  DAL/
+```
+
+```text
+Simple Pack/
+  BoardingWelcome.ogg
+  SafetyBriefing.ogg
+```
+
+Si tu descarga sigue el patrón de estilo Fenix `Any folder name/Announcements/AIRLINE`, selecciona la carpeta `Announcements`.
+
+No selecciones una carpeta que esté un nivel más arriba, a menos que quieras que FlyHub escanee todo lo que hay debajo.
+
+### Estructura recomendada
+
+```text
+Announcements/
+  PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+    AfterLanding.ogg
+  AAL/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+  DAL/
+    BoardingWelcome.ogg
+  Cargo/
+    BoardingWelcome.ogg
+  VIP/
+    BoardingWelcome.ogg
+```
+
+Usa carpetas de operación para los paquetes de respaldo genéricos:
+
+| Carpeta | Uso |
+| --- | --- |
+| `PAX` | Vuelos generales de pasajeros. |
+| `Cargo` | Vuelos generales de carga. |
+| `VIP` | Vuelos generales VIP o privados. |
+
+Usa carpetas de aerolínea cuando el audio deba coincidir con una aerolínea concreta:
+
+```text
+Announcements/
+  AVA/
+    BoardingWelcome.ogg
+  AVA_PAX/
+    BoardingWelcome.ogg
+  AVA_Cargo/
+    BoardingWelcome.ogg
+  UAE_PAX/
+    BoardingWelcome.ogg
+  UAE_Cargo/
+    BoardingWelcome.ogg
+```
+
+Usa carpetas de aerolínea más operación cuando la misma aerolínea necesite audios distintos para pasaje, carga o VIP:
+
+```text
+Announcements/
+  UAE_PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+  UAE_Cargo/
+    BoardingWelcome.ogg
+    ArmDoors.ogg
+```
+
+Nombres de carpeta recomendados:
+
+| Nombre de carpeta | Uso |
+| --- | --- |
+| Código ICAO o código de la aerolínea, como `AAL`, `DAL`, `UAE` | Paquete específico de la aerolínea. |
+| `PAX` | Paquete genérico de operación de pasajeros. |
+| `Cargo` | Paquete genérico de operación de carga. |
+| `VIP` | Paquete genérico de operación VIP o privada. |
+| `Default` | Paquete genérico opcional que puede seleccionarse manualmente o usarse cuando la carpeta raíz seleccionada es directamente un paquete. |
+| `<Airline>_PAX` | Paquete de pasajeros específico de una aerolínea. |
+| `<Airline>_Cargo` | Paquete de carga específico de una aerolínea. |
+| `<Airline>_VIP` | Paquete VIP o privado específico de una aerolínea. |
+
+Los nombres de carpeta de paquete se comparan sin distinguir mayúsculas y minúsculas.
+
+## Prioridad en la selección de paquetes
+
+Cuando la selección automática de paquetes está activada, FlyHub comprueba el contexto del vuelo y busca audio coincidente en este orden:
+
+1. Paquete manual seleccionado en la barra lateral, si hay uno.
+2. Carpeta de paquete directa de la raíz seleccionada, si la propia raíz contiene archivos de anuncios.
+3. Carpeta de aerolínea más operación, como `UAE_Cargo`.
+4. Carpeta de aerolínea, como `UAE`, solo para vuelos de pasajeros.
+5. Carpeta de operación, como `PAX`, `Cargo` o `VIP`, si el recurso a la operación está activado.
+
+Si no se encuentra ningún archivo coincidente, FlyHub omite ese anuncio.
+
+Ejemplo: un vuelo de pasajeros de Emirates con `UAE_PAX`, `UAE` y `PAX` instalados usa primero `UAE_PAX`, luego `UAE` y después `PAX`.
+
+Ejemplo: un vuelo de carga de Emirates con `UAE_Cargo`, `UAE`, `PAX` y `Cargo` instalados usa primero `UAE_Cargo`, luego `Cargo`. No usa automáticamente `UAE` ni `PAX`, porque se asume que esos paquetes contienen lenguaje de cabina de pasajeros. Si de verdad quieres ese audio para el vuelo, selecciona el paquete manualmente.
+
+### Fuentes del contexto del vuelo
+
+FlyHub construye el contexto de los anuncios a partir de la reserva activa primero, y después usa la telemetría del simulador allí donde hacen falta datos en directo o donde la reserva no tiene suficiente detalle.
+
+| Contexto | Orden de prioridad de las fuentes |
+| --- | --- |
+| Carpeta de aerolínea | Prefijo ICAO del indicativo si es distinto del de SimBrief; luego `general.icao_airline` de SimBrief; luego `airline_icao` del horario de la reserva; luego el prefijo de tres letras de la matrícula; por último, `Default`. |
+| Tipo de operación | Reserva VIP = `VIP`; aerolínea del horario de la reserva con `type = cargo` significa `Cargo`; aerolínea del horario de la reserva con `type = pax/cargo` se considera ambigua y usa `PAX` hasta que el usuario elija un paquete de pasajeros o de carga; el resto de vuelos programados usan `PAX`. |
+| Tipo de aeronave | Tipo de aeronave seleccionado o efectivo de la reserva; después, `ATC TYPE`, el modelo o el análisis del título de la aeronave en la telemetría. |
+| Origen/destino | Aeropuerto de la ruta de SimBrief cuando está disponible; después, origen/destino del horario de la reserva. |
+| Hora del día | Hora local del simulador cuando está disponible; después, la hora local del contexto de anuncios; luego el reloj del sistema. |
+| Altitud de crucero | `general.initial_altitude` de SimBrief; después, la altitud de crucero del navlog de SimBrief. |
+| Semilla de la variante por número de vuelo | Indicativo, semilla del vuelo o ID de la reserva. Así las variantes numeradas son deterministas para cada vuelo en lugar de aleatorias en cada ciclo. |
+
+Así que sí: la aerolínea, la operación, la ruta, los horarios previstos y la aeronave prevista se determinan por la reserva y el OFP. La telemetría en directo sigue siendo importante para el recurso al modelo de aeronave actual, la hora del simulador, la altitud, las luces, el estado de los motores, el estado de GSX y si la aeronave está en tierra.
+
+En aerolíneas con dos operaciones, como Emirates (`UAE`), cuyo registro de aerolínea es `pax/cargo`, FlyHub no adivina la carga solo por la aerolínea. El modo automático empieza con la operación de pasajeros, muestra las opciones de paquete de pasajeros y de carga cuando están disponibles, y aplica las reglas de operación de carga si seleccionas un paquete de aerolínea de carga o un paquete `Cargo`. Así se evita que cada vuelo de pasajeros de Emirates suene como SkyCargo, pero aun así una reserva de carga de Emirates puede usar `UAE_Cargo` o `Cargo`.
+
+## Reglas para los nombres de archivo
+
+Cada archivo debe empezar por un nombre de anuncio conocido de FlyHub. Las etiquetas opcionales van entre corchetes después del nombre. Los archivos con nombres base desconocidos se ignoran.
+
+Archivos básicos:
+
+```text
+BoardingWelcome.ogg
+SafetyBriefing.ogg
+AfterLanding.ogg
+```
+
+Archivos con etiquetas:
+
+```text
+BoardingWelcome[A320].ogg
+BoardingWelcome[Morning].ogg
+AfterLanding[KJFK].ogg
+SafetyBriefing[737][1].ogg
+BoardingWelcome[mute].ogg
+```
+
+Los archivos de progreso de crucero usan un sufijo de porcentaje:
+
+```text
+CruiseElapsed25Percent.ogg
+CruiseElapsed50Percent.ogg
+CruiseElapsed75Percent.ogg
+```
+
+Solo se recomiendan estos caracteres en los nombres de archivo:
+
+```text
+Letras, números, espacios, guion, guion bajo, paréntesis, corchetes y puntos
+```
+
+Evita los caracteres especiales de la shell, los emojis y las extensiones ocultas como `BoardingWelcome.ogg.mp3`.
+
+FlyHub acepta `.ogg`, `.wav` y `.mp3`, pero `.ogg` se recomienda para que el paquete sea portable.
+
+### Adaptar paquetes de estilo Fenix
+
+Los paquetes de estilo Fenix son un buen punto de partida porque ya organizan el audio por una carpeta `Announcements` y por nombres de evento. FlyHub puede usar esa forma general, pero hay diferencias:
+
+| Tema | Comportamiento de FlyHub |
+| --- | --- |
+| Selección de carpeta | Selecciona la carpeta que FlyHub debe escanear. En los paquetes de estilo Fenix, normalmente es `Announcements`. |
+| Coincidencia de aerolínea | Usa carpetas de aerolínea como `AAL`, `DAL` o `UAE`. |
+| Coincidencia de operación | FlyHub también entiende `PAX`, `Cargo`, `VIP` y carpetas de aerolínea-operación como `UAE_Cargo`. |
+| Formatos de audio | FlyHub admite `.ogg`, `.wav` y `.mp3`. |
+| Archivos obligatorios | Puedes incluir solo los archivos de anuncios que quieras. Los archivos que falten se omiten o se resuelven con los paquetes de respaldo. |
+| Disparadores | FlyHub usa su propio estado de vuelo activo, la telemetría de SimConnect o del plugin de X-Plane, el estado de GSX y los ajustes de la barra lateral. |
+
+## Archivos de anuncios
+
+Usa estos nombres base exactos.
+
+| Nombre base del archivo | Disparador o uso |
+| --- | --- |
+| `BoardingWelcome` | Primera bienvenida a la cabina cuando empieza el embarque, manualmente o mediante GSX. |
+| `BoardingWelcomePilot` | Bienvenida del piloto después de que empiece el embarque. |
+| `BoardingMusic` | Bucle de música de embarque mientras el embarque está en curso. |
+| `DepartureDelayed` | Anuncio de retraso cuando el embarque supera el umbral de retraso configurado. |
+| `BoardingComplete` | Aviso de embarque completado. |
+| `ArmDoors` | Aviso de armado de puertas después de completar el embarque o antes del rodaje. |
+| `PreSafetyBriefing` | Introducción antes de la información de seguridad. |
+| `SafetyBriefing` | Demostración de seguridad o información de seguridad. |
+| `CabinDimTakeoff` | Aviso de atenuación de la cabina o de preparación antes del despegue. |
+| `CrewSeatsTakeoff` | La tripulación ocupa sus asientos para el despegue. |
+| `CallCabinSecureTakeoff` | Confirmación de cabina asegurada alrededor del despegue. |
+| `AfterTakeoff` | Anuncio posterior al despegue. |
+| `TopOfClimbPilot` | Anuncio del piloto cerca del crucero. |
+| `FastenSeatbelt` | Señal de cinturones o anuncio relacionado con turbulencias después del despegue. |
+| `CruiseElapsed` | Anuncio del progreso del crucero. Usa sufijos de porcentaje para las variantes de tiempo. |
+| `TopOfDescentPilot` | Anuncio del piloto al inicio del descenso. |
+| `DescentSeatbelts` | Aviso de cinturones o de preparación de la cabina durante el descenso. |
+| `CrewSeatsLanding` | La tripulación ocupa sus asientos para el aterrizaje. |
+| `CallCabinSecureLanding` | Confirmación de cabina asegurada para el aterrizaje. |
+| `AfterLanding` | Anuncio de llegada después del aterrizaje. |
+| `AfterLandingMusic` | Bucle de música de llegada o de rodaje de llegada. |
+| `DisarmDoors` | Aviso de desarmado de puertas después de la llegada. |
+| `DisembarkStarted` | Anuncio de desembarque o de despedida. |
+
+No necesitas incluir todos los archivos. Un paquete puede contener solo los anuncios que quieras personalizar.
+
+### Predeterminados por operación
+
+FlyHub usa la misma lógica de eventos para los vuelos de pasajeros, de carga y VIP, pero los paquetes de operación incluidos pueden silenciar los eventos que no encajan con la operación.
+
+| Operación | Comportamiento predeterminado incluido |
+| --- | --- |
+| `PAX` | Flujo completo de cabina de pasajeros, incluida la música de embarque, la seguridad, el ascenso, el crucero, el descenso, el aterrizaje, la llegada y las llamadas de desembarque. |
+| `Cargo` | Subconjunto apto para carga. La música de cabina de pasajeros y la mayoría de las llamadas de cabina de pasajeros están silenciadas. `TopOfClimbPilot` y `TopOfDescentPilot` no se disparan en operaciones de carga. |
+| `VIP` | Subconjunto apto para VIP. Las llamadas del piloto en ascenso y descenso pueden dispararse si están activadas, pero la música y muchas llamadas de la tripulación de cabina están silenciadas. |
+
+`TopOfClimbPilot` y `TopOfDescentPilot` están desactivados por defecto. Pueden activarse en vuelos de pasajeros y VIP, pero los vuelos de carga siempre los omiten.
+
+## Etiquetas
+
+Las etiquetas permiten que una misma carpeta contenga varias versiones del mismo anuncio.
+
+### Etiquetas de aeronave
+
+Usa una etiqueta de familia de aeronaves o de código ICAO de aeronave:
+
+```text
+SafetyBriefing[A320].ogg
+SafetyBriefing[A321].ogg
+SafetyBriefing[737].ogg
+SafetyBriefing[B738].ogg
+```
+
+Entre las etiquetas de familia habituales están:
+
+```text
+737, 747, 757, 767, 777, 787, 320, 330, 340, 350, 380, A220,
+MD80, DC9, CRJ, ERJ, EJET, 146, ATR, DH8, F100, Citation
+```
+
+Las etiquetas de aeronave coinciden con el código ICAO de la aeronave resuelta o con su familia en FlyHub. Por ejemplo, un vuelo `A35K` puede coincidir con `[A35K]` y con `[350]`; un vuelo `B738` puede coincidir con `[B738]` y con `[737]`.
+
+### Etiquetas de hora
+
+Usa variantes según la hora del día:
+
+```text
+BoardingWelcome[Morning].ogg
+BoardingWelcome[Afternoon].ogg
+BoardingWelcome[Evening].ogg
+BoardingWelcome[Night].ogg
+```
+
+Las etiquetas de hora usan la hora local del simulador cuando está disponible:
+
+| Etiqueta | Franja horaria |
+| --- | --- |
+| `[Morning]` | De 06:00 a 11:59 |
+| `[Afternoon]` | De 12:00 a 17:59 |
+| `[Evening]` | De 18:00 a 23:59 |
+| `[Night]` | De 00:00 a 05:59 |
+
+### Etiquetas de aeropuerto
+
+Usa un código ICAO de aeropuerto cuando un archivo sea específico de un origen o de un destino:
+
+```text
+AfterLanding[KJFK].ogg
+AfterLanding[EGLL].ogg
+```
+
+Las etiquetas de aeropuerto coinciden con el origen en los anuncios de la fase de salida y con el destino en los anuncios de la fase de llegada. Añade `[DEP]` o `[ARR]` cuando quieras forzar que la etiqueta signifique salida o llegada. Se admiten comodines con `*` o `#`, por ejemplo `KJ*`.
+
+### Etiquetas de variante
+
+Usa etiquetas numéricas para varias versiones:
+
+```text
+SafetyBriefing[1].ogg
+SafetyBriefing[2].ogg
+BoardingWelcome[A320][1].ogg
+```
+
+Las variantes numéricas se seleccionan de forma determinista a partir de la semilla del vuelo o del ID de la reserva, así que el mismo vuelo mantiene siempre la misma variante.
+
+### Etiquetas de silencio
+
+Usa `[mute]` cuando un paquete deba silenciar un evento de forma intencionada:
+
+```text
+BoardingWelcome[mute].ogg
+```
+
+Es útil cuando un paquete de carga o VIP debe suprimir un evento de respaldo en lugar de reproducir una frase de pasajeros. Los predeterminados de Carga y VIP incluidos en FlyHub usan este patrón para los eventos que resultarían extraños o poco realistas en esas operaciones.
+
+### Cómo se eligen los archivos etiquetados
+
+FlyHub primero elige la mejor carpeta según las reglas de prioridad de paquetes y después elige el mejor archivo dentro de esa carpeta.
+
+Todas las etiquetas no numéricas de un archivo deben coincidir con el vuelo actual. Las etiquetas desconocidas hacen que el archivo no sea elegible. `[mute]`, `[arr]`, `[dep]` y las etiquetas numéricas son etiquetas de control especiales.
+
+Cuando varios archivos son elegibles en la misma carpeta, FlyHub los puntúa en este orden:
+
+| Coincidencia | Prioridad de puntuación |
+| --- | --- |
+| `[Refueling]` mientras el repostaje de GSX está activo | La más alta |
+| Etiqueta numérica que coincide con el número de vuelo | Muy alta |
+| Etiqueta exacta de aeronave, como `[A320]` o `[B738]` | Alta |
+| Etiqueta de familia de aeronave, como `[320]` o `[737]` | Media alta |
+| Etiqueta de aeropuerto, como `[KJFK]` o `[EGLL]` | Media |
+| Etiqueta de hora, como `[Evening]` | Baja |
+| Cualquier variante numérica | Desempate |
+| Archivo sin silenciar | Desempate |
+
+Si quedan archivos empatados, FlyHub ordena por nombre visible y usa una semilla determinista del vuelo para elegir uno.
+
+## Tabla de transiciones de estado del vuelo
+
+Esta tabla describe la máquina de estados automática que usa FlyHub. Los disparadores manuales del overlay o de la barra lateral todavía pueden reproducir directamente un archivo activado, pero el flujo automático sigue estas condiciones.
+
+| Archivo a reproducir | Qué comprueba FlyHub | Lógica de tiempo |
+| --- | --- | --- |
+| `BoardingWelcome` | MSFS con GSX activado: en tierra, baliza apagada, estado de embarque de GSX `5`. Si no, inicio manual del embarque. | Se reproduce una vez cuando empieza o ya está activo el embarque de GSX. Puede repetirse cada intervalo de repetición de embarque configurado hasta `BoardingComplete`. |
+| `BoardingWelcomePilot` | Activado, `BoardingWelcome` completado, todavía en embarque antes de `BoardingComplete`. | Se reproduce una vez 20 segundos después del primer `BoardingWelcome`. |
+| `BoardingMusic` | `BoardingWelcome` completado, la bienvenida opcional del piloto completada o desactivada, `BoardingComplete` no reproducido. | Se repite en bucle hasta `BoardingComplete` o hasta que otro anuncio de megafonía lo interrumpa. |
+| `DepartureDelayed` | Existe una hora programada de pushback o salida, el embarque ha empezado, `BoardingComplete` no se ha reproducido y se ha superado el umbral. | Se reproduce una vez por sesión de embarque. Puede interrumpir la música de embarque; la música se reanuda si la reanudación está activada. |
+| `BoardingComplete` | En tierra y baliza encendida, o embarque de GSX completado. `BoardingWelcome` debe estar completado y no puede estar sonando ningún anuncio de megafonía que no sea en bucle. | Se reproduce una vez cuando se cumple la condición. |
+| `ArmDoors` | En tierra y motores en marcha, o velocidad sobre el suelo superior a 1 kt, o ajuste de armado automático de puertas activado después de `BoardingComplete`. | El ajuste de armado automático espera 30 segundos después de `BoardingComplete`. |
+| `PreSafetyBriefing` | `ArmDoors` completado y motores en marcha. | Se reproduce después de `ArmDoors`. |
+| `SafetyBriefing` | `PreSafetyBriefing` completado. | Se reproduce después de `PreSafetyBriefing`. |
+| `CabinDimTakeoff` | Activado, existe un archivo reproducible, `SafetyBriefing` completado, hora del simulador de noche. | Espera 10 segundos después de `SafetyBriefing`. Las comprobaciones de luz diurna se guardan en caché durante 60 segundos y dejan de hacerse cuando pasa la ventana de despegue. |
+| `CrewSeatsTakeoff` | En tierra, motores en marcha, luz de despegue encendida. | Usa las luces de aterrizaje por defecto, o las estroboscópicas si están configuradas. |
+| `CallCabinSecureTakeoff` | `CrewSeatsTakeoff` completado y la aeronave sigue en tierra. | Espera 5 segundos después de `CrewSeatsTakeoff`. |
+| `AfterTakeoff` | La aeronave está en el aire y por encima del umbral AGL de despegue configurado. | Espera 2 minutos después de detectar el despegue. El umbral por defecto es de 3,000 ft AGL. |
+| `TopOfClimbPilot` | Activado, reproducible, no es de carga, `AfterTakeoff` ya se reprodujo, cerca del crucero. | Con altitud de crucero: altitud de al menos la altitud de crucero menos 1,500 ft y velocidad vertical dentro de +/-1,500 fpm. Sin altitud de crucero: al menos 18,000 ft AGL y velocidad vertical dentro de +/-700 fpm. |
+| `FastenSeatbelt` | `AfterTakeoff` reproducido, la señal de cinturones pasa de apagada a encendida. | Repetible con un enfriamiento de 2 minutos. La reproducción manual está permitida en cualquier fase y no reinicia la máquina de estados. |
+| `CruiseElapsed` | Crucero iniciado, existe el archivo `CruiseElapsedXXPercent` correspondiente, no en tierra ni en fase de aterrizaje o postvuelo. | Comprueba como máximo cada 30 segundos, reproduce cada archivo de porcentaje una vez y deja de consultar cuando no quedan archivos de progreso. |
+| `TopOfDescentPilot` | Activado, no es de carga, crucero iniciado hace más de 2 minutos, más del 50 por ciento de progreso, descendiendo por debajo del crucero. | Requiere una altitud inferior a la altitud de crucero menos 500 ft y una velocidad vertical de -500 fpm o menor. |
+| `DescentSeatbelts` | Las luces de aterrizaje acaban de encenderse, o por debajo del AGL de descenso configurado mientras desciende. | La comprobación de descenso sostenido espera 10 segundos; el enfriamiento es de 5 minutos. |
+| `CrewSeatsLanding` | AGL por debajo del umbral configurado de tripulación para el aterrizaje, velocidad vertical por debajo de -300 fpm, luces de aterrizaje encendidas. | El umbral por defecto es de 3,000 ft AGL. |
+| `CallCabinSecureLanding` | `CrewSeatsLanding` completado y AGL por debajo del umbral de tripulación más 2,000 ft. | Espera 10 segundos después de `CrewSeatsLanding`. |
+| `AfterLanding` | En tierra, la aeronave estaba en el aire, se alcanzó la secuencia de aterrizaje, velocidad sobre el suelo inferior a 15 kt. | Se aplica el ajuste opcional de retraso tras aterrizar antes de la reproducción. |
+| `AfterLandingMusic` | `AfterLanding` completado y `DisembarkStarted` todavía no reproducido. | Se repite en bucle después de la llegada. Si falta la música opcional, se marca como completada una vez y no bloquea el flujo de postvuelo. |
+| `DisarmDoors` | Motores apagados, freno de estacionamiento puesto, `AfterLanding` completado. | Puede interrumpir o reanudar la música de llegada. |
+| `DisembarkStarted` | `DisarmDoors` completado y baliza apagada o estado de desembarque actual de GSX `4` o `5`. | Se reproduce una vez. El estado de desembarque de GSX completado `6` reinicia la sesión para el siguiente vuelo. |
+
+## Opciones de fase manual
+
+La selección manual de fase marca como completados los anuncios anteriores para que el siguiente disparo automático empiece desde un punto útil.
+
+| Fase manual | Anuncios marcados como reproducidos | Siguiente condición automática |
+| --- | --- | --- |
+| `Preflight` | Ninguno | `BoardingWelcome` |
+| `Taxi` | `BoardingWelcome`, `BoardingMusic`, `BoardingComplete` | `ArmDoors` |
+| `Takeoff` | Desde el embarque hasta `CabinDimTakeoff` | `CrewSeatsTakeoff` |
+| `Climb` | Desde el embarque hasta `CallCabinSecureTakeoff` | `AfterTakeoff` |
+| `Cruise` | Desde el embarque hasta `AfterTakeoff` | `FastenSeatbelt`, condiciones de crucero y descenso |
+| `Descent` | Desde el embarque hasta `AfterTakeoff` | `DescentSeatbelts` |
+| `Approach` | Desde el embarque hasta `DescentSeatbelts` | `CrewSeatsLanding` |
+| `Landing` | Desde el embarque hasta `CallCabinSecureLanding` | `AfterLanding` |
+| `Postflight` | Desde el embarque hasta `AfterLanding` | `DisarmDoors` |
+| `Done` | Todos los anuncios | No hay más anuncios |
+
+## Crear un paquete
+
+1. Crea o elige una carpeta raíz. `Announcements` es habitual, pero la carpeta puede tener cualquier nombre.
+2. Dentro, crea una carpeta para tu paquete, como `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX` o `UAE_Cargo`.
+3. Añade archivos usando los nombres exactos de anuncio de la tabla de arriba.
+4. Usa `.ogg`, `.wav` o `.mp3`.
+5. Mantén cada archivo por debajo de 50 MB.
+6. Abre Vuelo activo \> Anuncios de cabina \> Archivos.
+7. Selecciona la carpeta raíz que contiene tus carpetas de paquete.
+8. Haz clic en Volver a escanear.
+9. Usa Previsualizar para probar los archivos.
+10. Elige el paquete en la pestaña Anuncios o deja activada la selección automática.
+
+Para un paquete personal sencillo, puedes prescindir de las carpetas de paquete y colocar los archivos directamente en la raíz seleccionada:
+
+```text
+My Cabin Pack/
+  BoardingWelcome.ogg
+  SafetyBriefing.ogg
+  AfterLanding.ogg
+```
+
+Para paquetes reutilizables, las carpetas son mejores porque FlyHub puede emparejarlas automáticamente.
+
+Paquete mínimo útil:
+
+```text
+Announcements/
+  PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+    AfterLanding.ogg
+    DisembarkStarted.ogg
+```
+
+Paquete de aerolínea de pasajeros:
+
+```text
+Announcements/
+  AAL_PAX/
+    BoardingWelcome.ogg
+    BoardingWelcomePilot.ogg
+    BoardingMusic.ogg
+    BoardingComplete.ogg
+    ArmDoors.ogg
+    SafetyBriefing[A320].ogg
+    SafetyBriefing[737].ogg
+    AfterTakeoff.ogg
+    TopOfDescentPilot.ogg
+    AfterLanding[KDFW].ogg
+    DisarmDoors.ogg
+    DisembarkStarted.ogg
+```
+
+Paquete de carga:
+
+```text
+Announcements/
+  FDX_Cargo/
+    BoardingWelcome.ogg
+    ArmDoors.ogg
+    AfterTakeoff.ogg
+    TopOfDescentPilot.ogg
+    AfterLanding.ogg
+    DisarmDoors.ogg
+```
+
+## Solución de problemas
+
+| Problema | Qué revisar |
+| --- | --- |
+| No aparecen dispositivos de audio | Haz clic en Actualizar. Si el dispositivo sigue sin aparecer, haz clic en Añadir dispositivo, selecciónalo en el selector del sistema operativo y luego elígelo en FlyHub. |
+| El audio sale por el dispositivo equivocado | Selecciona el dispositivo en la pestaña Audio. Usa Salida predeterminada del sistema si quieres que Windows lo enrute. |
+| Volver a escanear no encuentra archivos | Asegúrate de que la carpeta seleccionada contenga carpetas de paquete o archivos de audio de anuncios. En las descargas de estilo Fenix, suele ser la carpeta `Announcements` dentro del paquete descargado. |
+| Un archivo parece ignorado | Revisa la extensión, el tamaño y el nombre base del archivo. El archivo debe empezar por un nombre de anuncio conocido. |
+| `MEDIA_ELEMENT_ERROR: Format error` | El motor de audio del navegador no pudo decodificar el archivo. Confirma que es un `.ogg`, `.wav` o `.mp3` real, no un archivo renombrado ni un códec no compatible. |
+| El embarque no se inicia automáticamente | Usa la fase manual de Embarque o Reproducir siguiente. En MSFS, activa la integración con GSX si dependes del embarque de GSX. En X-Plane, tu aeronave puede no exponer una señal de embarque fiable. |
+| Se reproduce un paquete de aerolínea equivocado | Revisa el código de aerolínea de SimBrief y la prioridad de selección de paquetes. Usa una selección manual de paquete si hace falta. |
+| Se reproduce un archivo predeterminado de operación en lugar del de la aerolínea | Añade el archivo que falta al paquete de la aerolínea o desactiva el recurso a la operación. |
+| La música no se reanuda | Activa Reanudar música en la pestaña Audio. |
+| La vista externa no tiene sonido | Revisa el Volumen de cámara y el Volumen de vista exterior. |
+
+## Buenas prácticas
+
+- Mantén las carpetas `PAX`, `Cargo` y `VIP` para los respaldos a nivel de operación.
+- Usa `Default` solo cuando quieras un paquete genérico seleccionable manualmente o un paquete directo en la raíz seleccionada.
+- Usa carpetas genéricas de aerolínea para la identidad de la cabina de pasajeros. Usa carpetas de aerolínea-operación como `DAL_Cargo` o `DAL_VIP` cuando los vuelos de carga o VIP necesiten su propio texto.
+- Coloca las instrucciones de seguridad específicas de cada aeronave en archivos etiquetados, no en carpetas separadas.
+- Usa etiquetas de aeropuerto solo para anuncios que de verdad mencionen el aeropuerto.
+- Previsualiza cada archivo después de volver a escanear.
+- Mantén los nombres de archivo sencillos y exactos.
+- Prefiere archivos `.ogg` codificados como audio Ogg/Vorbis real.
+- Usa `[mute]` de forma intencionada cuando un paquete de carga o VIP deba suprimir un evento que sonaría poco realista en esa operación.

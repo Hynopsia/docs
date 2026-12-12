@@ -1,0 +1,307 @@
+---
+title: "Manueller und Offline-Modus"
+description: "Schließe FlyHub-Flüge manuell ab, wenn keine Telemetrie verfügbar ist oder du auf der Konsole fliegst."
+---
+
+Mit dem manuellen und Offline-Modus schließt du FlyHub-Flüge ohne Live-Simulatortelemetrie ab.
+
+Nutze ihn, wenn FlyHub deinen Simulator nicht direkt auslesen kann oder wenn du den Flug bewusst manuell protokollieren willst.
+
+## Wer ihn nutzen sollte
+
+Nutze den manuellen und Offline-Modus, wenn:
+
+- Du auf Xbox fliegst.
+- Du auf PlayStation fliegst.
+- Dein PC-Simulator sich nicht mit FlyHub verbinden kann.
+- Du gerade ein Telemetrieproblem behebst.
+- Du für diesen Flug kein automatisches Tracking willst.
+- Du in einem Setup fliegst, in dem FlyHub Desktop nicht verfügbar ist.
+
+Wenn du Microsoft Flight Simulator oder X-Plane auf dem PC fliegst und die Telemetrie funktioniert, nutze stattdessen [Online-Tracking](/de/online-tracking).
+
+## Was der Offline-Modus bedeutet
+
+Der Offline-Modus heißt nicht, dass der Flug ignoriert wird.
+
+Du startest den Flug weiterhin in FlyHub. Du fliegst die Route weiterhin in deinem Simulator. Du erfasst während des Flugs weiterhin Check-ins in FlyHub. Die abschließende Nachbesprechung machst du weiterhin in FlyHub, wenn du fertig bist.
+
+Der Unterschied: FlyHub empfängt keine Live-Flugzeugtelemetrie. Deshalb bittet FlyHub dich, Flugphasen, Routen-Checkpoints und das Endergebnis manuell zu bestätigen.
+
+## Was FlyHub erwartet
+
+FlyHub erwartet ein ehrliches Ergebnis.
+
+Du solltest:
+
+- Den FlyHub-Flug vor dem Abflug starten.
+- Die Seite Aktiver Flug während des Flugs geöffnet lassen.
+- Die vorgeschriebenen Offline-Check-ins während des Flugs erfassen.
+- Die Route in deinem Simulator fliegen.
+- Für die Route ein realistisches Flugzeug verwenden.
+- Echte UTC-Zeiten für jeden Check-in eintragen.
+- Die tatsächliche Landequalität eintragen.
+- Größere Probleme ehrlich melden.
+- Den Flug nach der Ankunft einreichen.
+
+Der Offline-Modus basiert auf Vertrauen, aber FlyHub prüft trotzdem, ob die Angaben realistisch wirken.
+
+## Normaler Offline-Flugablauf
+
+1. Buche oder wähle einen Flug in FlyHub.
+2. Klicke auf Flug starten.
+3. Wähle Offline, wenn FlyHub nach einer Tracking-Methode fragt.
+4. Die Seite Aktiver Flug öffnet den Offline-Missionstracker.
+5. Klicke auf Flug starten und trage die tatsächliche UTC-Zeit vor dem Flug ein.
+6. Erfasse den Pushback, wenn du zurückschiebst oder das Rollen beginnst.
+7. Erfasse den Start, wenn du abhebst.
+8. Erfasse die vorgeschriebenen Checkpoints während der Route.
+9. Erfasse die Landung nach dem Aufsetzen.
+10. Erfasse Geparkt, wenn du am Gate, an der Parkposition, auf dem Vorfeld oder am Parkplatz ankommst.
+11. Öffne die Nachbesprechung, nachdem der Check-in Geparkt gespeichert wurde.
+12. Trage die verlangten Abschlussdetails ein.
+13. Prüfe den XP-Multiplikator und eine Plausibilitätswarnung, falls sie erscheint.
+14. Reiche den Flug ein.
+15. Prüfe den gespeicherten Flug in deinem Logbuch.
+
+## Offline-Missions-Check-ins
+
+Der Offline-Missionstracker ist der wichtigste Teil des manuellen und Offline-Modus.
+
+Er erfasst den Fortschritt des Flugs, ohne Telemetrie aus deinem Simulator zu lesen.
+
+Vorgeschriebene Check-ins können Folgendes umfassen:
+
+- Vorflug-Start.
+- Pushback.
+- Start.
+- Vorgeschriebene Routen-Checkpoints.
+- Landung.
+- Geparkt.
+
+FlyHub nutzt diese Check-ins, um die Offline-Zeitleiste aufzubauen, den Fortschritt zu schätzen, den Flug wenn möglich auf der Live-Karte zu zeigen und die Pünktlichkeit zu berechnen.
+
+Check-ins müssen in der richtigen Reihenfolge erfasst werden. FlyHub akzeptiert keine Check-in-Zeit, die früher liegt als dein vorheriger Check-in.
+
+## Vorgeschriebene Routen-Checkpoints
+
+FlyHub erstellt vorgeschriebene Checkpoints aus der Route.
+
+Wenn die OFP-Route brauchbare benannte Fixpunkte hat, wählt FlyHub Checkpoints entlang der Route. Gibt es nicht genug brauchbare Fixpunkte, erstellt FlyHub virtuelle Checkpoints wie CP1, CP2 und CP3.
+
+Erfasse jeden vorgeschriebenen Checkpoint, wenn du ihn erreichst, oder so nah wie möglich an der tatsächlichen Überflugzeit.
+
+Vorgeschriebene Checkpoints sind wichtig, weil sie Teil der Pünktlichkeitswertung im Offline-Modus sind.
+
+## Optionale OFP-Fixpunkte
+
+Manche Flüge zeigen zusätzlich optionale OFP-Fixpunkte.
+
+Optionale Fixpunkte sind zusätzliche Routenpunkte aus dem OFP. Sie sind nicht dasselbe wie vorgeschriebene Checkpoints.
+
+Nutze sie, wenn du eine detailliertere manuelle Routenaufzeichnung willst.
+
+## AFK-Reiseflugmodus
+
+Im Reiseflug bietet dir der Offline-Tracker möglicherweise den AFK-Reiseflugmodus an.
+
+Der AFK-Reiseflugmodus pausiert die Checkpoint-Abfragen und kann während seiner Aktivierung OFP-Fixpunkte per Koppelnavigation automatisch erfassen.
+
+Nutze ihn, wenn du während des Reiseflugs nicht am Platz bist. Schalte ihn aus, wenn du bereit bist, den Flug wieder normal zu erfassen.
+
+## Was du am Ende eingibst
+
+Nach dem Check-in Geparkt öffnet FlyHub die Nachbesprechung. Sie kann fragen nach:
+
+- Landequalität.
+- Gemeldeter Strecke, wenn verfügbar.
+- Größeren Problemen.
+- Durchstartmanövern.
+- Notizen oder Details zur Nachbesprechung.
+- Nachweis-Anhang, wenn das Formular dies unterstützt.
+
+Das genaue Formular kann je nach Flugart variieren. Das Ziel bleibt jedoch gleich: deine Missions-Check-ins mit einer ehrlichen Nachbesprechung kombinieren, damit FlyHub den Flug fair bewerten kann.
+
+## Landequalität
+
+Die Landequalität im Offline-Modus wählst du manuell.
+
+Übliche Werte sind:
+
+| Landequalität | Bedeutung |
+| --- | --- |
+| Perfekt | Ausgezeichnete Landung. Wähle dies nur, wenn die Landung wirklich ausgezeichnet war. |
+| Weich | Sehr gute Landung. |
+| Durchschnittlich | Normale, sichere Landung. |
+| Fest | Feste, aber sichere Landung. |
+| Hart | Harte Landung. |
+| Absturz | Der Flug endete mit einem Absturz. |
+
+Wähle nicht bei jedem Flug Perfekt. FlyHub behandelt sehr hohe manuelle Werte als normales Warnsignal, weil echte Landungen unterschiedlich ausfallen.
+
+## Gemeldete Probleme
+
+Melde Probleme, die während des Flugs aufgetreten sind.
+
+Beispiele sind:
+
+- Overspeed.
+- Verspäteter Abflug.
+- Instabiler Anflug.
+- Lange Landung.
+- Flug abgebrochen.
+- Absturz.
+
+Gemeldete Probleme können das Endergebnis senken, halten aber dein Logbuch genau.
+
+## XP im Offline-Modus
+
+Offline-Flüge bringen weniger XP als Flüge mit Online-Telemetrie.
+
+Das hält FlyHub fair, weil Offline-Flüge keine vollständigen Simulatorbelege liefern.
+
+Offline-XP basieren auf:
+
+- Deinem Offline-Vertrauenswert.
+- Dem Plausibilitätswert des Flugs.
+- Ob der Eintrag hilfreiche Nachbesprechung oder einen Nachweis enthält.
+- Pünktlichkeit anhand deiner Check-ins für Pushback, Start, Checkpoints, Landung und Geparkt.
+- Abzügen aus dem gemeldeten Ergebnis.
+
+## Offline-Vertrauenswert
+
+Dein Offline-Vertrauenswert ist ein Wert von 0 bis 100.
+
+Er zeigt, wie zuverlässig deine manuellen Flugeinreichungen über die Zeit waren.
+
+Neue oder wenig vertrauenswürdige Nutzer starten mit niedrigeren Offline-XP-Multiplikatoren. Wenn du realistische Offline-Flüge einreichst, kann dein Vertrauenswert steigen.
+
+## Wie sich das Vertrauen ändert
+
+Das Vertrauen ändert sich nach Offline-Flügen.
+
+| Ergebnis | Auswirkung auf das Vertrauen |
+| --- | --- |
+| Plausibilitätswert 80 oder höher | Vertrauen steigt stärker. |
+| Plausibilitätswert 60-79 | Vertrauen steigt leicht. |
+| Plausibilitätswert unter 50 | Vertrauen kann sinken. |
+| Plausibilitätswert unter 40 | Vertrauen kann stärker sinken. |
+| Gute, realistische Landungsbewertung | Vertrauen kann leicht steigen. |
+| Immer perfekte Landungen melden | Baut Vertrauen nicht so stark auf. |
+
+Der beste Weg, Vertrauen aufzubauen, ist, realistische Flugzeiten, Routen, Flugzeuge und Landeergebnisse konsequent einzureichen.
+
+## Plausibilitätswert
+
+FlyHub berechnet für Offline-Flüge einen Plausibilitätswert von 0 bis 100.
+
+Der Wert prüft, ob der eingereichte Flug Sinn ergibt.
+
+FlyHub kann vergleichen:
+
+- Start und Ziel.
+- Routenlänge.
+- Eingetragene Check-in-Zeiten.
+- Flugzeugtyp.
+- Implizite Durchschnittsgeschwindigkeit.
+- Landungsbewertung.
+- Anzahl der Durchstartmanöver.
+- Sehr kurze oder sehr lange Flugzeiten.
+
+Ein hoher Plausibilitätswert bedeutet, dass der Flug realistisch wirkt.
+
+Ein niedriger Wert bedeutet, dass FlyHub etwas Ungewöhnliches gefunden hat, etwa eine Flugzeit, die für Route und Flugzeug zu kurz ist.
+
+## Plausibilitätswarnungen
+
+FlyHub kann vor dem Einreichen eine Plausibilitätswarnung anzeigen.
+
+Das bedeutet nicht immer, dass du etwas falsch gemacht hast. Es bedeutet, dass der Eintrag einen zweiten Blick verdient.
+
+Prüfe:
+
+- Hast du die richtige Flugzeit eingetragen?
+- Hast du die richtige Route gewählt?
+- Hast du das richtige Flugzeug gewählt?
+- Hast du versehentlich Minuten als Stunden oder Stunden als Minuten eingetragen?
+- Wurde die Landequalität ehrlich eingetragen?
+
+Wenn die Warnung durch einen Fehler verursacht wurde, korrigiere den Eintrag, bevor du einreichst.
+
+## Offline-XP-Multiplikatoren
+
+Offline-XP startet bei einer reduzierten Basis.
+
+Der Multiplikator kann sich je nach Vertrauen und Plausibilität ändern.
+
+| Situation | Ungefährer XP-Basismultiplikator |
+| --- | --- |
+| Normaler Offline-Flug mit niedrigem Vertrauen | 50 % |
+| Vertrauenswürdiger Offline-Flug | 65 % |
+| Hohes Vertrauen mit hilfreicher Nachbesprechung oder Nachweis | 80 % |
+| Fragwürdige Plausibilität | Unter dem normalen Multiplikator reduziert. |
+| Sehr verdächtige Plausibilität | Kann stark reduziert werden. |
+
+Pünktlichkeit kann bis zu zusätzliche 20 % hinzufügen, wenn die Flugart Pünktlichkeitswertung unterstützt.
+
+Der endgültige Offline-Multiplikator ist begrenzt, damit Offline-Flüge nicht mehr als volle Online-XP erreichen.
+
+## Warum Offline-XP reduziert sind
+
+Online-Flüge liefern Telemetrie. FlyHub kann so Flugbahn, Flugzeugbewegung, Landedaten und viele betriebliche Ereignisse prüfen.
+
+Offline-Flüge hängen von manueller Eingabe ab. Reduzierte XP halten das System für alle fair und erlauben trotzdem Konsolenpiloten und nicht unterstützten Setups die Teilnahme.
+
+## Was im Logbuch passiert
+
+Offline-Flüge werden in deinem Logbuch gespeichert.
+
+Sie können Folgendes zeigen:
+
+- Offline-Status.
+- Flugzeit.
+- Landungsbewertung.
+- Verdiente XP.
+- Offline-XP-Multiplikator.
+- Plausibilitätswert.
+- Beim Abschluss angewendeter Vertrauenswert.
+
+Dein Vertrauenswert kann sich ändern, nachdem der Flug verarbeitet wurde.
+
+## Was der Offline-Modus nicht kann
+
+Der manuelle und Offline-Modus kann keine Live-Telemetrie aufzeichnen.
+
+Das heißt, er kann nicht automatisch erkennen:
+
+- Genaue Flugbahn.
+- Genaue G-Kräfte beim Aufsetzen.
+- Genauer Geschwindigkeitsverlauf.
+- Höhenprofil in Echtzeit.
+- Fahrwerkszeitpunkte.
+- Lichtnutzung.
+- Aufsetzer aus der Telemetrie.
+- Absturzdaten aus dem Simulator.
+- Wiederherstellungs-Snapshots.
+
+Wenn du diese Funktionen brauchst, nutze Online-Tracking.
+
+## Häufige Fehler
+
+| Fehler | Warum es wichtig ist |
+| --- | --- |
+| Eine unmögliche Flugzeit eintragen | Senkt die Plausibilität und kann XP reduzieren. |
+| Vorgeschriebene Check-ins auslassen | Schadet der Offline-Zeitleiste und kann die Pünktlichkeit senken. |
+| Immer Perfekt wählen | Wirkt über viele Flüge nicht realistisch. |
+| Einen Absturz nicht melden | Macht das Logbuch ungenau und kann das Vertrauen schaden, wenn Muster verdächtig wirken. |
+| Offline starten, obwohl Online gewollt war | FlyHub erfasst für diesen Flug keine Telemetrie. |
+| Zu lange mit dem Abschluss warten | Du vergisst eventuell die richtigen Details. |
+
+## Empfehlungen
+
+- Notiere die Blockzeit oder nutze den Flugtimer deines Simulators.
+- Trage die tatsächliche Landequalität ein, auch wenn sie nicht gut war.
+- Melde Probleme ehrlich.
+- Nutze für die Route ein realistisches Flugzeug.
+- Korrigiere Plausibilitätswarnungen, bevor du einreichst.
+- Nutze Online-Tracking, wenn Telemetrie verfügbar ist.

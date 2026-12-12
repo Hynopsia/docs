@@ -1,0 +1,728 @@
+---
+title: "Anúncios de cabine"
+description: "Configure anúncios automáticos de cabine, crie pacotes de sons personalizados e controle a reprodução pela barra lateral do Voo ativo."
+---
+
+Anúncios de cabine é um recurso do app desktop que toca áudios de PA no estilo de companhia aérea durante um voo rastreado. A FlyHub acompanha o seu voo ativo, a telemetria do simulador, a aeronave selecionada, o código da companhia, o tipo de operação, o estado do GSX quando disponível e as suas configurações de anúncios para escolher o próximo áudio a tocar.
+
+O recurso foi criado para pacotes de áudio locais. Você pode usar o pacote padrão incluído, apontar a FlyHub para uma pasta de anúncios personalizada ou criar pacotes para companhias específicas, operações de carga, operações VIP, famílias de aeronaves, aeroportos e horários do dia.
+
+O sistema de pacotes personalizados da FlyHub é inspirado no estilo de pastas e nomes de eventos descrito no [Guia de Anúncios de Cabine da Fenix](https://support.fenixsim.com/hc/en-us/articles/12374580682383-Cabin-Announcements-Guide), mas a FlyHub tem suas próprias regras de seleção de pacotes, pastas de operação, tipos de arquivo suportados, tags e gatilhos automáticos. Use o guia da Fenix como referência para a ideia geral da pasta `Announcements`, e depois siga as regras da FlyHub abaixo ao criar ou adaptar um pacote.
+
+## Requisitos
+
+Anúncios de cabine exige:
+
+- FlyHub Desktop.
+- Um voo rastreado ativo na página Voo ativo.
+- Anúncios de cabine ativado pela barra lateral do Voo ativo.
+- Uma pasta de anúncios legível contendo arquivos de áudio suportados.
+- Telemetria do simulador: MSFS pelo SimConnect ou X-Plane pelo plugin da FlyHub.
+
+Formatos de áudio suportados:
+
+| Formato | Observações |
+| --- | --- |
+| `.ogg` | Recomendado para pacotes. Precisa ser um arquivo Ogg/Vorbis real, não um arquivo com a extensão renomeada. |
+| `.wav` | Suportado. Arquivos maiores usam mais espaço em disco. |
+| `.mp3` | Suportado pelo reprodutor de áudio do app desktop. |
+
+A FlyHub ignora arquivos não suportados, grandes demais, fora da pasta selecionada ou que não tenham um nome de anúncio conhecido. Cada arquivo de áudio deve ter 50 MB ou menos.
+
+## Ativar anúncios
+
+Primeiro, confirme que Anúncios de cabine está ativado nas configurações do app.
+
+<Frame>
+  ![Configurações de anúncios](/images/settings-announcements.png)
+</Frame>
+
+1. Abra o FlyHub Desktop.
+2. Inicie ou abra um voo ativo.
+3. Abra a barra lateral direita na página Voo ativo.
+4. Abra o painel Anúncios de cabine.
+   <Frame>
+     ![Overlay 3](/images/overlay-3.png)
+   </Frame>
+5. Ative Anúncios de cabine.
+   <Frame>
+     ![Overlay 4](/images/overlay-4.png)
+   </Frame>
+6. Abra a aba Arquivos e selecione a sua pasta raiz de anúncios se estiver usando um pacote personalizado.
+7. Abra a aba Áudio e escolha o dispositivo de saída e o volume.
+
+Se nenhuma pasta personalizada estiver selecionada, a FlyHub usa a pasta de anúncios incluída.
+
+## Uso do overlay
+
+Anúncios de cabine pode ser gerenciado pela barra lateral do Voo ativo enquanto você voa. O overlay do simulador no app desktop também oferece controles rápidos dentro do simulador para Tocar próximo, Pular, pausar/retomar, gatilhos manuais, silenciar e volume. Use a barra lateral para configuração, seleção de pacote de sons, busca de arquivos, seleção de dispositivo e ajustes detalhados.
+
+Fluxo recomendado:
+
+1. Inicie o voo ativo no FlyHub Desktop.
+2. Abra o overlay do simulador se você usar para acompanhar o status dentro do simulador.
+3. Mantenha Anúncios de cabine ativado na barra lateral do Voo ativo.
+4. Use a barra lateral para trocar de pacote, forçar fases, pré-ouvir arquivos ou parar a reprodução.
+5. Use o overlay para acompanhar passivamente durante o voo.
+
+O overlay não substitui a barra lateral de anúncios. É na barra lateral que ficam a busca de arquivos, a seleção de dispositivo, a reprodução manual, as chaves de cada anúncio, os ajustes e as configurações do GSX.
+
+Você pode controlar a reprodução básica pelo overlay.
+
+<Frame>
+  ![Overlay 1](/images/overlay-1.png)
+</Frame>
+
+<Frame>
+  ![Overlay 2](/images/overlay-2.png)
+</Frame>
+
+## Como a reprodução funciona
+
+A FlyHub mantém uma sessão de anúncios para o voo ativo atual. Durante o voo, ela verifica:
+
+- Fase atual do voo.
+- Se a aeronave está no solo ou no ar.
+- Altitude acima do solo (AGL).
+- Velocidade em relação ao solo e detecção de decolagem ou pouso.
+- Motores, freio de estacionamento, luz de balizamento, luz de pouso, luz estroboscópica, cinto de segurança e estado da câmera/vista, quando disponíveis.
+- Detalhes do plano de voo do SimBrief, incluindo companhia, número do voo, ICAO da aeronave, origem e destino.
+- Tipo de operação: passageiros, carga ou VIP.
+- Estado de embarque e desembarque do GSX, quando a integração com o MSFS está ativada.
+- O estado ativado ou pulado de cada anúncio nas suas configurações.
+
+Os anúncios normalmente tocam nesta ordem:
+
+| Etapa | Anúncios típicos |
+| --- | --- |
+| Embarque | `BoardingWelcome`, `BoardingWelcomePilot`, `BoardingMusic`, `DepartureDelayed`, `BoardingComplete` |
+| Portas e segurança | `ArmDoors`, `PreSafetyBriefing`, `SafetyBriefing` |
+| Decolagem | `CabinDimTakeoff`, `CrewSeatsTakeoff`, `CallCabinSecureTakeoff` |
+| Subida e cruzeiro | `AfterTakeoff`, `TopOfClimbPilot`, `FastenSeatbelt`, `CruiseElapsed` |
+| Descida e aproximação | `TopOfDescentPilot`, `DescentSeatbelts`, `CrewSeatsLanding`, `CallCabinSecureLanding` |
+| Pouso e chegada | `AfterLanding`, `AfterLandingMusic`, `DisarmDoors`, `DisembarkStarted` |
+
+Você pode tocar, pular, parar, retomar ou forçar fases manualmente pela barra lateral. As ações manuais afetam somente a sessão atual.
+
+## Comportamento do GSX
+
+O suporte ao GSX é para o MSFS. Quando a integração com o GSX está ativada:
+
+| Estado do GSX | Comportamento da FlyHub |
+| --- | --- |
+| Estado de embarque `5` | Considera o embarque iniciado ou em andamento e pode disparar `BoardingWelcome`. |
+| Estado de embarque `6` | Considera o embarque concluído e pode disparar `BoardingComplete`. |
+| Estado de desembarque `4` ou `5` | Pode iniciar o fluxo de desembarque após a chegada. |
+| Estado de desembarque `6` | Considera o desembarque concluído e limpa o estado da sessão de chegada. |
+
+O GSX não substitui a lógica normal do voo. Ele dá à FlyHub sinais mais fortes de embarque e desembarque quando estão disponíveis.
+
+## Comportamento no X-Plane
+
+O X-Plane não tem um equivalente ao GSX.
+
+Algumas aeronaves não expõem datarefs confiáveis de luz ou específicos da cabine. Se o embarque automático não começar no X-Plane, use os controles manuais no painel Anúncios de cabine da barra lateral.
+
+## Barra lateral do Voo ativo
+
+Abra a página Voo ativo e use o painel Anúncios de cabine na barra lateral direita.
+
+### Aba Status
+
+Use Status para ver e controlar a sessão de anúncios atual.
+
+| Controle | O que faz |
+| --- | --- |
+| Ativar Anúncios de cabine | Liga ou desliga o recurso para a reprodução no desktop. |
+| Tocar próximo | Toca imediatamente o próximo anúncio elegível. |
+| Pular | Pula o próximo anúncio elegível na sessão atual. |
+| Parar / Retomar | Para a reprodução atual ou retoma a reprodução pausada. |
+| Reprodução manual | Permite escolher um anúncio específico e tocá-lo sob demanda. |
+| Botões de fase | Força a sessão de anúncios para uma fase como Embarque, Cruzeiro, Descida ou Pós-voo. |
+| Métricas | Mostra o estado da conexão, a fase, o estado de reprodução, o próximo anúncio, a aeronave, a companhia, a operação e o pacote de sons selecionado. |
+| Aguardando por | Mostra por que o próximo anúncio automático ainda não disparou. |
+| Próximos | Mostra os próximos anúncios e os itens pulados. |
+
+Use os controles manuais de fase quando a telemetria ou os dados específicos da aeronave estiverem incompletos.
+
+### Aba Áudio
+
+Use Áudio para controlar onde os anúncios tocam e o volume.
+
+| Configuração | O que faz |
+| --- | --- |
+| Dispositivo de áudio | Seleciona o alto-falante, o headset, o cabo virtual ou a saída padrão do sistema. |
+| Atualizar | Busca novamente os dispositivos de saída disponíveis. |
+| Adicionar dispositivo | Abre o seletor de dispositivos de saída do sistema operacional, quando suportado pelo ambiente do app desktop. |
+| Volume dos anúncios | Volume geral dos anúncios falados. |
+| Volume da música | Volume separado para a música de embarque e a música após o pouso. |
+| Silenciar | Silencia a reprodução dos anúncios sem desativar o recurso. |
+| Apenas com foco | Toca os anúncios somente enquanto o FlyHub Desktop estiver em foco. |
+| Volume pela câmera | Altera o volume da reprodução conforme o estado da câmera (cabine, interna ou externa), quando o simulador expõe esses dados. |
+| Volume na vista interna | Volume usado nas vistas de cabine de comando ou internas quando o Volume pela câmera está ativado. |
+| Volume na vista externa | Volume usado nas vistas externas quando o Volume pela câmera está ativado. |
+| Retomar música | Retoma a música de embarque ou de chegada pausada depois que um anúncio falado termina. |
+
+As configurações do dispositivo de áudio são salvas entre sessões.
+
+### Aba Arquivos
+
+Use Arquivos para selecionar e inspecionar a pasta do pacote de sons.
+
+| Controle | O que faz |
+| --- | --- |
+| Pasta raiz | Mostra a pasta de anúncios que a FlyHub está buscando. |
+| Selecionar pasta | Abre um seletor de pastas para a sua raiz de anúncios personalizada. |
+| Buscar novamente | Busca novamente na pasta selecionada por arquivos de áudio válidos. |
+| Lista de pacotes de sons | Mostra as pastas de pacotes detectadas e o pacote selecionado. |
+| Lista de arquivos | Mostra os arquivos de anúncio válidos que a FlyHub encontrou. |
+| Pré-visualizar | Toca um arquivo diretamente para você testar o áudio. |
+
+Selecione a pasta de pacotes personalizada que você quer que a FlyHub busque. Essa pasta pode conter pastas de pacotes como `PAX`, `Cargo`, `VIP`, `AAL` ou `UAE_Cargo`, ou pode conter diretamente os arquivos de anúncio.
+
+Se você estiver adaptando um pacote baixado no estilo Fenix, a pasta útil geralmente é a pasta `Announcements` dentro do download. Pacotes no estilo Fenix normalmente têm esta estrutura:
+
+```text
+Qualquer nome de pasta/
+  Announcements/
+    AIRLINE/
+      BoardingWelcome.ogg
+      SafetyBriefing.ogg
+```
+
+Para esse formato, selecione `Announcements`. Para os seus próprios pacotes personalizados, selecione a pasta que contém os pacotes ou arquivos que você quer que a FlyHub use.
+
+### Aba Anúncios
+
+Use Anúncios para escolher quais eventos de anúncio podem tocar.
+
+| Configuração | O que faz |
+| --- | --- |
+| Pacote de sons | Seleciona manualmente um pacote detectado, em vez de usar a correspondência automática por companhia ou operação. |
+| Usar o padrão da operação se os arquivos do pacote selecionado estiverem ausentes | Permite que a FlyHub use o pacote padrão da operação correspondente, como `PAX`, `Cargo` ou `VIP`, quando o pacote manual ou o pacote companhia-operação selecionado não tem um arquivo correspondente. O fallback automático de Carga e VIP fica restrito aos padrões de Carga/VIP para que o áudio de cabine de passageiros não seja usado por engano. |
+| Chaves de anúncios | Ativa ou desativa eventos individuais, como `SafetyBriefing`, `AfterLanding` ou `DisembarkStarted`. |
+
+Desativar um anúncio significa que a FlyHub vai pular esse evento mesmo que o arquivo exista.
+
+### Aba Ajustes
+
+Use Ajustes quando o seu simulador, a aeronave ou o complemento expõem os sinais de forma diferente.
+
+| Configuração | O que altera |
+| --- | --- |
+| Repetição de embarque | Com que frequência a lógica de boas-vindas ou da música de embarque pode se repetir enquanto o embarque ainda estiver em andamento. |
+| Detecção de decolagem (AGL) | Altitude acima do solo usada para detectar que a decolagem aconteceu. |
+| Detecção de descida (AGL) | Altitude acima do solo usada para os anúncios relacionados à descida. |
+| AGL para tripulação em pouso | Altitude acima do solo para o aviso de tripulação nos assentos para o pouso. |
+| Limite de atraso na partida | Minutos após o horário previsto de partida para que `DepartureDelayed` possa tocar durante o embarque. |
+| Atraso após o pouso | Atraso após o pouso antes que os anúncios de chegada possam tocar. |
+| Pular a primeira BoardingWelcome | Pula o primeiro anúncio de boas-vindas do embarque na sessão. |
+| Armar portas automaticamente | Toca `ArmDoors` automaticamente depois que o embarque termina, caso faltem os sinais normais de movimento da aeronave ou dos motores. |
+| Luzes de pouso para a decolagem | Usa as luzes de pouso em vez das luzes estroboscópicas para o gatilho de tripulação nos assentos para a decolagem. |
+| Ignorar luzes de aeronave incompatíveis | Permite gatilhos baseados em luzes mesmo quando a aeronave atual não é conhecida por expor estados de luz compatíveis. |
+
+### Aba Integrações
+
+Use Integrações para os complementos do simulador.
+
+| Configuração | O que faz |
+| --- | --- |
+| Integração com o GSX | Ativa os sinais de embarque e desembarque do GSX para o MSFS. |
+| Estado atual do GSX | Mostra os estados atuais de embarque e desembarque quando a FlyHub consegue lê-los. |
+
+A aba Integrações fica oculta no X-Plane, porque o GSX não está disponível lá.
+
+## Persistência das configurações
+
+A FlyHub guarda as configurações de Anúncios de cabine na pasta de dados do app desktop. A pasta raiz de anúncios selecionada é guardada separadamente das configurações de áudio, anúncios, ajustes e integrações.
+
+As configurações salvas incluem:
+
+- Dispositivo de áudio selecionado.
+- Configurações de volume e silenciamento.
+- Comportamento do volume pela câmera.
+- Comportamento de retomada da música.
+- Anúncios ativados e desativados.
+- Modo de pacote de sons selecionado ou automático.
+- Fallback para o padrão da operação.
+- Valores dos ajustes.
+- Estado da integração com o GSX.
+- Pasta raiz de anúncios personalizada.
+
+Essas configurações permanecem entre as sessões do app desktop.
+
+## Estrutura da pasta de pacotes de sons
+
+Uma raiz de pacotes de sons é a pasta que a FlyHub busca. Escolha uma pasta fácil de gerenciar e coloque dentro dela uma ou mais pastas de pacotes.
+
+A pasta raiz pode ter qualquer nome. Este wiki usa `Announcements` nos exemplos porque muitos pacotes de anúncios da comunidade usam esse nome. O importante é que a FlyHub esteja apontando para a pasta que contém as pastas de pacotes ou os arquivos de áudio.
+
+### O que selecionar
+
+Selecione a pasta que contém os pacotes que você quer que a FlyHub busque.
+
+Boas seleções:
+
+```text
+Announcements/
+  PAX/
+  AAL/
+  UAE_Cargo/
+```
+
+```text
+Meus pacotes de cabine FlyHub/
+  PAX/
+  VIP/
+  DAL/
+```
+
+```text
+Pacote simples/
+  BoardingWelcome.ogg
+  SafetyBriefing.ogg
+```
+
+Se o seu download seguir o padrão Fenix `Qualquer nome de pasta/Announcements/AIRLINE`, selecione a pasta `Announcements`.
+
+Não selecione uma pasta que esteja um nível acima do necessário, a não ser que você queira que a FlyHub busque tudo o que está abaixo dela.
+
+### Estrutura recomendada
+
+```text
+Announcements/
+  PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+    AfterLanding.ogg
+  AAL/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+  DAL/
+    BoardingWelcome.ogg
+  Cargo/
+    BoardingWelcome.ogg
+  VIP/
+    BoardingWelcome.ogg
+```
+
+Use pastas de operação para pacotes genéricos de fallback:
+
+| Pasta | Uso |
+| --- | --- |
+| `PAX` | Voos genéricos de passageiros. |
+| `Cargo` | Voos genéricos de carga. |
+| `VIP` | Voos genéricos VIP ou particulares. |
+
+Use pastas de companhia quando o áudio deve corresponder a uma companhia específica:
+
+```text
+Announcements/
+  AVA/
+    BoardingWelcome.ogg
+  AVA_PAX/
+    BoardingWelcome.ogg
+  AVA_Cargo/
+    BoardingWelcome.ogg
+  UAE_PAX/
+    BoardingWelcome.ogg
+  UAE_Cargo/
+    BoardingWelcome.ogg
+```
+
+Use pastas de companhia mais operação quando a mesma companhia precisar de áudios diferentes para passageiros, carga ou VIP:
+
+```text
+Announcements/
+  UAE_PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+  UAE_Cargo/
+    BoardingWelcome.ogg
+    ArmDoors.ogg
+```
+
+Nomes de pastas recomendados:
+
+| Nome da pasta | Uso |
+| --- | --- |
+| Código ICAO ou código da companhia, como `AAL`, `DAL`, `UAE` | Pacote específico da companhia. |
+| `PAX` | Pacote genérico de operação de passageiros. |
+| `Cargo` | Pacote genérico de operação de carga. |
+| `VIP` | Pacote genérico de operação VIP/particular. |
+| `Default` | Pacote genérico opcional que pode ser selecionado manualmente ou usado quando a pasta raiz selecionada é diretamente um pacote. |
+| `<Airline>_PAX` | Pacote de passageiros específico da companhia. |
+| `<Airline>_Cargo` | Pacote de carga específico da companhia. |
+| `<Airline>_VIP` | Pacote VIP/particular específico da companhia. |
+
+Os nomes das pastas de pacotes são comparados sem diferenciar maiúsculas de minúsculas.
+
+## Prioridade na seleção de pacotes
+
+Quando a seleção automática de pacotes está ativada, a FlyHub verifica o contexto do voo e procura áudio correspondente nesta ordem:
+
+1. Substituição manual do pacote de sons pela barra lateral, se houver uma selecionada.
+2. Pasta de pacote diretamente na raiz selecionada, se a própria raiz contiver arquivos de anúncio.
+3. Pasta de companhia mais operação, como `UAE_Cargo`.
+4. Pasta da companhia, como `UAE`, apenas para voos de passageiros.
+5. Pasta de operação, como `PAX`, `Cargo` ou `VIP`, se o fallback de operação estiver ativado.
+
+Se nenhum arquivo correspondente for encontrado, a FlyHub pula esse anúncio.
+
+Exemplo: um voo de passageiros da Emirates com `UAE_PAX`, `UAE` e `PAX` instalados usa primeiro `UAE_PAX`, depois `UAE` e depois `PAX`.
+
+Exemplo: um voo de carga da Emirates com `UAE_Cargo`, `UAE`, `PAX` e `Cargo` instalados usa primeiro `UAE_Cargo`, depois `Cargo`. Ele não usa automaticamente `UAE` nem `PAX`, porque esses pacotes são considerados como contendo linguagem de cabine de passageiros. Se você realmente quiser esse áudio para o voo, selecione o pacote manualmente.
+
+### Fontes de contexto do voo
+
+A FlyHub monta o contexto dos anúncios primeiro a partir da reserva ativa e depois usa a telemetria do simulador quando são necessários dados ao vivo ou quando a reserva não tem detalhes suficientes.
+
+| Contexto | Ordem de prioridade das fontes |
+| --- | --- |
+| Pasta da companhia | Prefixo ICAO do callsign, se for diferente da companhia do SimBrief; depois `general.icao_airline` do SimBrief; depois `airline_icao` do cronograma da reserva; depois um prefixo de três letras da matrícula; depois `Default`. |
+| Tipo de operação | Reserva VIP = `VIP`; cronograma da reserva com companhia `type = cargo` significa `Cargo`; cronograma da reserva com companhia `type = pax/cargo` é tratado como ambíguo e usa `PAX` por padrão até o usuário escolher um pacote de passageiros ou de carga; todos os outros voos programados usam `PAX`. |
+| Tipo de aeronave | Tipo de aeronave selecionado/efetivo da reserva, depois `ATC TYPE`, modelo ou análise do título da aeronave na telemetria. |
+| Origem/destino | Aeroporto da rota no SimBrief, quando disponível; depois origem/destino do cronograma da reserva. |
+| Hora do dia | Hora local do simulador, quando disponível; depois a hora local do contexto de anúncios; depois o relógio do sistema. |
+| Altitude de cruzeiro | `general.initial_altitude` do SimBrief; depois a altitude de cruzeiro do navlog do SimBrief. |
+| Semente da variante do número do voo | Callsign, semente do voo ou ID da reserva. Isso torna as variantes numeradas determinísticas por voo, em vez de aleatórias a cada ciclo. |
+
+Então sim: companhia, operação, rota, horários planejados e aeronave planejada vêm da reserva e do OFP. A telemetria ao vivo ainda importa para o fallback do modelo da aeronave atual, a hora do simulador, a altitude, as luzes, o sinal de cinto de segurança, o estado dos motores, o estado do GSX e se a aeronave está no solo.
+
+Para companhias de dupla operação, como a Emirates (`UAE`), cujo registro de companhia é `pax/cargo`, a FlyHub não supõe carga apenas pela companhia. O modo automático começa pela operação de passageiros, mostra as opções de pacote de passageiros e de carga quando disponíveis, e aplica as regras de operação de carga se você selecionar um pacote de carga da companhia ou o pacote `Cargo`. Isso evita que todos os voos de passageiros da Emirates soem como SkyCargo, mas ainda permite que uma reserva de carga da Emirates use `UAE_Cargo` ou `Cargo`.
+
+## Regras de nomenclatura de arquivos
+
+Todo arquivo deve começar com um nome de anúncio conhecido pela FlyHub. Tags opcionais ficam entre colchetes depois do nome. Arquivos com nomes base desconhecidos são ignorados.
+
+Arquivos básicos:
+
+```text
+BoardingWelcome.ogg
+SafetyBriefing.ogg
+AfterLanding.ogg
+```
+
+Arquivos com tags:
+
+```text
+BoardingWelcome[A320].ogg
+BoardingWelcome[Morning].ogg
+AfterLanding[KJFK].ogg
+SafetyBriefing[737][1].ogg
+BoardingWelcome[mute].ogg
+```
+
+Os arquivos de tempo decorrido de cruzeiro usam um sufixo de percentual:
+
+```text
+CruiseElapsed25Percent.ogg
+CruiseElapsed50Percent.ogg
+CruiseElapsed75Percent.ogg
+```
+
+Somente estes caracteres são recomendados em nomes de arquivos:
+
+```text
+Letras, números, espaço, hífen, sublinhado, parênteses, colchetes e pontos
+```
+
+Evite caracteres especiais de shell, emojis e extensões ocultas, como `BoardingWelcome.ogg.mp3`.
+
+A FlyHub aceita `.ogg`, `.wav` e `.mp3`, mas `.ogg` é recomendado para a portabilidade dos pacotes.
+
+### Adaptando pacotes no estilo Fenix
+
+Pacotes no estilo Fenix são um bom ponto de partida, porque já organizam o áudio em uma pasta `Announcements` com nomes de eventos. A FlyHub pode usar esse formato geral, mas há diferenças:
+
+| Tema | Comportamento da FlyHub |
+| --- | --- |
+| Seleção de pasta | Selecione a pasta que a FlyHub deve buscar. Nos pacotes no estilo Fenix, geralmente é `Announcements`. |
+| Correspondência de companhia | Use pastas de companhia como `AAL`, `DAL` ou `UAE`. |
+| Correspondência de operação | A FlyHub também entende `PAX`, `Cargo`, `VIP` e pastas companhia-operação como `UAE_Cargo`. |
+| Formatos de áudio | A FlyHub suporta `.ogg`, `.wav` e `.mp3`. |
+| Arquivos obrigatórios | Você pode fornecer apenas os arquivos de anúncio que quiser. Arquivos ausentes são pulados ou resolvidos pelos pacotes de fallback. |
+| Gatilhos | A FlyHub usa o próprio estado do voo ativo, a telemetria do SimConnect ou do plugin do X-Plane, o estado do GSX e as configurações da barra lateral. |
+
+## Arquivos de anúncio
+
+Use exatamente estes nomes base.
+
+| Nome base do arquivo | Gatilho ou uso |
+| --- | --- |
+| `BoardingWelcome` | Primeira boas-vindas da cabine quando o embarque começa manualmente ou pelo GSX. |
+| `BoardingWelcomePilot` | Boas-vindas do piloto depois que o embarque começou. |
+| `BoardingMusic` | Loop da música de embarque enquanto o embarque está em andamento. |
+| `DepartureDelayed` | Anúncio de atraso quando o embarque ultrapassa o limite de atraso configurado. |
+| `BoardingComplete` | Aviso de embarque concluído. |
+| `ArmDoors` | Aviso de armar as portas depois que o embarque termina ou antes do táxi. |
+| `PreSafetyBriefing` | Introdução antes do briefing de segurança. |
+| `SafetyBriefing` | Demonstração de segurança ou briefing de segurança. |
+| `CabinDimTakeoff` | Aviso de redução de luz da cabine ou de preparação antes da decolagem. |
+| `CrewSeatsTakeoff` | Tripulação assume os assentos para a decolagem. |
+| `CallCabinSecureTakeoff` | Confirmação de cabine segura em torno da decolagem. |
+| `AfterTakeoff` | Anúncio após a decolagem. |
+| `TopOfClimbPilot` | Anúncio do piloto próximo ao cruzeiro. |
+| `FastenSeatbelt` | Sinal de cinto de segurança ou anúncio relacionado a turbulência após a decolagem. |
+| `CruiseElapsed` | Anúncio de progresso do cruzeiro. Use sufixos de percentual para variantes de tempo. |
+| `TopOfDescentPilot` | Anúncio do piloto no topo da descida. |
+| `DescentSeatbelts` | Aviso de cinto de segurança ou de preparação da cabine durante a descida. |
+| `CrewSeatsLanding` | Tripulação assume os assentos para o pouso. |
+| `CallCabinSecureLanding` | Confirmação de cabine segura para o pouso. |
+| `AfterLanding` | Anúncio de chegada após o pouso. |
+| `AfterLandingMusic` | Loop de música de chegada ou de táxi de entrada. |
+| `DisarmDoors` | Aviso de desarmar as portas após a chegada. |
+| `DisembarkStarted` | Anúncio de desembarque ou despedida. |
+
+Você não precisa fornecer todos os arquivos. Um pacote pode conter apenas os anúncios que você quer personalizar.
+
+### Padrões de operação
+
+A FlyHub usa a mesma lógica de eventos para voos de passageiros, de carga e VIP, mas os pacotes de operação incluídos podem silenciar eventos que não se encaixam na operação.
+
+| Operação | Comportamento padrão incluído |
+| --- | --- |
+| `PAX` | Fluxo completo da cabine de passageiros, incluindo música de embarque, segurança, subida/cruzeiro/descida, pouso, chegada e avisos de desembarque. |
+| `Cargo` | Subconjunto seguro para carga. A música da cabine de passageiros e a maioria dos avisos da cabine de passageiros ficam silenciados. `TopOfClimbPilot` e `TopOfDescentPilot` não disparam em operações de carga. |
+| `VIP` | Subconjunto seguro para VIP. Os avisos de subida/descida do piloto podem disparar se ativados, mas a música e muitos avisos da tripulação da cabine de passageiros ficam silenciados. |
+
+`TopOfClimbPilot` e `TopOfDescentPilot` ficam desativados por padrão. Eles podem ser ativados para voos de passageiros e VIP, mas voos de carga sempre os pulam.
+
+## Tags
+
+As tags permitem que uma pasta contenha várias versões do mesmo anúncio.
+
+### Tags de aeronave
+
+Use uma tag de família de aeronave ou de ICAO da aeronave:
+
+```text
+SafetyBriefing[A320].ogg
+SafetyBriefing[A321].ogg
+SafetyBriefing[737].ogg
+SafetyBriefing[B738].ogg
+```
+
+Tags de família comuns incluem:
+
+```text
+737, 747, 757, 767, 777, 787, 320, 330, 340, 350, 380, A220,
+MD80, DC9, CRJ, ERJ, EJET, 146, ATR, DH8, F100, Citation
+```
+
+As tags de aeronave correspondem ao ICAO da aeronave resolvida ou à sua família na FlyHub. Por exemplo, um voo `A35K` pode corresponder a `[A35K]` e `[350]`; um voo `B738` pode corresponder a `[B738]` e `[737]`.
+
+### Tags de horário
+
+Use variantes por horário do dia:
+
+```text
+BoardingWelcome[Morning].ogg
+BoardingWelcome[Afternoon].ogg
+BoardingWelcome[Evening].ogg
+BoardingWelcome[Night].ogg
+```
+
+As tags de horário usam a hora local do simulador, quando disponível:
+
+| Tag | Janela de horário |
+| --- | --- |
+| `[Morning]` | 06:00 às 11:59 |
+| `[Afternoon]` | 12:00 às 17:59 |
+| `[Evening]` | 18:00 às 23:59 |
+| `[Night]` | 00:00 às 05:59 |
+
+### Tags de aeroporto
+
+Use um código ICAO de aeroporto quando o arquivo for específico de uma origem ou destino:
+
+```text
+AfterLanding[KJFK].ogg
+AfterLanding[EGLL].ogg
+```
+
+As tags de aeroporto correspondem à origem para anúncios da fase de partida e ao destino para anúncios da fase de chegada. Adicione `[DEP]` ou `[ARR]` quando quiser forçar a tag a significar partida ou chegada. Curingas são suportados com `*` ou `#`, por exemplo `KJ*`.
+
+### Tags de variante
+
+Use tags numéricas para várias versões:
+
+```text
+SafetyBriefing[1].ogg
+SafetyBriefing[2].ogg
+BoardingWelcome[A320][1].ogg
+```
+
+As variantes numéricas são escolhidas de forma determinística a partir da semente do voo ou do ID da reserva, então o mesmo voo mantém a mesma variante.
+
+### Tags de silenciamento
+
+Use `[mute]` quando um pacote deve silenciar intencionalmente um evento:
+
+```text
+BoardingWelcome[mute].ogg
+```
+
+Isso é útil quando um pacote de carga ou VIP deve suprimir um evento de fallback em vez de tocar uma frase de passageiros. Os padrões de Carga e VIP incluídos na FlyHub usam esse padrão para eventos que seriam estranhos ou pouco realistas nessas operações.
+
+### Como os arquivos com tags são escolhidos
+
+A FlyHub escolhe primeiro a melhor pasta usando as regras de prioridade dos pacotes e depois escolhe o melhor arquivo dentro dessa pasta.
+
+Todas as tags não numéricas de um arquivo devem corresponder ao voo atual. Tags desconhecidas tornam o arquivo inelegível. `[mute]`, `[arr]`, `[dep]` e as tags numéricas são tags de controle especiais.
+
+Quando vários arquivos são elegíveis na mesma pasta, a FlyHub os pontua nesta ordem:
+
+| Correspondência | Prioridade de pontuação |
+| --- | --- |
+| `[Refueling]` enquanto o reabastecimento do GSX está ativo | Mais alta |
+| Tag numérica que corresponde ao número do voo | Muito alta |
+| Tag exata da aeronave, como `[A320]` ou `[B738]` | Alta |
+| Tag da família da aeronave, como `[320]` ou `[737]` | Média-alta |
+| Tag de aeroporto, como `[KJFK]` ou `[EGLL]` | Média |
+| Tag de horário, como `[Evening]` | Mais baixa |
+| Qualquer variante numérica | Critério de desempate |
+| Arquivo não silenciado | Critério de desempate |
+
+Se ainda houver arquivos empatados, a FlyHub ordena pelo nome de exibição e usa a semente determinística do voo para escolher um.
+
+## Tabela de transição de estados do voo
+
+Esta tabela descreve a máquina de estados automática usada pela FlyHub. Gatilhos manuais do overlay ou da barra lateral ainda podem tocar diretamente um arquivo ativado, mas o fluxo automático segue estas condições.
+
+| Arquivo a tocar | O que a FlyHub verifica | Lógica de tempo |
+| --- | --- | --- |
+| `BoardingWelcome` | MSFS com GSX ativado: no solo, balizamento desligado, estado de embarque do GSX `5`. Caso contrário, início manual do embarque. | Toca uma vez quando o embarque do GSX começa ou já está ativo. Pode se repetir a cada intervalo de repetição de embarque configurado até `BoardingComplete`. |
+| `BoardingWelcomePilot` | Ativado, `BoardingWelcome` concluído, ainda em embarque antes de `BoardingComplete`. | Toca uma vez 20 segundos após o primeiro `BoardingWelcome`. |
+| `BoardingMusic` | `BoardingWelcome` concluído, a boas-vindas opcional do piloto concluída ou desativada, `BoardingComplete` ainda não tocado. | Repete em loop até `BoardingComplete` ou até outro anúncio de PA interromper. |
+| `DepartureDelayed` | Existe horário previsto de pushback/partida, o embarque começou, `BoardingComplete` ainda não tocou, limite ultrapassado. | Toca uma vez por sessão de embarque. Pode interromper a música de embarque; a música retoma se a retomada estiver ativada. |
+| `BoardingComplete` | No solo e balizamento ligado, ou embarque concluído pelo GSX. `BoardingWelcome` deve estar concluído e nenhum PA sem loop pode estar tocando. | Toca uma vez quando a condição de liberação é atendida. |
+| `ArmDoors` | No solo e motores ligados ou velocidade em relação ao solo acima de 1 kt, ou o ajuste Armar portas automaticamente ativado depois de `BoardingComplete`. | O ajuste de Armar portas automaticamente espera 30 segundos após `BoardingComplete`. |
+| `PreSafetyBriefing` | `ArmDoors` concluído e motores ligados. | Toca depois de `ArmDoors`. |
+| `SafetyBriefing` | `PreSafetyBriefing` concluído. | Toca depois de `PreSafetyBriefing`. |
+| `CabinDimTakeoff` | Ativado, arquivo reproduzível existe, `SafetyBriefing` concluído, horário do simulador está escuro. | Espera 10 segundos após `SafetyBriefing`. As verificações de luz do dia ficam em cache por 60 segundos e param quando a janela de decolagem passa. |
+| `CrewSeatsTakeoff` | No solo, motores ligados, luz de decolagem acesa. | Usa as luzes de pouso por padrão, ou as luzes estroboscópicas se configurado. |
+| `CallCabinSecureTakeoff` | `CrewSeatsTakeoff` concluído e a aeronave ainda no solo. | Espera 5 segundos após `CrewSeatsTakeoff`. |
+| `AfterTakeoff` | Aeronave no ar e acima do limite de AGL de decolagem configurado. | Espera 2 minutos após a detecção da decolagem. O limite padrão é 3.000 ft AGL. |
+| `TopOfClimbPilot` | Ativado, reproduzível, não é carga, `AfterTakeoff` já tocou, próximo ao cruzeiro. | Com altitude de cruzeiro: altitude de pelo menos a altitude de cruzeiro menos 1.500 ft e velocidade vertical dentro de +/-1.500 fpm. Sem altitude de cruzeiro: pelo menos 18.000 ft AGL e velocidade vertical dentro de +/-700 fpm. |
+| `FastenSeatbelt` | `AfterTakeoff` tocou, sinal de cinto de segurança muda de desligado para ligado. | Repetível com intervalo de 2 minutos. A reprodução manual é permitida em qualquer fase e não reinicia a máquina de estados. |
+| `CruiseElapsed` | Cruzeiro iniciado, arquivo `CruiseElapsedXXPercent` correspondente existe, não está no solo nem em pouso/pós-voo. | Verifica no máximo a cada 30 segundos, toca cada arquivo de percentual uma vez e para de consultar quando não restam arquivos de tempo decorrido. |
+| `TopOfDescentPilot` | Ativado, não é carga, cruzeiro iniciado há mais de 2 minutos, mais de 50 por cento de progresso, descendo abaixo do cruzeiro. | Exige altitude abaixo da altitude de cruzeiro menos 500 ft e velocidade vertical igual ou menor que -500 fpm. |
+| `DescentSeatbelts` | Luzes de pouso acabaram de ser ligadas, ou abaixo do AGL de descida configurado durante a descida. | A verificação de descida sustentada espera 10 segundos; o intervalo é de 5 minutos. |
+| `CrewSeatsLanding` | AGL abaixo do limite configurado para a tripulação no pouso, velocidade vertical abaixo de -300 fpm, luzes de pouso ligadas. | O limite padrão é 3.000 ft AGL. |
+| `CallCabinSecureLanding` | `CrewSeatsLanding` concluído e AGL abaixo do limite da tripulação mais 2.000 ft. | Espera 10 segundos após `CrewSeatsLanding`. |
+| `AfterLanding` | No solo, a aeronave estava no ar, sequência de pouso atingida, velocidade em relação ao solo abaixo de 15 kt. | O ajuste opcional de atraso após o pouso se aplica antes da reprodução. |
+| `AfterLandingMusic` | `AfterLanding` concluído e `DisembarkStarted` ainda não tocado. | Repete em loop após a chegada. Música opcional ausente é marcada como concluída uma vez e não bloqueia o fluxo de pós-voo. |
+| `DisarmDoors` | Motores desligados, freio de estacionamento acionado, `AfterLanding` concluído. | Pode interromper/retomar a música de chegada. |
+| `DisembarkStarted` | `DisarmDoors` concluído e balizamento desligado ou estado atual de desembarque do GSX `4` ou `5`. | Toca uma vez. O estado de desembarque concluído do GSX `6` reinicia a sessão para o próximo voo. |
+
+## Opções de fase manual
+
+A seleção manual de fase marca os anúncios anteriores como concluídos, para que o próximo gatilho automático comece de um ponto útil.
+
+| Fase manual | Anúncios marcados como tocados | Próxima liberação automática |
+| --- | --- | --- |
+| `Preflight` | Nenhum | `BoardingWelcome` |
+| `Taxi` | `BoardingWelcome`, `BoardingMusic`, `BoardingComplete` | `ArmDoors` |
+| `Takeoff` | Do embarque até `CabinDimTakeoff` | `CrewSeatsTakeoff` |
+| `Climb` | Do embarque até `CallCabinSecureTakeoff` | `AfterTakeoff` |
+| `Cruise` | Do embarque até `AfterTakeoff` | `FastenSeatbelt`, condições de cruzeiro/descida |
+| `Descent` | Do embarque até `AfterTakeoff` | `DescentSeatbelts` |
+| `Approach` | Do embarque até `DescentSeatbelts` | `CrewSeatsLanding` |
+| `Landing` | Do embarque até `CallCabinSecureLanding` | `AfterLanding` |
+| `Postflight` | Do embarque até `AfterLanding` | `DisarmDoors` |
+| `Done` | Todos os anúncios | Nenhum anúncio adicional |
+
+## Como criar um pacote
+
+1. Crie ou escolha uma pasta raiz. `Announcements` é comum, mas a pasta pode ter qualquer nome.
+2. Dentro dela, crie uma pasta para o seu pacote, como `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX` ou `UAE_Cargo`.
+3. Adicione os arquivos usando exatamente os nomes de anúncio da tabela acima.
+4. Use `.ogg`, `.wav` ou `.mp3`.
+5. Mantenha cada arquivo abaixo de 50 MB.
+6. Abra Voo ativo > Anúncios de cabine > Arquivos.
+7. Selecione a pasta raiz que contém as pastas dos seus pacotes.
+8. Clique em Buscar novamente.
+9. Use Pré-visualizar para testar os arquivos.
+10. Escolha o pacote na aba Anúncios ou deixe a seleção automática ativada.
+
+Para um pacote pessoal simples, você pode pular as pastas de pacotes e colocar os arquivos diretamente na raiz selecionada:
+
+```text
+Meu pacote de cabine/
+  BoardingWelcome.ogg
+  SafetyBriefing.ogg
+  AfterLanding.ogg
+```
+
+Para pacotes reutilizáveis, pastas são melhores porque a FlyHub consegue associá-las automaticamente.
+
+Pacote mínimo útil:
+
+```text
+Announcements/
+  PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+    AfterLanding.ogg
+    DisembarkStarted.ogg
+```
+
+Pacote de companhia para passageiros:
+
+```text
+Announcements/
+  AAL_PAX/
+    BoardingWelcome.ogg
+    BoardingWelcomePilot.ogg
+    BoardingMusic.ogg
+    BoardingComplete.ogg
+    ArmDoors.ogg
+    SafetyBriefing[A320].ogg
+    SafetyBriefing[737].ogg
+    AfterTakeoff.ogg
+    TopOfDescentPilot.ogg
+    AfterLanding[KDFW].ogg
+    DisarmDoors.ogg
+    DisembarkStarted.ogg
+```
+
+Pacote de carga:
+
+```text
+Announcements/
+  FDX_Cargo/
+    BoardingWelcome.ogg
+    ArmDoors.ogg
+    AfterTakeoff.ogg
+    TopOfDescentPilot.ogg
+    AfterLanding.ogg
+    DisarmDoors.ogg
+```
+
+## Solução de problemas
+
+| Problema | O que verificar |
+| --- | --- |
+| Nenhum dispositivo de áudio aparece | Clique em Atualizar. Se o dispositivo ainda não aparecer, clique em Adicionar dispositivo, selecione-o no seletor do sistema operacional e depois escolha-o na FlyHub. |
+| O áudio toca no dispositivo errado | Selecione o dispositivo na aba Áudio. Use Padrão do sistema se o Windows deve fazer o roteamento. |
+| A busca não encontra arquivos | Confirme que a pasta selecionada contém pastas de pacotes ou arquivos de áudio de anúncio. Em downloads no estilo Fenix, muitas vezes é a pasta `Announcements` dentro do pacote baixado. |
+| Um arquivo parece ser ignorado | Verifique a extensão, o tamanho e o nome base do arquivo. O arquivo deve começar com um nome de anúncio conhecido. |
+| `MEDIA_ELEMENT_ERROR: Format error` | O mecanismo de áudio do navegador não conseguiu decodificar o arquivo. Confirme que é um `.ogg`, `.wav` ou `.mp3` real, e não um arquivo com a extensão renomeada ou um codec não suportado. |
+| O embarque não inicia automaticamente | Use a fase manual de Embarque ou Tocar próximo. No MSFS, ative a integração com o GSX se você depende do embarque do GSX. No X-Plane, sua aeronave pode não expor um sinal de embarque confiável. |
+| Toca o pacote de companhia errado | Verifique o código da companhia no SimBrief e a prioridade de seleção de pacotes. Use uma substituição manual do pacote de sons, se necessário. |
+| Toca um arquivo do padrão da operação em vez do arquivo da companhia | Adicione o arquivo que falta ao pacote da companhia ou desative o fallback de operação. |
+| A música não retoma | Ative Retomar música na aba Áudio. |
+| O áudio está silencioso na vista externa | Verifique o Volume pela câmera e o Volume na vista externa. |
+
+## Boas práticas
+
+- Mantenha as pastas `PAX`, `Cargo` e `VIP` para fallbacks no nível da operação.
+- Use `Default` somente quando quiser um pacote genérico selecionável manualmente ou um pacote direto na raiz selecionada.
+- Use pastas genéricas de companhia para a identidade da cabine de passageiros. Use pastas companhia-operação como `DAL_Cargo` ou `DAL_VIP` quando voos de carga ou VIP precisarem de textos próprios.
+- Coloque os briefings de segurança específicos de cada aeronave em arquivos com tags, e não em pastas separadas.
+- Use tags de aeroporto somente para anúncios que realmente mencionam o aeroporto.
+- Pré-visualize todos os arquivos depois de buscar novamente.
+- Mantenha os nomes dos arquivos simples e exatos.
+- Prefira arquivos `.ogg` codificados como áudio Ogg/Vorbis real.
+- Use `[mute]` de propósito quando um pacote de carga ou VIP deve suprimir um evento que soaria irreal naquela operação.

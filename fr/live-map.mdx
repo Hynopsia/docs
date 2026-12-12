@@ -1,0 +1,188 @@
+---
+title: "Carte en direct"
+description: "Suivez le trafic FlyHub en direct, filtrez les vols et intégrez une carte de compagnie sur votre site."
+---
+
+La carte en direct affiche le trafic FlyHub actif sur une carte du monde.
+
+Utilisez-la pour suivre vos propres vols et ceux des autres pilotes visibles.
+
+<Frame>
+  ![Screenshot 2026 05 02 203155](/images/Screenshot-2026-05-02-203155.png)
+</Frame>
+
+## Ce que la carte en direct affiche
+
+La carte en direct peut afficher :
+
+- Le trafic Vol libre.
+- Le trafic Mode Carrière.
+- Le trafic des compagnies virtuelles (VA).
+- Les vols suivis en ligne.
+- Les vols hors ligne ou manuels avec une progression estimée.
+- Les lignes de route.
+- Les trajectoires de vol.
+- Les cartes des pilotes.
+- Les badges de réseau lorsqu'ils sont détectés.
+
+## Filtres de trafic
+
+L'en-tête vous permet d'activer ou de désactiver :
+
+- Le trafic Vol libre.
+- Le trafic Mode Carrière.
+- Le trafic des compagnies virtuelles.
+
+Le compteur indique combien de vols sont visibles parmi les vols actifs. Désactiver un type de trafic masque ses vols sur la carte.
+
+Si la carte est en train de se reconnecter, le compteur peut afficher le dernier nombre de vols connu.
+
+## Recherche
+
+Lorsqu'aucun vol n'est sélectionné, vous pouvez effectuer une recherche.
+
+La recherche peut correspondre à :
+
+- L'indicatif d'appel.
+- Le code OACI de la compagnie.
+- Le nom du pilote.
+
+Sélectionnez un résultat pour centrer la carte sur ce vol.
+
+## Sélectionner un vol
+
+Cliquez sur un marqueur d'avion pour le sélectionner.
+
+La fiche du vol sélectionné peut afficher :
+
+- Le logo ou le code OACI de la compagnie.
+- L'indicatif d'appel.
+- Le type d'avion.
+- Le badge historique lorsque c'est pertinent.
+- L'origine et la destination.
+- La barre de progression.
+- Les milles nautiques parcourus.
+- Les milles nautiques restants.
+- Le nom et l'avatar du pilote.
+- L'étiquette de niveau.
+- Le bandeau réseau lorsque VATSIM ou IVAO est détecté.
+
+Cliquez sur le fond de la carte ou sur le bouton de fermeture pour désélectionner le vol.
+
+## Vols en ligne
+
+Les vols en ligne utilisent la télémétrie récente du simulateur.
+
+Ils affichent :
+
+- La position actuelle.
+- Le cap.
+- La progression sur la route.
+- La trajectoire, lorsqu'il existe assez de points.
+- Les libellés de la route et des balises du plan de vol (OFP), lorsqu'ils sont disponibles.
+
+Si la télémétrie devient obsolète, le vol peut disparaître de la carte jusqu'à sa prochaine mise à jour.
+
+## Vols hors ligne
+
+Les vols hors ligne peuvent apparaître sur la carte en direct grâce à leur progression hors ligne.
+
+Comme il n'y a pas de télémétrie en direct du simulateur, FlyHub estime la position le long de la route prévue.
+
+Les vols hors ligne peuvent afficher :
+
+- Un badge Hors ligne.
+- L'état En attente de pointage.
+- La progression estimée.
+- La distance restante.
+- La phase en cours, lorsqu'elle est disponible.
+
+Les marqueurs hors ligne se déplacent différemment des marqueurs en ligne, car leur position est estimée.
+
+## Couches de la carte
+
+La carte peut afficher :
+
+- Les marqueurs d'avions.
+- Les libellés des indicatifs.
+- Les points d'origine et de destination.
+- La ligne de route.
+- La trajectoire réelle ou estimée.
+- Les libellés de la route et des balises du plan de vol (OFP).
+
+Le style de la carte suit le mode clair ou sombre.
+
+## Intégrer la carte en direct sur votre site
+
+Vous pouvez intégrer la carte publique en direct sur n'importe quel site acceptant les iframes HTML, qu'il s'agisse d'un site personnalisé, WordPress, Squarespace, Webflow ou Wix. Les visiteurs peuvent suivre le trafic, faire des recherches et sélectionner des vols sans se connecter à FlyHub.
+
+La version intégrée garde une interface épurée. Réglez les filtres de trafic dans l'URL de l'iframe : la carte n'affiche ni barre d'outils de filtres, ni panneau de configuration de l'intégration.
+
+<Steps>
+  <Step title="Choisissez l'URL de votre carte">
+    Commencez avec `https://flyhub.app/embed/live-map` pour afficher tout le trafic public. Ajoutez les paramètres d'URL facultatifs ci-dessous pour choisir une compagnie, un type d'avion, un aéroport, une méthode de suivi ou des types de trafic.
+
+    Par exemple, `?airline=FHW&traffic=virtual_airlines` n'affiche que les opérations de la compagnie virtuelle FlyHub First Wings. Remplacez `FHW` par le code OACI à trois lettres de votre propre compagnie. Omettez `airline` pour inclure toutes les compagnies.
+  </Step>
+  <Step title="Ajoutez l'iframe à votre site">
+    Copiez l'exemple HTML ci-dessous et modifiez son URL `src` selon vos filtres. Collez-le dans le bloc HTML personnalisé ou l'élément d'intégration de votre site, ou directement dans le HTML d'un site personnalisé.
+
+    Par exemple, utilisez un bloc **HTML personnalisé** dans WordPress ou un élément **Intégrer du HTML** dans Wix. L'exemple occupe toute la largeur disponible et fait 650 pixels de haut ; ajustez la hauteur selon votre page.
+  </Step>
+</Steps>
+
+Par exemple, cette intégration affiche le trafic de la compagnie virtuelle FlyHub First Wings avec le thème sombre. Remplacez `FHW` par le code OACI de votre compagnie, ou supprimez `airline=FHW` pour afficher le trafic de toutes les compagnies :
+
+```html
+<iframe
+  src="https://flyhub.app/embed/live-map?airline=FHW&amp;traffic=virtual_airlines&amp;theme=dark"
+  title="FlyHub First Wings live traffic"
+  width="100%"
+  height="650"
+  style="border:0"
+  loading="lazy">
+</iframe>
+```
+
+### Filtrer le trafic à l'aide de l'URL
+
+Vous pouvez modifier les paramètres facultatifs de l'URL de l'intégration :
+
+| Paramètre | Exemple | Ce qu'il fait |
+| --- | --- | --- |
+| `airline` | `airline=FHW` | Affiche les vols appartenant à ce code OACI de compagnie. |
+| `aircraft` | `aircraft=A320` | Affiche ce type d'avion. |
+| `airport` | `airport=EGLL` | Affiche les départs ou les arrivées à cet aéroport. |
+| `tracking` | `tracking=offline` | Accepte `all`, `online` ou `offline`. |
+| `traffic` | `traffic=virtual_airlines` | Accepte `free_flight`, `career` et `virtual_airlines`, séparés par des virgules. Utilisez `none` pour masquer tous les types de trafic. |
+| `theme` | `theme=light` | Accepte `dark` ou `light`. Le thème par défaut de l'intégration est sombre. |
+
+Omettez un filtre pour inclure tous les vols concernés par ce filtre. Sans paramètre `traffic`, les trois types de trafic sont inclus.
+
+Les filtres se combinent : `airline=FHW&airport=EGLL` n'affiche que les vols FHW au départ ou à destination de EGLL. Le filtre de compagnie correspond au code OACI de la compagnie du vol, et non à un préfixe d'indicatif. Le paramètre de suivi concerne la télémétrie en ligne ou la progression hors ligne, et non VATSIM ou IVAO.
+
+Pour modifier le trafic affiché, changez l'URL `src` de l'iframe. Ces filtres contrôlent uniquement l'affichage du trafic public ; ils n'accordent pas accès à des données privées et ne nécessitent pas de clé API.
+
+La carte se rafraîchit automatiquement. Le lien **FlyHub** ouvre la carte en direct complète du site dans un nouvel onglet.
+
+### Une carte vide ou une intégration qui ne se charge pas
+
+- **Aucun vol en direct ne correspond à ces filtres :** il n'y a peut-être aucun vol actif pour la compagnie choisie, ou les autres filtres les excluent. Supprimez ou élargissez les paramètres de filtre dans l'URL de l'iframe.
+- **Vous attendez l'ensemble du réseau de routes :** la carte en direct affiche les vols actuellement suivis. Elle n'affiche pas chaque route programmée lorsque personne ne la vole.
+- **Intégration vide ou rognée :** utilisez l'URL `/embed/live-map` et augmentez la hauteur de l'élément HTML. La page habituelle `/live-map` et les autres pages de FlyHub ne peuvent pas être intégrées.
+- **Votre site bloque les intégrations externes :** vérifiez que ses paramètres d'intégration autorisent le contenu provenant de `https://flyhub.app`.
+
+## Comportement de rafraîchissement
+
+La carte en direct se rafraîchit automatiquement.
+
+Elle se rafraîchit plus souvent lorsque le trafic est actif, et moins souvent lorsque la page est masquée ou que le trafic est calme.
+
+Si un vol sélectionné disparaît ou devient obsolète, FlyHub efface la sélection.
+
+## Erreurs courantes
+
+- Attendre de la télémétrie réelle pour les vols hors ligne.
+- Faire une recherche alors qu'une fiche de vol est sélectionnée.
+- Supposer que chaque vol actif est public ou visible.
+- Attendre qu'un vol en ligne obsolète reste sur la carte indéfiniment.

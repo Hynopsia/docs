@@ -1,0 +1,154 @@
+---
+title: Du Dispatch au règlement
+description: Suivez un vol Virtual Airlines depuis le devis et la réservation jusqu'à la validation, la récupération, la notation et les finances.
+---
+
+# Du Dispatch au règlement
+
+Un vol Virtual Airlines suit un cycle de vie. Le chiffre que vous voyez dans Dispatch est une prévision pour une opportunité précise ; le chiffre dans Finances est le résultat enregistré une fois le vol validé. Connaître les étapes vous aide à comprendre pourquoi un vol réservé peut encore changer, échouer ou se régler différemment de son premier aperçu.
+
+## Le cycle de vie en bref
+
+| Étape | Ce qui se passe | Ce que vous devez vérifier |
+| --- | --- | --- |
+| Devis | FlyHub calcule une opportunité actuelle de route, de marché, d'avion, de prix et de charge utile. | La route, l'avion, l'heure et la charge utile proposée vous conviennent-ils ? |
+| Blocage | L'opportunité choisie est retenue pendant une courte période, normalement deux heures. | Réservez avant l'expiration du blocage, et actualisez si le marché change. |
+| Réservation | La route, l'avion, la politique de la compagnie, les règles d'activité et la charge utile demandée sont enregistrés. | Lisez le récapitulatif final de réservation : il fait foi. |
+| Préparation | Vous planifiez le vol et choisissez le suivi ou le débriefing. | Utilisez l'avion, la route, le jour d'exploitation réservés et le taux de simulation autorisé. |
+| Vol | L'opération est effectuée, suivie, récupérée ou interrompue. | Gardez l'état du vol exact et conservez les preuves demandées par la page. |
+| Achèvement | FlyHub reçoit l'état final et vérifie l'opération. | Ne terminez qu'une fois la route, la charge utile, les horaires et le résultat prêts. |
+| Validation | Le résultat est contrôlé pour son éligibilité, sa qualité, sa charge utile, ses horaires et sa conformité à la politique. | Un résultat peut être accepté, pénalisé, restauré ou rejeté. |
+| Règlement | Un résultat accepté est crédité et débité une seule fois dans le registre de la compagnie. | Consultez la ventilation dans Mes vols ou Finances. |
+
+## 1. Devis et blocage de marché
+
+Lorsque vous ouvrez [Dispatch](./dispatch), FlyHub combine :
+
+- la compagnie et votre adhésion ;
+- la source de la route ou de l'activité ;
+- le marché hebdomadaire et horaire actuel ;
+- la position, le type, l'état, les sièges et la masse de l'avion ;
+- la politique de prix des billets et du fret de la compagnie ;
+- la réputation de la compagnie et la fréquence de service ;
+- l'heure de départ et les règles de jour d'exploitation ;
+- les restrictions liées aux passagers, au fret, au VIP, aux tours, aux charters ou aux événements.
+
+Le résultat est un devis : un instantané de ce que l'opération peut supporter maintenant. Il peut comprendre le nombre de passagers, le poids de fret, le carburant, la masse sans carburant, la masse au décollage et les informations financières attendues.
+
+Le blocage de marché est temporaire. Si une autre opération engage de la demande, si l'avion change d'état, si le marché hebdomadaire bascule ou si le blocage expire, un devis actualisé peut différer.
+
+## 2. La réservation fige les choix importants
+
+La réservation confirme la route, la compagnie, l'avion, la politique d'exploitation, les règles d'activité et la charge utile demandée par le pilote. Un événement ou un tour peut verrouiller encore davantage de ces champs. Si la route provient d'un tour ou d'un charter, ne supposez pas qu'elle peut être remplacée après réservation par un horaire ordinaire.
+
+La charge utile demandée est le nombre de passagers ou la quantité de fret choisie par le pilote, dans la limite du plafond du devis. Elle n'est pas encore identique à la charge utile reconnue après le vol. FlyHub valide ce que l'opération terminée a réellement transporté.
+
+Les limites de réservation sont volontairement plus strictes que certains aperçus de devis ou du planificateur. Une réservation normale prend actuellement en charge jusqu'à quatre étapes, tandis qu'un planificateur peut créer un schéma plus grand, dans les limites indiquées sur cette page. L'action de confirmation et le résultat final de la réservation font foi.
+
+## 3. Préparer et démarrer
+
+Dans [Mes vols](./my-flights), examinez l'opération avant de la démarrer :
+
+- la compagnie et la compagnie d'exploitation ;
+- la route et l'avion ;
+- le jour d'exploitation prévu et l'heure UTC ;
+- les passagers, le fret et les masses ;
+- les masses sans carburant et au décollage ;
+- le plan de vol ou la méthode de débriefing ;
+- les choix de suivi, de récupération et d'accélération du temps.
+
+Le **suivi en ligne** relie l'opération à une télémétrie prise en charge. Le **débriefing hors ligne** vous permet de saisir un résultat après le vol, lorsque l'opération le permet. Les actions disponibles dépendent de l'état actuel et des règles d'activité.
+
+## 4. Voler en gardant à l'esprit les faits réservés
+
+Le vol est évalué par rapport à la réservation. Respectez la route et l'avion, tenez-vous dans la fenêtre d'exploitation, et ne dépassez pas la charge utile physique ni l'enveloppe de masse.
+
+L'accélération du temps est un choix de politique, et non un moyen de supprimer des coûts. Lorsqu'elle est autorisée, les coûts restent et les gains et XP positifs sont réduits. Lorsqu'elle est interdite, un résultat peut être traité comme invalide, sans règlement normal ni XP, et l'avion reste à sa position d'origine.
+
+Les jours d'exploitation et plusieurs fenêtres horaires utilisent l'UTC. Un passage à minuit local peut donc appartenir à un autre jour d'exploitation que celui affiché sur votre ordinateur.
+
+## 5. Achèvement et charge utile reconnue
+
+À l'achèvement, FlyHub vérifie bien plus que l'arrivée de l'avion à destination. Il évalue la route, l'avion, les horaires, la charge utile, le score opérationnel et la conformité à la politique.
+
+La différence entre la charge utile demandée et la charge utile reconnue compte :
+
+| Terme | Signification |
+| --- | --- |
+| Disponibilité du marché | Ce que le marché partagé pouvait offrir au moment du devis. |
+| Plafond du devis | La quantité maximale de passagers ou de fret que l'opération choisie pouvait demander. |
+| Charge utile demandée | Ce que vous avez choisi lors de la réservation. |
+| Charge utile physique | Ce que l'avion pouvait transporter en sécurité dans ses limites de masse et de configuration. |
+| Charge utile reconnue | Ce que le vol terminé et validé est autorisé à faire gagner. |
+
+Les recettes reposent sur les passagers et le fret reconnus. Si un vol se termine avec une charge utile reconnue inférieure à celle demandée, les recettes baissent d'autant. Les sièges inoccupés et la capacité de fret inutilisée ne sont pas payés.
+
+La demande en cabine peut aussi modifier la répartition des passagers reconnus. Les passagers premium, affaires et première ont des coefficients de revenu plus élevés lorsque les sièges sont occupés, mais ces sièges sont plus sensibles à la réputation, à l'état, au confort et à la demande. Un siège premium non occupé ne rapporte rien.
+
+## 6. Notation et résultat opérationnel
+
+Un vol accepté reçoit un résultat opérationnel et un score visible par le pilote. Un score inférieur à 8.2 peut entraîner une pénalité de compagnie de FH$350 pour chaque point en dessous du seuil. Une exécution médiocre peut donc réduire le résultat du vol, même si l'avion a transporté une charge utile utile.
+
+D'autres résultats peuvent apparaître :
+
+| Résultat ou état | Ce que cela signifie |
+| --- | --- |
+| Normal | L'opération s'est déroulée selon les règles normales et peut être réglée normalement. |
+| En retard | L'opération s'est terminée en dehors du créneau préféré et peut obtenir un résultat plus faible ou des pénalités. |
+| Dérouté | L'avion n'a pas effectué la paire de villes prévue ; suivez le résultat et les indications de récupération affichées par FlyHub. |
+| Restauré / récupérable | FlyHub a conservé suffisamment d'état pour que vous puissiez poursuivre ou récupérer l'opération. |
+| Rejeté / invalide | Le résultat a échoué à un contrôle de politique, de télémétrie, de route, d'avion, d'horaire ou d'intégrité, et ne reçoit pas le règlement normal. |
+| Clôturé | L'opération n'est plus ouverte. Cela peut inclure un résultat terminé, rejeté, annulé, abandonné ou expiré. |
+| MAYDAY | Une clôture d'urgence irréversible. Elle n'accorde ni score normal, ni XP, ni progression, ni règlement. |
+
+Clôturé ne signifie pas toujours réussi. Les gestionnaires doivent utiliser [Opérations](./manage-operations) et le résultat du vol pour comprendre ce qui s'est réellement passé.
+
+## 7. Règlement
+
+Un résultat accepté est inscrit une seule fois dans le registre de la compagnie. Il combine :
+
+- les recettes passagers, fret, annexes et de contrat éligibles ;
+- le carburant, l'aéroport, la manutention, la navigation, le service, la flotte, la maintenance, l'assurance et les coûts environnementaux ;
+- la rémunération de l'équipage ou du pilote ;
+- les pénalités, indemnisations de passagers ou maintenance anormale, le cas échéant.
+
+Le registre est en ajout seul. Finances est en lecture seule : un règlement antérieur n'est donc jamais modifié en silence. Si une correction est nécessaire, elle apparaît comme une écriture comptable distincte ou comme un résultat mis à jour, selon le flux de correction du produit.
+
+Le solde de la compagnie fait foi pour l'argent de la compagnie. La ligne de paie de l'équipage est créditée sur le portefeuille FH$ du pilote (Profil → Salaire) ; la progression du pilote est affichée à travers son dossier, son score, ses XP, ses vols et ses heures.
+
+## Récupération et position
+
+Utilisez **Récupérer** lorsque FlyHub marque une opération interrompue comme récupérable. Lisez les détails de la récupération avant de la relancer. Une récupération peut préserver l'opération, tandis qu'une annulation ou un MAYDAY peut la clôturer avec un résultat différent.
+
+Un vol interrompu bloque son avion jusqu'à ce que le pilote reprenne ou que le vol soit clôturé. Lorsqu'une échéance de récupération s'applique, les écrans Flotte et Opérations de la compagnie l'indiquent ; passé ce délai, la tentative est abandonnée et l'avion libéré.
+
+Un vol rejeté affecte aussi l'avion :
+
+- **Crash** : débit de FH$1,000,000, 10 points d'usure sur chaque système et immobilisation de 24 heures.
+- **Triche** : aucune paie, aucun XP et aucune usure ; l'avion reste là où il était avant le vol.
+- **Autres rejets** : aucune paie ni XP ; l'avion est enregistré à l'endroit où il a réellement atterri, lorsqu'il est connu.
+
+Les vols réguliers et programmés déplacent généralement l'avion vers la destination de l'opération après un achèvement valide. Les vols libres le font aussi, sauf si la compagnie autorise les vols libres à démarrer n'importe où sans déplacer l'avion ; il reste alors stationné là où il était. Certains flux d'événements et de charters conservent la position enregistrée selon leurs règles d'activité. La position affichée par FlyHub après le règlement fait foi ; ne supposez pas manuellement que chaque opération spéciale se comporte comme une route programmée.
+
+## Lorsque le résultat ne correspond pas à vos attentes
+
+Vérifiez dans cet ordre :
+
+1. Le récapitulatif final de réservation, plutôt qu'un devis antérieur.
+2. Le montant de passagers ou de fret reconnu.
+3. Le score opérationnel et le résultat sur les horaires.
+4. L'état de l'avion, la masse et les contrôles de politique.
+5. La ventilation du règlement dans Finances ou dans le registre économique.
+6. Si le marché ou une charge récurrente a changé depuis le premier devis.
+
+Ne réservez pas un doublon pendant que Mes vols ou Finances se rafraîchissent encore. Rechargez la page et utilisez d'abord son action de récupération.
+
+## À lire ensuite
+
+- [Fonctionnement de Virtual Airlines](./how-virtual-airlines-works)
+- [Économie et tarification Virtual Airlines](./economy-and-pricing)
+- [Dispatch](./dispatch)
+- [Mes vols](./my-flights)
+- [Calendrier](./calendar)
+- [Gérer la compagnie : Finances](./manage-finance)
+- [Gérer la compagnie : Opérations](./manage-operations)

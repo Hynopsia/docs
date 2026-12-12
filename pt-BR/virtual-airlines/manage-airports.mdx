@@ -1,0 +1,87 @@
+---
+title: Gerenciar aeroportos da companhia
+description: Monte e mantenha a rede de aeroportos compartilhada de uma companhia aérea virtual.
+---
+
+# Gerenciar companhia: Aeroportos
+
+Use **Aeroportos** para montar a rede de aeroportos que sua companhia pode usar em rotas e horários. Em um grupo de companhias, a rede de aeroportos é compartilhada: adicionar uma estação a deixa disponível para as companhias operadoras do grupo, enquanto cada companhia operadora continua com a própria identidade, frota, rotas e horários.
+
+## Abrir Aeroportos
+
+1. Abra uma companhia ativa em **Companhias**.
+2. Abra o perfil dela e selecione **Gerenciar companhia**.
+3. Selecione **Aeroportos**.
+
+A gestão de aeroportos exige o acesso adequado à rede e às finanças. A página pode ficar somente leitura para a equipe que pode ver a rede, mas não pode alterá-la. Você precisa estar em um contexto de companhia ou grupo ativo para adicionar ou alterar uma estação.
+
+## Visão geral da rede de aeroportos
+
+O resumo mostra os aeroportos ativos, os hubs usados de 10, **Taxas de aeroporto** (quanto a próxima cobrança noturna consome, já com as tarifas reduzidas para aeroportos de pouco tráfego e tranquilos, com a tarifa cheia ao lado) e o caixa atual da companhia.
+
+Logo abaixo, três notas curtas explicam o que cada papel oferece: um aeroporto na sua rede, um hub e o aeroporto base.
+
+Cada linha da lista mostra:
+
+- **Código**: o seu próprio código curto para o aeroporto;
+- código ICAO, nome, cidade e país;
+- **Tamanho**: pequeno, médio ou grande, o que define os custos abaixo;
+- **Voos, 30 dias**: decolagens e pousos concluídos no aeroporto por qualquer companhia do seu grupo nos últimos 30 dias;
+- **Taxa por noite**: quanto o aeroporto realmente cobra. Um aeroporto de pouco tráfego mostra "Pouco tráfego · 50%" e um aeroporto tranquilo mostra "Tranquilo · 25% do valor cheio";
+- **Papel**: Base, Hub ou Removido.
+
+Filtre por nome do aeroporto, ICAO, IATA ou pelo seu código, e escolha aeroportos ativos, somente hubs, aeroportos removidos ou todos. A lista mostra 20 aeroportos por página. Abra as estatísticas ou as posições de portão de um aeroporto pela linha correspondente. Você pode ter até 10 hubs.
+
+## Adicionar uma estação de aeroporto
+
+1. Selecione **Adicionar aeroporto**.
+2. Pesquise o aeroporto e escolha-o. O FlyHub preenche o próximo código livre; você pode alterá-lo.
+3. Confira se ele será a base principal ou um hub.
+4. Revise a configuração e o custo recorrente.
+5. Confirme a adição.
+
+O código é um rótulo curto que você escolhe: de 2 a 4 letras ou números, único dentro do grupo. Ele aparece na coluna Código e funciona no filtro. O aeroporto precisa ser válido para a rede atual e atender às verificações de elegibilidade da página. Adicionar uma estação cobra o custo de configuração atual; definir como hub acrescenta o custo de hub.
+
+As faixas de custo atuais são:
+
+| Tamanho do aeroporto | Configuração | Custo adicional de hub | Custo diário da estação | Custo diário do hub |
+| --- | ---: | ---: | ---: | ---: |
+| Pequeno | FH$20.000 | FH$40.000 | FH$160 | FH$280 |
+| Médio | FH$50.000 | FH$100.000 | FH$400 | FH$800 |
+| Grande | FH$100.000 | FH$200.000 | FH$800 | FH$2.000 |
+
+Os custos diários de estação e de hub são debitados do caixa da companhia todas as noites às 00:10 UTC, mesmo que o saldo fique negativo. Todo aeroporto, exceto o aeroporto base, paga de acordo com o uso que o seu grupo faz dele, contando decolagens e pousos concluídos:
+
+| Uso | Taxa noturna |
+| --- | ---: |
+| 3 ou mais voos de entrada ou saída nos últimos 30 dias | Cheia |
+| Menos de 3 nos últimos 30 dias | 50% |
+| Nenhum nos últimos 14 dias (aeroporto na rede há mais de 14 dias) | 25% |
+
+A coluna Taxa por noite e o valor de Taxas de aeroporto já levam isso em conta. Como regra prática, um aeroporto precisa de cerca de 3 voos por mês para cobrir a taxa noturna, e de muito mais para recuperar o custo de configuração. Por isso, abra aeroportos onde você já planeja horários.
+
+Se você não tiver caixa para a alteração ou tiver atingido o limite de hubs, o botão de confirmação continua desabilitado e a página explica o motivo, incluindo quanto de caixa falta. O formulário é a referência final caso a economia atual ou as regras da conta mudem.
+
+## Editar, remover ou restaurar uma estação
+
+Abra um aeroporto e selecione **Editar** para atualizar os dados de rede ou o status de hub. Um aeroporto base precisa ser uma estação ativa na rede compartilhada antes de poder ser escolhido como aeroporto base da companhia.
+
+Selecione **Remover** apenas quando o aeroporto não for mais necessário. Você só pode removê-lo se nenhum horário em voo ou pausado usar o aeroporto; encerre ou exclua esse horário em Rede antes. Voos passados e voos livres de e para o aeroporto não impedem a remoção. Remover um aeroporto interrompe a taxa noturna dele e mantém os voos passados e as estatísticas.
+
+Se você remover um aeroporto em até 30 dias após pagar para abri-lo (ou para torná-lo um hub) e nenhum voo concluído o tiver usado desde então, metade do que foi pago volta para o caixa da companhia. A caixa de diálogo de remoção mostra o valor quando isso se aplica. Aeroportos importados não são reembolsados.
+
+Para adicionar de volta um aeroporto removido, mostre **Aeroportos removidos**, edite-o e pague novamente o custo único pelo preço atual.
+
+## Comportamento do grupo e páginas relacionadas
+
+**Taxas de aeroporto** são as tarifas de embarque na partida e de pouso na chegada. Um aeroporto na sua rede tem 12% de desconto nessas tarifas. Um hub tem 25% de desconto nas tarifas de aeroporto e 15% de desconto no custo do combustível de partida. Partir de um aeroporto fora da sua rede custa 25% a mais em combustível e não tem desconto.
+
+Os aeroportos e o impacto deles no caixa são compartilhados pelo grupo. Rotas e horários continuam sendo gerenciados para cada companhia operadora em [Rede](/pt-BR/virtual-airlines/manage-network). Use [Identidade e perfil](/pt-BR/virtual-airlines/manage-identity-profile) para alterar a base de uma companhia depois que a estação necessária existir. A nova base se torna um hub, e a antiga continua como hub pagante, a menos que você já esteja no limite de 10 hubs.
+
+Adicionar ou editar uma estação pode exigir acesso à rede e às finanças, mesmo quando o formulário visível parece principalmente uma tarefa de rede. Uma alteração de estação não cria automaticamente rotas nem atribuições de aeronaves.
+
+## Estados vazios e recuperação
+
+Se nenhum aeroporto estiver configurado, adicione uma estação válida antes de criar rotas ou uma companhia operadora que precise de um aeroporto base compartilhado. Se a pesquisa não retornar resultados, tente o nome completo do aeroporto ou o código e limpe qualquer filtro de status.
+
+Se não for possível adicionar ou editar um aeroporto, verifique o código, os fundos disponíveis do grupo, as permissões necessárias, o estado ativo do grupo e se a estação já está sendo usada por um horário atual. Se uma alteração falhar, recarregue Aeroportos e verifique o status da estação antes de tentar novamente. Não presuma que uma confirmação com falha não alterou a rede.

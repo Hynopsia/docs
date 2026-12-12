@@ -1,0 +1,199 @@
+---
+title: Manutenção da companhia
+description: Opções de serviço, baias de hangar, achados, itens adiados, confiabilidade e planejador de manutenção.
+---
+
+# Gerenciar companhia: Manutenção
+
+Todo voo desgasta a sua aeronave. A manutenção é onde você decide quando, onde e quanto consertar, equilibrando tempo parado, dinheiro e confiabilidade. Nada é cobrado sem ser mostrado antes, e uma companhia que ignora a manutenção por um tempo continua voando, só que pior.
+
+Você encontra a manutenção em dois lugares:
+
+- **Frota → Controle de aeronaves → Saúde** para uma aeronave: os sistemas dela, as opções de serviço, os achados, os itens em aberto, quem a desgastou e o histórico.
+- **Frota → Manutenção** para a frota inteira: hangares, a fila de espera, as decisões, as sugestões, o planejador de 7 dias, a confiabilidade e os pilotos.
+
+Você precisa da permissão de **manutenção** ou de **aeronave** para agir. Comprar baias de hangar e devolver uma aeronave ao serviço também exigem permissão de **financeiro**.
+
+## Saúde e desgaste
+
+- A saúde da aeronave é uma combinação ponderada de quatro sistemas: célula 32%, motores 34%, trem de pouso 19%, freios 15%.
+- Cada sistema aparece como **Bom** a partir de 65%, **Desgastando** abaixo de 65%, **Revisão vencida** abaixo de 40% e **Fora de operação** abaixo de 20%.
+- Todo voo desgasta os sistemas. Horas e ciclos desgastam todas as aeronaves; pousos acima de 300 fpm desgastam mais quanto mais duros forem; pontuações baixas e pesos de pouso elevados também aumentam o desgaste. Um piloto cuidadoso mantém uma aeronave comercial acima de 80% por cerca de 75 voos, um piloto médio por cerca de 45, e um que pousa a 500–600 fpm por cerca de 15. **Saúde** mostra o que causou o desgaste do último voo.
+- Os sistemas envelhecem: conforme a aeronave acumula ciclos, cada sistema se desgasta um pouco mais rápido, até 50% mais rápido após cerca de 4.000 ciclos. Uma checagem pesada zera esse efeito.
+- Com saúde abaixo de 90%, a aeronave recebe menos reservas e custa mais por voo. A 40%, isso chega a até 34% menos passageiros e carga e até +35% de custo da aeronave.
+
+A manutenção fica **vencida** quando um sistema cai abaixo de 40%, a aeronave atinge a próxima checagem (horas ou ciclos) ou um item adiado fica atrasado. Enquanto estiver vencida, os pilotos não podem reservá-la, a menos que você escolha **Voar mesmo assim por 7 dias** (recusado abaixo de 55% de saúde). Com saúde geral abaixo de 40%, a aeronave precisa de revisão em um hub, ou precisa ser levada até lá vazia antes.
+
+## Opções de serviço
+
+Selecione **Planejar revisão** na aba **Saúde** da aeronave. As opções aparecem lado a lado, cada uma com o preço, o tempo, a saúde depois do serviço por sistema, a próxima checagem e a probabilidade de a tripulação encontrar algo.
+
+| Serviço | Tempo | O que faz | Indicado para |
+| --- | --- | --- | --- |
+| **Checagem rápida** | 6 h | Sistemas abaixo de 85% sobem para 85%. Estende o limite de checagem em cerca de 50 horas ou 20 ciclos. | Devolver a aeronave ao serviço para os voos desta noite |
+| **Reparo direcionado** | 3–10 h (aeronaves maiores levam mais tempo) | Um sistema sobe para 95%. Os outros permanecem como estão. | Só os freios ou o trem de pouso estão baixos |
+| **Revisão padrão** | 24 h | Todos os sistemas sobem para pelo menos 95%. Próxima checagem em 200 horas ou 60 ciclos. | A revisão normal |
+| **Checagem pesada** | 72 h | Tudo sobe para 100%, o envelhecimento é zerado e a próxima checagem fica em 300 horas ou 90 ciclos. | Aeronaves muito usadas e semanas tranquilas |
+
+Um sistema nunca piora durante a manutenção: um sistema que já está acima da meta mantém o próprio valor.
+
+### Preço
+
+O preço depende do tipo da aeronave e de quantos pontos de saúde são realmente recuperados; por isso, aeronaves desgastadas custam mais e aeronaves pequenas custam pouco. Uma revisão de Cessna custa algumas centenas de FH$; uma revisão padrão de um A320 com 80% de saúde custa cerca de FH$32.000, e um 777 cerca de FH$125.000. Serviços na sua base de manutenção custam 15% menos, e a primeira checagem pesada de uma companhia nova é gratuita.
+
+O preço é recalculado quando o trabalho começa, então uma revisão agendada para mais tarde reflete a condição da aeronave naquele momento. Ele é cobrado quando a aeronave volta ao serviço, junto com os achados que você escolheu corrigir.
+
+### Iniciar agora ou agendar para depois
+
+- **Iniciar agora** começa o trabalho imediatamente quando a aeronave está em um hub ativo, não está reservada para um voo e há uma baia livre.
+- **Agendar para depois** permite escolher um horário com até 30 dias de antecedência e qualquer hub ativo. Voos antes do serviço ainda podem ser reservados; voos que se sobrepõem à janela do serviço não.
+
+Se o trabalho não puder começar ainda, o serviço espera e começa sozinho assim que possível. O detalhe da aeronave informa o motivo da espera:
+
+| Linha de espera | O que significa |
+| --- | --- |
+| Agendado para … | O horário agendado ainda não chegou. |
+| Aguardando uma baia em … | Todas as baias daquele hub estão ocupadas. |
+| Começa quando chegar em … | A aeronave ainda não está no hub de serviço. Voe com ela ou leve-a até lá. |
+| Começa depois do voo agendado | Ela está reservada ou voando. |
+| Não pode começar: … | Algo mais está no caminho, por exemplo, o hangar não é um dos seus hubs ativos. |
+
+Você pode cancelar um serviço agendado ou em andamento a qualquer momento. Nada é cobrado, e os achados já encontrados permanecem na aeronave.
+
+Quando o tempo de trabalho termina e todos os achados estão decididos, a aeronave volta ao serviço sozinha em até um minuto, ou você pode selecionar **Devolver ao serviço**. Uma companhia que não consegue pagar mantém a aeronave no hangar até conseguir.
+
+## Hangares e sua base de manutenção
+
+Cada hub ativo tem baias de hangar. Uma baia comporta uma aeronave enquanto o trabalho está em andamento; as baias são compartilhadas por todas as companhias de um grupo.
+
+| Tamanho do hub | Baias |
+| --- | ---: |
+| Pequeno | 1 |
+| Médio | 2 |
+| Grande | 3 |
+| Sua base de manutenção | +1 |
+
+Você pode comprar até 3 baias extras por hub em **Frota → Manutenção**. Cada uma custa mais que a anterior: FH$40.000 / 60.000 / 90.000 para um hub pequeno / médio / grande, multiplicado pelo número de baias já compradas mais uma. As baias são uma compra única, sem taxa diária.
+
+Todo hub ativo pode fazer todos os serviços, inclusive as checagens pesadas; por isso, cada hub que você abre também é uma estação de manutenção. Sua **base de manutenção** é o hub que você escolhe como principal: ele tem uma baia extra, e os serviços ali custam 15% menos. Até você escolher um, o seu aeroporto base é a base, se for um hub. Altere-a com **Definir como base**.
+
+## Achados
+
+Quando o trabalho começa, a tripulação inspeciona a aeronave e pode encontrar algo: até 3 achados por serviço, no máximo um por sistema. As checagens pesadas procuram mais a fundo, então encontram mais, mas corrigem barato. Checagens rápidas e reparos direcionados encontram menos.
+
+Cada achado é uma linha com duas opções:
+
+- **Corrigir**: adiciona as horas e o custo dele ao serviço. O tempo extra dos achados é limitado a 24 horas por serviço.
+- **Adiar**: voar com ele por um número de voos. A linha diz exatamente o que o adiamento faz.
+
+Alguns achados precisam ser corrigidos. Uma aeronave monomotor não pode voar com falha no motor, e qualquer item atrasado precisa ser corrigido. Observações são cosméticas e não exigem decisão.
+
+Se você não decidir, a aeronave espera até 24 horas depois de concluído o trabalho e, então, todos os achados sem decisão são adiados. Se a aeronave já tiver 3 itens adiados, o item é corrigido.
+
+### O que um item adiado faz
+
+| Efeito | Exemplo |
+| --- | --- |
+| Desgaste mais rápido | Unidades de freio gastas: os freios se desgastam 1,5× |
+| Limite de saúde | Folga nas superfícies de controle: os serviços não conseguem elevar a célula acima de 80% |
+| Custo operacional | APU inoperante: +2% no custo de cada voo (energia de solo) |
+| Limite de trecho | Falha de pressurização: apenas trechos abaixo de 2 h |
+| Passageiros percebem | Desgaste da cabine: conta contra a confiabilidade |
+
+Cada voo reduz a contagem de adiamento. Com 2 voos restantes, você recebe um lembrete. Quando acaba, o item fica **atrasado**, a aeronave fica em **Manutenção vencida** e a próxima revisão precisa corrigi-lo. Alguns itens crescem se ficarem muito tempo sem correção: um amassado de manuseio em solo vira corrosão, e corrosão vira reparo estrutural.
+
+Uma aeronave pode ter no máximo **3 itens adiados**. Qualquer serviço pode corrigi-los; um reparo direcionado corrige os itens do próprio sistema.
+
+### Um sistema para toda aeronave
+
+Os achados funcionam da mesma forma, de um Cessna 152 a um A380. Cada tipo de aeronave tem um perfil (tamanho, pistão, turboélice ou jato, número de motores, trem de pouso fixo ou retrátil, pressurizada ou não, APU, cabine de passageiros, carga ou VIP), e cada achado só aparece em aeronaves às quais se aplica. Um Cessna pode ter velas sujas; um A380 pode ter um achado de boroscópio no motor nº 3. O tempo de reparo cresce com o tamanho da aeronave, e o custo do reparo acompanha o preço de serviço da própria aeronave.
+
+### O que torna os achados mais prováveis
+
+- Pousos duros, especialmente para trem de pouso e freios.
+- Muitos ciclos ou horas desde o último serviço.
+- Muitos ciclos totais (idade).
+- Um acidente nos últimos 180 dias.
+- Trechos muito curtos ou muito longos.
+- Itens já adiados.
+
+Voar com cuidado se reflete: uma aeronave voada com suavidade apresenta menos achados. Um serviço sem achados torna o próximo um pouco mais favorável; um achado zera esse efeito.
+
+O programa **Provedor de manutenção** torna os achados mais raros e mais baratos de corrigir. O nível 3 (Parceiro de manutenção pesada) também corrige um achado por mês, gratuitamente. Veja [Programas](/pt-BR/virtual-airlines/manage-programs).
+
+### Registros dos pilotos
+
+Alguns achados aparecem entre os serviços:
+
+- Um pouso **severo** (2,8 g ou mais, ou 1.200 fpm ou mais) cria uma **Inspeção de pouso duro**: inspecione o trem de pouso em até 2 voos.
+- Um pouso **firme** (acima de 600 fpm ou 2,0 g) apenas é registrado. Ele nunca coloca a aeronave fora de operação, mas o trem de pouso se desgasta um pouco mais rápido até o próximo serviço que inclua a checagem do trem de pouso. Um terceiro pouso firme antes disso exige a inspeção.
+- Raramente, um piloto registra algo após um voo, como um impacto com ave, um raio ou um APU inoperante.
+
+O achado indica o piloto e a taxa de pouso. Se o voo for excluído depois, o registro também é excluído.
+
+### Avisos de frota
+
+Aproximadamente a cada dois meses, o FlyHub pode emitir um aviso de frota, como uma inspeção do trem de pouso em aeronaves com muitos ciclos ou uma checagem de suporte do motor em aeronaves turboélice. Ele atinge todas as aeronaves correspondentes com cerca de 20 voos para cumprir, e qualquer serviço pode resolvê-lo.
+
+## Confiabilidade
+
+A confiabilidade é a parcela dos voos que as suas aeronaves realizaram em boas condições nos últimos 30 e 90 dias. Estes itens a reduzem:
+
+| Em um voo | Conta como |
+| --- | --- |
+| Voado com manutenção vencida (voar mesmo assim) | 1 voo perdido |
+| Voado com item atrasado | 1 voo perdido |
+| Um MAYDAY | 3 voos perdidos |
+| Voado com cabine desgastada | ¼ de voo |
+| Voado com itens adiados | ⅒ de voo |
+
+A confiabilidade alimenta a [reputação](/pt-BR/virtual-airlines/reputation-and-progress) da companhia: a pontuação de confiabilidade da reputação não pode ser maior que a confiabilidade da manutenção, e uma confiabilidade baixa reduz a parte de qualidade de voo da reputação (90% de confiabilidade custa 0,2 ponto, 50% custa 1 ponto, no máximo 2).
+
+## Ferramentas de planejamento
+
+**Frota → Manutenção** reúne tudo:
+
+- **Hangares**: as baias de cada hub, o que está nelas, quando cada aeronave fica pronta e a fila de espera.
+- **Aguardando você**: achados que precisam de uma decisão.
+- **Sugestões**: aeronaves que precisam de atenção, com o serviço que resolve o problema pelo menor custo, por exemplo, um reparo direcionado quando um sistema está atrasado, ou uma checagem rápida para um item vencido. As sugestões nunca agem sozinhas.
+- **Previsão**: quantas aeronaves vencem nos próximos 7 dias no ritmo atual, comparado com as suas baias.
+- **Planejador de 7 dias**: voos e serviços agendados em uma linha do tempo por aeronave, para que você encaixe os serviços nas folgas.
+- **Itens adiados e atrasados** em toda a frota.
+- **Pousos mais suaves**: pilotos ordenados pelo desgaste que causam por voo, com o pouso médio e os pousos firmes dos últimos 30 dias. A aba **Saúde** de cada aeronave tem a mesma tabela de **Quem a desgastou**.
+
+As aeronaves também conquistam **marcos**, como 1.000 horas de célula, 500 ciclos, Checagem pesada nº 2 ou várias revisões limpas seguidas.
+
+## Piloto automático
+
+Opcional. Em **Frota → Manutenção**, **Piloto automático → Configurações** (exige acesso de manutenção ou de aeronave). Ele verifica a cada 10 minutos e agenda pelas suas baias e preços normais, então tudo o que ele agendar aparece no hangar e pode ser cancelado como as suas próprias reservas.
+
+- **Agendar serviços**: **Desligado**, **Somente segurança** (agenda apenas o que não pode voar sem serviço: itens atrasados, checagens vencidas, abaixo do piso de segurança) ou **Manter a frota saudável** (também o que vence nos dias que você escolher, adiamentos prestes a acabar e um sistema fraco). Ele escolhe o serviço mais barato que resolve o problema, por exemplo, um reparo do trem de pouso para uma inspeção atrasada do trem de pouso.
+- **Decidir os achados por mim**: corrige os achados até o valor que você definir e adia os mais caros quando podem esperar. Itens que precisam ser corrigidos são sempre corrigidos. Você ainda pode alterar qualquer decisão.
+- **Limites**: um orçamento mensal, um saldo abaixo do qual ele nunca vai, os hubs que pode usar e uma opção para manter uma baia livre para as suas próprias reservas. Ele nunca agenda uma checagem pesada e nunca usa uma aeronave que tenha um voo reservado.
+- **Tarefas de traslado**: quando uma aeronave precisa de um hub, todos os pilotos recebem uma tarefa na Caixa de entrada para levá-la até o hub permitido mais próximo. O primeiro piloto que reservar essa rota com essa aeronave fica com a tarefa, e os outros são informados de quem a pegou. Se esse piloto desistir, a tarefa volta a ficar aberta. Se a aeronave for movida de outra forma, a tarefa é encerrada e os pilotos são informados. Aeronaves vencidas precisam da sua aceitação de risco para voar, então o piloto automático deixa essas para você.
+- **Resumo de segunda-feira**: um aviso semanal na Caixa de entrada para todos com acesso de manutenção: o que foi agendado e decidido, quanto a manutenção custou, o que está aguardando você, pousos firmes e severos e qual hub deixou aeronaves esperando por uma baia, com o preço de mais uma baia ali.
+
+## Alertas
+
+Gerentes com acesso de manutenção recebem notificações na Caixa de entrada quando:
+
+- achados precisam de uma decisão;
+- o trabalho está concluído, mas há achados ainda sem decisão;
+- um serviço agendado começa, ou uma aeronave volta ao serviço;
+- um piloto registra algo;
+- um item adiado tem 2 voos restantes, fica atrasado ou se transforma em algo maior;
+- um aviso de frota chega.
+
+Cada notificação abre a aeronave ou a visão de Manutenção. Canais do Discord também podem receber **Novidades de manutenção** (serviço iniciado, de volta ao serviço, avisos de frota). Veja [Webhooks](/pt-BR/virtual-airlines/webhooks).
+
+## Perguntas
+
+**Por que o preço mudou entre a reserva e o início?** O preço é recalculado quando o trabalho começa, com base na condição da aeronave naquele momento e no hub onde ela é atendida.
+
+**Por que não posso adiar este achado?** Ele é obrigatório (uma aeronave monomotor não pode adiar falha de motor), está atrasado ou a aeronave já tem 3 itens adiados.
+
+**Por que minha aeronave não volta ao serviço?** O tempo de trabalho ainda não terminou, há um achado sem decisão ou a companhia ainda não consegue pagar. A aba **Saúde** informa qual é o caso.
+
+**Por que meu serviço agendado ainda está esperando?** Leia a linha de espera: todas as baias estão ocupadas, a aeronave não está no hub ou está em um voo. Compre uma baia, mova a aeronave ou aguarde; ele começa sozinho.
+
+**Por que os pilotos não podem reservar um voo longo?** Um item adiado limita o tamanho dos trechos. Corrija-o na próxima revisão.

@@ -93,6 +93,11 @@ FlyHub maps selected airline activity to public event names. The event name is i
 | `schedule.changed` | Operations | A published route or schedule changes. | Flight number, route, operation type, operating days, block time, eligible aircraft, and status. |
 | `finance.flight_settled` | Operations | A flight settlement is recorded. | Flight context when available, net result, and currency. |
 | `announcement.published` | Community | An announcement is sent to all members or pilots from the VA Inbox, or airline content is published. Staff-only and applicant announcements are not sent. | Announcement title and text, or content kind, version, and publication status. |
+| `community.weekly_bulletin` | Community | Once a week, on Monday morning, for airlines that flew. | Flights, hours, average score, pilot of the week, Weekly Cup, duels, group departures, and the biggest challenge won. |
+| `community.group_departure` | Community | A pilot calls a group departure. | Route (or departure airport for open destinations), pushback time, caller, note, and how to join. |
+| `competition.cup_won` | Competition | The airline wins a Weekly Cup division. | Division, route, airline average, prize, reputation bonus, and the pilots who scored. |
+| `competition.duel_finished` | Competition | A duel involving one of the airline's pilots resolves. | Route, division, stake, both scores and touchdowns, and the winner. |
+| `competition.challenge_streak` | Competition | A pilot wins three, five or ten daily challenges in a row. | Pilot, streak, and the achievement unlocked. |
 | `maintenance.update` | Operations | Maintenance news: a service starts, an aircraft is back in service, or a fleet notice arrives. | Registration, type, hangar, service type and expected hours, or health and findings fixed and deferred. |
 
 The same action can produce a different public event depending on the resulting state. For example, a membership application that is immediately accepted can produce `pilot.joined`, while a pending application produces `pilot.applied`.

@@ -11,13 +11,13 @@ You do not need to calculate every value by hand. Dispatch gives you the current
 
 ## What FH$ means
 
-FH$ is the Virtual Airlines currency. In normal airline operations it belongs to the airline treasury, not to a pilot's personal wallet. Passenger fares, cargo income, ancillary income, contract income, flight costs, leases, airport fees, and schedule charges move the airline's balance.
+FH$ is the Virtual Airlines currency. In normal airline operations it belongs to the airline treasury; the one exception is the flying pilot's share of the crew payroll, which is credited to their personal wallet. Passenger fares, cargo income, ancillary income, contract income, flight costs, leases, airport fees, and schedule charges move the airline's balance.
 
 A standard new standalone airline currently receives FH$10,000,000 in opening capital. The creation screen shows the opening balance for the case being created; group or seeded cases can follow different rules, and an operating identity inside a group does not automatically mint another opening grant.
 
 Opening capital is runway, not free profit. It must fund launch leases, routes, airports, schedules, flight operations, and unexpected results until the airline's recurring income is dependable.
 
-Pilot progression is tracked separately through completed flights, hours, operational score, XP, rank, and admission history. A pilot reward appears as crew payroll in the airline settlement; the product does not promise that this line becomes a personal FH$ cash payment.
+Pilot progression is tracked separately through completed flights, hours, operational score, XP, rank, and admission history. The pilot reward appears as crew payroll in the airline settlement. That is the whole crew's cost; the flying pilot is paid a share of it (60% light, 40% regional and narrowbody, 25% widebody) into their FH$ wallet, where it can be used for the daily challenge, the Weekly Cup and duels. See [Pilot Pay and Competition](./competition).
 
 ## Where flight income comes from
 
@@ -131,6 +131,8 @@ Physical cargo weight remains the safety and handling authority. Dimensional wei
 
 Cargo pricing has the same trade-off as tickets: a lower multiplier can help the airline capture more of the available pool, while a higher multiplier earns more per recognized kilogram only if demand remains.
 
+On top of this, each flight's shipment (express, perishables, pharma and so on), the lane direction and the season change the rate, and freight claims can take part of it back. See [Cargo operations](./cargo-operations).
+
 ## VIP operations
 
 VIP is a separate service economy. General-aviation and business-jet operations use a premium whole-aircraft service model rather than ordinary passenger and cargo demand. A VIP aircraft does not fill some seats with ordinary passengers and the rest with cargo.
@@ -155,7 +157,7 @@ Flight settlement costs can include:
 | Maintenance | Block hours and cycles consume maintenance reserve. |
 | Insurance | A time-based charge tied to the aircraft's reference value. |
 | Environmental | A fuel-based environmental cost. |
-| Pilot reward / crew payroll | The crew reward line recorded in the airline's settlement. |
+| Pilot reward / crew payroll | What the whole flight crew costs the airline. The flying pilot is paid a share of it (60% light, 40% regional and narrowbody, 25% widebody). |
 | Penalties and compensation | Can be added after a poor, disrupted, or passenger-impacting result. |
 | Abnormal maintenance | Extra maintenance when the operation creates an abnormal condition. |
 

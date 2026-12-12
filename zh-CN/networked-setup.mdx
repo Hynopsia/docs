@@ -1,0 +1,124 @@
+---
+title: "联网设置"
+description: "在一台电脑上运行模拟器，在另一台电脑上运行 FlyHub Desktop。"
+---
+
+FlyHub Desktop 可以追踪本地网络中另一台电脑上运行的模拟器。这适用于双电脑配置，例如第二台电脑负责直播、图表或运行 FlyHub 的情况。
+
+联网设置支持以下模拟器：
+
+- Microsoft Flight Simulator 2020 和 2024
+- Prepar3D
+- X-Plane 11 和 12
+
+## 开始之前
+
+- 两台电脑必须位于同一个本地网络中。
+- 你需要模拟器电脑的 IP 地址。在模拟器电脑上打开命令提示符，运行 `ipconfig`，并记下 **IPv4 地址**（例如 `192.168.1.20`）。
+- 建议为模拟器电脑设置固定 IP 地址。否则，路由器重启后该地址可能会发生变化。
+
+## Microsoft Flight Simulator 和 Prepar3D
+
+这些模拟器使用各自的 SimConnect 服务器，因此模拟器电脑上不需要安装 FlyHub 软件。
+
+### 1. 在模拟器电脑上设置 SimConnect
+
+用文本编辑器在模拟器电脑上打开 `SimConnect.xml`。常见位置如下：
+
+| 模拟器 | 文件 |
+| --- | --- |
+| MSFS 2020（Microsoft Store 版） | `%LOCALAPPDATA%\Packages\Microsoft.FlightSimulator_8wekyb3d8bbwe\LocalCache\SimConnect.xml` |
+| MSFS 2020（Steam 版） | `%APPDATA%\Microsoft Flight Simulator\SimConnect.xml` |
+| MSFS 2024（Microsoft Store 版） | `%LOCALAPPDATA%\Packages\Microsoft.Limitless_8wekyb3d8bbwe\LocalCache\SimConnect.xml` |
+| MSFS 2024（Steam 版） | `%APPDATA%\Microsoft Flight Simulator 2024\SimConnect.xml` |
+| Prepar3D | `%APPDATA%\Lockheed Martin\Prepar3D v5\SimConnect.xml`（请使用你的版本文件夹） |
+
+在 `<SimBase.Document>` 元素内添加以下条目。将地址替换为模拟器电脑的 IP 地址。端口 `500` 只是示例，任何空闲端口都可以使用。
+
+```xml
+<SimConnect.Comm>
+    <Descr>Static IP4 port</Descr>
+    <Protocol>IPv4</Protocol>
+    <Scope>global</Scope>
+    <Address>192.168.1.20</Address>
+    <Port>500</Port>
+    <MaxClients>64</MaxClients>
+    <MaxRecvSize>41088</MaxRecvSize>
+</SimConnect.Comm>
+```
+
+保存文件并重启模拟器。如果 Windows 防火墙提示，请允许模拟器在专用网络上通信。
+
+如果该文件尚不存在，请使用标准的 `SimBase.Document` 外层结构创建它。请参阅 [MSFS 2020](https://docs.flightsimulator.com/html/Programming_Tools/SimConnect/SimConnect_XML_Definition.htm) 和 [MSFS 2024](https://docs.flightsimulator.com/msfs2024/retail/programming-apis/simconnect/simconnect-xml-definition/index.md) 的官方 SimConnect.xml 文档。Prepar3D 使用相同的格式。
+
+### 2. 连接 FlyHub
+
+在运行 FlyHub Desktop 的电脑上：
+
+1. 打开 **设置 > 模拟器**。
+2. 在 **联网设置** 中，开启 **另一台电脑上的模拟器**。
+3. 选择你的模拟器。
+4. 输入模拟器电脑的 IP 地址，以及 `SimConnect.xml` 中的端口。
+5. 点击 **保存连接**。
+
+模拟器一运行，FlyHub 就会立即连接。
+
+## X-Plane
+
+X-Plane 需要在模拟器电脑上安装 FlyHub 遥测插件，并开启网络模式。FlyHub 会从插件中读取已加载的飞机，因此你不需要网络共享或映射驱动器。
+
+### 1. 在模拟器电脑上安装插件
+
+最简单的方法是让 FlyHub 为你准备插件：
+
+1. 在运行 FlyHub Desktop 的电脑上，打开 **设置 > 模拟器**。
+2. 在 **联网设置** 中，开启 **另一台电脑上的模拟器**，并选择 **X-Plane 11 / 12**。
+3. 点击 **保存插件**，并选择一个文件夹，例如 U 盘或共享文件夹。
+4. 在模拟器电脑上，将已保存的 `FlyHubTelemetry` 文件夹复制到 `X-Plane 12\Resources\plugins`（或 `X-Plane 11\Resources\plugins`）中。如果已有 `FlyHubTelemetry` 文件夹，请将其替换。
+5. 启动 X-Plane。当 Windows 防火墙询问时，请在 **专用网络** 上允许 X-Plane。
+
+保存的副本已经开启了网络模式。
+
+<Note>
+如果模拟器电脑上也安装了 FlyHub Desktop，你可以改为在 **设置 > 模拟器 > X-Plane 安装** 中安装插件。然后在 X-Plane 中依次进入 **Plugins > FlyHub > Allow FlyHub on another PC**，开启网络模式。插件更新后，网络模式会保持开启。
+</Note>
+
+### 2. 在 X-Plane 中检查网络模式
+
+在 X-Plane 中，打开 **Plugins** 菜单，然后选择 **FlyHub**。**Allow FlyHub on another PC (port 52000)** 应当处于勾选状态。这里显示的端口是 FlyHub 所需的端口。
+
+### 3. 连接 FlyHub
+
+在运行 FlyHub Desktop 的电脑上：
+
+1. 打开 **设置 > 模拟器**。
+2. 在 **联网设置** 中，确认已选择 **X-Plane 11 / 12**。
+3. 输入模拟器电脑的 IP 地址和端口 `52000`。
+4. 点击 **保存连接**。
+
+X-Plane 加载航班后，FlyHub 就会连接。
+
+### 使用 X-Plane 恢复航班
+
+为了在坠机后将飞机放回原位，FlyHub 会向 X-Plane 自身的网络端口发送一条消息。在模拟器电脑上，打开 X-Plane 的 **Settings > Network**，开启页面底部的传入连接开关（**Accept incoming connections**），并保持接收端口为 `49000`。
+
+## 切换回单台电脑
+
+关闭 **另一台电脑上的模拟器**，然后点击 **保存连接**。FlyHub 会恢复为在同一台电脑上查找模拟器。
+
+## 注意事项
+
+- 飞行期间无法更改连接。请先完成或关闭航班。
+- FlyHub 无法看到另一台电脑上的模拟器进程。如果飞行中连接断开，FlyHub 会等待连接恢复；如果连接未能恢复，则会提供 **恢复飞行** 选项。
+- [场景扫描器](/zh-CN/scenery-scanner)扫描的是运行 FlyHub Desktop 的电脑，而不是模拟器电脑。
+
+## 故障排除
+
+如果 FlyHub 无法连接：
+
+- 检查 IP 地址和端口。模拟器电脑的地址可能会在重启后改变。
+- 确保两台电脑位于同一网络中，且不在访客网络中。
+- 检查模拟器电脑上的 Windows 防火墙是否允许模拟器（MSFS、Prepar3D 或 X-Plane）在专用网络上通信。
+- 对于 MSFS 和 Prepar3D，请检查 `SimConnect.xml` 是否位于正确的文件夹中，并在编辑后重启模拟器。
+- 对于 X-Plane，请检查 **Plugins > FlyHub > Allow FlyHub on another PC** 是否已勾选，并且已加载航班。
+- 杀毒软件也可能阻止连接。请同时在其中允许模拟器。

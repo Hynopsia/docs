@@ -1,0 +1,750 @@
+---
+title: 虚拟航空公司 API 参考
+description: 将航空公司网站、仪表板或私人工具连接到只读的虚拟航空公司 API。
+---
+
+# 虚拟航空公司 API 参考
+
+本页面向航空公司所有者、管理者，以及正在开发航空公司网站、仪表板、名册页面或私人工具的人员。
+
+虚拟航空公司 API 允许经过批准的集成读取某一家航空公司的部分信息。它的设计是只读的：可以展示航空公司资料、飞行员、航班、机队、时刻表、汇总统计、洞察、飞行员排名，以及（仅当所有者选择加入时）财务报告；但它不能预订航班、更改票价、调动飞机、管理人员、编辑航线或花费 FH$。
+
+该 API 的设计目标是易于理解且安全可靠。每个 API 密钥只属于一家航空公司，每个密钥都有明确的只读权限范围，列表结果均分页，响应中只包含集成所需的标识符。
+
+下文的端点链接会打开交互式的请求示例和响应字段参考。请只为密钥分配集成所需的权限范围，切勿把凭据粘贴到公开页面上。
+
+## 开始使用
+
+1. 航空公司所有者打开**管理航空公司 → 所有权 → 集成**。
+2. 创建一个 API 密钥，设置描述性名称、集成所需的最小权限范围，以及可选的过期时间。
+3. 立即复制密钥。FlyHub 只会显示一次。
+4. 将密钥保存在你的网站或服务的服务器上。切勿放入浏览器 JavaScript、公开代码仓库、嵌入内容或 Discord 消息中。
+5. 通过 `Authorization` 请求头携带密钥调用公开端点。
+
+公开 API 基础地址为：
+
+```text
+https://flyhub.app/api/v1/va
+```
+
+资源端点为：
+
+```text
+GET https://flyhub.app/api/v1/va/{resource}
+```
+
+示例：
+
+```bash
+curl --fail-with-body \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/airline"
+```
+
+`${FHVA_API_KEY}` 变量应只存在于你集成的服务器环境中。面向浏览器的页面应调用你自己的服务器，再由你的服务器调用 FlyHub。
+
+## 设计上的只读性
+
+公开集成是只读的。预订、财务、机队、人员、航线编辑以及其他会改变航空公司状态的操作，请使用 FlyHub 自己的页面完成。不要围绕私有页面或未公开的请求来构建第三方集成。
+
+## 身份验证
+
+将密钥作为 Bearer 凭据发送：
+
+```http
+Authorization: Bearer fhva_live_<public-part>_<secret-part>
+```
+
+FlyHub API 密钥以 `fhva_live_` 开头。请把完整的值视为机密。
+
+密钥只会在创建密钥的成功响应中返回。如果丢失，请创建新密钥并撤销旧密钥。
+
+航空公司由密钥决定。没有 `airlineId` 查询参数，调用方也不能使用发给某家航空公司的密钥读取另一家航空公司的数据。
+
+### 身份验证结果
+
+| 状态码 | 含义 | 应如何处理 |
+| --- | --- | --- |
+| `401` | 缺少请求头，或密钥无效、已撤销或已过期。 | 检查服务器中的密钥；如有必要，创建新密钥。 |
+| `403` | 密钥有效，但不包含此资源所需的权限范围。 | 为新密钥添加该权限范围，或使用已具备该权限的密钥。 |
+| `404` | 该资源名称不属于公开 API。 | 检查路径，并使用下方列出的端点之一。 |
+| `429` | 请求频率暂时受限。 | 遵守 `Retry-After` 和重置请求头；减少轮询和每页数量。 |
+| `503` | FlyHub 暂时无法安全地处理该请求。 | 使用退避策略重试。不要为了绕过它而关闭你集成的安全检查。 |
+
+与密钥关联的航空公司，也必须处于公开 API 接受的运营状态。已永久关闭或以其他方式不可用的航空公司，无法通过有效的集成密钥读取。
+
+## 权限范围
+
+只为密钥分配其所需的权限范围。权限范围无法写入航空公司数据。
+
+| 权限范围 | 资源 | 包含内容 |
+| --- | --- | --- |
+| `airline:read` | `airline`、`reputation` | 名称、代码、基地、状态、商业模式、申请方式、简介和计数；声望分数、等级、趋势和各项支柱。 |
+| `pilots:read` | `pilots`、`leaderboard` | 活跃名册中的姓名、头像、职级、加入日期、活动、航班、小时数、贡献点数和可靠性；飞行员排名。 |
+| `flights:read` | `flights`、`flights/live` | 公开飞行日志活动（航线、飞机、时间、时长、距离、评分、结果状态、飞行员、着陆、载荷、网络、模拟器和运营类型）以及正在飞行的航班。 |
+| `fleet:read` | `fleet` | 在役飞机的注册号、机型、停靠站点、状况、维护状态、小时数、循环次数和可用性。 |
+| `schedules:read` | `schedules`、`routes` | 已发布的网络时刻表、航线、运营日、计划轮挡时间、符合条件的飞机以及时刻表状态；每周航线健康度（载客率、需求占比、状态和下一步建议）。 |
+| `statistics:read` | `statistics`、`insights` | 航空公司、飞行员、机队、时刻表、贡献和可靠性的汇总总计；月度活动、热门机场、航线和飞机，以及网络、模拟器和着陆的细分数据。 |
+| `finance:read` | `finance`，另包括 `flights` 上的 `economics`、`routes` 上的 `profit`，以及 `reputation` 上的盈利能力支柱 | 收入、成本、净结果、利润率、收入与成本明细、按日或按月的结果、当前现金，以及群组中每家航空公司的一份损益表；如同时拥有 `flights:read`，还包括每个航班的收入、成本、净结果和逐项明细。选择加入：只有你希望公开财务数据时才授予。 |
+
+所有可用的权限范围名称都显示在所有权页面的集成界面中。一个密钥可以包含一个或多个权限范围，最多全部七个。除非所有者在创建密钥时勾选，否则没有任何密钥会获得 `finance:read`。
+
+## 通用请求参数
+
+列表类资源接受相同的两个查询参数：
+
+| 参数 | 默认值 | 限制 | 含义 |
+| --- | ---: | ---: | --- |
+| `limit` | `25` | `1`–`100` | 请求的记录数。 |
+| `offset` | `0` | `0`–`10000` | 在本页之前跳过的记录数。 |
+
+示例：
+
+```text
+GET /api/v1/va/flights?limit=50&offset=100
+```
+
+无效或缺失的数字参数会回退为默认值，而不是返回验证错误。`limit` 为 `0` 时按 `1` 处理。超过最大值的参数会被截断为上限。
+
+`flights` 还接受 `cursor`（参见下文“分页与同步航班”一节），它没有偏移量上限。对于超过几千条记录的飞行日志，请使用它。
+
+`limit` 和 `offset` 参数不会改变 `airline`、`statistics` 或 `insights` 的结构，因为它们都是单个对象。
+
+## 响应封装
+
+### 单个对象
+
+`airline` 和 `statistics` 返回：
+
+```json
+{
+  "data": {},
+  "meta": {
+    "apiVersion": "2026-10-25"
+  }
+}
+```
+
+### 分页列表
+
+`pilots`、`flights`、`fleet`、`schedules` 和 `leaderboard` 返回：
+
+```json
+{
+  "data": [],
+  "pagination": {
+    "offset": 0,
+    "limit": 25,
+    "total": 0,
+    "hasMore": false
+  },
+  "meta": {
+    "apiVersion": "2026-10-25"
+  }
+}
+```
+
+`flights/live` 返回不含 `pagination` 的列表封装。
+
+`total` 是在该资源筛选条件下，该航空公司可用的记录总数，而不是当前页返回的数量。在 `flights` 的游标分页中以及 `leaderboard` 中，它为 `null`。`hasMore` 表示是否还有下一页。`flights` 还会返回 `nextCursor`。
+
+日期和时间戳均为 UTC 的 ISO 8601 格式。当 FlyHub 没有可报告的值时，该字段可能为 `null`。API 版本 `2026-10-24` 为 `pilots` 和 `flights` 以及 `flights/live` 端点添加了字段。版本 `2026-10-25` 添加了 `insights`、`leaderboard`、`finance`、航班游标和筛选条件、航班的 `createdAt`、`pagination` 中的 `hasMore`/`nextCursor`，以及 `ETag` 重新验证；已有字段没有变化。请把未知字段视为向前兼容：忽略无法识别的字段，而不是让整个响应失败。
+
+### 错误封装
+
+公开 API 的错误使用以下格式：
+
+```json
+{
+  "error": {
+    "code": "rate_limited",
+    "message": "Request rate temporarily limited"
+  }
+}
+```
+
+受支持的公开错误代码有 `unauthorized`、`forbidden`、`not_found`、`rate_limited` 和 `service_unavailable`。
+
+## 公开 API 端点
+
+| 方法 | 端点 | 权限范围 | 结果 |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/va/airline` | `airline:read` | 一个航空公司资料对象。 |
+| `GET` | `/api/v1/va/pilots` | `pilots:read` | 活跃名册，分页。 |
+| `GET` | `/api/v1/va/flights` | `flights:read` | 航空公司飞行日志活动，分页。 |
+| `GET` | `/api/v1/va/flights/live` | `flights:read` | 当前正在飞行的航班，最多 100 条。 |
+| `GET` | `/api/v1/va/fleet` | `fleet:read` | 未退役的飞机，分页。 |
+| `GET` | `/api/v1/va/schedules` | `schedules:read` | 活跃和暂停的时刻表，分页。 |
+| `GET` | `/api/v1/va/routes` | `schedules:read` | 来自市场审计的航线健康度：载客率、需求占比、状态和下一步建议，分页。 |
+| `GET` | `/api/v1/va/statistics` | `statistics:read` | 汇总统计对象。 |
+| `GET` | `/api/v1/va/insights` | `statistics:read` | 在一个对象中包含总计、月度活动、热门列表和细分数据。 |
+| `GET` | `/api/v1/va/leaderboard` | `pilots:read` | 按某一指标在某个时段内对飞行员排名。 |
+| `GET` | `/api/v1/va/finance` | `finance:read` | 公开财务报告：损益、细分数据、随时间变化的结果、现金，以及群组的分公司损益表。 |
+| `GET` | `/api/v1/va/reputation` | `airline:read` | 每家航空公司的声望：分数、等级、趋势、受限因素及历史记录。 |
+
+`/api/v1/va` 下没有公开的 `POST`、`PATCH` 或 `DELETE` 端点。对公开资源发送 `POST` 并不能用来预订航班或更新航空公司。
+
+### 端点参考
+
+| 端点 | 交互式参考 |
+| --- | --- |
+| `GET /api/v1/va/airline` | [航空公司资料](https://docs.flyhub.app/virtual-airlines/api/airline) |
+| `GET /api/v1/va/pilots` | [飞行员](https://docs.flyhub.app/virtual-airlines/api/pilots) |
+| `GET /api/v1/va/flights` | [航班](https://docs.flyhub.app/virtual-airlines/api/flights) |
+| `GET /api/v1/va/flights/live` | [实时航班](https://docs.flyhub.app/virtual-airlines/api/flights-live) |
+| `GET /api/v1/va/fleet` | [机队](https://docs.flyhub.app/virtual-airlines/api/fleet) |
+| `GET /api/v1/va/schedules` | [时刻表](https://docs.flyhub.app/virtual-airlines/api/schedules) |
+| `GET /api/v1/va/routes` | [航线](https://docs.flyhub.app/virtual-airlines/api/routes) |
+| `GET /api/v1/va/statistics` | [统计](https://docs.flyhub.app/virtual-airlines/api/statistics) |
+| `GET /api/v1/va/insights` | [洞察](https://docs.flyhub.app/virtual-airlines/api/insights) |
+| `GET /api/v1/va/leaderboard` | [排行榜](https://docs.flyhub.app/virtual-airlines/api/leaderboard) |
+| `GET /api/v1/va/finance` | [财务](https://docs.flyhub.app/virtual-airlines/api/finance) |
+| `GET /api/v1/va/reputation` | [声望](https://docs.flyhub.app/virtual-airlines/api/reputation) |
+
+## `GET /api/v1/va/airline`
+
+返回与密钥关联的航空公司的身份信息和高层状态。该接口不分页。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/airline"
+```
+
+响应示例：
+
+```json
+{
+  "data": {
+    "name": "Example Air",
+    "shortName": "Example",
+    "slug": "example-air",
+    "summary": "A scheduled international virtual airline.",
+    "icaoCode": "EXA",
+    "callsign": "EXAMPLE",
+    "homeIcao": "SKBO",
+    "homeCountryCode": "CO",
+    "status": "active",
+    "businessModel": null,
+    "applicationMode": "open",
+    "pilotCount": 18,
+    "fleetCount": 7,
+    "createdAt": "2026-07-21T00:00:00.000Z",
+    "updatedAt": "2026-07-21T12:00:00.000Z"
+  },
+  "meta": {
+    "apiVersion": "2026-10-25"
+  }
+}
+```
+
+`pilotCount` 统计有效的航空公司成员数量。`fleetCount` 排除运营状态为 `retired` 的飞机，并且与机队端点使用相同的航空公司群组范围。
+
+## `GET /api/v1/va/pilots`
+
+返回航空公司的活跃名册。已暂停、已拒绝、已离开和已移除的成员资格不会返回。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/pilots?limit=25&offset=0"
+```
+
+每个条目包含：
+
+| 字段 | 含义 |
+| --- | --- |
+| `displayName` | FlyHub 显示的飞行员姓名。 |
+| `avatarUrl` | 公开的 FlyHub 头像 URL；如果飞行员没有头像，则为 `null`。 |
+| `rank` | 该航空公司中的当前职级。 |
+| `joinedAt` | 有效成员资格开始的时间。 |
+| `lastActivityAt` | 最近的航空公司活动时间，包括飞行员最近一次完成的航班；如果飞行员尚未飞行，则为 `null`。 |
+| `completedFlights` | 航空公司飞行员统计中的已完成航班总数。 |
+| `completedHours` | 已完成的小时数，保留一位小数。 |
+| `contributionPoints` | 归属于该飞行员在本航空公司的贡献点数。 |
+| `reliabilityScore` | 航空公司统计所使用的可靠性数值；若不存在数值，默认为 `100`。 |
+| `lastFlightAt` | 最近一次完成航班的时间；如无则为 `null`。 |
+
+列表按 `joinedAt` 从最早到最新排序。用户 ID 被有意省略。展示时请使用姓名加航空公司上下文，不要把它当作永久不变的标识符。
+
+## `GET /api/v1/va/flights`
+
+返回航空公司的公开飞行日志活动，按最新优先排列。结果是航空公司的飞行记录条目，而不是启动或预订航班的指令。请务必检查 `status`：一行记录可能描述的是成功、已取消、已拒绝或其他已关闭的结果。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/flights?limit=25&offset=0"
+```
+
+旗舰航空公司的 API 密钥还会包含其所在群组中所有未关闭的子公司所执行的航班。子公司的 API 密钥只返回该子公司的航班；独立航空公司的密钥只返回其自身的航班。请使用 `airlineIcao` 区分不同的运营方。
+
+每个条目包含：
+
+| 字段 | 含义 |
+| --- | --- |
+| `airlineIcao` | 执行该航班的航空公司 ICAO 代码。 |
+| `status` | 当前飞行日志条目的状态。应以此为结果的依据。 |
+| `flightNumber` | 航空公司航班号。 |
+| `originIcao` | 起点机场 ICAO 代码。 |
+| `destinationIcao` | 终点机场 ICAO 代码。 |
+| `aircraftRegistration` | 该条目使用的飞机注册号。 |
+| `aircraftTypeIcao` | 机型代码。 |
+| `offBlockAt` | 撤轮挡时间戳（如有）。 |
+| `onBlockAt` | 上轮挡时间戳（如有）。 |
+| `blockMinutes` | 记录的 轮挡时间（分钟）。 |
+| `distanceNm` | 记录的距离（海里）。 |
+| `score` | 航班评分；如未记录评分，则为 `null`。 |
+| `virtualPeriod` | 该条目关联的虚拟运营时段（如有）。 |
+| `pilot` | 执行该航班的飞行员的 `{ displayName, avatarUrl }`。在被拒绝和已更正的行上为 `null`。 |
+| `landingRateFpm` | 接地垂直速度，单位为英尺/分钟（下降时为负值）。 |
+| `landingGForce` | 接地过载，保留两位小数。 |
+| `landingRating` | FlyHub 着陆评级，例如 `greased`、`great`、`average` 或 `hard`。 |
+| `passengers` | 载运的乘客数，来自签派载荷。 |
+| `cargoKg` | 货物重量（千克），来自签派载荷。 |
+| `network` | `vatsim`、`ivao`、`offline`（离线飞行），或未知时为 `null`。 |
+| `simulator` | FlyHub 追踪器记录的模拟器名称（如有记录）。 |
+| `operationType` | `schedule`、`charter`、`tour`、`free_flight`（在时刻表之外签派）或 `other`。如果条目没有关联的运营，则为 `null`。 |
+| `economics` | 该航班的 `{ revenue, costs, netResult, currency, revenueBreakdown, costBreakdown }`，单位为 FH$。仅适用于同时拥有 `finance:read` 的密钥；参见下文“航班经济”一节。 |
+| `origin` / `destination` | `{ icao, name, city, countryCode }` 机场详情。对于 FlyHub 不认识的机场，名称、城市和国家可能为 `null`。 |
+| `createdAt` | FlyHub 记录该条目的时间。`since`、`until` 和游标都使用此时间。 |
+
+### 航班经济
+
+同时拥有 `flights:read` 和选择加入的 `finance:read` 权限范围的密钥，可以获得每个航班的结算结果：
+
+```json
+"economics": {
+  "revenue": 28781.35, "costs": 12763.48, "netResult": 16017.87, "currency": "FH$",
+  "revenueBreakdown": [
+    { "key": "passengers", "label": "Passenger revenue", "amount": 22419.25 },
+    { "key": "cargo", "label": "Cargo revenue", "amount": 6362.10 }
+  ],
+  "costBreakdown": [
+    { "key": "fuel", "label": "Fuel", "amount": 1666.13 },
+    { "key": "airportFees", "label": "Airport fees", "amount": 1417.36 }
+  ]
+}
+```
+
+`revenue` 是该航班的总收入，`costs` 是其运营成本，`netResult` 是航空公司的留存收益。`revenueBreakdown` 和 `costBreakdown` 列出与航班页面相同的项目，顺序一致，金额均为正数。航班没有发生的项目会被省略。
+
+| 明细 | 键 |
+| --- | --- |
+| `revenueBreakdown` | `passengers`、`cargo`、`ancillary`、`contracts` |
+| `costBreakdown` | `fuel`、`airportFees`、`handling`、`navigation`、`catering`、`aircraftOperating`、`maintenance`、`insurance`、`emissions`、`crewPayroll`、`conditionSurcharge`、`penalty`、`compensation`、`abnormalMaintenance` |
+
+键名是稳定的；标签的措辞可能会改变。`fuel` 是本航班在起点机场购买的燃油，因此按 `originIcao` 分组的 `costBreakdown` 可以得出每个机场的燃油支出。对于没有 `finance:read` 的密钥、`rejected` 和 `corrected` 行，以及尚未结算的航班，`economics` 为 `null`。经过更正后重新结算的航班，显示的是当前结算结果。财务报告的总额还包括无法归属于单个航班的成本（租赁、维护、费用），因此各航班结果之和不会与 `GET /finance` 相符。
+
+被拒绝的行会保留在列表中，以便航空公司网站展示。在 `rejected` 和 `corrected` 行上，飞行员、着陆、载荷、网络和模拟器字段均为 `null`；已完成的行中，如果 FlyHub 没有记录某个值，这些字段中的任何一个也可能为 `null`。
+
+添加 `status` 可以只显示某一类行，例如 `?status=completed`。可接受的值有 `completed`、`diverted`、`rejected` 和 `corrected`；未知值会被忽略。
+
+更多可组合使用的筛选条件：
+
+| 参数 | 示例 | 含义 |
+| --- | --- | --- |
+| `aircraft` | `?aircraft=HK-5000` | 仅显示使用该注册号执行的条目。可用于飞机页面。 |
+| `since` | `?since=2026-10-01T00:00:00Z` | 仅显示在该时间或之后记录的条目。 |
+| `until` | `?until=2026-11-01T00:00:00Z` | 仅显示在该时间之前记录的条目。 |
+| `order` | `?order=asc` | `desc`（默认）为最新优先；`asc` 为最早优先。 |
+| `cursor` | `?cursor=MjAyNi0x…` | 从返回该 `nextCursor` 的那一页之后继续。 |
+
+无效的时间戳、注册号或游标会被忽略，而不是被拒绝。
+
+### 分页与同步航班
+
+`offset` 上限为 10,000，并且每个偏移页都会统计整个飞行日志。对于超过首页规模的数据，请使用游标：
+
+1. 请求 `GET /flights?limit=100`。当 `hasMore` 为 `true` 时，响应中会包含 `pagination.nextCursor`。
+2. 请求 `GET /flights?limit=100&cursor=<nextCursor>`，直到 `hasMore` 为 `false`。
+
+游标分页会跳过精确计数，因此在这些页上 `total` 为 `null`。游标是不透明的：请把它作为字符串保存，不要自行构造或编辑。
+
+要保持本地飞行日志副本的更新，请按从最早到最新的顺序同步：
+
+1. 首次同步使用 `order=asc&limit=100`，跟随 `nextCursor` 直到 `hasMore` 为 `false`。
+2. 保存最后一个 `nextCursor`。使用 `order=asc` 时，即使是空页，每一页都会返回它。
+3. 每次刷新时，请求 `order=asc&limit=100&cursor=<saved>` 并保存新的 `nextCursor`。你只会收到自上次刷新以来记录的条目。
+
+飞行日志条目是只追加的，因此这种同步方式能确保每个新条目恰好被看到一次。极少数情况下，FlyHub 管理员会更正已有条目；如果你的网站必须反映这些更正，请每天重新执行一次完整同步。
+
+公开记录不会暴露预订、结果、飞行员或飞机的私人标识符，也不会暴露飞行员的电子邮件地址或网络 ID。`avatarUrl` 始终是未签名的公开 URL。
+
+## `GET /api/v1/va/flights/live`
+
+返回当前正在飞行的航班：也就是航空公司主页“正在飞行”表格中显示的内容。它使用 `flights:read` 权限范围，以及与 `flights` 相同的群组范围。列表按最新优先排列，最多 100 条，且不分页。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/flights/live"
+```
+
+每个条目包含：
+
+| 字段 | 含义 |
+| --- | --- |
+| `airlineIcao` | 运营航空公司的 ICAO 代码。 |
+| `flightNumber` | 航空公司航班号。 |
+| `originIcao` / `destinationIcao` | 航线机场。 |
+| `origin` / `destination` | `{ icao, name, city, countryCode }` 机场详情。 |
+| `aircraftRegistration` / `aircraftTypeIcao` | 所飞的飞机。 |
+| `pilot` | `{ displayName, avatarUrl }`。 |
+| `trackingMode` | `online`（实时桌面追踪器）或 `offline`（基于检查点的离线追踪）。 |
+| `network` | 飞行员当前已连接时为 `vatsim` 或 `ivao`；离线追踪的航班为 `offline`；其他情况为 `null`。 |
+| `phase` | 大致飞行阶段：`preflight`、`pushback`、`taxi`、`takeoff`、`climb`、`cruise`、`descent`、`landing` 或 `parked`。 |
+| `offBlockAt` | 已知的撤轮挡时间。 |
+| `progressPercent` | 大致航线进度，范围为 `0` 至 `100`，或 `null`。 |
+| `etaAt` | 预计到达时间：空中时根据地速计算，否则为计划到达时间。 |
+| `updatedAt` | 最近一次追踪器更新的时间。 |
+
+实时列表不包含位置、高度或速度；如需地图，请使用公开的实时地图嵌入。在线航班在十分钟没有追踪器更新后会从列表中消失。离线追踪的航班只有在飞行员将其分享到实时地图时才会出现。
+
+每次请求最多消耗每小时行数预算中的 5 行（如果正在飞行的航班较少，则消耗更少）。结果会缓存约 30 秒，因此更频繁的轮询只会返回相同的数据；对于首页而言，每分钟一次已经足够。
+
+## `GET /api/v1/va/fleet`
+
+返回与航空公司关联的未退役飞机，按注册号排序。旗舰航空公司的 API 密钥还会包含其所在群组中所有未关闭子公司的飞机。子公司的 API 密钥只返回该子公司的机队；独立航空公司的密钥只返回其自身的机队。分页及其总数适用于合并后的机队。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/fleet?limit=100"
+```
+
+群组范围的运作方式与航班端点相同：旗舰密钥包含其未关闭子公司的飞机，`airlineIcao` 指明每架飞机分配给哪家航空公司。
+
+每个条目包含：
+
+| 字段 | 含义 |
+| --- | --- |
+| `airlineIcao` | 飞机所分配的航空公司 ICAO 代码。 |
+| `registration` | 飞机注册号。 |
+| `displayName` | 飞机的航空公司名称（如已设置）。 |
+| `aircraftTypeIcao` | 机型代码。 |
+| `ownershipType` | 所有权类别，例如租赁或自有资产。 |
+| `operationalStatus` | 当前运营状态。 |
+| `currentIcao` | 最后记录的机场位置（如有）。 |
+| `conditionPercent` | 当前飞机状况百分比。 |
+| `maintenanceState` | 当前维护状态。 |
+| `airframeHours` | 机体小时数，保留一位小数。 |
+| `airframeCycles` | 机体循环次数。 |
+| `availableFrom` | 飞机可以重新投入使用的时间（如适用）。飞机在维护或停场期间为 `null`；这种情况请使用 `unavailableUntil`。 |
+| `unavailableUntil` | 飞机停止服务期间预计恢复服役的时间，例如本次维护工作期结束，或因事故停场之后。飞机没有停止服务时为 `null`。如果工作已完成但尚未签署放行，该时间可能已经过去。 |
+| `maintenanceDueAt` | 维护到期时间戳（如适用）。 |
+| `acquiredAt` | 航空公司取得该飞机的时间（如有）。 |
+| `updatedAt` | 该公开记录的最近更新时间。 |
+
+已退役的飞机会被排除。公开 API 不提供机队管理操作。
+
+## `GET /api/v1/va/schedules`
+
+返回模板状态为 `active` 或 `suspended` 的时刻表，按航班号排序。已归档或其他非公开的时刻表状态不会包含在内。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/schedules?limit=100&offset=0"
+```
+
+群组范围的运作方式与航班端点相同：旗舰密钥包含其未关闭子公司的时刻表，`airlineIcao` 指明运营航空公司。
+
+每个条目包含：
+
+| 字段 | 含义 |
+| --- | --- |
+| `airlineIcao` | 运营该时刻表的航空公司 ICAO 代码。 |
+| `flightNumber` | 公布的航空公司航班号。 |
+| `originIcao` | 航线起点。 |
+| `destinationIcao` | 航线终点。 |
+| `operationType` | 航线运营类型，例如客运或货运。 |
+| `operatingDaysMask` | 七天的运营日掩码。 |
+| `plannedBlockMinutes` | 计划 轮挡时间（分钟）。 |
+| `eligibleAircraftTypes` | 该时刻表接受的机型代码。 |
+| `status` | `active` 或 `suspended`。 |
+| `version` | 时刻表版本号。 |
+| `validFrom` | 时刻表有效期开始时间（如已设置）。 |
+| `validUntil` | 时刻表有效期结束时间（如已设置）。 |
+| `updatedAt` | 最近更新时间。 |
+
+### 理解 `operatingDaysMask`
+
+该掩码以周一为起始的位表示：
+
+| 位值 | 星期 |
+| ---: | --- |
+| `1` | 周一 |
+| `2` | 周二 |
+| `4` | 周三 |
+| `8` | 周四 |
+| `16` | 周五 |
+| `32` | 周六 |
+| `64` | 周日 |
+
+例如，`31`（`1 + 2 + 4 + 8 + 16`）表示周一至周五。虚拟航空公司的运营日检查使用 UTC，因此在判断某个时刻表是否运营之前，请先把时间戳转换为 UTC。
+
+## `GET /api/v1/va/statistics`
+
+返回一个汇总对象。它刻意只提供汇总，不分页。旗舰航空公司的 API 密钥会汇总其所在群组中所有未关闭子公司的航班、小时数、机队、时刻表、贡献和可靠性，并与航班、机队和时刻表端点保持一致。`activePilots` 统计共享群组名册。子公司或独立航空公司的密钥只返回其自身的总计。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/statistics"
+```
+
+当前字段：
+
+| 字段 | 含义 |
+| --- | --- |
+| `completedFlights` | 当前汇总所包含的航空公司飞行日志条目数。 |
+| `completedHours` | 航空公司飞行员已完成分钟数之和，换算为小时并保留一位小数。 |
+| `activePilots` | 有效成员数量。 |
+| `fleetSize` | 未退役飞机的数量。 |
+| `activeSchedules` | 活跃时刻表模板的数量。 |
+| `contributionPoints` | 航空公司飞行员贡献点数之和。 |
+| `averageReliabilityScore` | 飞行员平均可靠性，保留两位小数；如果没有统计数据，则为 `null`。 |
+
+统计数据是汇总值，并不能替代分页的资源记录。例如，需要名册时请使用 `pilots`，需要单架飞机时请使用 `fleet`。
+
+## `GET /api/v1/va/insights`
+
+将航空公司网站通常基于完整飞行日志计算的所有内容（总计、图表和热门列表）合并为一个对象返回。它使用 `statistics:read` 权限范围，与 `flights` 使用相同的群组范围，并且只统计计入统计数据的已完成和备降航班。无论航空公司规模多大，每次请求都消耗 20 行。结果大约每分钟刷新一次。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/insights?period=365d"
+```
+
+`period` 可选值为 `all`（默认）、`month`（当前 UTC 日历月）、`7d`、`30d`、`90d` 或 `365d`。
+
+| 字段 | 含义 |
+| --- | --- |
+| `period` / `since` | 请求的时段及其开始时间（全部时间为 `null`）。 |
+| `totals` | `flights`、`pilots`、`airports`、`blockHours`、`distanceNm`、`passengers`、`cargoKg`、`averageScore` 和 `averageLandingRateFpm`。 |
+| `flightsByMonth` | 每个 UTC 月的 `{ month, flights, blockHours, distanceNm }`，按从最早到最新排列，最多包含最近 24 个月。 |
+| `topAirports` | 最多 10 条 `{ icao, departures, arrivals, movements }`，按繁忙程度排列。 |
+| `topRoutes` | 最多 10 条 `{ originIcao, destinationIcao, flights }`。 |
+| `topAircraftTypes` | 最多 10 条 `{ aircraftTypeIcao, flights, blockHours }`。 |
+| `networks` | `{ network, flights }`，其中 `network` 为 `vatsim`、`ivao`、`offline`，或未知时为 `null`。 |
+| `simulators` | 最多 10 条 `{ simulator, flights }`。 |
+| `landingRatings` | 每个 FlyHub 着陆评级对应的 `{ rating, flights }`。 |
+| `flightsByOperation` | 随时间变化的各运营类型已接受航班数；参见下文。 |
+
+### 按运营类型统计的航班
+
+`flightsByOperation` 与航空公司仪表板上的**随时间变化的已完成航班**图表使用相同的数据：按运营类型分组的已接受航班。
+
+| 字段 | 含义 |
+| --- | --- |
+| `bucket` | `month`、`7d`、`30d` 和 `90d` 使用 `day`；`365d` 和 `all` 使用 `month`。 |
+| `totals` | 整个时段内的 `{ flights, byType }`。 |
+| `series` | 每个时间段的 `{ period, flights, byType }`，按从最早到最新排列。`period` 为该时间段第一个 UTC 日。空时间段会以零值列出。 |
+
+`byType` 始终包含 `schedule`、`charter`、`tour`、`free_flight` 和 `other` 这些键，与航班上的 `operationType` 一致。航班按其 UTC 上轮挡日归入对应日期。该图表统计的是已接受的航班，因此其总数可能与 `totals.flights` 略有不同，后者统计的是计入统计数据的已完成和备降航班。
+
+```json
+"flightsByOperation": {
+  "bucket": "day",
+  "totals": { "flights": 79, "byType": { "schedule": 45, "charter": 14, "tour": 3, "free_flight": 17, "other": 0 } },
+  "series": [
+    { "period": "2026-11-04", "flights": 14, "byType": { "schedule": 10, "charter": 3, "tour": 0, "free_flight": 1, "other": 0 } }
+  ]
+}
+```
+
+## `GET /api/v1/va/leaderboard`
+
+在某个时段内对飞行员进行排名。它使用 `pilots:read` 权限范围，与 `flights` 使用相同的群组范围。结果大约每分钟刷新一次。
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/leaderboard?metric=hours&period=month&limit=10"
+```
+
+| 参数 | 默认值 | 可选值 |
+| --- | --- | --- |
+| `metric` | `hours` | `hours`、`flights`、`distance`、`score`（平均分），或 `landing`（平均接地速率，越接近零排名越靠前）。 |
+| `period` | `all` | `all`、`month`、`7d`、`30d`、`90d` 或 `365d`。 |
+| `limit` | `10` | `1`–`100`。 |
+
+`score` 和 `landing` 只对该时段内至少飞过三个航班的飞行员进行排名。每个条目包含 `position`、`pilot`（`{ displayName, avatarUrl }`）、`flights`、`blockHours`、`distanceNm`、`averageScore`、`averageLandingRateFpm`、`bestLandingRateFpm` 和 `lastFlightAt`。曾为航空公司飞行、之后已离开的飞行员，可能会出现在涵盖其航班的排名中。
+
+## `GET /api/v1/va/finance`
+
+公开财务报告，类似投资者更新：航空公司赚了多少、花了多少，以及留下了多少。你可以用它向社区展示航空公司的经营状况。它需要选择加入的 `finance:read` 权限范围，使用与 `statistics` 相同的群组范围（旗舰密钥覆盖整个群组），并消耗 20 行。结果大约每分钟刷新一次。
+
+```bash
+curl   -H "Authorization: Bearer ${FHVA_API_KEY}"   "https://flyhub.app/api/v1/va/finance?period=30d"
+```
+
+`period` 可选值为 `30d`（默认）、`7d`、`90d`、`365d`、`month`（当前 UTC 日历月截至今日）或 `all`。所有金额均以 FH$ 计。
+
+| 字段 | 含义 |
+| --- | --- |
+| `period` / `currency` | 你请求的时段，以及 `FH$`。 |
+| `from` / `to` | 包含在内的第一个和最后一个 UTC 日。 |
+| `summary` | `revenue`、`costs`、`netResult`，以及 `operatingMarginPercent`（净结果占收入的比例；没有收入时为 `null`）。 |
+| `previous` | 紧邻该时段之前的同类数据，用于对比。`month` 与上月相同的天数进行对比。`all` 时为 `null`。 |
+| `cashBalance` | 当前航空公司现金，在群组内共享。 |
+| `revenueBreakdown` | 按来源列出的 `{ key, label, amount, sharePercent }`，从大到小排列：客运、货运、附加服务、合同。没有金额的来源会被省略。 |
+| `costBreakdown` | 同样按成本组列出：机队（飞机成本、租赁、维护、保险）、燃油、航线和时刻表、机场、机组/地面服务/客舱服务、运营项目、罚款和事故，以及其他。 |
+| `bucket` / `series` | 时段不超过 92 天时，每天一条 `{ period, revenue, costs, netResult }`；超过时按月。没有业务的日期会以零值列出。 |
+| `highlights` | `bestDay` 和 `worstDay`（`{ date, netResult }`）、`profitableDays`（共 `totalDays` 天中盈利的天数）以及 `averageDailyResult`。 |
+| `airlines` | 仅群组的旗舰密钥会返回（否则为 `null`）：每家航空公司一份损益表，旗舰排在最前。每个条目包含 `airlineIcao`、`name`、`role`（`flagship` 或 `subsidiary`）、`status`、`summary`、`previous`、`revenueBreakdown` 和 `costBreakdown`。各航空公司的汇总相加即为群组的 `summary`。每家航空公司都有自己的航班、飞机、机场和时刻表；群组项目记在旗舰航空公司名下。现金是共享的，因此不会拆分。 |
+
+该报告只统计收入和成本。启动资本、群组资本转移和重组支持会改变现金，但不属于经营表现，因此不计入 `summary`，只体现在 `cashBalance` 中。
+
+## `GET /api/v1/va/routes`
+
+适用于你网站的市场审计：哪些航线运行正常，哪些航线需要更多航班，以及它们的载客率如何。每个条目都是一条带有活跃时刻表的已开通航线。它需要 `schedules:read`，并按返回的行数计费。旗舰密钥覆盖整个群组；`airlineIcao` 指明运营方。
+
+```bash
+curl -H "Authorization: Bearer ${FHVA_API_KEY}" "https://flyhub.app/api/v1/va/routes?limit=50"
+```
+
+| 参数 | 默认值 | 可选值 |
+| --- | --- | --- |
+| `limit` / `offset` | `25` / `0` | 标准分页，`limit` 最大为 `100`。 |
+| `operationType` | 全部 | `passenger`、`cargo` 或 `vip`。 |
+| `airport` | 全部 | ICAO 代码；仅返回从该机场出发或到达该机场的航线。 |
+
+`data` 包含 `currentWeek`（ISO 周，例如 `2026-W50`）、`loadTargetPercent`（65，即航线应达到的载客率）以及 `routes`。每条航线包含 `airlineIcao`、`originIcao`、`destinationIcao`、`operationType`、`distanceNm`、`openedAt`、`weeksFlown`、`status`、`latestWeek`，以及 `history`（最新优先，最多五周）。
+
+`status` 与管理者看到的结论相同：`key`、`label`、`detail` 和 `nextStep`。
+
+| `status.key` | `label` | 含义 |
+| --- | --- | --- |
+| `idle` | 无航班 | 最近一周该航线没有飞行。适合飞行员挑选的航线清单。 |
+| `no_data` | 尚未飞行 | 该航线没有任何周记录。 |
+| `capacity_mismatch` | 飞机太大 | 连续两周飞行后，载客率低于目标。 |
+| `demand_headroom` | 仍有增长空间 | 接近满载、盈利，并且需求池中仍有剩余需求。 |
+| `margin_watch` / `persistent_losses` | 本周亏损 / 持续亏损 | 仅在拥有 `finance:read` 时出现。 |
+| `needs_review` | 需要复核 | 没有 `finance:read` 时，代替上述两种亏损状态显示。 |
+| `monitor` | 运行正常 | 无需采取行动。 |
+
+每一周（`latestWeek` 和 `history`）包含 `week`、`weekStart`（该周的周一，UTC）、`final`（该周仍在进行时为 `false`）、`flown`、`loadFactorPercent`、`carried`、`pool`（该起点在该方向上的每周需求，由所有航空公司共享）、`poolSharePercent`（`carried` 占 `pool` 的比例），以及 `profit`（航班在每日费用之前产生的 FH$ 利润；没有 `finance:read` 时为 `null`）。
+
+## `GET /api/v1/va/reputation`
+
+为你的网站提供航空公司声望。它需要 `airline:read`，消耗 5 行。`data` 是一个列表，每家航空公司一个条目：密钥自身的航空公司排在第一位；如果是旗舰密钥，其余群组成员紧随其后。结果大约每分钟刷新一次；声望本身每周一更新。
+
+| 字段 | 含义 |
+| --- | --- |
+| `airlineIcao` / `airlineName` | 航空公司。 |
+| `reputation` / `outOf` | 满分 `10` 的分数。 |
+| `tier` / `nextTier` | 当前等级和下一等级的 `{ key, label, from, to }`（已达最高等级时下一等级为 `null`）。 |
+| `weeksToNextTier` | 按当前速度估算的周数；无法达到或未知时为 `null`。 |
+| `changeSinceLastUpdate` | 最近一次每周更新时的变化。 |
+| `nextUpdateEstimate` | 如果本周立即结束，下周一的更新将落在的分数。 |
+| `heldBackBy` | 拖累分数的支柱的 `{ key, label }`；没有则为 `null`。 |
+| `pillars` | `{ key, label, score }`，满分 10 分：飞行质量、可靠性、活跃度、业绩记录，以及（拥有 `finance:read` 时）盈利能力。 |
+| `updatedAt` / `history` | 最近更新时间，以及最多 16 次更新的历史（`{ date, reputation }`），按从最早到最新排列。 |
+
+## 速率限制与安全重试
+
+每个密钥都有两项配额：
+
+- **请求频率**，按每个密钥和 IP 地址计算，以每分钟为单位；
+- **每小时行数预算**，以行数计算。
+
+列表会按实际返回的行数计费，因此在 23 名飞行员的名册上请求 `?limit=100` 只消耗 23 行。`airline` 消耗 1 行，`reputation` 消耗 5 行，`statistics` 消耗 10 行，`insights` 和 `finance` 各消耗 20 行，`flights/live` 最多消耗 5 行。同一家航空公司的所有密钥共享一个航空公司级别的每小时上限，因此创建更多密钥不会使配额倍增。
+
+| 响应头 | 含义 |
+| --- | --- |
+| `Cache-Control: private, no-store` | 响应是私有的，不应作为共享缓存条目保存。 |
+| `X-RateLimit-Limit` | 当前公开 API 密钥/IP 窗口内允许的请求数。 |
+| `X-RateLimit-Remaining` | 该窗口内剩余的请求数。 |
+| `X-RateLimit-Reset` | 请求窗口重置的 ISO 时间戳。 |
+| `X-RateLimit-Row-Limit` | 该密钥每小时可读取的行数。 |
+| `X-RateLimit-Row-Remaining` | 本小时剩余的行数（密钥和航空公司配额中较小的那个）。 |
+| `X-RateLimit-Row-Reset` | 行数窗口重置的 ISO 时间戳。 |
+| `X-RateLimit-Row-Cost` | 本次响应消耗的行数。 |
+| `ETag` | 该响应正文的校验器。 |
+| `Retry-After` | `429` 响应中需要等待的秒数。 |
+
+具体配额可能会随服务演进而变化。请以当前响应中的 `X-RateLimit-*` 值为准，并保持重试次数有限。`503` 表示服务暂时不可用；请稍后使用退避策略重试。
+
+### 刷新时避免重复计费
+
+将每个响应的 `ETag` 与其正文一起保存。下次刷新时，把它发回：
+
+```http
+If-None-Match: W/"q8ZK2yE0p3l6tB0mXx1cWQ9dTnR4aSfh"
+```
+
+如果没有任何变化，FlyHub 会返回 `304 Not Modified` 和空的响应正文，并且只收取一行。请继续显示你保存的副本。该请求仍然需要有效的密钥，并且仍计入请求频率。
+
+### 文明的轮询方式
+
+对于仪表板，只请求它真正展示的资源，使用尽可能小的有用 `limit`，并以人类可感知的节奏刷新，而不是每隔几秒刷新一次。优先使用 `insights` 和 `leaderboard`，而不是下载整个飞行日志；对于飞行日志本身，请使用游标和 `since`，并在每次刷新时发送 `If-None-Match`。遇到 `429` 时，请暂停到 `Retry-After` 指定的时间；遇到 `503` 时，使用指数退避重试。不要并行发送多个相同的请求。
+
+## 示例集成客户端
+
+以下示例将密钥保存在服务器上，并处理常见的响应结构：
+
+```ts
+type VaResponse<T> = {
+  data: T;
+  pagination?: { offset: number; limit: number; total: number | null; hasMore?: boolean; nextCursor?: string | null };
+  meta: { apiVersion: string };
+};
+
+export async function getVaResource<T>(resource: string, params: Record<string, string | number> = {}) {
+  const url = new URL(`https://flyhub.app/api/v1/va/${resource}`);
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
+
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${process.env.FHVA_API_KEY}` },
+    cache: 'no-store',
+  });
+  const body = await response.json().catch(() => null) as VaResponse<T> | { error?: { code?: string; message?: string } } | null;
+  if (!response.ok) {
+    const error = body && 'error' in body ? body.error : null;
+    throw new Error(`${response.status}: ${error?.code ?? 'request_failed'}`);
+  }
+  return body as VaResponse<T>;
+}
+```
+
+对于列表，当 `pagination.hasMore` 为 `true` 时继续请求：飞行日志将 `nextCursor` 作为 `cursor` 传入，其他资源则递增 `offset`。如果响应重复或出现错误，请停止；切勿无限期地重试失败的页面。
+
+## 管理访问
+
+航空公司所有者在**管理航空公司 → 所有权 → 集成**中管理网站连接。在该界面中，所有者可以创建只读密钥、选择权限范围和过期时间、一次性复制密钥，并在之后将其撤销。
+
+请将密钥保存在你的集成服务器上。如果丢失，请创建新密钥，更新并验证你的集成，然后撤销旧密钥。公开 API 没有管理密钥的端点；请使用“所有权”界面完成这些操作。
+
+## 公开 API 不提供的功能
+
+公开 API 不提供以下功能：
+
+- 航班预订、取消、签派或完成；
+- 票价更改或市场/经济指令；
+- 飞行员申请、职位变更、暂停或移除；
+- 机队租赁、转让、调配、配置或维护；
+- 航线和时刻表编辑；
+- FH$ 转账、结算变更或计费控制；
+- 所有权变更或航空公司退役；
+- 通用自定义 Webhook、事件重放、投递历史或 Webhook 签名端点。
+
+这些操作请使用 FlyHub 自己的页面完成。下一页 [虚拟航空公司 Webhook](./webhooks) 记录了受支持的 Discord 通知集成。
+
+## 集成检查清单
+
+在将集成提供给你的飞行员之前：
+
+- 将 API 密钥保留在服务器端；
+- 只请求页面所需的权限范围；
+- 明确处理 `401`、`403`、`404`、`429` 和 `503`；
+- 遵守 `Retry-After` 和重置响应头；
+- 使用分页，而不是重复请求大页面；飞行日志使用游标；
+- 刷新已有数据时发送 `If-None-Match`；
+- 将时间戳视为 UTC；
+- 忽略后续 API 版本新增的字段；
+- 不要假设显示名称、航班号或注册号是永久标识符；
+- 按照“创建 → 部署 → 验证 → 撤销”的顺序轮换凭据；
+- 从日志、源代码管理、CI 输出和截图中删除旧密钥。

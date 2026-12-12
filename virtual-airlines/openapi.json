@@ -354,6 +354,81 @@
         }
       }
     },
+    "/api/v1/va/routes": {
+      "get": {
+        "tags": [
+          "public-api"
+        ],
+        "summary": "List route health",
+        "description": "The Market audit for your website: each open route with an active schedule, its latest week (load factor, pool share, carried) and a plain status with the suggested next step, plus up to five weeks of history. Profit needs finance:read. A flagship key covers the whole group. Requires schedules:read; costs the rows returned.",
+        "operationId": "listVaRoutes",
+        "security": [
+          {
+            "vaApiKey": []
+          }
+        ],
+        "x-hidden": true,
+        "x-mint": {
+          "href": "/virtual-airlines/api/routes",
+          "metadata": {
+            "title": "List route health",
+            "sidebarTitle": "Routes"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Offset"
+          },
+          {
+            "name": "operationType",
+            "in": "query",
+            "description": "Only passenger, cargo or vip routes.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "passenger",
+                "cargo",
+                "vip"
+              ]
+            }
+          },
+          {
+            "name": "airport",
+            "in": "query",
+            "description": "Only routes from or to this ICAO code.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IfNoneMatch"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RoutesResponse"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
     "/api/v1/va/statistics": {
       "get": {
         "tags": [
@@ -499,6 +574,54 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/FinanceResponse"
+          },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/va/reputation": {
+      "get": {
+        "tags": [
+          "public-api"
+        ],
+        "summary": "Read airline reputation",
+        "description": "Reputation out of 10 with tier, latest change, next-tier estimate, what holds it back, pillar scores and up to 16 weekly updates. One item per airline: the key's airline first, then the rest of the group for a flagship key. Requires airline:read; costs 5 rows. Profitability needs finance:read.",
+        "operationId": "listVaReputation",
+        "security": [
+          {
+            "vaApiKey": []
+          }
+        ],
+        "x-hidden": true,
+        "x-mint": {
+          "href": "/virtual-airlines/api/reputation",
+          "metadata": {
+            "title": "Read airline reputation",
+            "sidebarTitle": "Reputation"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IfNoneMatch"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ReputationResponse"
           },
           "304": {
             "$ref": "#/components/responses/NotModified"
@@ -1857,6 +1980,7 @@
       "FleetAircraft": {
         "type": "object",
         "required": [
+          "airlineIcao",
           "registration",
           "displayName",
           "aircraftTypeIcao",
@@ -1874,6 +1998,13 @@
           "updatedAt"
         ],
         "properties": {
+          "airlineIcao": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ICAO code of the airline the aircraft is assigned to. A flagship key includes non-closed subsidiaries."
+          },
           "registration": {
             "type": "string"
           },
@@ -2829,7 +2960,8 @@
           "revenueBreakdown",
           "costBreakdown",
           "series",
-          "highlights"
+          "highlights",
+          "airlines"
         ],
         "properties": {
           "period": {
@@ -3085,6 +3217,502 @@
               "averageDailyResult": {
                 "type": "number",
                 "description": "Amount in FH$."
+              }
+            }
+          },
+          "airlines": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Group keys only: one income statement per airline (flagship first). Each airline's summary adds up to the group summary. Group programs are booked on the flagship. null for a single airline.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "airlineIcao": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "flagship",
+                    "subsidiary"
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "object",
+                  "required": [
+                    "revenue",
+                    "costs",
+                    "netResult",
+                    "operatingMarginPercent"
+                  ],
+                  "properties": {
+                    "revenue": {
+                      "type": "number",
+                      "description": "Amount in FH$."
+                    },
+                    "costs": {
+                      "type": "number",
+                      "description": "Amount in FH$."
+                    },
+                    "netResult": {
+                      "type": "number",
+                      "description": "Revenue minus costs, in FH$."
+                    },
+                    "operatingMarginPercent": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "description": "Net result as a share of revenue; null when there was no revenue."
+                    }
+                  }
+                },
+                "previous": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "revenue",
+                    "costs",
+                    "netResult",
+                    "operatingMarginPercent"
+                  ],
+                  "properties": {
+                    "revenue": {
+                      "type": "number",
+                      "description": "Amount in FH$."
+                    },
+                    "costs": {
+                      "type": "number",
+                      "description": "Amount in FH$."
+                    },
+                    "netResult": {
+                      "type": "number",
+                      "description": "Revenue minus costs, in FH$."
+                    },
+                    "operatingMarginPercent": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "description": "Net result as a share of revenue; null when there was no revenue."
+                    }
+                  },
+                  "description": "The same length of time just before; month compares with the same days of last month. Null for all."
+                },
+                "revenueBreakdown": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "key",
+                      "label",
+                      "amount",
+                      "sharePercent"
+                    ],
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": "number",
+                        "description": "Amount in FH$."
+                      },
+                      "sharePercent": {
+                        "type": "number",
+                        "description": "Share of total revenue or costs."
+                      }
+                    }
+                  },
+                  "description": "Revenue by source, largest first: passengers, cargo, ancillary, contracts."
+                },
+                "costBreakdown": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "key",
+                      "label",
+                      "amount",
+                      "sharePercent"
+                    ],
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": "number",
+                        "description": "Amount in FH$."
+                      },
+                      "sharePercent": {
+                        "type": "number",
+                        "description": "Share of total revenue or costs."
+                      }
+                    }
+                  },
+                  "description": "Costs by group, largest first: fleet, fuel, routes and schedules, airports, crew/handling/service, operating programs, penalties and incidents, other."
+                }
+              }
+            }
+          }
+        }
+      },
+      "RouteWeek": {
+        "type": "object",
+        "required": [
+          "week",
+          "weekStart",
+          "final",
+          "flown",
+          "loadFactorPercent",
+          "carried",
+          "pool",
+          "poolSharePercent",
+          "profit"
+        ],
+        "properties": {
+          "week": {
+            "type": "string",
+            "description": "ISO week, for example 2026-W47."
+          },
+          "weekStart": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Monday of that week (UTC)."
+          },
+          "final": {
+            "type": "boolean",
+            "description": "false while the week is still running."
+          },
+          "flown": {
+            "type": "boolean",
+            "description": "Whether anything was carried on the route that week."
+          },
+          "loadFactorPercent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How full the aircraft flew. null when not flown."
+          },
+          "carried": {
+            "type": "integer",
+            "description": "Passengers or cargo units carried."
+          },
+          "pool": {
+            "type": "integer",
+            "description": "The origin's weekly demand in this route's direction, shared by every airline."
+          },
+          "poolSharePercent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "carried as a share of pool. null when not flown."
+          },
+          "profit": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Flight profit for the week in FH$, before daily fees. Only with finance:read."
+          }
+        }
+      },
+      "RouteHealth": {
+        "type": "object",
+        "description": "One open route with an active schedule, as the Market audit shows it.",
+        "required": [
+          "airlineIcao",
+          "originIcao",
+          "destinationIcao",
+          "operationType",
+          "distanceNm",
+          "openedAt",
+          "weeksFlown",
+          "status",
+          "latestWeek",
+          "history"
+        ],
+        "properties": {
+          "airlineIcao": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Operating airline, so group websites can tell subsidiaries apart."
+          },
+          "originIcao": {
+            "type": "string"
+          },
+          "destinationIcao": {
+            "type": "string"
+          },
+          "operationType": {
+            "type": "string",
+            "enum": [
+              "passenger",
+              "cargo",
+              "vip"
+            ]
+          },
+          "distanceNm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "openedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "weeksFlown": {
+            "type": "integer",
+            "description": "Weeks in history with at least one flight."
+          },
+          "status": {
+            "type": "object",
+            "required": [
+              "key",
+              "label",
+              "detail",
+              "nextStep"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "persistent_losses",
+                  "margin_watch",
+                  "needs_review",
+                  "capacity_mismatch",
+                  "idle",
+                  "demand_headroom",
+                  "monitor",
+                  "no_data"
+                ],
+                "description": "Stable status key. idle = no flights in the latest week; no_data = never flown; needs_review replaces persistent_losses and margin_watch for keys without finance:read."
+              },
+              "label": {
+                "type": "string",
+                "description": "Player-facing status, for example On track, No flights, Plane too big."
+              },
+              "detail": {
+                "type": "string"
+              },
+              "nextStep": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Suggested action, or null."
+              }
+            }
+          },
+          "latestWeek": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RouteWeek"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "history": {
+            "type": "array",
+            "description": "Newest first, up to five weeks.",
+            "items": {
+              "$ref": "#/components/schemas/RouteWeek"
+            }
+          }
+        }
+      },
+      "Reputation": {
+        "type": "object",
+        "required": [
+          "airlineIcao",
+          "airlineName",
+          "reputation",
+          "outOf",
+          "tier",
+          "nextTier",
+          "weeksToNextTier",
+          "changeSinceLastUpdate",
+          "nextUpdateEstimate",
+          "heldBackBy",
+          "pillars",
+          "updatedAt",
+          "history"
+        ],
+        "properties": {
+          "airlineIcao": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "airlineName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reputation": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Score out of 10."
+          },
+          "outOf": {
+            "type": "integer",
+            "const": 10
+          },
+          "tier": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "from": {
+                "type": "number"
+              },
+              "to": {
+                "type": "number"
+              }
+            }
+          },
+          "nextTier": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "from": {
+                "type": "number"
+              }
+            }
+          },
+          "weeksToNextTier": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Estimate at the current pace; null when out of reach or unknown."
+          },
+          "changeSinceLastUpdate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Change at the latest weekly update."
+          },
+          "nextUpdateEstimate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Where next Monday's update would land if the week ended now."
+          },
+          "heldBackBy": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          },
+          "pillars": {
+            "type": "array",
+            "description": "Scores out of 10 behind the reputation. profitability only with finance:read.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "quality",
+                    "reliability",
+                    "profitability",
+                    "activity",
+                    "trackRecord"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "updatedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "history": {
+            "type": "array",
+            "description": "Oldest first, up to 16 updates.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "reputation": {
+                  "type": "number"
+                }
               }
             }
           }
@@ -3679,6 +4307,139 @@
               "properties": {
                 "data": {
                   "$ref": "#/components/schemas/Finance"
+                },
+                "meta": {
+                  "$ref": "#/components/schemas/Meta"
+                }
+              }
+            }
+          }
+        }
+      },
+      "RoutesResponse": {
+        "description": "Paginated route health.",
+        "headers": {
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "ETag": {
+            "$ref": "#/components/headers/ETag"
+          },
+          "X-RateLimit-Row-Limit": {
+            "$ref": "#/components/headers/RateLimitRowLimit"
+          },
+          "X-RateLimit-Row-Remaining": {
+            "$ref": "#/components/headers/RateLimitRowRemaining"
+          },
+          "X-RateLimit-Row-Reset": {
+            "$ref": "#/components/headers/RateLimitRowReset"
+          },
+          "X-RateLimit-Row-Cost": {
+            "$ref": "#/components/headers/RateLimitRowCost"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "data",
+                "pagination",
+                "meta"
+              ],
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "required": [
+                    "currentWeek",
+                    "loadTargetPercent",
+                    "routes"
+                  ],
+                  "properties": {
+                    "currentWeek": {
+                      "type": "string"
+                    },
+                    "loadTargetPercent": {
+                      "type": "integer",
+                      "description": "Load factor routes should reach (65)."
+                    },
+                    "routes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RouteHealth"
+                      }
+                    }
+                  }
+                },
+                "pagination": {
+                  "$ref": "#/components/schemas/Pagination"
+                },
+                "meta": {
+                  "$ref": "#/components/schemas/Meta"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ReputationResponse": {
+        "description": "Reputation per airline.",
+        "headers": {
+          "Cache-Control": {
+            "$ref": "#/components/headers/CacheControl"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/RateLimitLimit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/RateLimitRemaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/RateLimitReset"
+          },
+          "ETag": {
+            "$ref": "#/components/headers/ETag"
+          },
+          "X-RateLimit-Row-Limit": {
+            "$ref": "#/components/headers/RateLimitRowLimit"
+          },
+          "X-RateLimit-Row-Remaining": {
+            "$ref": "#/components/headers/RateLimitRowRemaining"
+          },
+          "X-RateLimit-Row-Reset": {
+            "$ref": "#/components/headers/RateLimitRowReset"
+          },
+          "X-RateLimit-Row-Cost": {
+            "$ref": "#/components/headers/RateLimitRowCost"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "data",
+                "pagination",
+                "meta"
+              ],
+              "properties": {
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Reputation"
+                  }
+                },
+                "pagination": {
+                  "$ref": "#/components/schemas/Pagination"
                 },
                 "meta": {
                   "$ref": "#/components/schemas/Meta"

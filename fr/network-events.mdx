@@ -1,0 +1,330 @@
+---
+title: "Événements réseau"
+description: "Trouvez les événements VATSIM et IVAO dans le Vol libre, réservez les routes FlyHub correspondantes, et gagnez du crédit d'événement ainsi que des bonus d'XP de réseau."
+---
+
+Les événements réseau sont une page du Vol libre destinée aux pilotes qui veulent rejoindre les prochains événements VATSIM et IVAO via FlyHub.
+
+Utilisez-la pour parcourir les événements, choisir le réseau sur lequel voler, trouver les routes FlyHub correspondantes, réserver un vol dans Mes vols et gagner du crédit d'événement lorsque vous démarrez le vol pendant la fenêtre de l'événement.
+
+## Où la trouver
+
+Ouvrez **Vol libre** et sélectionnez **Événements** dans la barre latérale.
+
+La page Événements comporte deux onglets :
+
+| Onglet | À quoi il sert |
+| --- | --- |
+| Événements réseau | Les prochains événements VATSIM et IVAO. Il s'agit du catalogue d'événements en direct. |
+| Événements FlyHub | Les événements organisés par FlyHub. Cette section est marquée Bientôt disponible tant que les événements FlyHub ne sont pas publiés. |
+
+## Ce qui apparaît sur la page
+
+Les événements réseau affichent les événements en cours ou prévus prochainement.
+
+FlyHub n'affiche que les événements des 7 prochains jours. Les événements terminés sont masqués de la page Événements, sauf si vous avez déjà réservé un vol issu de cet événement.
+
+Chaque événement peut afficher :
+
+- La bannière ou l'image de l'événement.
+- Le badge du réseau, comme VATSIM ou IVAO.
+- Le titre de l'événement.
+- L'heure de début et de fin de l'événement.
+- Un compte à rebours, comme Commence dans, En direct maintenant ou Se termine dans.
+- La date limite du crédit d'événement.
+- Le bouton Événement officiel lorsque le fournisseur dispose d'une page d'événement.
+- Les choix de périmètre de route, comme les routes publiées, les arrivées, les départs ou la couverture d'aéroports.
+- Les correspondances de routes FlyHub pour le périmètre sélectionné.
+
+La barre latérale indique également quand la liste des événements sera mise à jour. Si FlyHub actualise la liste, un état de mise à jour s'affiche.
+
+## Filtres de réseau
+
+En haut de la page Événements, utilisez les boutons **VATSIM** et **IVAO** pour choisir les réseaux à afficher.
+
+Vous pouvez afficher :
+
+- VATSIM uniquement.
+- IVAO uniquement.
+- VATSIM et IVAO.
+
+Au moins un réseau doit rester sélectionné.
+
+## Page officielle de l'événement
+
+Utilisez **Événement officiel** pour ouvrir la page de l'événement chez VATSIM ou IVAO.
+
+C'est utile pour :
+
+- Les règles de l'événement.
+- Les détails de couverture ATC.
+- L'inscription propre au réseau.
+- Les briefings ou les notes sur la scènerie.
+- Les liens Discord ou forum lorsque le fournisseur de l'événement les fournit.
+
+La réservation FlyHub est distincte de la page officielle de l'événement. Si l'événement nécessite une inscription, la réservation d'un créneau ou des instructions particulières, suivez aussi la page officielle.
+
+## Périmètres de route des événements
+
+Tous les événements réseau ne sont pas de simples routes d'un aéroport à un autre.
+
+Certains événements sont des paires de villes classiques, comme :
+
+```text
+HECA to LGAV
+```
+
+D'autres peuvent être :
+
+- Un vol vers un aéroport.
+- Un vol depuis un aéroport.
+- Un vol vers ou depuis un aéroport phare.
+- Une couverture ATC autour de plusieurs aéroports.
+- Une couverture de FIR, de division, d'examen ou d'entraînement.
+- Des événements avec une liste d'aéroports mais sans route unique obligatoire.
+
+FlyHub gère ces cas grâce aux périmètres de route.
+
+| Périmètre | Ce qu'il signifie |
+| --- | --- |
+| Routes publiées | Paires de routes publiées directement par VATSIM ou IVAO pour l'événement. |
+| Arrivées | Routes qui se terminent à un aéroport couvert par l'événement. |
+| Départs | Routes qui partent d'un aéroport couvert par l'événement. |
+| Entre les aéroports de l'événement | Routes où les deux extrémités figurent dans la liste des aéroports de l'événement. |
+| Paire d'aéroports | Route entre deux aéroports de l'événement lorsque l'événement fournit un petit ensemble d'aéroports. |
+
+Choisissez le périmètre qui correspond le mieux à votre façon de rejoindre l'événement.
+
+Exemple : si un événement est centré sur EDDF, vous pouvez voir des choix comme :
+
+- Arrivées à EDDF.
+- Départs de EDDF.
+
+Exemple : si un événement couvre plusieurs aéroports, vous pouvez voir :
+
+- Entre les aéroports de l'événement.
+- Arrivées à un aéroport précis de l'événement.
+- Départs d'un aéroport précis de l'événement.
+
+## Correspondances de routes FlyHub
+
+Une fois l'événement et le périmètre de route sélectionnés, FlyHub affiche les routes FlyHub correspondantes.
+
+Ce sont les routes issues des données de routes de FlyHub qui correspondent au périmètre choisi.
+
+Par exemple :
+
+- Si le périmètre de l'événement est SKBO vers KMIA, FlyHub recherche les routes de SKBO vers KMIA.
+- Si le périmètre est les arrivées à LLBG, FlyHub recherche les routes qui se terminent à LLBG.
+- Si le périmètre est entre les aéroports de l'événement, FlyHub recherche les routes où les deux aéroports font partie de l'événement.
+
+Le tableau des correspondances peut afficher :
+
+- Le logo de la compagnie.
+- Le numéro de vol.
+- La route.
+- La distance.
+- Le temps de vol estimé.
+- L'avion.
+- L'année historique lorsque Historique est sélectionné.
+- Le bouton Réserver.
+
+## Sources de routes
+
+Les événements réseau peuvent rechercher dans différentes sources de routes FlyHub.
+
+| Source | Qui peut l'utiliser | Ce qu'elle contient |
+| --- | --- | --- |
+| Active | Utilisateurs gratuits et premium | Routes actuelles des compagnies programmées qui correspondent au périmètre de l'événement. |
+| Historique | Utilisateurs premium | Données de routes historiques qui correspondent au périmètre de l'événement. |
+| VIP | Utilisateurs premium | Routes VIP éligibles du planificateur qui correspondent au périmètre de l'événement. |
+
+Les utilisateurs gratuits peuvent utiliser les routes d'événement de la source **Active**.
+
+Les utilisateurs premium peuvent aussi utiliser les sources **Historique** et **VIP**.
+
+## Filtres de route
+
+La section Correspondances de routes FlyHub utilise des filtres semblables à la recherche manuelle des Horaires.
+
+Vous pouvez filtrer par :
+
+- Compagnie.
+- Recherche de compagnie.
+- Type ou famille d'avion.
+- Correspondance d'avion.
+- Plage de distance.
+- Plage de temps de vol.
+- Année historique lorsque Historique est sélectionné.
+
+Utilisez **Rechercher** après avoir modifié les filtres. Cela évite que la liste des routes se rafraîchisse à chaque petite modification.
+
+Utilisez **Effacer** pour réinitialiser les filtres de route.
+
+### Filtre de compagnie
+
+Le filtre de compagnie affiche les transporteurs présents dans les résultats de routes correspondants.
+
+Les logos des compagnies sont affichés lorsqu'ils sont disponibles. Les codes et alias de compagnies apparentés sont regroupés afin que la liste des transporteurs fonctionne comme sur les pages de recherche des horaires.
+
+### Filtre d'avion
+
+Le sélecteur d'avion affiche les avions disponibles pour le périmètre de route correspondant.
+
+Si **Correspondance d'avion** est activé, la liste des compagnies se réduit aux transporteurs qui exploitent l'avion sélectionné dans les résultats de routes disponibles.
+
+### Année historique
+
+Lorsque **Historique** est sélectionné, le filtre d'année n'affiche que les années disponibles pour les correspondances de routes de l'événement en cours.
+
+La liste des années change donc selon l'événement, le périmètre de route, les filtres de compagnie, les filtres d'avion et les données historiques disponibles.
+
+## Réserver un vol d'événement
+
+Pour réserver un vol depuis un événement réseau :
+
+1. Ouvrez **Vol libre > Événements**.
+2. Sélectionnez **Événements réseau**.
+3. Choisissez VATSIM, IVAO ou les deux.
+4. Sélectionnez un événement.
+5. Ouvrez la page officielle de l'événement si vous avez besoin des règles ou de l'inscription au réseau.
+6. Choisissez le périmètre de route que vous voulez voler.
+7. Sélectionnez Active, Historique ou VIP selon votre offre.
+8. Appliquez les filtres de compagnie, d'avion, de distance, de temps ou d'année souhaités.
+9. Choisissez l'avion si la route propose plusieurs options.
+10. Cliquez sur **Réserver**.
+11. Ouvrez **Mes vols** et démarrez la réservation depuis cette page.
+
+Les réservations d'événements apparaissent dans Mes vols avec un badge Événement et les détails de l'événement.
+
+## Protection contre les doublons
+
+FlyHub essaie d'empêcher les réservations d'événements en double par erreur.
+
+Si vous avez déjà le même vol d'événement dans votre file, vos vols actifs ou votre historique de carnet de vol comptabilisé, FlyHub vous prévient avant de le réserver à nouveau.
+
+Vous pouvez tout de même choisir de le réserver à nouveau si vous voulez volontairement une autre copie.
+
+Cela évite que les statistiques et les succès liés aux événements soient gonflés par des réservations répétées accidentelles.
+
+## Crédit d'événement
+
+Un vol d'événement peut compter dans vos statistiques d'événements s'il est réservé via la page Événements et démarré à temps.
+
+Le moment important est celui où vous démarrez le suivi du vol, et non celui de l'atterrissage.
+
+Pour compter dans la progression des événements :
+
+- Le vol doit être réservé via le parcours Événements.
+- La route doit correspondre au périmètre de route de l'événement.
+- Le vol doit être démarré à partir de l'heure de début de l'événement.
+- Le vol doit être démarré au plus tard à l'heure de fin de l'événement plus 3 heures.
+- Le vol doit être terminé et enregistré dans votre carnet de vol.
+
+Cela permet aux vols longs de compter même si l'atterrissage a lieu après la fin de l'événement, tant que le vol a été démarré dans la fenêtre autorisée.
+
+Exemple :
+
+```text
+Event: 1800Z to 2100Z
+Credit window: starts from 1800Z and stays open until 0000Z
+
+Start tracking at 2030Z: counts if completed
+Start tracking at 2330Z: counts if completed
+Start tracking at 0015Z: does not count
+```
+
+Mes vols affiche une ligne **Compte si démarré avant** sur les réservations d'événements afin que vous connaissiez la date limite avant de voler.
+
+## Réservations d'événements expirées
+
+Si une réservation d'événement est toujours à venir après la fin de l'événement, FlyHub peut la retirer de votre file, car le vol n'a pas été démarré à temps.
+
+Les vols actifs et les entrées terminées du carnet de vol ne sont pas traités comme des réservations à venir inutilisées.
+
+## Statistiques d'événements
+
+Les vols d'événements terminés peuvent apparaître dans les statistiques de votre profil Vol libre.
+
+Les statistiques d'événements peuvent inclure :
+
+- Événements volés.
+- Événements VATSIM volés.
+- Événements IVAO volés.
+- Aéroports d'événements.
+- Routes d'événements.
+
+Seuls les vols d'événements terminés qui respectent les règles de crédit d'événement sont comptabilisés.
+
+Réserver un vol d'événement sans le voler n'augmente pas les statistiques d'événements.
+
+## Bonus d'XP réseau événement de 100 %
+
+Les vols d'événements peuvent rapporter un bonus d'XP spécial de **100 %** lorsque FlyHub vérifie que le vol a bien été effectué sur le réseau en ligne correspondant.
+
+Ce bonus est distinct du bonus réseau habituel VATSIM/IVAO.
+
+Pour obtenir le bonus d'XP réseau événement de 100 % :
+
+- Le vol doit être une réservation d'événement issue de la page Événements.
+- Le vol doit compter pour le crédit d'événement.
+- Votre CID VATSIM ou votre VID IVAO doit être enregistré dans les Paramètres.
+- Vous devez voler sur le même réseau que l'événement.
+- FlyHub doit détecter que vous étiez en ligne sur ce réseau pendant au moins 80 % du vol.
+- Le vol doit être terminé et enregistré normalement.
+
+Exemples :
+
+| Événement | Vous volez sur | Résultat du bonus |
+| --- | --- | --- |
+| Événement VATSIM | VATSIM | Éligible au bonus d'XP réseau événement de 100 % si la présence est vérifiée. |
+| Événement VATSIM | IVAO | Non éligible au bonus d'XP réseau événement. |
+| Événement IVAO | IVAO | Éligible au bonus d'XP réseau événement de 100 % si la présence est vérifiée. |
+| Événement IVAO | VATSIM | Non éligible au bonus d'XP réseau événement. |
+
+Si le bonus réseau événement s'applique, il remplace le bonus réseau habituel de 10 % pour ce vol. Les bonus ne se cumulent pas.
+
+## Comment vous assurer que le bonus d'XP s'applique
+
+Avant de voler :
+
+1. Ouvrez les **Paramètres**.
+2. Ajoutez votre CID VATSIM ou votre VID IVAO.
+3. Réservez le vol d'événement depuis **Vol libre > Événements**.
+4. Démarrez le vol depuis **Mes vols** dans la fenêtre de crédit d'événement.
+5. Connectez-vous au même réseau que l'événement avant le début du vol ou peu avant.
+6. Restez connecté pendant au moins 80 % du vol.
+7. Terminez le vol normalement.
+
+Si vous vous déconnectez pendant une trop grande partie du vol, si vous utilisez le mauvais réseau, le mauvais compte réseau, ou si votre identifiant réseau n'est pas enregistré, FlyHub peut ne pas attribuer le bonus d'XP réseau événement.
+
+## Vols manuels et événements
+
+Le vol manuel n'est pas disponible depuis la page Événements pour le moment.
+
+Pour le crédit d'événement, réservez l'une des correspondances de routes FlyHub affichées dans le parcours Événements.
+
+Les utilisateurs premium peuvent toujours utiliser les Vols manuels depuis la page habituelle, mais ces vols ne sont pas traités comme des réservations de la page Événements, sauf si FlyHub prend un jour en charge ce parcours.
+
+## Disponibilité des fournisseurs
+
+FlyHub lit les listes d'événements auprès de VATSIM et d'IVAO.
+
+Si un réseau est temporairement indisponible, la page peut tout de même afficher les événements de l'autre réseau sélectionné. FlyHub réessaiera automatiquement.
+
+Si aucun événement n'apparaît, vérifiez :
+
+- Si VATSIM ou IVAO est sélectionné.
+- S'il existe des événements dans les 7 prochains jours.
+- Si l'événement n'est pas déjà terminé.
+- Si le fournisseur est temporairement indisponible.
+
+## Guides associés
+
+- [Mode Vol libre](/fr/free-flight-mode)
+- [Horaires](/fr/schedules)
+- [Routes historiques](/fr/historical-routes)
+- [VIP Ops](/fr/vip-ops)
+- [Mes vols](/fr/my-flights)
+- [Notation et XP](/fr/scoring-xp)
+- [Suivi en ligne](/fr/online-tracking)

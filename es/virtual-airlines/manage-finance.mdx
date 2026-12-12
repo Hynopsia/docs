@@ -1,0 +1,104 @@
+---
+title: Finanzas de la aerolínea
+description: Revisa la posición de efectivo, los resultados mensuales, los vuelos pagados, los costos fijos, el punto de equilibrio y el historial de transacciones de una aerolínea virtual.
+---
+
+# Gestionar aerolínea: Finanzas
+
+**Finanzas** es una vista de solo lectura de la posición de efectivo de tu aerolínea, los resultados de vuelos, los compromisos recurrentes, los pronósticos y el historial de transacciones. No ofrece controles para pagos manuales, ajustes o ediciones de liquidaciones.
+
+## Abrir Finanzas
+
+1. Abre una aerolínea activa desde **Aerolíneas**.
+2. Abre su perfil y selecciona **Gestionar aerolínea**.
+3. Selecciona **Finanzas**.
+
+Finanzas está disponible para los miembros activos de la aerolínea o del grupo con acceso financiero. Los dueños, gerentes y el personal de finanzas normalmente tienen acceso. Los roles de operaciones, flota, horarios, pilotos, red, despachador y solo piloto no reciben acceso financiero por defecto.
+
+## Resumen financiero
+
+El encabezado muestra **Efectivo disponible** y los **Ingresos**, **Costos** y **Neto** del mes que elijas, por ejemplo **Ingresos · octubre 2026**. El mes actual aparece marcado como **hasta ahora**. Elige un mes o **Todo el tiempo** (hasta 12 meses). Los valores están en FH$.
+
+Cuando algo limita a la aerolínea, una línea **Qué limita hoy a la aerolínea** muestra qué es y un botón que lleva a la página que lo resuelve. Es la misma línea que aparece en [Programas](/es/virtual-airlines/manage-programs) y en el [Resumen](/es/virtual-airlines/manage-overview) de gestión.
+
+Debajo, **Movimiento de efectivo** muestra en gráfico los últimos 30 días: dinero que entra, dinero que sale y saldo de efectivo por día UTC, además de en qué se fue el dinero.
+
+El resumen también muestra:
+
+- **Resultados mensuales**: ingresos, costos y neto de cada mes calendario UTC;
+- **Resultados por aerolínea** (solo grupos): ingresos, costos y neto de cada aerolínea para el mes seleccionado, con el total del grupo debajo;
+- los últimos **Vuelos pagados**;
+- **El efectivo dura**, **Costos fijos por día**, **Punto de equilibrio** y el **Pronóstico de efectivo** en el panel lateral;
+- en qué paga la aerolínea: aeronaves arrendadas, estaciones en aeropuertos, horarios, programas y contratos de arrendamiento.
+
+Los pronósticos suponen que los últimos 30 días de vuelo y los costos fijos de hoy se mantienen igual. Son estimaciones para planificar, no ingresos garantizados.
+
+### Cifras compartidas con Programas
+
+Finanzas y [Programas](/es/virtual-airlines/manage-programs) usan las mismas cifras con los mismos nombres:
+
+| Nombre | Qué significa |
+| --- | --- |
+| **Costos fijos por día** | Lo que la aerolínea paga cada noche, vuele o no: arrendamientos de aeronaves, estaciones en aeropuertos, cuotas de horarios y cuotas de programas, después de los descuentos por reserva en espera. |
+| **Neto promedio por vuelo** | Lo que deja un vuelo pagado después de sus propios costos y del pago a la tripulación, promediado en los últimos 30 días. |
+| **Punto de equilibrio** | Vuelos por semana necesarios para pagar los costos fijos por día con el neto promedio por vuelo. |
+| **El efectivo dura** | Efectivo dividido entre lo que la aerolínea pierde cada día al ritmo de 30 días, incluidos los ingresos de vuelo. **Cubierto por los vuelos** significa que los vuelos generan al menos los costos fijos. |
+
+### Dos cifras de pista
+
+**El efectivo dura** es lo que pasa si la aerolínea sigue volando como lo ha hecho. **Si nadie vuela** es el peor escenario. Finanzas muestra ambos, además de la reserva:
+
+| Nombre | Qué significa |
+| --- | --- |
+| **Neto por día** | Ingresos de vuelo al ritmo de 30 días menos los costos fijos por día. |
+| **Si nadie vuela** | El peor escenario: efectivo menos el mantenimiento reservado, dividido entre los costos fijos por día, sin ingresos de vuelo. |
+| **Reserva de 30 días** | 30 días de costos fijos más el mantenimiento reservado. **Efectivo por encima de la reserva** o **Por debajo de la reserva** compara esta cifra con el efectivo. |
+
+Debajo de **Punto de equilibrio**, Finanzas indica qué hacer a continuación: cuántos vuelos más por semana cubren los costos fijos, o que los vuelos pierden dinero en promedio y hay que revisar las tarifas o los costos por vuelo.
+
+### Costos fijos por día
+
+Los costos fijos son los arrendamientos de aeronaves, las estaciones y hubs en aeropuertos, las cuotas de horarios y las cuotas de programas. No hay costos de personal. Finanzas muestra lo que realmente se cobra, después de los descuentos por reserva en espera, y cuando algo está en reserva también muestra cuánto ahorra y el precio completo.
+
+Se cobran del efectivo de la aerolínea cada noche a las **00:10 UTC**, incluso cuando el saldo ya está por debajo de cero. Un horario solo se cobra en sus días de operación UTC. Cuando todavía falta cobrar cuotas de arrendamiento o de estaciones en aeropuertos, la página muestra una estimación al precio completo.
+
+Todo lo que lleve inactivo 14 días o más cobra menos hasta que vuelva a volar: los horarios y las estaciones en aeropuertos pagan el 25% (nunca el aeropuerto base), y las aeronaves arrendadas pagan el 40%. Las estaciones en aeropuertos con menos de 3 vuelos de entrada o salida en 30 días pagan el 50%. Aun así pueden volar. Consulta [Precios en reserva](/es/virtual-airlines/manage-programs).
+
+El mantenimiento reservado no es un costo diario. Se paga una sola vez cuando se ejecuta, y Finanzas lo lista dentro de los costos fijos para que puedas planificarlo.
+
+## Vuelos pagados
+
+La vista **Vuelos pagados** lista las finanzas de cada vuelo aceptado: aerolínea, vuelo, fecha, ingresos, costos, pago a la tripulación, neto y un enlace **Ver desglose**.
+
+Selecciona **Ver desglose** para abrir el registro Económico del vuelo en el diario de vuelo de la aerolínea virtual. Los **Costos** ya incluyen el pago a la tripulación; el **Neto** es ingresos menos costos.
+
+La lista usa 25 vuelos por página. Si un vuelo completado no tiene reporte, la página indica que el reporte no está disponible.
+
+## Libro mayor
+
+El **Libro mayor** lista cada movimiento de dinero. Busca por vuelo, aeropuerto o tipo de costo, elige **Dinero que entra**, **Dinero que sale** o ambos, y filtra por mes o por aerolínea cuando la aerolínea pertenece a un grupo.
+
+Cada vuelo ocupa una fila; abre **Desglose** para ver cada costo y cada línea de ingreso. Las cuotas de arrendamiento, de estaciones en aeropuertos y de horarios se suman por día UTC, y las aperturas de rutas por semana UTC; abre **Desglose** para ver cada cargo. Los movimientos únicos, como el efectivo inicial, las cuotas de configuración de programas, las remodelaciones de cabina o las devoluciones anticipadas de arrendamientos, muestran una nota breve sobre qué son.
+
+El libro mayor usa 25 filas por página. Una fila expandida muestra hasta 100 líneas. Usa los controles de la página para moverte por los resultados más antiguos.
+
+## Grupos y fechas
+
+En un grupo, el efectivo es compartido. **Resultados por aerolínea** le da a cada aerolínea su propio estado de resultados: sus vuelos, aeronaves, aeropuertos y horarios. Los programas del grupo los paga la aerolínea principal. Las filas suman el resultado del grupo. Vuelos pagados y el Libro mayor mantienen una columna **Aerolínea** para que veas qué aerolínea voló o pagó. Los compromisos actuales usan las aerolíneas operadoras abiertas; los resultados históricos pueden incluir aerolíneas retiradas.
+
+Los meses son meses calendario UTC, y los límites de semana también usan UTC. Un vuelo o cargo recién completado puede tardar un momento en aparecer en el resumen de Finanzas.
+
+## Estados vacíos y recuperación
+
+- **Todavía no hay resultados mensuales** significa que aún no se ha registrado ningún vuelo ni cuota diaria.
+- **Todavía no hay vuelos pagados** significa que ningún vuelo aceptado se ha pagado en la vista seleccionada.
+- **Ninguna transacción coincide** significa que el mes, el filtro de dinero que entra o sale, o el texto de búsqueda no encontró nada.
+- Si Finanzas no carga, usa **Intentar de nuevo** o **Actualizar finanzas**.
+
+Si la página sigue fallando, vuelve a cargar el espacio de gestión y sigue la instrucción de recuperación que muestre la página.
+
+## Leer Finanzas con el modelo económico
+
+Finanzas responde a dónde fue el dinero de la aerolínea; no decide si una ruta te conviene. Compara el neto de cada vuelo con los costos fijos por día (arrendamientos, estaciones en aeropuertos, cuotas de horarios y cuotas de programas), las aperturas de rutas y la reserva de 30 días. Un vuelo rentable puede estar dentro de una aerolínea que pierde efectivo en general si sus compromisos fijos son demasiado grandes.
+
+Lee [Economía y precios de aerolíneas virtuales](/es/virtual-airlines/economy-and-pricing) antes de interpretar una liquidación, y [Del despacho a la liquidación](/es/virtual-airlines/flight-lifecycle) para entender por qué la carga y la puntuación finales reconocidas pueden diferir de la cotización inicial del despacho.

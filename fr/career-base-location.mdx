@@ -1,0 +1,205 @@
+---
+title: Base et position actuelle en Carrière
+description: Comprenez la base, la position actuelle, les trajets et la prime de retour, le statut de base, le déménagement, les déplacements domicile-travail et le jumpseat en mode Carrière.
+---
+
+Le mode Carrière suit à la fois votre base et votre position actuelle.
+
+Ce ne sont pas toujours les mêmes choses.
+
+## Base
+
+Votre base est l'aéroport auquel votre compagnie vous affecte.
+
+La base influence :
+
+- Le routage Carrière.
+- Les options de dispatch.
+- La planification de l'entreprise.
+- Les décisions de déménagement.
+- Les trajets et la prime de retour. Voir Trajets.
+- Certaines logiques de coût et de déplacement.
+
+Vous choisissez normalement une base pendant l'intégration ou lors d'une offre d'emploi. Vous pouvez aussi changer de base depuis Ma compagnie lorsque l'application le permet.
+
+## Position actuelle
+
+Votre position actuelle est l'endroit où se trouve votre pilote en ce moment.
+
+Elle peut changer après :
+
+- La réalisation d'un vol Carrière.
+- Un passage au jumpseat.
+- L'acceptation de certaines affectations.
+- Un déménagement pour une réserve ou un nouveau contrat.
+
+Le dispatch peut tenir compte de la position actuelle, car votre pilote doit être physiquement en place pour travailler.
+
+## Pourquoi la différence compte
+
+Vous pouvez être basé sur un aéroport et vous trouver sur un autre.
+
+Exemple :
+
+- Votre base est KATL.
+- Vous volez de KATL vers KJFK.
+- Votre position actuelle est maintenant KJFK, et vous êtes en trajet.
+- Vous pouvez continuer à voler depuis KJFK, ou rentrer à KATL pour terminer le trajet et toucher votre prime de retour.
+
+Cela fait fonctionner le mode Carrière comme un vrai planning de ligne, et non comme un simple sélecteur de routes.
+
+## Trajets
+
+Comme un vrai pilote de ligne, vous quittez votre base, effectuez quelques étapes et rentrez. FlyHub appelle cela un **trajet**.
+
+- **Quitter votre base démarre un trajet.** Votre premier vol Carrière qui part de votre base et atterrit ailleurs le démarre.
+- **Rentrer à la base le termine.** Le trajet se termine lorsque vous atterrissez à votre base, ou lorsque la compagnie vous ramène.
+- Un vol qui quitte votre base et revient directement à celle-ci ne démarre pas de trajet.
+
+Chaque vol Carrière terminé compte comme une étape de votre trajet, y compris les vols du Tableau des demandes, de la réserve et des lignes de service. Les vols des Opérations historiques ne comptent pas.
+
+Le tableau de bord indique votre situation sous votre base :
+
+| Libellé | Signification |
+| --- | --- |
+| **À la base** | Vous êtes à votre base. |
+| **Trajet · étape 3 sur 8** | Vous êtes en trajet. Vous avez effectué 3 des 8 étapes que peut comporter votre trajet. |
+| **Retour dû** | Votre trajet a utilisé toutes ses étapes. Il est temps de rentrer. |
+
+Pendant un trajet, le tableau de bord affiche aussi une bande avec une case par étape. Les étapes effectuées montrent l'aéroport où vous avez atterri, et les étapes propres sont soulignées.
+
+### Prime de retour
+
+Chaque **étape propre** d'un trajet ajoute à la prime de retour. Une étape propre est un vol Carrière noté **7,5/10 ou plus**.
+
+- Chaque étape propre ajoute **1,5 %** du salaire de vol du trajet.
+- La prime est plafonnée : **10 %** au départ, davantage à mesure que votre statut à la base progresse.
+- Le salaire de vol du trajet correspond au salaire horaire normal de vol de chaque étape du trajet. Les extras comme la prime de ponctualité ou la prime de réserve n'en font pas partie.
+- La prime n'est versée que si le trajet se termine à votre base.
+
+Exemple, basé à KATL :
+
+| Étape | Note | Salaire de vol | Propre ? |
+| --- | --- | --- | --- |
+| KATL → KJFK | 8,5 | 400 $ | Oui |
+| KJFK → KBOS | 6,9 | 400 $ | Non |
+| KBOS → KATL | 8,5 | 400 $ | Oui |
+
+Le trajet comptait 3 étapes, dont 2 propres, et 1 200 $ de salaire de vol. La prime de retour est de 2 × 1,5 % = **3 %**, donc **36 $** sont versés lorsque vous atterrissez à KATL.
+
+Pendant le trajet, le tableau de bord affiche **Prime de retour à ce jour** : le pourcentage que vous avez gagné et le montant qui serait versé si le trajet se terminait maintenant.
+
+Lorsque le trajet se termine, un panneau **Trajet terminé** apparaît sur le tableau de bord avec l'itinéraire, les étapes, les étapes propres, le pourcentage de prime et le montant versé. La prime va directement sur votre solde Carrière et apparaît dans le registre sous la forme **Prime de retour pour un trajet de 3 étapes (3 %)**. Vous recevez aussi une notification.
+
+Une étape MAYDAY compte comme une étape de votre trajet, mais jamais comme une étape propre, et son salaire n'ajoute rien à la prime.
+
+### Comment un trajet peut se terminer
+
+| Comment vous rentrez | Prime de retour | Compte pour le statut à la base |
+| --- | --- | --- |
+| Vous effectuez la dernière étape jusqu'à votre base. | Versée | Oui |
+| La compagnie vous ramène à votre base après un vol. | Versée | Oui |
+| Vous êtes dû à la base et prenez le trajet gratuit depuis le Jumpseat. | Versée | Oui |
+| Vous achetez votre propre billet jumpseat jusqu'à votre base. | Non versée | Non |
+
+Si vous achetez votre propre billet pour rentrer, le trajet se clôt sans prime et le tableau de bord affiche **Trajet clos**. Pour conserver la prime, effectuez la dernière étape jusqu'à la base, ou attendez d'être dû à la base pour le trajet gratuit.
+
+### Durée du trajet et retour dû
+
+Un trajet peut comporter un nombre fixe d'étapes : **8** au départ. Votre statut à la base et la compétence **Navetteur** (+2 étapes) le rallongent.
+
+La limite compte les **étapes, et non les jours**. Le temps hors ligne ne consomme pas votre trajet.
+
+Lorsque vous avez effectué toutes les étapes, vous êtes **dû à la base** :
+
+- **Le dispatch n'accepte que les plans qui se terminent à votre base.** Les itinéraires générés et les lignes de service sont planifiés pour finir à votre base. Si aucun plan respectant vos filtres ne se termine là, essayez un autre nombre de vols ou d'avions, ou prenez le trajet gratuit de retour.
+- **Le trajet de retour est gratuit.** Dans le [Jumpseat](/fr/career-jumpseat), toutes les options vers votre base sont gratuites et conservent votre prime de retour. Si aucune compagnie ne dessert cette destination, l'entreprise organise le transport pour vous.
+- **Les lignes du Tableau des demandes et les appels de réserve ne sont pas restreints.** Ils peuvent encore vous emmener ailleurs, et ces étapes comptent. Le plafond de votre prime reste le même.
+- Les pilotes encore en formation ne sont pas soumis à la règle du dispatch.
+
+### Statut à la base
+
+Chaque trajet qui se termine à votre base avec la prime versée ajoute un trajet effectué à votre **statut** dans cette base. Un trajet clos parce que vous avez acheté votre propre billet de retour ne compte pas.
+
+| Statut | Trajets effectués dans cette base | Durée du trajet | Plafond de prime de retour |
+| --- | --- | --- | --- |
+| Nouveau à la base | 0 | 8 étapes | 10 % |
+| Établi | 10 | 9 étapes | 12 % |
+| Ancien de la base | 25 | 10 étapes | 15 % |
+
+La compétence Navetteur ajoute 2 étapes en plus de celles-ci.
+
+À la maison, le tableau de bord affiche votre statut, la durée de votre prochain trajet, votre plafond de prime et le nombre de trajets qui restent avant le niveau suivant.
+
+- **Changer de base** clôt tout trajet en cours sans prime et conserve **la moitié** de vos trajets effectués, arrondie à l'inférieur. Par exemple, 11 trajets deviennent 5.
+- **Rejoindre une nouvelle compagnie** remet votre statut à zéro.
+
+### Reposé à la maison
+
+Reposez-vous au moins **10 heures** à votre base avant un départ, et ce vol commence en meilleure forme : il ajoute jusqu'à **2 points de fatigue en moins**. C'est le même allègement qu'un rapport de réserve reposé, et les deux ne se cumulent pas.
+
+À la maison, le tableau de bord affiche **Reposé à la maison** avec **Oui**, ou l'heure UTC à partir de laquelle vous serez reposé. Voir [Fatigue en Carrière](/fr/career-fatigue).
+
+## Changer de base
+
+Changer de base modifie la base qui vous est attribuée par la compagnie.
+
+Avant de changer de base, vérifiez :
+
+- Les bases disponibles.
+- Le coût.
+- Votre statut à la base. Un changement n'en conserve que la moitié. Voir Statut à la base.
+- Le réseau de routes.
+- La flotte de l'employeur.
+- Vos qualifications de type.
+- L'effet du changement sur le dispatch à venir.
+
+Un changement de base de compagnie est affiché à **6 heures de salaire**, arrondi à 10 $ : 870 $ à 104 $ de l'heure, ou 1 480 $ à 305 $ de l'heure. Comme toute dépense de progression, son coût augmente plus lentement que votre salaire ([fonctionnement](/fr/career-finance)). Il utilise votre taux de contrat complet, même lorsque vous touchez le salaire de formation. Ma compagnie affiche le prix et les heures qui le déterminent. Les compétences de pilote réduisent ce coût :
+
+| Compétence | Coût du changement de base |
+| --- | --- |
+| Vols de positionnement | −10 % |
+| Indemnité de déménagement | −25 % au grade 1, −50 % au grade 2 |
+| Mobilité mondiale | Gratuit |
+
+Changer de base modifie aussi votre logement et votre trajet domicile-travail. Vérifiez l'aperçu dans la Vie de pilote. Ne changez pas de base sauf si cela sert votre plan à long terme.
+
+## Jumpseat
+
+Le Jumpseat modifie votre position actuelle sans enregistrer un vol Carrière effectué.
+
+Utilisez le Jumpseat lorsque vous devez :
+
+- Rentrer à la base. Lorsque vous êtes dû à la base, le trajet jusqu'à votre base est gratuit et conserve votre prime de retour. Avant cela, un billet acheté pour rentrer clôt votre trajet sans prime.
+- Rejoindre le point de départ d'une affectation.
+- Gérer un déplacement de réserve.
+- Vous positionner pour un nouveau contrat.
+
+Pour le guide complet, consultez [Jumpseat Carrière](/fr/career-jumpseat).
+
+## Déplacements domicile-travail et frais hors base
+
+Être loin de la base influence le positionnement, mais les escales imposées par la compagnie sont prises en charge par la compagnie.
+
+Fonctionnement :
+
+- Votre base est l'aéroport auquel votre compagnie vous affecte.
+- Votre position actuelle est l'endroit où se trouve votre pilote en ce moment.
+- Si ces deux éléments sont différents, FlyHub peut considérer que vous êtes hors base pour le dispatch et le positionnement.
+- Un vol hors base assigné par la compagnie ne crée aucun frais d'hôtel ni de nuitée.
+- Si votre prochaine affectation acceptée ou votre réservation active ou à venir commence depuis votre aéroport d'étape actuel, y rester constitue un positionnement valide pour la compagnie.
+- Si vous restez hors base plus de 48 heures sans travail pour la compagnie depuis cet aéroport, un petit frais personnel plafonné pour dépassement de séjour peut s'appliquer. Navetteur et Pied-à-terre vous accordent plus de temps avant son début. Ce coût suit les heures réelles, contrairement à la durée de votre trajet, qui compte les étapes.
+- Les actions de repositionnement explicites, comme le Jumpseat Carrière, peuvent quand même avoir un tarif, sauf si elles sont sponsorisées par la compagnie.
+
+Rentrer à la base met fin à la période hors base et à votre trajet. Vous n'avez pas besoin de rentrer simplement pour éviter des frais d'hébergement de nuit normaux. Les raisons de rentrer sont votre prime de retour, votre statut à la base et un départ reposé pour votre prochain vol.
+
+Pour les détails financiers, consultez [Finances Carrière](/fr/career-finance) et [Paie et registre Carrière](/fr/career-payroll-ledger).
+
+## Erreurs courantes
+
+- Croire que la base et la position actuelle sont toujours identiques.
+- Changer de base sans vérifier le coût.
+- Oublier de prendre le Jumpseat avant une affectation.
+- Chercher des routes au départ de la base alors que votre position actuelle est ailleurs.
+- Ignorer les exigences de déménagement pour la réserve ou les offres d'emploi.
+- Acheter votre propre billet de retour pendant un trajet. Cela clôt le trajet sans prime de retour. Effectuez la dernière étape jusqu'à la base, ou attendez d'être dû à la base pour le trajet gratuit.

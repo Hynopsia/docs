@@ -1,0 +1,216 @@
+---
+title: "Airline verwalten: Flotte"
+description: Leasen, konfigurieren, positionieren, warten und überwachen einer Virtual-Airline-Flotte.
+---
+
+# Airline verwalten: Flotte
+
+Nutze **Flotte**, um die Flugzeuge einer Airline zu steuern. Der Bereich verbindet die Flottenleistung mit der Flugzeugsteuerung, Leasing, Konfiguration, Überführung, Wartung und Leasing-Rückgaben.
+
+Die Verwaltungsseite Flotte unterscheidet sich vom schreibgeschützten Tab **Flotte** auf einem öffentlichen Airline-Profil. Sie unterscheidet sich auch vom **Dispatch**, wo ein Pilot ein geeignetes Flugzeug für einen Flug auswählt.
+
+## Flotte öffnen
+
+1. Öffne eine aktive Airline unter **Airlines**.
+2. Öffne ihr Profil und wähle **Airline verwalten**.
+3. Wähle **Flotte**.
+
+Die ausgewählte betreibende Airline bestimmt, welche Flugzeuge und Betriebsergebnisse du verwaltest. In einer Gruppe gehören Flugzeuge zu ihrer betreibenden Airline, auch wenn das Flughafennetz und die Kasse gemeinsam genutzt werden. Deine Rolle bestimmt, ob du die Flotte nur ansehen, ändern oder Leasing und Kosten verwalten darfst.
+
+## Flotten-Übersicht
+
+Die oberste Zeile umfasst die letzten 12 Monate für jedes aktive Flugzeug: Anzahl der Flugzeuge (und wie viele am Boden sind), abgerechnete Flüge, Bruttoeinnahmen, Betriebskosten und den Flotten-Netto (Einnahmen minus Kosten).
+
+Das **Dashboard** zeigt darunter **Was zu tun ist**: eine Zeile pro Flugzeug, das Handlung braucht, das Schlimmste zuerst, mit Grund und nächstem Schritt. Klicke auf ein Flugzeug, um es in der **Flugzeugsteuerung** zu öffnen.
+
+| Grund | Wann er erscheint | Nächster Schritt |
+| --- | --- | --- |
+| Am Boden | Ein erfasstes System liegt unter 20% oder das Flugzeug ist am Boden. | Eine Reparatur im Tab **Zustand** buchen. |
+| Wartung fällig | Ein System liegt unter 40% oder ein Prüflimit ist erreicht. Zeigt, welches System und seinen Prozentwert. | Vor dem nächsten Flug warten. |
+| Seit N Tagen untätig | Kein abgerechneter Flug seit 14 Tagen oder mehr (gezählt ab dem Beitritt zur Flotte, falls es nie geflogen ist). Ein geparktes Leasing zeigt seine reduzierte Tagesmiete. | Auf einer Route einplanen oder das Leasing zurückgeben. |
+| Verliert Geld | Nettoergebnis der letzten 12 Monate unter null, nach mindestens 3 abgerechneten Flügen. | Auf eine bessere Route verlegen oder das Leasing zurückgeben. |
+| Wartung bald | Ein System liegt unter 65% oder der Zustand ist im Warnbereich. | Eine Wartung am Drehkreuz in den nächsten Flügen einplanen. |
+
+Fliegende, Geld verdienende oder bereits in Wartung befindliche Flugzeuge stehen nicht in der Liste. Darunter ranken **Beste Verdiener** und **Größte Verluste** die fünf Flugzeuge mit dem höchsten bzw. niedrigsten Nettoergebnis der letzten 12 Monate. Beide Listen decken die ganze Flotte ab, nicht nur eine Seite. Eine neue Flotte hat unter Umständen noch wenig oder gar keine Historie.
+
+## Flugzeugsteuerung
+
+Öffne **Flugzeugsteuerung**, um:
+
+- nach Kennzeichen, Flugzeugtyp oder Station zu suchen;
+- nach Flugzeug, Station, Zustand, Treibstoff an Bord, Flügen, Einnahmen, Kosten oder Nettoergebnis zu sortieren;
+- durch Seiten mit Flugzeugen zu blättern;
+- ein Flugzeug auszuwählen;
+- die aktuellen Daten zu aktualisieren.
+
+Die Liste zeigt Flugzeug, Station und Status, Zustand, Treibstoff an Bord sowie Flüge, Einnahmen, Kosten und Nettoergebnis der letzten 12 Monate. **Zustand** ist der Gesamtzustand des Flugzeugs. Darunter siehst du das am stärksten verschlissene System mit eigenem Prozentwert und Status (zum Beispiel *Triebwerke 38% · Wartung fällig*) oder **Alle Systeme in Ordnung**. Wähle ein Flugzeug, um Details wie **Übersicht**, **Zustand**, **Wirtschaft**, **Flüge** und **Konfiguration** zu öffnen. Unter **Flüge** zeigt ein Flug, dessen Geld noch nicht abgerechnet ist, **Noch nicht abgerechnet** statt eines Nettoergebnisses.
+
+Der Flugzeugstatus lautet **Flugbereit**, **Für einen Flug gebucht**, **Fliegt gerade**, **In Wartung** oder **Am Boden**. Die Eigentumsangabe lautet **Im Besitz der Airline** oder **Geleast**.
+
+Details können letzte Flüge, Wartungsarbeiten, Bewegungen und Komponentenereignisse umfassen. Ein ausgemustertes Flugzeug gehört nicht mehr zur aktiven Flottenliste, seine historischen Daten können aber an anderer Stelle weiterhin verfügbar sein.
+
+## Warum ein Flugzeug nicht fliegen kann
+
+Ein blockiertes Flugzeug zeigt immer den Grund: eine Zeile in der Liste und die vollständige Liste unter **Warum [Kennzeichen] nicht fliegen kann** im Detailbereich. Jeder Grund sagt, was ihn aufhebt. Sperren, die von allein enden, zeigen einen Live-Countdown.
+
+| Grund | Bedeutung | Was ihn aufhebt |
+| --- | --- | --- |
+| Absturzsperre | 24 Stunden nach einem Absturz am Boden. | Wird automatisch aufgehoben. Danach prüft FlyHub, ob Wartung nötig ist. |
+| Unterbrochener Flug | Ein Flug wurde beendet, bevor er fertig war. | Gehalten, bis der Pilot weitermacht oder der Flug geschlossen wird. Gilt eine Wiederaufnahmefrist, zeigt der Countdown sie. Danach wird der Versuch verworfen und das Flugzeug freigegeben. |
+| Im Flug / Reserviert | Ein Pilot fliegt es oder hat es gebucht. | Endet mit dem Flug. Eine nicht begonnene Buchung wird freigegeben, wenn ihre Sperre endet. |
+| In Wartung | Eine Wartung läuft. | Es geht automatisch zurück in den Betrieb, wenn Arbeiten und alle Entscheidungen zu Befunden abgeschlossen sind. |
+| System unter 20% | Ein erfasstes System ist am Boden. | Wartung planen (zuerst zu einem Drehkreuz verlegen, falls nötig). |
+| Pflichtwartung | Zustand unter 40% an einem Drehkreuz. | Am Drehkreuz warten lassen. |
+| Am Boden durch einen Manager | Ein Manager hat den Status geändert, mit Grund, falls einer angegeben wurde. | Ein Manager setzt es wieder in den Betrieb. |
+| Vorübergehend nicht verfügbar | Eine zeitlich begrenzte Sperre. | Wird automatisch aufgehoben. |
+| Überführung zu einem Drehkreuz | Zustand unter 40% abseits eines Drehkreuzes. Nur eine Überführung ohne Nutzlast ist erlaubt. | Leer zu einem Drehkreuz fliegen oder dorthin verlegen. |
+| Wartung fällig | Ein System liegt unter 40%, ein Prüflimit (Stunden oder Zyklen) ist erreicht oder ein aufgeschobener Befund ist überfällig. | Warten lassen oder **Trotzdem 7 Tage fliegen** nutzen. |
+| Wartung gebucht | Eine Wartung ist gebucht. Flüge, die sich mit dem Wartungsfenster überschneiden, können nicht gebucht werden. | Sie startet automatisch; **Jetzt starten**, sobald der Zeitpunkt da ist. |
+| Nur Etappen unter N h | Ein aufgeschobener Befund begrenzt die Flugdauer. | Beim nächsten Service beheben. |
+
+Hat ein Status keine erfasste Ursache, sagt die Seite das. Kontaktiere den FlyHub-Support mit dem Kennzeichen.
+
+## Flugzeug leasen
+
+Wähle **Flugzeug leasen**, um aus dem verfügbaren FlyHub-Leasingkatalog zu wählen.
+
+1. Suche oder filtere den Katalog nach Hersteller oder Familie.
+2. Prüfe Heimatbasis, Typ und Betriebsinformationen des Flugzeugs.
+3. Wähle das SimBrief-Profil, wenn mehrere verfügbar sind.
+4. Lege Kennzeichen, Name, Kabine und Frachtkapazität fest.
+5. Prüfe die Tageskosten und Bedingungen.
+6. Bestätige das Leasing.
+
+Leasing läuft rollierend. Die Tagesmiete wird bei der Unterschrift festgelegt und läuft jeden Tag weiter, bis du das Flugzeug zurückgibst. Ein Leasing endet nie von selbst. Die ersten 30 Tage sind eine Mindestlaufzeit: Eine Rückgabe danach ist kostenlos, eine Rückgabe davor kostet zusätzlich 30 Tage Miete zu der bereits gezahlten Miete. Die Flotte zeigt die Tagesmiete, das Datum, ab dem das Flugzeug frei zurückgegeben werden kann, und die Gebühr für eine vorzeitige Rückgabe.
+
+Zum Unterschreiben braucht die Airline genug Guthaben für 30 Tage des neuen Leasings, 7 Tage ihrer laufenden Kosten (Leasing, Flughafen- und Drehkreuzgebühren, Flugplangebühren) und gebuchte Wartung. Der Leasing-Bildschirm zeigt diesen Betrag und deaktiviert das Unterschreiben, wenn das Guthaben nicht reicht.
+
+Ein geleastes Flugzeug, das seit mehr als 14 Tagen in der Flotte ist und in den letzten 14 Tagen keinen abgerechneten Flug hatte, wird im geparkten Zustand mit 40% seiner Tagesmiete berechnet. Sein nächster abgerechneter Flug bringt es zurück auf den vollen Satz.
+
+Die Flotte bietet keine direkte Kaufaktion. Neue Flugzeuge werden über den verfügbaren Leasing- oder Startablauf erworben.
+
+## Flugzeug konfigurieren
+
+In der Konfiguration eines Flugzeugs kannst du unterstützte Punkte ändern, zum Beispiel:
+
+- Kennzeichen;
+- Anzeigename;
+- SimBrief-Profil;
+- Verteilung der Passagiersitze;
+- Frachtkonfiguration;
+- Kabinenvoreinstellungen.
+
+Aktuelle Formulargrenzen:
+
+- Kennzeichen: 2 bis 12 Zeichen und innerhalb des relevanten Bereichs eindeutig;
+- bis zu 1.000 Sitze pro Klasse;
+- bis zu 10.000 m³ Fracht;
+- bis zu 1.000.000 kg Frachtgewicht;
+- keine eigenen Gewichte über die veröffentlichten Flugzeugspezifikationen hinaus.
+
+Passagierflugzeuge brauchen mindestens einen Passagiersitz. Reine Frachtflugzeuge können keine Passagiere befördern. VIP-Flugzeuge verwenden eine feste Konfiguration. Die veröffentlichten Flugzeugspezifikationen sind die letzte Instanz.
+
+### Kabinenplatz
+
+Die Passagierhöchstzahl eines Flugzeugs ist seine reine Economy-Kapazität. Größere Sitze brauchen mehr Kabinenfläche, gemessen in Economy-Sitzen:
+
+| Klasse | Platz pro Sitz |
+| --- | ---: |
+| Economy | 1 |
+| Premium Economy | 1,25 |
+| Business | 2 |
+| First | 3 |
+
+Die Kabine passt, wenn der Gesamtplatz innerhalb der Passagierhöchstzahl bleibt. Bei einem Flugzeug mit 853 Sitzen belegen 14 First, 76 Business und 427 Economy 621 von 853, also passt das. 180 First und 260 Business belegen 1.060, also passt das nicht. Die Schieberegler stoppen bei dem, was noch passt, und die Kabinenvoreinstellungen erstellen Layouts, die passen. GA- und VIP-Kabinen von Geschäftsreisejets sind ausgenommen.
+
+Als der Kabinenplatz eingeführt wurde, hat FlyHub Flugzeuge korrigiert, deren Kabinen nicht passten. Die Economy-Sitze blieben erhalten, und die Premium-Klassen wurden gemeinsam so weit reduziert, bis die Kabine passte. Jedes korrigierte Flugzeug kann innerhalb von 60 Tagen einmal kostenlos umgebaut werden. Die Flotte zeigt das Datum, und der Airline-Inhaber hat eine Mitteilung im Posteingang erhalten. Der Verwaltungsverlauf protokolliert die Änderung.
+
+Bei Bedarf kannst du ein persönliches SimBrief-Profil anlegen. Es muss dir gehören und zum Flugzeugtyp passen.
+
+## Flugzeug reservieren
+
+Öffne ein Flugzeug und finde **Wer es fliegen kann** in seiner Übersicht. Du kannst das Flugzeug für bestimmte Arten von Einsätzen, für bestimmte Piloten oder für beides reservieren:
+
+- **Einsätze, für die es fliegen darf**: Flugplanrouten, Freiflüge, Touren sowie Charter & Events (Charter-Aufträge und Netzwerk-Events). Klicke auf **Nur Charter** für ein eigenes Charter-Flugzeug.
+- **Piloten, die es fliegen dürfen**: jeder Pilot, der den Typ fliegen kann, oder ein Rang und höher. Dafür müssen Ränge in den Belohnungen aktiviert sein. Mitarbeiter mit Zugriff auf alle Flugzeuge dürfen es immer fliegen.
+
+Piloten sehen reservierte Flugzeuge mit einem Hinweis wie **Charter-Flotte**. Die Rangleiter listet sie unter dem Rang, der sie freischaltet. Ein reserviertes Flugzeug folgt weiterhin deinen normalen Zugriffsregeln, ein Pilot braucht also beides. Bereits gebuchte Flüge bleiben unberührt, wenn du eine Reservierung änderst.
+
+## Flugzeugfoto hinzufügen
+
+Der Foto-Ablauf akzeptiert ein Querformat-Bild als JPEG, PNG oder WebP. Das aktuelle Formular verlangt mindestens 1.280 × 720 Pixel und eine Datei bis 4 MiB. FlyHub erstellt eine optimierte, private Version zur Anzeige.
+
+Wird ein Foto abgelehnt, nutze ein unterstütztes Format, ein Querformat und die Größe, die das Formular angibt. Ein fehlendes Foto hindert das Flugzeug nicht am Betrieb.
+
+## Flugzeug verlegen
+
+Wähle unter **Übersicht** einen aktiven Flughafen aus dem Netzwerk der Airline als Ziel. Suche nach ICAO-Code oder Flughafenname und wähle eine der angezeigten Stationen.
+
+- Eine Verlegung zu einem etablierten aktiven Drehkreuz ist kostenlos.
+- Eine Verlegung zu einem anderen aktiven Netzwerkflughafen kostet eine Distanzgebühr, die du vor der Bestätigung siehst.
+- Die Gebühr wird bei Bestätigung der Verlegung berechnet.
+- Statt zu bezahlen, kann ein Pilot das Flugzeug leer dorthin fliegen.
+- Das Ziel muss zum aktiven Netzwerk gehören.
+- Eine Wartungsverlegung muss an einem aktiven Drehkreuz enden.
+- Eine Wartungsüberführung läuft ohne Passagiere oder Fracht.
+
+Das Flugzeug muss für eine Verlegung verfügbar sein. Ein reservierter oder aktiver Flug oder ein nicht passender Wartungsstatus kann die Aktion blockieren.
+
+### Treibstoff
+
+Treibstoff an Bord bleibt zwischen den Flügen erhalten. Abgerechnet wird nur der Treibstoff, der oben draufgetankt wird. Der Treibstoffpreis hängt davon ab, wo der Flug abfliegt: Drehkreuz ×0,85, anderer Netzwerkflughafen ×1,00, außerhalb des Netzwerks ×1,25. Programme können diese Preise verschieben.
+
+## Flugzeug warten
+
+Die Wartung hat eine eigene Seite: [Wartung](./manage-maintenance). Kurz gesagt:
+
+- Öffne den Tab **Zustand** eines Flugzeugs und wähle **Service planen**, um einen **Schnellcheck** (6 h), eine **Gezielte Reparatur** (ein System), einen **Standardservice** (24 h) und einen **Großcheck** (72 h) zu vergleichen. Starte sofort oder buche eine Zeit an einem beliebigen Drehkreuz.
+- Jedes Drehkreuz hat Hangarplätze. Sind sie belegt, wartet ein gebuchter Service und startet dann automatisch.
+- Die Crew kann während des Service etwas finden. Du entscheidest, ob du es jetzt behebst oder für eine Anzahl Flüge aufschiebst.
+- **Flotte → Wartung** zeigt Hangars, wartende Entscheidungen, Vorschläge, einen 7-Tage-Planer, Zuverlässigkeit und die sanftesten Landungen.
+
+Der Flugzeugzustand kann **Gut**, **Bald warten**, **Wartung fällig**, **Überführung zu einem Drehkreuz**, **Wartung am Drehkreuz**, **In Wartung** oder **Am Boden** lauten. Solange eine Wartung fällig ist, können Piloten das Flugzeug nicht buchen, es sei denn, ein Manager wählt **Trotzdem 7 Tage fliegen** (abgelehnt unter 55% Zustand).
+
+## Geleastes Flugzeug zurückgeben
+
+Bevor du **Flugzeug zurückgeben** wählst, kläre alle reservierten oder aktiven Flüge. Das Flugzeug muss verfügbar oder am Boden sein, und das handelnde Teammitglied braucht die nötigen Zugriffe auf Flugzeug, Leasing und Finanzen.
+
+Die Bestätigung zeigt, was jetzt berechnet wird: nichts nach der Mindestlaufzeit oder 30 Tage Zusatzmiete davor. Nach der Bestätigung endet die Tagesmiete, das Flugzeug verlässt die aktive Flotte, und seine Historie bleibt erhalten. Auf dieser Seite gibt es keine direkte Rückgängig-Aktion.
+
+## Flugzeug innerhalb einer Gruppe übertragen
+
+Wenn deine Gruppe mehr als eine Airline betreibt, kann die Flotte eine Übertragung an eine andere aktive betreibende Airline derselben Gruppe anbieten. Wähle das Ziel und gib den Grund an, den das Formular verlangt.
+
+Das Flugzeug muss verfügbar oder am Boden sein, ohne reservierten oder aktiven Flug und ohne geplante oder laufende Wartung. Quelle und Ziel müssen beide aktive Gruppen-Airlines sein, und das handelnde Teammitglied braucht in beiden Kontexten die nötigen Zugriffe. Ein Übertragungsgrund hat normalerweise 3 bis 500 Zeichen.
+
+## Rollen und blockierte Aktionen
+
+Inhaber und Manager haben normalerweise weitreichenden Zugriff auf die Flotte. Das Flottenteam kann flugzeugbezogene Aufgaben verwalten, während Betrieb und andere Rollen nur lesend oder eingeschränkt zugreifen dürfen. Jede Aktion wird gegen die aktuelle Rolle und den aktuellen Airline-Status geprüft.
+
+Häufige Gründe, warum eine Aktion nicht verfügbar ist:
+
+- ein aktiver oder reservierter Flug;
+- laufende Wartung;
+- ein Flugzeug außerhalb eines nötigen Drehkreuzes;
+- unzureichender Zustand;
+- unzureichendes Gruppenguthaben;
+- ein doppeltes Kennzeichen;
+- eine ungültige Konfiguration;
+- ein Ziel außerhalb des Netzwerks;
+- eine fehlende Berechtigung bei der ausgewählten betreibenden Airline.
+
+Ist ein Button sichtbar, die Bestätigung aber abgelehnt, lade die Flotte neu und prüfe Flugzeugstatus, Ziel, Guthaben und Rollenzugriff, bevor du es erneut versuchst.
+
+## Flotte, öffentliche Profile und Dispatch
+
+Der Tab Flotte auf dem öffentlichen Profil ist schreibgeschützt und zeigt womöglich eine gruppenweite Flotte mit Filtern und zusammengefasster Aktivität. Er kann weder Flugzeuge leasen, konfigurieren, warten, verlegen, übertragen noch ausmustern.
+
+Dispatch listet nur Flugzeuge, die für den gewählten Einsatz geeignet sind. Es prüft Einsatzzweck, Typ, Station, Verfügbarkeit, Zustand, Wartungsstatus und Routenanforderungen. Eine Wartungsüberführung im Dispatch ist ein besonderer Flug ohne Passagiere und Fracht. Sie ist nicht dasselbe wie eine administrative Verlegung in der Flotte.
+
+Die Flotte bietet keine direkte Kaufaktion, keine Ausmusterung einzelner Flugzeuge und keine Steuerung von Flugdurchführungen. Für diese Teile nutze [Dispatch](./dispatch), [Meine Flüge](./my-flights) und [Betrieb](./manage-operations).
+
+## Lade-, Leer- und Wiederherstellungszustände
+
+Die Flotte kann getrennte Ladezustände für Zugriff, Flottenliste, ausgewähltes Flugzeug, Leasingkatalog, SimBrief-Profile, Bilder und Befehle anzeigen. Sie kann außerdem zeigen: kein ausgewähltes Flugzeug, keine Suchtreffer, keine abgeschlossenen Flüge, keine Kosten oder keine Wartungshistorie.
+
+Lädt die Flotte nicht, nutze **Aktualisieren** oder lade die Seite neu. Scheitert ein Befehl, nimm nicht an, dass er angewendet wurde. Öffne das Flugzeug erneut und prüfe Station, Zustand, Leasing und Verfügbarkeit. Folge für den nächsten Schritt der Meldung, die die Seite anzeigt.

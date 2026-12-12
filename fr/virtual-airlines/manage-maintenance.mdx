@@ -1,0 +1,199 @@
+---
+title: Gérer la maintenance de la compagnie
+description: Options d'entretien, baies de hangar, constatations, éléments différés, fiabilité et planificateur de maintenance.
+---
+
+# Gérer la compagnie : Maintenance
+
+Chaque vol use vos avions. La maintenance est l'endroit où vous décidez quand, où et dans quelle mesure réparer, en arbitrant entre temps d'immobilisation, coût et fiabilité. Rien n'est facturé sans être montré au préalable, et une compagnie qui néglige la maintenance pendant un certain temps continue de voler, simplement moins bien.
+
+La maintenance se trouve à deux endroits :
+
+- **Flotte → Contrôle des avions → Santé** pour un avion : ses systèmes, ses options d'entretien, ses constatations, ses éléments ouverts, qui l'a usé et son historique.
+- **Flotte → Maintenance** pour l'ensemble de la flotte : hangars, liste d'attente, décisions, suggestions, planificateur sur 7 jours, fiabilité et pilotes.
+
+Vous avez besoin de l'autorisation **maintenance** ou **avion** pour agir. Acheter des baies de hangar et remettre un avion en service nécessitent également l'autorisation **finances**.
+
+## Santé et usure
+
+- La santé d'un avion est un mélange pondéré de quatre systèmes : cellule 32 %, moteurs 34 %, train d'atterrissage 19 %, freins 15 %.
+- Chaque système affiche **Bon** à partir de 65 % ou plus, **Usé** en dessous de 65 %, **Entretien dû** en dessous de 40 %, et **Cloué au sol** en dessous de 20 %.
+- Chaque vol use les systèmes. Les heures et les cycles usent chaque avion ; les atterrissages au-delà de 300 fpm ajoutent davantage d'usure plus l'atterrissage est dur, et les mauvais scores ainsi que les masses d'atterrissage élevées ajoutent aussi de l'usure. Un pilote souple maintient un avion de ligne au-dessus de 80 % pendant environ 75 vols, un pilote moyen pendant environ 45, et un pilote qui atterrit à 500-600 fpm pendant environ 15. **Santé** indique ce qui a causé l'usure du dernier vol.
+- Les systèmes vieillissent : à mesure qu'un avion accumule des cycles, chaque système s'use un peu plus vite, jusqu'à 50 % plus vite après environ 4 000 cycles. Une visite lourde réinitialise ce compteur.
+- En dessous de 90 % de santé, l'avion reçoit moins de réservations et coûte plus cher par vol. À 40 %, cela peut aller jusqu'à 34 % de passagers et de fret en moins et jusqu'à +35 % de coût de l'avion.
+
+La maintenance devient **due** lorsqu'un système tombe sous 40 %, que l'avion atteint sa prochaine visite (heures ou cycles), ou qu'un élément différé devient en retard. Tant qu'elle est due, les pilotes ne peuvent pas réserver l'avion, sauf si vous choisissez **Voler malgré tout pendant 7 jours** (refusé en dessous de 55 % de santé). En dessous de 40 % de santé globale, l'avion doit être entretenu dans un hub, ou convoyé à vide jusqu'à celui-ci d'abord.
+
+## Options d'entretien
+
+Sélectionnez **Planifier l'entretien** dans l'onglet **Santé** de l'avion. Les options sont présentées côte à côte, chacune avec son prix, sa durée, la santé qui en résulte par système, la prochaine visite et la probabilité que l'équipage trouve quelque chose.
+
+| Entretien | Durée | Ce qu'il fait | Idéal pour |
+| --- | --- | --- | --- |
+| **Contrôle rapide** | 6 h | Les systèmes sous 85 % remontent à 85 %. Repousse la limite de contrôle d'environ 50 heures ou 20 cycles. | Remettre l'avion en service pour les vols de ce soir |
+| **Réparation ciblée** | 3 à 10 h (les gros avions prennent plus de temps) | Un système remonte à 95 %. Les autres restent en l'état. | Seuls les freins ou le train sont bas |
+| **Entretien standard** | 24 h | Chaque système remonte à au moins 95 %. Prochaine visite dans 200 heures ou 60 cycles. | L'entretien normal |
+| **Visite lourde** | 72 h | Tout remonte à 100 %, vieillissement réinitialisé, prochaine visite dans 300 heures ou 90 cycles. | Avions très sollicités et semaines calmes |
+
+Un système ne baisse jamais pendant la maintenance : celui qui est déjà au-dessus de la cible conserve sa valeur.
+
+### Prix
+
+Le prix dépend du type d'avion et du nombre de points de santé réellement restaurés : un avion usé coûte plus cher, et les petits avions coûtent peu. Un entretien de Cessna coûte quelques centaines de FH$ ; un entretien standard d'A320 à 80 % de santé coûte environ FH$32 000, celui d'un 777 environ FH$125 000. Les entretiens effectués à votre base de maintenance sont moins chers de 15 %, et la première visite lourde d'une nouvelle compagnie est gratuite.
+
+Le prix est recalculé au démarrage des travaux ; un entretien réservé pour plus tard reflète donc l'état de l'avion à ce moment-là. Il est facturé lorsque l'avion retourne en service, avec les constatations que vous avez choisi de corriger.
+
+### Démarrer maintenant ou réserver pour plus tard
+
+- **Démarrer maintenant** lance immédiatement les travaux lorsque l'avion se trouve dans un hub actif, n'est pas réservé pour un vol et qu'une baie est libre.
+- **Réserver pour plus tard** vous permet de choisir un créneau jusqu'à 30 jours à l'avance et n'importe quel hub actif. Les vols antérieurs à l'entretien peuvent toujours être réservés ; ceux qui chevauchent la fenêtre d'entretien ne le peuvent pas.
+
+Si les travaux ne peuvent pas encore démarrer, l'entretien attend et démarre automatiquement dès que possible. Le détail de l'avion indique pourquoi il attend :
+
+| Ligne d'attente | Signification |
+| --- | --- |
+| Réservé pour … | L'heure réservée n'est pas encore arrivée. |
+| En attente d'une baie à … | Toutes les baies de ce hub sont occupées. |
+| Démarre lorsqu'il atteint … | L'avion n'est pas encore au hub d'entretien. Faites-le voler ou déplacez-le là-bas. |
+| Démarre après son vol réservé | Il est réservé ou en vol. |
+| Impossible de démarrer : … | Autre chose fait obstacle, par exemple le hangar ne fait pas partie de vos hubs actifs. |
+
+Vous pouvez annuler un entretien réservé ou en cours à tout moment. Rien n'est facturé, et les constatations déjà relevées restent sur l'avion.
+
+Lorsque la durée des travaux est écoulée et que toutes les constatations ont été tranchées, l'avion revient automatiquement en service dans la minute, ou vous pouvez sélectionner **Remettre en service**. Une compagnie qui ne peut pas payer garde l'avion au hangar jusqu'à ce qu'elle le puisse.
+
+## Hangars et votre base de maintenance
+
+Chaque hub actif dispose de baies de hangar. Une baie accueille un avion pendant la durée des travaux ; les baies sont partagées par toutes les compagnies d'un groupe.
+
+| Taille du hub | Baies |
+| --- | ---: |
+| Petit | 1 |
+| Moyen | 2 |
+| Grand | 3 |
+| Votre base de maintenance | +1 |
+
+Vous pouvez acheter jusqu'à 3 baies supplémentaires par hub dans **Flotte → Maintenance**. Chacune coûte plus cher que la précédente : FH$40 000 / 60 000 / 90 000 pour un hub petit / moyen / grand, multiplié par le nombre de baies déjà achetées plus une. Les baies sont un achat unique sans frais quotidiens.
+
+Chaque hub actif peut assurer tous les entretiens, visites lourdes comprises : chaque hub que vous ouvrez est donc aussi une station de maintenance. Votre **base de maintenance** est le hub que vous choisissez comme principal : il dispose d'une baie supplémentaire et les entretiens y sont 15 % moins chers. Tant que vous n'en choisissez pas, votre aéroport d'attache est la base s'il s'agit d'un hub. Modifiez-la avec **Définir comme base**.
+
+## Constatations
+
+Lorsque les travaux démarrent, l'équipage inspecte l'avion et peut trouver quelque chose : jusqu'à 3 constatations par entretien, au maximum une par système. Les visites lourdes sont les plus poussées : elles trouvent le plus de choses, mais les réparations sont peu coûteuses. Les contrôles rapides et les réparations ciblées trouvent le moins.
+
+Chaque constatation apparaît sur une ligne avec deux choix :
+
+- **Corriger** : ajoute ses heures et son coût à l'entretien. Le temps supplémentaire lié aux constatations est plafonné à 24 heures par entretien.
+- **Différer** : voler avec elle pendant un certain nombre de vols. La ligne indique exactement ce que fait le report.
+
+Certaines constatations doivent être corrigées. Un avion monomoteur ne peut pas voler avec une panne de moteur, et tout élément en retard doit être corrigé. Les remarques sont cosmétiques et ne nécessitent aucune décision.
+
+Si vous ne décidez pas, l'avion attend jusqu'à 24 heures après la fin des travaux, puis chaque constatation non tranchée est différée. Si l'avion porte déjà 3 éléments différés, il est corrigé à la place.
+
+### Effet d'un élément différé
+
+| Effet | Exemple |
+| --- | --- |
+| Usure accélérée | Unités de freins usées : les freins s'usent 1,5 fois plus vite |
+| Plafond de santé | Jeu des gouvernes : les entretiens ne peuvent pas remonter la cellule au-dessus de 80 % |
+| Coût d'exploitation | APU inopérant : +2 % sur le coût de chaque vol (alimentation au sol) |
+| Limite de tronçon | Défaut de pressurisation : tronçons de moins de 2 h uniquement |
+| Remarqué par les passagers | Usure de la cabine : pèse sur la fiabilité |
+
+Chaque vol décompte un report. Avec 2 vols restants, vous recevez un rappel. Lorsque le report expire, l'élément devient **en retard**, l'avion passe en **Maintenance due**, et l'entretien suivant doit le corriger. Certains éléments s'aggravent s'ils restent trop longtemps : une bosse de manutention au sol devient de la corrosion, et la corrosion devient une réparation structurelle.
+
+Un avion peut porter au maximum **3 éléments différés**. N'importe quel entretien peut les corriger ; une réparation ciblée corrige les éléments de son propre système.
+
+### Un seul système pour tous les avions
+
+Les constatations fonctionnent de la même manière, du Cessna 152 à l'A380. Chaque type d'avion dispose d'un profil (taille, à pistons, turbopropulseur ou réacteur, nombre de moteurs, train fixe ou rétractable, pressurisé ou non, APU, cabine passagers, fret ou VIP), et chaque constatation n'apparaît que sur les avions auxquels elle correspond. Un Cessna peut avoir des bougies encrassées ; un A380 peut avoir une constatation à l'endoscope sur son moteur n° 3. La durée de réparation augmente avec la taille de l'avion, et le coût de réparation suit le prix d'entretien propre à l'avion.
+
+### Ce qui rend les constatations plus probables
+
+- Atterrissages fermes, surtout pour le train et les freins.
+- Beaucoup de cycles ou d'heures depuis le dernier entretien.
+- Nombre total élevé de cycles (âge).
+- Un accident dans les 180 derniers jours.
+- Tronçons très courts ou très longs.
+- Éléments déjà différés.
+
+Un pilotage prudent se voit : un avion piloté en douceur présente moins de constatations. Un entretien sans constatation rend le suivant légèrement plus chanceux ; une constatation remet ce compteur à zéro.
+
+Le programme **Prestataire de maintenance** rend les constatations plus rares et moins coûteuses à corriger. Le niveau 3 (Partenaire de maintenance lourde) corrige également une constatation par mois gratuitement. Voir [Programmes](./manage-programs).
+
+### Comptes rendus des pilotes
+
+Certaines constatations apparaissent entre deux entretiens :
+
+- Un atterrissage **sévère** (2,8 g ou plus, ou 1 200 fpm ou plus) crée une **Inspection après atterrissage dur** : inspectez le train dans les 2 vols.
+- Un atterrissage **ferme** (plus de 600 fpm ou 2,0 g) est seulement consigné. Il ne cloue jamais l'avion au sol, mais le train s'use un peu plus vite jusqu'à l'entretien suivant qui contrôle le train. Un troisième atterrissage ferme avant cet entretien impose l'inspection.
+- Rarement, un pilote consigne quelque chose après un vol, comme un impact d'oiseau, un impact de foudre ou un APU inopérant.
+
+La constatation indique le pilote et le taux d'atterrissage. Si le vol est ensuite supprimé, son compte rendu disparaît aussi.
+
+### Avis de flotte
+
+Environ tous les deux mois, FlyHub peut publier un avis de flotte, comme une inspection du train sur les avions à nombre de cycles élevé, ou un contrôle des supports moteur sur les avions à turbine. Il s'applique à chaque avion concerné, avec environ 20 vols pour se conformer, et n'importe quel entretien peut le corriger.
+
+## Fiabilité
+
+La fiabilité correspond à la part des vols effectués en bon état par vos avions sur les 30 et 90 derniers jours. Les éléments suivants la font baisser :
+
+| Lors d'un vol | Compte pour |
+| --- | --- |
+| Effectué alors que la maintenance était due (voler malgré tout) | 1 vol perdu |
+| Effectué avec un élément en retard | 1 vol perdu |
+| Un MAYDAY | 3 vols perdus |
+| Effectué avec une cabine usée | ¼ de vol |
+| Effectué avec des éléments différés | ⅒ de vol |
+
+La fiabilité alimente la [réputation](./reputation-and-progress) de votre compagnie : le score de fiabilité de la réputation ne peut pas dépasser la fiabilité de maintenance, et une faible fiabilité réduit la partie qualité de vol de la réputation (90 % de fiabilité coûte 0,2 point, 50 % coûte 1 point, au maximum 2).
+
+## Outils de planification
+
+**Flotte → Maintenance** réunit tout :
+
+- **Hangars** : les baies de chaque hub, ce qui s'y trouve, la date à laquelle chaque avion est prêt et la liste d'attente.
+- **En attente de vous** : les constatations qui nécessitent une décision.
+- **Suggestions** : les avions qui ont besoin d'attention, avec l'entretien qui résout le problème au moindre coût, par exemple une réparation ciblée lorsqu'un système est en retard, ou un contrôle rapide pour un élément en retard. Les suggestions n'agissent jamais seules.
+- **Prévisions** : le nombre d'avions qui arriveront à échéance dans les 7 prochains jours au rythme actuel, comparé à vos baies.
+- **Planificateur sur 7 jours** : vols réservés et entretiens sur une chronologie par avion, pour placer les entretiens dans les creux.
+- **Éléments différés et en retard** sur l'ensemble de la flotte.
+- **Pilotes les plus doux** : pilotes classés selon l'usure qu'ils causent par vol, avec leur atterrissage moyen et leurs atterrissages fermes sur les 30 derniers jours. L'onglet **Santé** de chaque avion comporte le même tableau sous **Qui l'a usé**.
+
+Les avions gagnent aussi des **jalons**, comme 1 000 heures de cellule, 500 cycles, Visite lourde n° 2, ou plusieurs entretiens sans constatation d'affilée.
+
+## Pilote automatique
+
+Facultatif. Dans **Flotte → Maintenance**, **Pilote automatique → Paramètres** (nécessite l'accès à la maintenance ou aux avions). Il vérifie toutes les 10 minutes et réserve via vos hangars et vos prix habituels : tout ce qu'il réserve apparaît dans le hangar et peut être annulé comme vos propres réservations.
+
+- **Réserver les entretiens** : **Désactivé**, **Sécurité uniquement** (réserve seulement ce qui ne peut pas voler sans entretien : éléments en retard, visites arrivées à échéance, sous le seuil de sécurité) ou **Garder la flotte en bonne santé** (également ce qui arrive à échéance dans les jours que vous choisissez, les reports sur le point d'expirer et un système faible). Il choisit l'entretien le moins cher qui résout le problème, par exemple une réparation du train d'atterrissage pour une inspection du train en retard.
+- **Trancher les constatations à ma place** : corrige les constatations jusqu'au montant que vous fixez et diffère les plus coûteuses lorsqu'elles peuvent attendre. Les éléments obligatoires sont toujours corrigés. Vous pouvez toujours modifier n'importe quelle décision.
+- **Garde-fous** : un budget mensuel, un solde en dessous duquel il ne descend jamais, les hubs qu'il peut utiliser, et une option pour garder une baie libre pour vos propres réservations. Il ne réserve jamais une visite lourde et ne prend jamais un avion qui a un vol réservé.
+- **Missions de convoyage** : lorsqu'un avion a besoin d'un hub, chaque pilote reçoit une mission dans sa Boîte de réception pour le faire voler jusqu'au hub autorisé le plus proche. Le premier pilote qui réserve cette route avec cet avion la prend, et les autres sont informés de qui l'a prise. Si ce pilote l'abandonne, la mission se rouvre. Si l'avion se déplace autrement, la mission se ferme et les pilotes sont informés. Les avions dus ont besoin de votre acceptation du risque pour voler, donc le pilote automatique vous laisse ces cas.
+- **Résumé du lundi** : une note hebdomadaire dans la Boîte de réception de tous les membres ayant accès à la maintenance : ce qui a été réservé et décidé, le coût de la maintenance, ce qui attend votre décision, les atterrissages fermes et sévères, et le hub qui a fait attendre un avion faute de baie, avec le prix d'une baie supplémentaire.
+
+## Alertes
+
+Les gestionnaires disposant de l'accès à la maintenance reçoivent des notifications dans la Boîte de réception lorsque :
+
+- des constatations nécessitent une décision ;
+- les travaux sont terminés mais des constatations restent non tranchées ;
+- un entretien réservé démarre, ou un avion revient en service ;
+- un pilote consigne quelque chose ;
+- un élément différé n'a plus que 2 vols, devient en retard ou s'aggrave ;
+- un avis de flotte arrive.
+
+Chaque notification ouvre l'avion ou la vue Maintenance. Les canaux Discord peuvent également recevoir les **Actualités de maintenance** (entretien démarré, retour en service, avis de flotte). Voir [Webhooks](./webhooks).
+
+## Questions
+
+**Pourquoi mon prix a-t-il changé entre la réservation et le démarrage ?** Le prix est recalculé au démarrage des travaux, en fonction de l'état de l'avion à cet instant et du hub où il est entretenu.
+
+**Pourquoi ne puis-je pas différer cette constatation ?** Elle est obligatoire (un avion monomoteur ne peut pas différer une panne moteur), elle est en retard, ou l'avion porte déjà 3 éléments différés.
+
+**Pourquoi mon avion ne revient-il pas en service ?** La durée des travaux n'est pas terminée, une constatation n'est pas tranchée, ou la compagnie ne peut pas encore payer. L'onglet **Santé** indique laquelle.
+
+**Pourquoi mon entretien réservé attend-il toujours ?** Lisez la ligne d'attente : toutes les baies sont occupées, l'avion n'est pas au hub, ou il est en vol. Achetez une baie, déplacez l'avion ou patientez ; il démarre automatiquement.
+
+**Pourquoi les pilotes ne peuvent-ils pas réserver un long vol ?** Un élément différé limite la durée des tronçons. Corrigez-le lors du prochain entretien.

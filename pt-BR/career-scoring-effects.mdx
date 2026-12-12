@@ -1,0 +1,149 @@
+---
+title: Efeitos da pontuação na Carreira
+description: Entenda como as pontuações dos voos afetam treinamento, reputação, cheques em rota, advertências, fadiga e a progressão da Carreira.
+---
+
+O Modo Carreira usa a pontuação de voo do FlyHub como parte da progressão.
+
+Para o guia completo de pontuação, leia [Pontuação e XP](/pt-BR/scoring-xp). Esta página explica especificamente o que a pontuação afeta no Modo Carreira.
+
+## O que a pontuação de voo da Carreira pode afetar
+
+A pontuação de voo da Carreira pode afetar:
+
+- Progresso de treinamento.
+- Aprovação ou reprovação em habilitação de tipo.
+- Avaliações semanais de desempenho.
+- Advertências.
+- Resultados de cheques em rota.
+- Reputação.
+- Prontidão para promoção.
+- Atratividade no mercado de trabalho.
+- Ofertas futuras.
+- Histórico do diário de bordo da Carreira.
+
+Para os limites exatos de reputação e as penalidades, veja [Reputação da Carreira](/pt-BR/career-reputation).
+
+## Treinamento
+
+Os contratos de treinamento exigem uma média mínima de pontuação.
+
+Se a sua média de treinamento ficar abaixo do requisito do contrato, você pode reprovar no programa de treinamento.
+
+Sempre confira o contrato antes de começar. A dificuldade inicial e o tipo da oferta podem mudar a média exigida.
+
+Veja [Habilitações de tipo e treinamento da Carreira](/pt-BR/career-type-ratings-training).
+
+## Desempenho semanal
+
+Os voos da Carreira em serviço ativo são avaliados semanalmente.
+
+Se a média semanal ficar abaixo de 7,5/10, você pode receber uma advertência. Duas advertências no mesmo mês podem levar à demissão, a menos que haja proteção aplicável.
+
+Veja [Conformidade da Carreira](/pt-BR/career-compliance).
+
+## Cheques em rota
+
+Os cheques em rota são mais rigorosos que os voos normais.
+
+Um cheque em rota precisa de nota maior que 9,0/10 para ser aprovado.
+
+Um comandante checador voa em um voo a cada 20 voos da Carreira. Se essa avaliação ficar abaixo da nota, o comandante voa no seu próximo voo novamente, sem custo. Uma segunda falha deixa você em solo até pagar uma recertificação em simulador. Veja [Conformidade da Carreira](/pt-BR/career-compliance).
+
+## Penalidades por fadiga
+
+Se você voar muitos voos da Carreira em um curto período, o FlyHub pode aplicar uma penalidade por fadiga.
+
+A fadiga da Carreira se baseia no tempo de voo real registrado, na atividade recente da Carreira, no descanso no mundo real e no uso de velocidade de simulação. O uso alto de velocidade de simulação pode aumentar a pressão, porque serviços grandes da Carreira são comprimidos em sessões mais curtas no mundo real.
+
+As penalidades por fadiga afetam apenas a pontuação da Carreira e são limitadas a 4 pontos. O FlyHub não aplica uma penalidade rígida separada por quantidade de voos; os voos recentes importam pelo próprio índice de fadiga.
+
+Isso pode prejudicar treinamento, cheques em rota, desempenho semanal e reputação. Quando um comandante checador estiver voando no seu próximo voo, descanse antes.
+
+Para exemplos e detalhes de recuperação, veja [Fadiga na Carreira](/pt-BR/career-fatigue).
+
+## Pontualidade na partida
+
+O Modo Carreira também pode pontuar se você partiu no horário.
+
+O FlyHub compara o horário OUT planejado do OFP do SimBrief com a partida real detectada pelo FlyHub.
+
+Essa verificação usa o horário UTC real. Não usa o relógio do simulador.
+
+As partidas têm uma janela de tolerância de 15 minutos para cada lado do horário OUT do OFP.
+
+Se você sair mais de 15 minutos antes ou depois do horário OUT do OFP, o FlyHub pontua apenas os minutos completos além dessa tolerância, a 0,05 ponto por minuto.
+
+A penalidade de pontualidade na partida é limitada a 2,50 pontos.
+
+Exemplo:
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1944Z
+Deviation: 14 minutes
+Scored minutes: 0 minutes
+Penalty: 0.00 points
+```
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1946Z
+Late departure: 16 minutes
+Scored minutes: 1 minute
+Penalty: 0.05 points
+```
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1914Z
+Early departure: 16 minutes
+Scored minutes: 1 minute
+Penalty: 0.05 points
+```
+
+Isso significa que você deve gerar ou importar o OFP antes do voo, revisar o horário OUT planejado e iniciar o voo perto desse horário.
+
+Para a explicação operacional completa da pontuação, incluindo peso do OFP, combustível, reservas e verificações de táxi, veja [Pontuação e XP](/pt-BR/scoring-xp).
+
+## Rastreamento offline
+
+Voos offline da Carreira ainda precisam dos check-ins obrigatórios e das informações do debriefing.
+
+A pontuação offline depende das informações que você registra, dos pontos de controle obrigatórios, da plausibilidade, da pontualidade e da confiança.
+
+Para o guia completo, veja [Modo manual e offline](/pt-BR/manual-mode).
+
+## Rastreamento online
+
+O rastreamento online fornece ao FlyHub dados de telemetria de configurações de simulador compatíveis.
+
+Essa telemetria pode pontuar o voo com mais detalhes, incluindo configuração de flaps específica da aeronave, configuração de pouso, batida de cauda, batida de asa/motor, vento de cauda, vento transversal, manejo da aeronave, pouso, velocidade, altitude, luzes, altímetro, comportamento de rota e outros eventos de voo. As mesmas regras de pontuação são compartilhadas com o Modo Voo Livre; a Carreira acrescenta depois os seus próprios efeitos de progressão e conformidade.
+
+Para configuração e uso, veja [Rastreamento online](/pt-BR/online-tracking).
+
+## Bons hábitos para a pontuação da Carreira
+
+- Use o modo de rastreamento correto.
+- Faça os check-ins offline obrigatórios se voar offline.
+- Gere ou importe o OFP quando for necessário.
+- Parta perto do horário OUT planejado do OFP.
+- Comece perto do aeroporto de origem.
+- Evite pressa na configuração.
+- Evite penalidades por fadiga.
+- Trate voos de treinamento e cheques em rota como avaliações sérias.
+- Revise a entrada do voo depois de concluí-lo para ver o que afetou a pontuação.
+
+## Onde revisar a pontuação da Carreira
+
+Abra a entrada do voo concluído pelo Perfil da Carreira ou pelo diário de bordo da Carreira.
+
+A entrada do voo pode mostrar:
+
+- Pontuação.
+- Detalhamento da pontuação.
+- Telemetria registrada.
+- Rota e aeronave.
+- Dados de tempo.
+- Eventos do voo.
+- Efeitos na Carreira.

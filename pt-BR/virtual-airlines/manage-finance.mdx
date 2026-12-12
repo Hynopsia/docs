@@ -1,0 +1,104 @@
+---
+title: Financeiro da companhia
+description: Confira a posição de caixa, os resultados mensais, os voos pagos, os custos fixos, o ponto de equilíbrio e o histórico de transações de uma companhia aérea virtual.
+---
+
+# Gerenciar companhia: Financeiro
+
+**Financeiro** é uma visão somente leitura do caixa da sua companhia, dos resultados dos voos, dos compromissos recorrentes, das previsões e do histórico de transações. Ele não oferece controles para pagamentos manuais, ajustes ou edições de acertos.
+
+## Abrir Financeiro
+
+1. Abra uma companhia ativa em **Companhias**.
+2. Abra o perfil dela e selecione **Gerenciar companhia**.
+3. Selecione **Financeiro**.
+
+O Financeiro está disponível para membros ativos da companhia ou do grupo com acesso financeiro. Proprietários, gerentes e equipe financeira normalmente têm acesso. Operações, Frota, Horários, Pilotos, Rede, Despacho e funções apenas de piloto não recebem acesso financeiro por padrão.
+
+## Visão financeira geral
+
+O cabeçalho mostra o **Caixa disponível** e a **Receita**, os **Custos** e o **Líquido** do mês que você escolher, por exemplo **Receita · outubro de 2026**. O mês atual aparece marcado como **até agora**. Escolha um mês ou **Todo o período** (até 12 meses). Os valores estão em FH$.
+
+Quando algo limita a companhia, uma linha **O que limita a companhia hoje** mostra qual é o problema e um botão para a página que o resolve. É a mesma linha que aparece em [Programas](/pt-BR/virtual-airlines/manage-programs) e na [Visão geral](/pt-BR/virtual-airlines/manage-overview) da gestão.
+
+Abaixo dela, **Movimentação de caixa** mostra em gráfico os últimos 30 dias: entradas, saídas e saldo de caixa por dia UTC, além de para onde o dinheiro foi.
+
+A visão geral também mostra:
+
+- **Resultados mensais**: receita, custos e líquido de cada mês civil UTC;
+- **Resultados por companhia** (somente em grupos): receita, custos e líquido de cada companhia no mês selecionado, com o total do grupo logo abaixo;
+- os **Voos pagos** mais recentes;
+- **Caixa dura**, **Custos fixos por dia**, **Ponto de equilíbrio** e a **Previsão de caixa** no painel lateral;
+- aquilo que a companhia paga: aeronaves arrendadas, estações de aeroporto, horários, programas e contratos de arrendamento.
+
+As previsões assumem que os últimos 30 dias de voo e os custos fixos de hoje permanecem os mesmos. São estimativas de planejamento, não receitas garantidas.
+
+### Números compartilhados com Programas
+
+Financeiro e [Programas](/pt-BR/virtual-airlines/manage-programs) usam os mesmos números, com os mesmos nomes:
+
+| Nome | O que significa |
+| --- | --- |
+| **Custos fixos por dia** | O que a companhia paga todas as noites, voe ou não: arrendamentos de aeronaves, estações de aeroporto, taxas de horários e taxas de programas, já com os descontos de standby. |
+| **Líquido médio por voo** | O que um voo pago deixou depois dos próprios custos e do pagamento da tripulação, em média nos últimos 30 dias. |
+| **Ponto de equilíbrio** | Voos por semana necessários para pagar os custos fixos diários com o líquido médio por voo. |
+| **Caixa dura** | Caixa dividido pelo que a companhia perde por dia no ritmo dos últimos 30 dias, com a receita dos voos incluída. **Coberto pelos voos** significa que os voos geram pelo menos o valor dos custos fixos. |
+
+### Dois números de autonomia
+
+**Caixa dura** mostra o que acontece se a companhia continuar voando como vem voando. **Se ninguém voar** é o pior cenário. O Financeiro mostra os dois, além da reserva:
+
+| Nome | O que significa |
+| --- | --- |
+| **Líquido por dia** | Receita dos voos no ritmo dos últimos 30 dias menos os custos fixos por dia. |
+| **Se ninguém voar** | O pior cenário: caixa menos a manutenção agendada, dividido pelos custos fixos por dia, sem receita de voos. |
+| **Reserva de 30 dias** | 30 dias de custos fixos mais a manutenção agendada. **Caixa acima da reserva** ou **Abaixo da reserva** compara o valor com o caixa. |
+
+Em **Ponto de equilíbrio**, o Financeiro indica o que fazer em seguida: quantos voos a mais por semana cobrem os custos fixos, ou que os voos perdem dinheiro em média e que as tarifas ou os custos por voo precisam de revisão.
+
+### Custos fixos por dia
+
+Os custos fixos são arrendamentos de aeronaves, estações e hubs de aeroporto, taxas de horários e taxas de programas. Não há custos de pessoal. O Financeiro mostra o valor realmente cobrado, já com os descontos de standby, e, quando algo está em standby, também mostra quanto o standby economiza e o preço cheio.
+
+Eles são cobrados do caixa da companhia todas as noites às **00:10 UTC**, mesmo quando o saldo já está abaixo de zero. Um horário só é cobrado nos dias de operação UTC dele. Quando as taxas de arrendamento ou de estações de aeroporto ainda vão ser cobradas, a página mostra uma estimativa ao preço cheio.
+
+Tudo o que fica parado por 14 dias ou mais paga menos até voar de novo: horários e estações de aeroporto pagam 25% (nunca o aeroporto base), e aeronaves arrendadas pagam 40%. Estações de aeroporto com menos de 3 voos de entrada ou saída em 30 dias pagam 50%. Elas ainda podem ser voadas. Veja [Preços de standby](/pt-BR/virtual-airlines/manage-programs).
+
+A manutenção agendada não é um custo diário. Ela é paga uma única vez, quando é executada, e o Financeiro a lista entre os custos fixos para que você possa se planejar.
+
+## Voos pagos
+
+A visualização **Voos pagos** lista as finanças de cada voo aceito: companhia, voo, data, receita, custos, pagamento da tripulação, líquido e um link **Ver detalhamento**.
+
+Selecione **Ver detalhamento** para abrir o registro econômico do voo no diário de bordo da companhia. Os **Custos** já incluem o pagamento da tripulação; o **Líquido** é a receita menos os custos.
+
+A lista usa 25 voos por página. Se um voo concluído não tiver relatório, a página informa que o relatório não está disponível.
+
+## Extrato
+
+O **Extrato** lista cada movimentação de dinheiro. Pesquise por voo, aeroporto ou tipo de custo, escolha **Entradas**, **Saídas** ou ambas, e filtre por mês ou por companhia quando a companhia pertencer a um grupo.
+
+Cada voo ocupa uma linha; abra **Detalhamento** para ver cada custo e cada receita. As taxas de arrendamento, de estações de aeroporto e de horários são somadas por dia UTC, e a abertura de rotas, por semana UTC; abra **Detalhamento** para ver cada cobrança. Movimentações pontuais, como o caixa inicial, as taxas de configuração de programas, as reformas de cabine ou as devoluções antecipadas de arrendamento, mostram uma breve nota explicando do que se trata.
+
+O extrato usa 25 linhas por página. Uma linha expandida mostra até 100 lançamentos. Use os controles da página para navegar pelos resultados mais antigos.
+
+## Grupos e datas
+
+Em um grupo, o caixa é compartilhado. **Resultados por companhia** dá a cada companhia a própria demonstração de resultados: os voos, as aeronaves, os aeroportos e os horários dela. Os programas do grupo são pagos pela companhia principal. As linhas somam o resultado do grupo. Voos pagos e Extrato mantêm uma coluna **Companhia** para que você veja qual companhia voou ou pagou. Os compromissos atuais consideram as companhias operadoras abertas; os resultados históricos podem incluir companhias já encerradas.
+
+Os meses são meses civis UTC, e os limites das semanas também usam UTC. Um voo ou uma cobrança recém-concluídos podem levar um curto período para aparecer na visão geral do Financeiro.
+
+## Estados vazios e recuperação
+
+- **Ainda não há resultados mensais** significa que nenhum voo ou taxa diária foi registrado.
+- **Ainda não há voos pagos** significa que nenhum voo aceito foi pago na visualização selecionada.
+- **Nenhuma transação corresponde** significa que o mês, o filtro de entradas ou saídas ou o texto da pesquisa não encontrou nada.
+- Se o Financeiro não carregar, use **Tentar novamente** ou **Atualizar financeiro**.
+
+Se a página continuar falhando, recarregue a área de gestão e siga a instrução de recuperação exibida pela página.
+
+## Leia o Financeiro com o modelo econômico
+
+O Financeiro responde para onde foi o dinheiro da companhia; ele não decide se uma rota é atraente para você. Compare o líquido dos voos com os custos fixos por dia (arrendamentos, estações de aeroporto, taxas de horários, taxas de programas), as aberturas de rotas e a reserva de 30 dias. Um voo lucrativo ainda pode estar dentro de uma companhia que perde caixa no total, quando os compromissos fixos são grandes demais.
+
+Leia [Economia e precificação de passagens das Companhias Aéreas Virtuais](/pt-BR/virtual-airlines/economy-and-pricing) antes de interpretar um acerto e [Do Despacho ao Acerto](/pt-BR/virtual-airlines/flight-lifecycle) para entender por que a carga e a pontuação finais reconhecidas podem ser diferentes da cotação inicial do Despacho.

@@ -1,0 +1,153 @@
+---
+title: "Meine Flüge"
+description: "Verwalte deine Warteschlange im Freien Flug, starte Flüge, stelle unterbrochene Flüge wieder her, sortiere Dispatches neu und storniere Buchungen."
+---
+
+Meine Flüge ist deine Dispatch-Warteschlange im Freien Flug.
+
+Jede Route, die du aus Flugpläne, Scheduler, Historische Routen, Touren, VIP Ops oder Manuelle Flüge buchst, erscheint hier, bevor du sie fliegst.
+
+<Frame>
+  ![Screenshot 2026 05 02 203041](/images/Screenshot-2026-05-02-203041.png)
+</Frame>
+
+## Wofür Meine Flüge da ist
+
+Nutze Meine Flüge, um:
+
+- Kommende Buchungen zu prüfen.
+- Den nächsten Flug zu starten.
+- Einen aktiven Flug fortzusetzen.
+- Einen unterbrochenen Flug wiederherzustellen.
+- Ein Dispatch zu stornieren.
+- Deine Warteschlange im Freien Flug neu zu sortieren, wenn du Premium hast.
+- Deine Warteschlange im Freien Flug zu leeren, wenn es erlaubt ist.
+
+## Seitenaufbau
+
+Meine Flüge hat drei Hauptbereiche:
+
+| Bereich | Was er zeigt |
+| --- | --- |
+| Kopfzeile | Anzahl der Dispatches sowie die Steuerelemente Neu sortieren und Alle entfernen. |
+| Karte | Die aktive Route oder die erste wartende Route, wenn kein Flug aktiv ist. |
+| Dispatch-Tabelle | Deine kommenden und aktiven Flüge in Warteschlangen-Reihenfolge. |
+
+Die Tabelle kann Route, Flugnummer, Airline, Flugzeug, Status und Aktionen zeigen.
+
+## Warteschlangen-Reihenfolge
+
+FlyHub behandelt Meine Flüge als geordnete Warteschlange.
+
+Nur die erste startbare Buchung kann gestartet werden.
+
+Die primäre Buchung ist:
+
+- Der aktive Flug, falls vorhanden.
+- Andernfalls der nächste kommende Flug.
+
+Spätere Buchungen warten hinter der aktuellen Buchung und können den Status Vorherige ausstehend anzeigen.
+
+## Leerer Zustand
+
+Gibt es keine Buchungen, zeigt Meine Flüge eine Meldung zum leeren Flugplan.
+
+Nutze Flüge finden, um die Flugpläne zu öffnen und eine Route zu buchen.
+
+## Flug starten
+
+1. Öffne Meine Flüge.
+2. Finde die erste kommende Buchung.
+3. Klappe die Zeile bei Bedarf auf.
+4. Klicke auf Flug starten.
+5. Wähle Online oder Offline, wenn FlyHub danach fragt.
+6. Speichere optional die Wahl als Standard-Tracking-Modus.
+7. FlyHub aktiviert die Buchung und öffnet Aktiver Flug.
+
+Hast du bereits einen Standard-Tracking-Modus gespeichert, kann FlyHub diesen Modus direkt verwenden.
+
+Erzeuge das SimBrief-OFP über Aktiver Flug, nachdem die Buchung geöffnet ist. Hat das Flugzeug gespeicherte SimBrief-Profile für benutzerdefinierte Airframes, fragt FlyHub vor der OFP-Erzeugung, ob Standard oder eines deiner gespeicherten Profile verwendet werden soll. Siehe [SimBrief-Profile für benutzerdefinierte Airframes](/de/simbrief-custom-profiles).
+
+## Online oder Offline starten
+
+| Tracking-Modus | Nutze ihn, wenn |
+| --- | --- |
+| Online | Du auf dem PC mit MSFS- oder X-Plane-Telemetrie fliegst. |
+| Offline | Du auf der Konsole fliegst oder den Flug manuell abschließen willst. |
+
+Den vollständigen Vergleich findest du unter [Tracking-Methoden](/de/tracking-methods).
+
+## Flug fortsetzen
+
+Ist eine Buchung bereits aktiv, zeigt Meine Flüge die Schaltfläche Flug fortsetzen.
+
+Klicke auf Flug fortsetzen, um zu Aktiver Flug zurückzukehren.
+
+Nutze das, wenn du FlyHub minimiert, die Seite verlassen oder während eines Flugs zur App zurückgekehrt bist.
+
+## Wiederherstellungs-Aktionen
+
+Hat ein aktiver Online-Flug einen aktuellen Wiederherstellungs-Snapshot, kann Meine Flüge Folgendes zeigen:
+
+- Flug wiederherstellen.
+- Von vorne beginnen.
+
+Flug wiederherstellen öffnet den Wiederherstellungs-Assistenten und versucht, den unterbrochenen Flug fortzusetzen.
+
+Von vorne beginnen löscht den Wiederherstellungszustand, setzt die Buchung wieder auf kommend und lässt dich neu starten.
+
+Wiederherstellungs-Snapshots laufen nach einer begrenzten Zeit ab. Siehe [Wiederherstellungs-Assistent](/de/recovery-wizard).
+
+## Flüge neu sortieren
+
+Premium-Nutzer können die Warteschlange im Freien Flug neu sortieren.
+
+1. Klicke auf Neu sortieren.
+2. Ziehe die Buchungen in die gewünschte Reihenfolge.
+3. Klicke auf Speichern.
+
+Kostenlose Nutzer sehen beim Versuch, neu zu sortieren, möglicherweise eine Premium-Meldung.
+
+Manche VIP-Ketten-Buchungen müssen in ihrer Kettenreihenfolge bleiben.
+
+## Alle entfernen
+
+Alle entfernen löscht deine sichtbare Warteschlange im Freien Flug.
+
+Die Funktion ist nicht verfügbar, während aktives Tracking aufzeichnet.
+
+Nutze sie nur, wenn du die Flüge in der Warteschlange wirklich entfernen willst.
+
+## Dispatch stornieren
+
+Nutze Dispatch stornieren, um eine einzelne Buchung zu entfernen.
+
+1. Klappe die Buchung auf.
+2. Klicke auf Dispatch stornieren.
+3. Bestätige die Stornierung.
+
+Die Buchung wird aus der sichtbaren Warteschlange entfernt.
+
+VIP-Ketten können erfordern, dass du die ganze Kette statt eines einzelnen Abschnitts stornierst.
+
+## Buchungs-Badges
+
+Meine Flüge kann Badges zeigen, zum Beispiel:
+
+- Aktiv.
+- Nächster.
+- Historisch.
+- Tour.
+- VIP.
+- Kette.
+- Status Tail- oder Privatflugzeug.
+
+Badges zeigen, woher eine Buchung stammt und ob besondere Regeln gelten.
+
+## Häufige Fehler
+
+- Einen späteren Flug starten, bevor der aktuelle beendet ist.
+- Eine VIP-Kette stornieren, ohne zu bemerken, dass womöglich die ganze Kette betroffen ist.
+- Die Warteschlange leeren, obwohl du nur ein Dispatch stornieren wolltest.
+- Offline starten, obwohl du Online-Telemetrie wolltest.
+- Vergessen, vor Ablauf des Wiederherstellungsfensters wiederherzustellen.

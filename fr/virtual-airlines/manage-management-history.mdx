@@ -1,0 +1,62 @@
+---
+title: Gérer l'historique de gestion de la compagnie
+description: Consulter et filtrer l'historique administratif d'une compagnie virtuelle.
+---
+
+# Gérer la compagnie : Historique de gestion
+
+**Historique de gestion** est un registre en lecture seule des modifications administratives et système affectant une compagnie. Utilisez-le pour comprendre ce qui a changé, quand, qui ou quoi en est à l'origine, et pourquoi une raison a été consignée.
+
+## Ouvrir l'historique de gestion
+
+1. Ouvrez une compagnie active depuis **Compagnies**.
+2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+3. Sélectionnez **Historique de gestion** dans l'en-tête de gestion.
+
+L'historique de gestion est disponible pour les membres actifs du groupe concerné disposant de l'accès à l'historique. Les propriétaires, les gestionnaires et les responsables des pilotes en disposent normalement. Les rôles personnalisés dépendent de l'accès qui leur est attribué. Ce n'est pas la même chose que l'étiquette **Audit** parfois utilisée dans Personnel, et ce n'est pas un historique de vols ni de finances.
+
+## Lire une entrée d'historique
+
+Chaque entrée est une phrase simple décrivant ce qui s'est passé, par exemple **Accepté Juan**, **Loué N123FH** ou **Horaire FH101 suspendu**. Le pilote, l'avion, le vol, le tour ou l'aéroport est nommé lorsque FlyHub peut encore le retrouver. Sous la phrase, vous voyez :
+
+- le domaine concerné, comme Pilotes, Flotte, Horaires ou Rapports de vol ;
+- la raison, lorsqu'elle a été donnée ;
+- la personne à l'origine de la modification ;
+- la date et l'heure.
+
+**Auteur de la modification** correspond au nom d'affichage du membre. Un membre sans nom d'affichage apparaît comme **Membre sans nom**. **Personnel FlyHub** signifie qu'un administrateur FlyHub a effectué la modification depuis les outils internes de FlyHub. **FlyHub (automatique)** signifie qu'une tâche planifiée ou une correction système l'a effectuée, sans intervention humaine.
+
+Développez une entrée pour voir **Ce qui a changé**. Chaque champ modifié affiche son ancienne valeur et sa nouvelle valeur, par exemple Statut : Brouillon → Actif. Les champs inchangés sont omis. Lorsqu'un élément a été créé ou supprimé, il n'y a rien à comparer : l'entrée affiche donc **Détails enregistrés**. Les montants s'affichent en FH$, les dates et heures suivent votre format local, les paramètres oui/non s'affichent en Oui ou Non, et les identifiants internes sont masqués.
+
+Lorsque la modification concerne un pilote, un vol, un avion, un tour ou un aéroport, l'entrée développée comporte des boutons permettant d'ouvrir le profil du pilote, le rapport de vol dans le carnet de bord, la flotte, le tour ou la page de l'aéroport.
+
+L'historique peut inclure des modifications apportées à l'identité et au contenu du profil, aux bannières et aux éléments, aux groupes et aux adhésions, aux rôles et aux grades, aux routes et aux horaires, à la flotte et aux locations, aux vols et aux résultats, aux finances et aux règlements, aux tours et aux intégrations.
+
+## Rechercher et filtrer
+
+Utilisez les commandes disponibles pour :
+
+- rechercher par personne ou par raison ;
+- le type de modification ;
+- la date de début ;
+- la date de fin.
+
+Sélectionnez **Appliquer** pour lancer les filtres et **Effacer** pour revenir à la liste non filtrée. Rechercher le nom d'affichage d'un membre permet de retrouver les modifications effectuées par ce membre. La recherche porte aussi sur le texte de la raison.
+
+Le graphique **Activité de gestion** résume les 30 derniers jours par Personnes, Opérations, Flotte, Finances, Réseau et Autre. Ce graphique est un résumé distinct et ne change pas lorsque les filtres du tableau sont appliqués.
+
+## Pages et limites
+
+La liste de l'historique affiche 20 entrées par page. Utilisez **Précédent** et **Suivant** pour parcourir les enregistrements disponibles. Le texte de recherche et les filtres d'action ont une longueur maximale pratique, et le graphique d'activité est limité à sa fenêtre récente de 30 jours.
+
+La liste peut mettre un court instant à refléter une nouvelle modification. La page ne propose pas d'export en CSV, JSON ou PDF, et elle n'offre aucune action de modification, de suppression, de validation ou de restauration pour une entrée d'historique.
+
+## Groupes et périmètre
+
+Certaines données de gestion sont partagées au niveau du groupe, tandis que les compagnies d'exploitation conservent leurs propres horaires, flotte et performances. La requête d'historique est limitée à la compagnie sélectionnée. Ce n'est pas un audit consolidé de toutes les compagnies d'exploitation d'un groupe. Examinez chaque contexte de compagnie concerné lorsque vous enquêtez sur une modification à l'échelle du groupe.
+
+## États vides, de chargement et d'erreur
+
+Pendant le chargement initial, la page affiche des lignes de substitution. Si aucune entrée ne correspond aux filtres actuels, effacez-les ou élargissez-les. S'il n'existe encore aucun historique, le même état vide peut apparaître.
+
+Si la page ne peut pas se charger, revenez à Gérer la compagnie et rouvrez-la, ou rechargez la page. Il n'existe pas actuellement de bouton dédié pour réessayer l'historique. Suivez l'instruction de récupération affichée par la page.

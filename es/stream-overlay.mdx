@@ -1,0 +1,338 @@
+---
+title: "Overlay de transmisión"
+description: "Configura el overlay de FlyHub como fuente de navegador para OBS, Streamlabs y transmisión con dos PC."
+---
+
+El Overlay de transmisión crea un overlay local como fuente de navegador para programas de transmisión como OBS o Streamlabs.
+
+Úsalo cuando quieras que tus espectadores vean los datos de vuelo de FlyHub en directo.
+
+## Abrir la configuración del Overlay de transmisión
+
+1. Abre FlyHub Desktop.
+2. Ve a Ajustes.
+3. Selecciona Simulador.
+4. Busca Overlay de transmisión.
+5. Haz clic en Configurar.
+
+## Iniciar el overlay
+
+<Frame>
+  ![Image](/images/image.png)
+</Frame>
+
+1. Abre la configuración del Overlay de transmisión.
+2. Activa Ejecutar overlay ahora.
+3. Espera a que aparezca la URL de fuente de navegador.
+4. Copia la URL de fuente de navegador.
+
+La URL local predeterminada del overlay usa el puerto `41987`.
+
+## Agregarlo en OBS
+
+1. Abre OBS.
+2. Agrega una nueva fuente de Navegador.
+3. Pega la URL de fuente de navegador de FlyHub.
+4. Define el ancho y la altura que quieras.
+5. Guarda la fuente.
+
+Si OBS está en la misma PC que FlyHub, usa la URL de fuente de navegador.
+
+## Agregarlo en Streamlabs
+
+1. Abre Streamlabs.
+2. Agrega una fuente de Navegador.
+3. Pega la URL de fuente de navegador de FlyHub.
+4. Define el tamaño de la fuente.
+5. Guarda la fuente.
+
+## Iniciar con FlyHub
+
+Activa Iniciar con FlyHub si quieres que el servidor del overlay de transmisión se inicie automáticamente cuando se abra FlyHub Desktop.
+
+Esto es útil si transmites con frecuencia y no quieres iniciar el overlay manualmente cada vez.
+
+## Acceso dual PC o LAN
+
+<Frame>
+  ![Dual Pc](/images/dual-pc.png)
+</Frame>
+
+<Frame>
+</Frame>
+
+Usa el acceso Dual PC / LAN solo cuando tu software de transmisión se ejecute en otra computadora dentro de la misma red privada.
+
+<Frame>
+  ![Theme Overlay](/images/theme-overlay.png)
+</Frame>
+
+1. Activa Ejecutar overlay ahora.
+2. Activa Acceso Dual PC / LAN.
+3. Copia la URL de la PC de transmisión.
+4. Pega esa URL en OBS o Streamlabs en la PC de transmisión.
+
+Si FlyHub indica que no se encontró una dirección LAN privada, asegúrate de que ambas PC estén en la misma red privada.
+
+## Rotar la URL de LAN
+
+Si usas el acceso Dual PC / LAN, FlyHub crea un token de acceso en la URL.
+
+Haz clic en Rotar para crear una URL nueva. Después de rotarla, actualiza la fuente de navegador en la PC de transmisión.
+
+Usa Rotar si compartiste la URL por error o si quieres invalidar una URL anterior de la PC de transmisión.
+
+## Cambiar el puerto local
+
+Cambia el Puerto local solo si otra aplicación ya está usando el puerto predeterminado del overlay.
+
+1. Escribe un número de puerto entre 1024 y 65535.
+2. Haz clic en Aplicar.
+3. Copia la nueva URL de fuente de navegador.
+4. Actualiza OBS o Streamlabs.
+
+## Elegir un tema
+
+El ajuste Tema cambia el aspecto del overlay.
+
+<Frame>
+  ![Theme Overlay](/images/theme-overlay.png)
+</Frame>
+
+| Tema | Úsalo para |
+| --- | --- |
+| Principal | El estilo oscuro predeterminado de transmisión de FlyHub. |
+| Modo día | Un estilo de transmisión más claro. |
+| Personalizado | Colores personalizados, CSS personalizado y ediciones del diseñador de diseño. |
+
+## Colores personalizados
+
+<Frame>
+  ![Custom Colors](/images/custom-colors.png)
+</Frame>
+
+Los colores personalizados solo se aplican cuando el Tema está en Personalizado.
+
+Puedes cambiar:
+
+- Fondo principal.
+- Texto principal.
+- Borde principal.
+- Fondo secundario.
+- Texto secundario.
+- Acento.
+
+Haz clic en Restablecer personalizado si quieres volver a los colores personalizados predeterminados.
+
+## CSS personalizado
+
+El CSS personalizado permite que los usuarios avanzados cambien el estilo del overlay para OBS.
+
+1. Pon el Tema en Personalizado.
+2. Edita el cuadro de CSS personalizado.
+3. FlyHub guarda los cambios automáticamente en esta PC.
+
+Usa Ver predeterminado para revisar el CSS predeterminado. Usa Ejemplo para insertar un CSS de ejemplo para empezar.
+
+Ejemplo de CSS personalizado\>
+
+<Frame>
+  ![Overlay Custom Css](/images/overlay-custom-css.png)
+</Frame>
+
+```text
+/*
+  FlyHub Stream Overlay — "Techwear Brutalism" Theme
+  -------------------------------------------------------
+  An aggressive, esports-inspired UI featuring chamfered 
+  corners, tactical caution stripes, and high-impact fonts.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=JetBrains+Mono:wght@800&display=swap');
+
+/* 1. Tactical Color Palette */
+.fh-overlay[data-theme="custom"] {
+  /* Matte dark gray/black */
+  --fh-bg: #0f1115; 
+  /* Off-white "paper" text */
+  --fh-text: #ece8e1; 
+  /* High-energy Esports Red */
+  --fh-primary: #ff4655; 
+  --fh-accent: #ff4655;
+  --fh-border: #2b2e36;
+  --fh-muted: #8b8f98;
+  --fh-panel-soft: transparent;
+}
+
+/* 2. The Container (Chamfered "Cut" Edges) */
+.fh-overlay[data-theme="custom"] .fh-display-grid {
+  border: 1px solid var(--fh-border);
+  /* Thick red accent line anchoring the bottom */
+  border-bottom: 4px solid var(--fh-primary);
+  border-radius: 0;
+  /* CSS magic to cut off the top-left and bottom-right corners */
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: none;
+}
+
+/* 3. Panel Textures (Subtle Warning Stripes) */
+.fh-overlay[data-theme="custom"] .fh-telemetry {
+  position: relative;
+  border-right: 2px solid var(--fh-border);
+  /* Faint diagonal lines in the background */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 70, 85, 0.04),
+    rgba(255, 70, 85, 0.04) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.fh-overlay[data-theme="custom"] .fh-ident {
+  border-left: 2px solid var(--fh-border);
+}
+
+/* 4. High-Impact Typography */
+/* Tiny tags become blocky and mechanical */
+.fh-overlay[data-theme="custom"] .fh-tag,
+.fh-overlay[data-theme="custom"] .fh-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--fh-muted);
+}
+
+/* Data fields use a tall, compressed, aggressive font */
+.fh-overlay[data-theme="custom"] .fh-data {
+  font-family: 'Teko', sans-serif;
+  font-size: 26px; /* Teko needs to be larger to read well */
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: -4px; /* Adjusts Teko's natural baseline */
+}
+
+/* Airport codes get massive presence */
+.fh-overlay[data-theme="custom"] .fh-point strong {
+  font-family: 'Teko', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--fh-text);
+  margin-top: -6px;
+}
+
+/* 5. Progress Bar (Hazard Tape Style) */
+.fh-overlay[data-theme="custom"] .fh-progress-container {
+  height: 8px;
+  border-radius: 0;
+  background: #1e2127;
+  border: 1px solid var(--fh-border);
+}
+
+.fh-overlay[data-theme="custom"] .fh-progress-fill {
+  background: var(--fh-primary);
+  /* Adds black diagonal slashes over the red bar */
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(15, 17, 21, 0.6) 10px,
+    rgba(15, 17, 21, 0.6) 20px
+  );
+  transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1); /* Snappy animation */
+}
+
+/* 6. Inverted "Sticker" Badges for specific data */
+.fh-overlay[data-theme="custom"] .fh-data-wide {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--fh-text);
+  color: var(--fh-bg); /* Inverted text */
+  padding: 4px 10px;
+  /* Another angled cut for the badge itself */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  text-transform: uppercase;
+}
+
+.fh-overlay[data-theme="custom"] [data-field="phase"] {
+  color: var(--fh-primary);
+}
+```
+
+## Diseñador de diseño
+
+<Frame>
+  ![Canvas Overlay](/images/canvas-overlay.png)
+</Frame>
+
+El Diseñador de diseño te permite crear un lienzo de overlay personalizado de 16:9.
+
+Puedes agregar:
+
+- Capas de datos.
+- Capas de texto.
+- Capas de imagen.
+- Bloques de color.
+
+Puedes mover, cambiar el tamaño, reordenar y eliminar capas.
+
+## Campos de datos
+
+Las capas de datos pueden mostrar valores de vuelo en directo como:
+
+- Indicativo de llamada.
+- Red.
+- Aeronave.
+- Origen y destino.
+- Velocidad terrestre.
+- Altitud.
+- Rumbo.
+- Velocidad vertical.
+- Progreso.
+- ETA.
+- Estado.
+- Fase.
+
+Estos valores se actualizan mientras FlyHub recibe datos del vuelo.
+
+## Agregar una capa de datos
+
+1. Abre el Diseñador de diseño.
+2. Haz clic en Datos.
+3. Selecciona la nueva capa.
+4. Elige la variable del simulador / campo de datos.
+5. Ajusta la posición, el tamaño, la fuente, el color y el sufijo.
+
+## Agregar una imagen
+
+1. Abre el Diseñador de diseño.
+2. Haz clic en Imagen.
+3. Selecciona la capa de imagen.
+4. Haz clic en Importar imagen.
+5. Elige un PNG, JPEG, WEBP o GIF.
+6. Ajusta el encaje, el tamaño y la posición.
+
+Las imágenes importadas se guardan para el overlay de transmisión local.
+
+<Frame>
+  ![Canvas Example](/images/canvas-example.png)
+</Frame>
+
+## Aplicar cambios
+
+Haz clic en Aplicar después de cambiar los ajustes principales del overlay. Algunos cambios de diseño y de estilo se envían automáticamente, pero Aplicar es la forma más segura de asegurarte de que el servidor del overlay tenga la configuración más reciente.
+
+## Estado en vivo
+
+El panel de Estado en vivo muestra:
+
+- Si el overlay está en ejecución.
+- La dirección activa.
+- El estado del acceso LAN.
+- Si se están recibiendo datos de vuelo.
+- Cualquier error del overlay.
+
+Si dice Esperando datos de vuelo, inicia o reanuda un vuelo de FlyHub.

@@ -1,0 +1,99 @@
+---
+title: "Generar un OFP de SimBrief"
+description: "Genera un OFP desde Mis vuelos y deja que FlyHub guarde tu ID de piloto de SimBrief."
+---
+
+FlyHub puede generar un OFP de SimBrief desde Mis vuelos.
+
+Cuando el flujo de SimBrief termina bien, FlyHub puede leer tu ID de piloto de SimBrief del nuevo OFP y guardarlo automáticamente en Ajustes.
+
+## Antes de empezar
+
+Asegúrate de tener:
+
+- Una cuenta de FlyHub.
+- Un vuelo reservado en Mis vuelos.
+- Una cuenta de SimBrief.
+
+## Generar el OFP
+
+1. Abre FlyHub Desktop.
+2. Ve a Mis vuelos.
+3. Abre el vuelo que quieres planificar.
+4. Elige la opción de SimBrief o de generación de OFP.
+   <Frame>
+     ![Ofp](/images/ofp.png)
+   </Frame>
+5. Inicia sesión en SimBrief cuando se abra la ventana de SimBrief.
+   <Frame>
+     ![Screenshot 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
+   </Frame>
+   <Frame>
+     ![Screenshot 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
+   </Frame>
+   <Frame>
+     ![Screenshot 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
+   </Frame>
+6. Revisa el plan generado.
+   <Frame>
+     ![Screenshot 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
+   </Frame>
+7. Guarda o vuelve a FlyHub cuando termine el flujo.
+
+Después de generar el OFP, FlyHub guarda los datos del OFP en la reserva.
+
+## Perfiles de airframe personalizados
+
+Si guardaste perfiles de airframe personalizados de SimBrief en FlyHub, es posible que FlyHub te pregunte qué perfil de airframe usar antes de generar el OFP.
+
+Elige Predeterminado para usar el ICAO normal de la aeronave, como `A320` o `B738`.
+
+Algunos códigos de aeronave no tienen un tipo propio en SimBrief. Para estos, FlyHub envía el tipo de SimBrief del mismo airframe, para que el OFP no sea rechazado:
+
+| Aeronave reservada | Se envía a SimBrief como |
+| --- | --- |
+| `E75L`, `E75S` (Embraer 175) | `E175` |
+| `E45X` (ERJ-145XR) | `E145` |
+| `B74D` (747-400 doméstico) | `B744` |
+| `C130` (C-130 Hercules) | `C30J` |
+
+Tu reserva conserva el código original de la aeronave.
+
+Elige un perfil guardado para usar el ID interno de ese airframe de SimBrief. Esto es útil para variantes de aeronave como Fenix A320 CFM, ToLiss A320 IAE, variantes del PMDG 737 u otras configuraciones específicas del simulador.
+
+Para las instrucciones de configuración, consulta [Perfiles de airframe personalizados de SimBrief](/es/simbrief-custom-profiles).
+
+## Autocompletado del ID de piloto
+
+Si tu ID de piloto de SimBrief está vacío en Ajustes, FlyHub puede completarlo automáticamente después de generar un OFP correctamente.
+
+Esto funciona porque el OFP generado contiene el ID de usuario de SimBrief. FlyHub lee ese valor y lo guarda en tu perfil para los próximos planes de vuelo.
+
+## Iniciar sesión con correo y contraseña
+
+Si SimBrief o Navigraph abren una ventana de inicio de sesión dentro de FlyHub Desktop, usa tu inicio de sesión con correo y contraseña.
+
+Es posible que Google, Apple, Microsoft u otros métodos de inicio de sesión OAuth fallen dentro de la ventana de inicio de sesión de la aplicación de escritorio. El inicio de sesión con correo y contraseña normalmente funciona.
+
+Esto es un problema de la ventana de inicio de sesión de Navigraph, no de FlyHub.
+
+## Si la generación del OFP no se asocia a tu cuenta
+
+Prueba esto:
+
+1. Abre Ajustes.
+2. Ve a General.
+3. Revisa el ID de piloto de SimBrief.
+4. Si está vacío, genera el OFP de nuevo y asegúrate de iniciar sesión durante el flujo de SimBrief.
+5. Si hace falta, escribe manualmente tu ID de piloto numérico de SimBrief.
+6. Haz clic en Guardar cambios.
+
+## Unidades usadas para generar el OFP
+
+FlyHub usa tu ajuste de Unidades de SimBrief en Ajustes > General.
+
+Elige Kilogramos (KGS) o Libras (LBS) antes de generar un OFP si quieres que el plan use un sistema de unidades específico.
+
+<Frame>
+  ![Screenshot 2026 05 02 201923](/images/Screenshot-2026-05-02-201923.png)
+</Frame>

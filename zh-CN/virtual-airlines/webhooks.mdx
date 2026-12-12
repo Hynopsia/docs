@@ -1,0 +1,263 @@
+---
+title: 虚拟航空公司 Webhook
+description: 将航空公司动态通知发送到 Discord，并了解每种事件、消息内容和投递规则。
+---
+
+# 虚拟航空公司 Webhook
+
+虚拟航空公司 Webhook 会把选定的航空公司动态发送到 Discord 频道。它适用于运行中心、飞行员社区、管理团队，或实时的航空公司动态信息流。
+
+Discord 是目前唯一支持的目标。FlyHub 会异步发送格式化的消息；它不会向任意 URL 发送通用 JSON 回调，也不提供让你的网站调用的入站 Webhook。
+
+下面每个事件都包含你可以在 Discord 中看到的信息。请使用本指南来设置目标、选择事件，并了解投递规则。
+
+## 你可以搭建什么
+
+通过 Discord 目标，航空公司可以发布以下通知：
+
+- 航班预订、取消、完成、拒绝和结算；
+- 飞行员申请和成员审批结果；
+- 飞行员加入、离开、被停职、恢复、被移除或角色变更；
+- 机队变更和航班时刻变更；
+- 已发布的航空公司公告。
+
+如果你需要网站、仪表板或私有服务读取航空公司数据，请使用[虚拟航空公司 API 参考](/zh-CN/virtual-airlines/api-reference)。Webhook 是通知，不能替代 API。
+
+## 设置 Discord 目标
+
+在 FlyHub 中：
+
+1. 打开**航空公司**中的航空公司。
+2. 打开**管理航空公司**。
+3. 选择**所有权**。
+4. 打开**集成**，选择 Discord Webhook 选项。
+5. 为目标取一个能让管理者看出用途的名称，例如 `Operations room` 或 `Pilot announcements`。
+6. 粘贴 Discord Webhook URL，并选择一个或多个事件类型。
+7. 保存，然后在依赖它进行运营之前先使用**测试**。
+
+只有拥有集成访问权限的航空公司所有者或管理者，才能创建、列出、编辑、测试、暂停、恢复或删除目标。
+
+### 可接受的 Discord URL
+
+FlyHub 只接受以下结构的 HTTPS Discord Webhook URL：
+
+```text
+https://discord.com/api/webhooks/<numeric-id>/<token>
+https://www.discord.com/api/v10/webhooks/<numeric-id>/<token>
+https://discordapp.com/api/webhooks/<numeric-id>/<token>
+```
+
+具体规则如下：
+
+- 协议必须是 `https`；
+- 主机必须正好是 `discord.com`、`www.discord.com` 或 `discordapp.com`；
+- 路径必须是 `/api/webhooks/...` 或 `/api/vN/webhooks/...`；
+- Webhook ID 必须包含 5–30 位数字；
+- Token 必须包含 20–200 个字母、数字、点、下划线或连字符；
+- 允许末尾带斜杠；
+- 查询字符串和片段会在保存前被移除。
+
+FlyHub 会拒绝仿冒域名、HTTP URL、本地地址、重定向以及任意外部端点。这样可以确保通知只发送到你选定的 Discord 目标。
+
+请把 Discord Webhook URL 当作密码来保管。任何拿到完整 URL 的人都可以向该 Discord 目标发消息。创建之后，FlyHub 只会向管理者显示预览，例如 `discord.com/api/webhooks/…123456`。
+
+每家航空公司最多可以有 10 个处于启用或暂停状态的目标。已删除或被自动停用的目标不计入启用上限，但无法恢复；请在集成页面重新创建新的目标。
+
+## 管理目标
+
+所有者和获得授权的管理者可以在**管理航空公司 → 所有权 → 集成**中管理 Discord 目标。在这里，你可以列出目标、创建目标、选择事件、发送测试、暂停或恢复目标，以及删除目标。
+
+目标创建后，FlyHub 只会显示其 URL 的安全预览。如果 URL 发生变化，请先创建并测试替代目标，然后再删除旧目标。已删除或已停用的目标无法在页面上恢复。
+
+下面的事件示例展示了可能出现在 Discord 中的通知类型。
+
+## 事件目录
+
+FlyHub 会将选定的航空公司动态映射为公开事件名称。每条普通 Discord 嵌入消息都会包含一个 `Event` 字段，显示事件名称。
+
+| 事件 | 分组 | 发送时机 | 常见信息 |
+| --- | --- | --- | --- |
+| `flight.booked` | 航班 | 记录了一次航班预订。 | 状态、航班号、航线、机型、飞行员、追踪模式，以及可用时的载重。 |
+| `flight.cancelled` | 航班 | 某个航班实例被取消。 | 状态、原因、航班号、航线、机型，以及可用时的计划时间。 |
+| `flight.completed` | 航班 | 航班结果被接受。 | 结果分类、航线、机型、飞行员、追踪、载重、距离、轮挡时间、着陆率、评分，以及可用时的结算背景。 |
+| `flight.rejected` | 航班 | 航班结果被拒绝。 | 结果分类、拒绝原因、航线、机型、飞行员、表现，以及可用时的评分。 |
+| `pilot.applied` | 飞行员 | 收到飞行员申请，并保持待审核状态。 | 显示名称、成员状态、职级，以及可用时的 FlyHub 总计数据。 |
+| `pilot.joined` | 飞行员 | 飞行员在航空公司中变为活跃状态。 | 显示名称、活跃状态、职级，以及可用时的 FlyHub 总计数据。 |
+| `pilot.rejected` | 飞行员 | 申请或成员资格被拒绝。 | 显示名称、状态，以及可用时的职级。 |
+| `pilot.suspended` | 飞行员 | 一名活跃飞行员被停职。 | 显示名称、状态、职级，以及可用时的 FlyHub 总计数据。 |
+| `pilot.restored` | 飞行员 | 被停职的飞行员重新变为活跃。 | 显示名称、状态、职级，以及可用时的 FlyHub 总计数据。 |
+| `pilot.left` | 飞行员 | 飞行员离开航空公司。 | 显示名称、状态、职级，以及可用时的 FlyHub 总计数据。 |
+| `pilot.removed` | 飞行员 | 管理者移除了一名飞行员。 | 显示名称、状态、职级，以及可用时的 FlyHub 总计数据。 |
+| `pilot.role_changed` | 飞行员 | 飞行员在航空公司中的角色发生变化。 | 显示名称、状态、职级，以及可用时的公开角色变更摘要。 |
+| `fleet.changed` | 运营 | 某架飞机或其运营状态发生变化。 | 注册号、机型、所有权、基地、状态、状况、维护状态、飞行小时和循环数。 |
+| `schedule.changed` | 运营 | 已发布的航线或航班时刻发生变化。 | 航班号、航线、运行类型、运行日、轮挡时间、符合条件的机型和状态。 |
+| `finance.flight_settled` | 运营 | 记录了一次航班结算。 | 可用时的航班背景、净结果和货币。 |
+| `announcement.published` | 社区 | 公告通过虚拟航空公司收件箱发送给所有成员或飞行员，或航空公司内容被发布。仅限员工的公告和申请人公告不会发送。 | 公告标题和正文，或内容类型、版本和发布状态。 |
+| `community.weekly_bulletin` | 社区 | 每周一早上发送一次，仅限当周有飞行的航空公司。 | 航班数、小时数、平均评分、本周飞行员、每周杯赛、对决、团体起飞，以及赢得的最大挑战。 |
+| `community.group_departure` | 社区 | 一名飞行员发起团体起飞。 | 航线（或开放目的地的出发机场）、推出时间、发起人、备注以及加入方式。 |
+| `competition.cup_won` | 竞赛 | 航空公司赢得一个每周杯赛组别。 | 组别、航线、航空公司平均分、奖励、声望加成，以及取得分数的飞行员。 |
+| `competition.duel_finished` | 竞赛 | 涉及航空公司飞行员的一场对决结束。 | 航线、组别、赌注、双方的分数和接地次数，以及获胜者。 |
+| `competition.challenge_streak` | 竞赛 | 一名飞行员连续赢得三次、五次或十次每日挑战。 | 飞行员、连胜次数以及解锁的成就。 |
+| `maintenance.update` | 运营 | 维护动态：某项服务开始、某架飞机恢复运营，或收到机队通知。 | 注册号、机型、机库、服务类型和预计小时数，或已修复和已推迟的健康检查与发现项。 |
+
+同一个操作，根据最终状态的不同，可能会产生不同的公开事件。例如，立即被接受的成员申请可能产生 `pilot.joined`，而待审核的申请则产生 `pilot.applied`。
+
+### 事件示例
+
+| 事件 | 载荷参考 |
+| --- | --- |
+| `flight.booked` | [flight.booked](https://docs.flyhub.app/virtual-airlines/api/webhooks/flight-booked) |
+| `flight.cancelled` | [flight.cancelled](https://docs.flyhub.app/virtual-airlines/api/webhooks/flight-cancelled) |
+| `flight.completed` | [flight.completed](https://docs.flyhub.app/virtual-airlines/api/webhooks/flight-completed) |
+| `flight.rejected` | [flight.rejected](https://docs.flyhub.app/virtual-airlines/api/webhooks/flight-rejected) |
+| `pilot.applied` | [pilot.applied](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-applied) |
+| `pilot.joined` | [pilot.joined](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-joined) |
+| `pilot.rejected` | [pilot.rejected](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-rejected) |
+| `pilot.suspended` | [pilot.suspended](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-suspended) |
+| `pilot.restored` | [pilot.restored](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-restored) |
+| `pilot.left` | [pilot.left](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-left) |
+| `pilot.removed` | [pilot.removed](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-removed) |
+| `pilot.role_changed` | [pilot.role_changed](https://docs.flyhub.app/virtual-airlines/api/webhooks/pilot-role-changed) |
+| `fleet.changed` | [fleet.changed](https://docs.flyhub.app/virtual-airlines/api/webhooks/fleet-changed) |
+| `schedule.changed` | [schedule.changed](https://docs.flyhub.app/virtual-airlines/api/webhooks/schedule-changed) |
+| `finance.flight_settled` | [finance.flight_settled](https://docs.flyhub.app/virtual-airlines/api/webhooks/finance-flight-settled) |
+| `announcement.published` | [announcement.published](https://docs.flyhub.app/virtual-airlines/api/webhooks/announcement-published) |
+
+## Discord 载荷
+
+这些是 Discord Webhook 消息，而不是 FlyHub 自定义的 JSON 事件协议。FlyHub 会向 Discord 发送 HTTP `POST` 请求，请求体为 JSON，包含用户名、已禁用的提及设置，以及一个嵌入消息。
+
+普通载荷示例：
+
+```json
+{
+  "username": "EXA Operations",
+  "allowed_mentions": {
+    "parse": []
+  },
+  "embeds": [
+    {
+      "title": "✈️ EXA42 completed",
+      "description": "The flight result was accepted in FlyHub.",
+      "color": 2277190,
+      "fields": [
+        {
+          "name": "🧭 Route",
+          "value": "🇨🇴 **SKBO** — Bogotá\\n→ 🇺🇸 **KMIA** — Miami",
+          "inline": false
+        },
+        {
+          "name": "👨‍✈️ Pilot",
+          "value": "Example Pilot",
+          "inline": true
+        },
+        {
+          "name": "🟩 Score",
+          "value": "9.67 / 10",
+          "inline": true
+        },
+        {
+          "name": "Airline",
+          "value": "Example Air (EXA)",
+          "inline": true
+        },
+        {
+          "name": "Event",
+          "value": "flight.completed",
+          "inline": true
+        }
+      ],
+      "footer": {
+        "text": "FlyHub • Event 12345"
+      },
+      "timestamp": "2026-07-21T12:00:00.000Z"
+    }
+  ]
+}
+```
+
+当相关的航班、飞行员、机型、航班时刻、结算或公告详情可用时，通知会包含这些信息。如果某项详情不可用，FlyHub 会在能显示的范围内发送该事件。
+
+### 载荷安全与大小
+
+- 通过 `allowed_mentions.parse: []` 禁用 Discord 提及，因此航空公司文本不会意外地 @ 所有人、某个身份组或某位用户。
+- 摘要中只复制公开的航空公司和运营详情。
+- 普通消息只包含一个嵌入消息。
+- 最多包含 25 个嵌入字段。
+- 嵌入字段名称上限为 256 个字符，字段值上限为 1,024 个字符。
+- 必要时会缩短长文本，以确保消息在 Discord 中易于阅读。
+- 发送者名称为航空公司的 ICAO 代码加上 `Operations`。
+
+这些通知面向 Discord。如果你自己的服务需要结构化数据，请使用只读的虚拟航空公司 API，或你常用的 Discord 工具。
+
+## 投递行为
+
+普通通知是异步发送的。当受支持的操作发生时，FlyHub 会把对应通知发送到每个订阅了该事件的启用目标。处理通知时，目标必须处于启用状态；暂停目标会停止向其发送新的通知。
+
+临时失败可能会自动重试。投递时间不做保证，因此在理解更新内容时，请以事件详情为准，而不是以到达时间为准。如果你的 Discord 工作流会触发自动化，请让它能容忍偶尔出现的重复通知。
+
+### 目标自动停用
+
+重复的投递失败可能会自动停用某个目标。已停用的目标不会接收事件，也无法在页面上重新启用；请修复 Discord 配置并创建替代目标。暂停的目标可以在集成页面中恢复。
+
+### 重复通知容忍
+
+通知并不是严格保证恰好一次的数据流。你的 Discord 工作流应当容忍偶尔出现的重复通知，并且不要仅凭收到消息就认定某次航班或成员操作已经成功；需要核实状态时，请使用事件详情和 FlyHub API。
+
+## 什么算作成功发送
+
+FlyHub 会发送符合上述载荷说明的标准 Discord Webhook 请求。当 Discord 接受该请求时，即视为通知已送达。如果 Discord 或 FlyHub 暂时不可用，通知可能会根据上述投递行为进行重试。
+
+## 安全地暂停、恢复、更改和轮换
+
+### 临时暂停
+
+在目标上选择**暂停**。
+
+当你希望通知继续发送时，选择**恢复**。
+
+### 更改事件列表
+
+编辑目标并替换其事件选择。新的选择会成为完整的订阅列表。
+
+### 更改 Discord 频道
+
+Discord Webhook URL 无法原地编辑。请创建新目标，发送测试，确认消息已到达目标频道，然后再删除旧目标。
+
+### 从自动停用中恢复
+
+检查预览，确认 Discord 频道和 Webhook 权限，必要时在 Discord 中创建新的 Webhook，然后在 FlyHub 中创建新目标。已停用的目标属于历史记录，无法重新启用。
+
+## 故障排查
+
+- 如果 FlyHub 拒绝该 URL，请从 Discord 重新复制，并确认它是 HTTPS Discord Webhook URL。
+- 如果**测试**失败，请确认 Discord Webhook 仍然存在，并且目标频道可以接收消息。
+- 如果没有收到任何通知，请确认目标处于启用状态，并且已选择该事件。
+- 如果目标因重复投递失败而被停用，请在检查 Discord 频道和权限后创建替代目标。
+- 如果 FlyHub 提示临时问题，请稍等片刻，然后从集成页面重试。在确认目标的当前状态之前，不要创建重复目标。
+
+## 限制与不支持的功能
+
+Discord 通知不提供以下功能：
+
+- 任意自定义 HTTP 目标；
+- 进入 FlyHub 的入站 Webhook；
+- 带签名的通用回调或签名密钥配置；
+- 投递历史页面；
+- 重放过去的事件；
+- 原地编辑 Discord URL；
+- 恢复已删除或被自动停用的目标；
+- 完整的私人账户记录；
+- 保证恰好一次的投递。
+
+如需结构化的、基于拉取的数据，请使用[虚拟航空公司 API 参考](/zh-CN/virtual-airlines/api-reference)中的六个只读资源。如需实时社区通知，请将 Discord 作为受支持的 Webhook 目标。
+
+## 安全检查清单
+
+- 请妥善保管完整的 Discord URL。
+- 不要把它粘贴到公开的 Issue、截图、源代码文件或浏览器地址栏中。
+- 为每个频道或用途使用单独的 Discord Webhook，这样撤销时不会影响所有通知。
+- 只订阅该频道应当接收的事件。
+- 在公开的社区频道使用之前，先在私人运营频道中测试。
+- 将 `disabled` 视为配置或投递健康问题，而不是绕过安全措施的理由。
+- 请记住，通知可能包含飞行员显示名称、航线信息、评分、机型详情和财务净结果。请根据 Discord 频道的受众来选择。

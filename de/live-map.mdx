@@ -1,0 +1,188 @@
+---
+title: "Live-Karte"
+description: "Verfolge den Live-Verkehr von FlyHub, filtere Flüge und binde eine Airline-Karte auf deiner Website ein."
+---
+
+Die Live-Karte zeigt aktive FlyHub-Flüge auf einer Weltkarte.
+
+Nutze sie, um deine eigenen Flüge und andere sichtbare Piloten zu verfolgen.
+
+<Frame>
+  ![Screenshot 2026 05 02 203155](/images/Screenshot-2026-05-02-203155.png)
+</Frame>
+
+## Was die Live-Karte zeigt
+
+Die Live-Karte kann Folgendes anzeigen:
+
+- Verkehr im Freien Flug.
+- Karriere-Verkehr.
+- Virtual-Airline-Verkehr.
+- Online getrackte Flüge.
+- Offline-/manuelle Flüge mit geschätztem Fortschritt.
+- Routenlinien.
+- Flugbahnen.
+- Pilotenkarten.
+- Netzwerk-Badges, wenn erkannt.
+
+## Verkehrsfilter
+
+Im Kopfbereich kannst du diese Verkehrsarten ein- und ausschalten:
+
+- Verkehr im Freien Flug.
+- Karriere-Verkehr.
+- Virtual-Airline-Verkehr.
+
+Der Zähler zeigt, wie viele Flüge von den aktiven Flügen sichtbar sind. Wenn du eine Verkehrsart ausschaltest, werden ihre Flüge auf der Karte ausgeblendet.
+
+Wenn sich die Karte gerade neu verbindet, zeigt der Zähler möglicherweise die zuletzt bekannte Verkehrsanzahl.
+
+## Suche
+
+Wenn kein Flug ausgewählt ist, kannst du suchen.
+
+Die Suche findet:
+
+- Rufzeichen.
+- Airline-ICAO.
+- Pilotennamen.
+
+Wähle ein Ergebnis aus, um diesen Flug auf der Karte in den Fokus zu rücken.
+
+## Flug auswählen
+
+Klicke auf einen Flugzeugmarker, um ihn auszuwählen.
+
+Die Karte des ausgewählten Flugs kann Folgendes zeigen:
+
+- Airline-Logo oder ICAO.
+- Rufzeichen.
+- Flugzeugtyp.
+- Historie-Badge, wenn relevant.
+- Start und Ziel.
+- Fortschrittsbalken.
+- Geflogene Seemeilen.
+- Verbleibende Seemeilen.
+- Name und Avatar des Piloten.
+- Stufenbezeichnung.
+- Netzwerk-Banner, wenn VATSIM oder IVAO erkannt wird.
+
+Klicke auf den Kartenhintergrund oder auf die Schließen-Schaltfläche, um die Auswahl aufzuheben.
+
+## Online-Flüge
+
+Online-Flüge nutzen aktuelle Simulatortelemetrie.
+
+Sie zeigen:
+
+- Aktuelle Position.
+- Kurs.
+- Routenfortschritt.
+- Flugbahn, wenn genug Punkte vorhanden sind.
+- OFP-Route und Wegpunktbeschriftungen, wenn verfügbar.
+
+Wird die Telemetrie veraltet, kann der Flug von der Karte verschwinden, bis er wieder aktualisiert wird.
+
+## Offline-Flüge
+
+Offline-Flüge können auf der Live-Karte mit Offline-Fortschritt erscheinen.
+
+Da keine Live-Simulatortelemetrie vorliegt, schätzt FlyHub die Position entlang der geplanten Route.
+
+Offline-Flüge können Folgendes zeigen:
+
+- Offline-Badge.
+- Status „Wartet auf Check-in“.
+- Geschätzten Fortschritt.
+- Verbleibende Strecke.
+- Aktuelle Phase, wenn verfügbar.
+
+Offline-Marker bewegen sich anders als Marker mit Online-Telemetrie, weil ihre Position geschätzt wird.
+
+## Kartenebenen
+
+Die Karte kann Folgendes zeigen:
+
+- Flugzeugmarker.
+- Rufzeichenbeschriftungen.
+- Start- und Zielpunkte.
+- Routenlinie.
+- Tatsächliche oder geschätzte Flugbahn.
+- OFP-Routen- und Wegpunktbeschriftungen.
+
+Der Kartenstil folgt dem hellen oder dunklen Modus.
+
+## Live-Karte auf deiner Website einbetten
+
+Du kannst die öffentliche Live-Karte auf jeder Website einbetten, die HTML-iFrames unterstützt, zum Beispiel auf einer eigenen Website, bei WordPress, Squarespace, Webflow oder Wix. Besucher können Verkehr beobachten, suchen und Flüge auswählen, ohne sich bei FlyHub anzumelden.
+
+Die eingebettete Karte bleibt schlicht. Stelle die Verkehrsfilter in der iFrame-URL ein. Auf der Karte gibt es keine Filterleiste und kein Einrichtungspanel.
+
+<Steps>
+  <Step title="Kartenadresse wählen">
+    Beginne mit `https://flyhub.app/embed/live-map`, um den gesamten öffentlichen Verkehr zu zeigen. Füge die optionalen URL-Parameter unten hinzu, um eine Airline, einen Flugzeugtyp, einen Flughafen, eine Tracking-Methode oder Verkehrsarten auszuwählen.
+
+    Zum Beispiel zeigt `?airline=FHW&traffic=virtual_airlines` nur Flüge der Virtual Airline FlyHub First Wings. Ersetze `FHW` durch den dreibuchstabigen ICAO-Code deiner eigenen Airline. Lass `airline` weg, um alle Airlines einzubeziehen.
+  </Step>
+  <Step title="iFrame auf deiner Website einbinden">
+    Kopiere das HTML-Beispiel unten und passe die `src`-URL für deine Filter an. Füge es in das eigene HTML oder ein Embed-Element deiner Website ein oder direkt in das HTML einer eigenen Website.
+
+    Zum Beispiel nutzt du einen **Custom HTML**-Block in WordPress oder ein **Embed HTML**-Element in Wix. Das Beispiel füllt die verfügbare Breite und ist 650 Pixel hoch. Passe die Höhe an deine Seite an.
+  </Step>
+</Steps>
+
+Dieses Embed zeigt zum Beispiel Flüge der Virtual Airline FlyHub First Wings im dunklen Design. Ersetze `FHW` durch den ICAO-Code deiner Airline oder entferne `airline=FHW`, um Verkehr aller Airlines zu zeigen:
+
+```html
+<iframe
+  src="https://flyhub.app/embed/live-map?airline=FHW&amp;traffic=virtual_airlines&amp;theme=dark"
+  title="FlyHub First Wings live traffic"
+  width="100%"
+  height="650"
+  style="border:0"
+  loading="lazy">
+</iframe>
+```
+
+### Verkehr über die URL filtern
+
+Du kannst die optionalen Einstellungen der Embed-URL ändern:
+
+| Einstellung | Beispiel | Was sie bewirkt |
+| --- | --- | --- |
+| `airline` | `airline=FHW` | Zeigt Flüge dieser Airline-ICAO. |
+| `aircraft` | `aircraft=A320` | Zeigt diesen Flugzeugtyp. |
+| `airport` | `airport=EGLL` | Zeigt Abflüge oder Ankünfte an diesem Flughafen. |
+| `tracking` | `tracking=offline` | Akzeptiert `all`, `online` oder `offline`. |
+| `traffic` | `traffic=virtual_airlines` | Akzeptiert `free_flight`, `career` und `virtual_airlines`, durch Kommas getrennt. Nutze `none`, um jede Verkehrsart auszublenden. |
+| `theme` | `theme=light` | Akzeptiert `dark` oder `light`. Das Standard-Design des Embeds ist dunkel. |
+
+Lass eine Einstellung weg, um für diesen Filter alle Flüge einzubeziehen. Ohne `traffic`-Einstellung sind alle drei Verkehrsarten enthalten.
+
+Filter lassen sich kombinieren: `airline=FHW&airport=EGLL` zeigt nur FHW-Flüge, die an EGLL abfliegen oder dort landen. Die Airline-Filterung passt auf den ICAO-Code der Airline des Flugs, nicht auf ein Rufzeichen-Präfix. Tracking bezieht sich auf Online-Telemetrie oder Offline-Fortschritt, nicht auf VATSIM oder IVAO.
+
+Um den angezeigten Verkehr zu ändern, bearbeite die `src`-URL des iFrames. Diese Filter steuern nur die Anzeige des öffentlichen Verkehrs. Sie gewähren keinen Zugriff auf private Daten und brauchen keinen API-Schlüssel.
+
+Die Karte aktualisiert sich automatisch. Der Link **FlyHub** öffnet die vollständige Live-Karte der Website in einem neuen Tab.
+
+### Leere Karte oder Embed lädt nicht
+
+- **Keine Live-Flüge passen zu diesen Filtern:** Möglicherweise gibt es keine aktiven Flüge für die gewählte Airline, oder andere Filter schließen sie aus. Entferne oder erweitere die Filterparameter in der iFrame-URL.
+- **Du erwartest das gesamte Routennetz:** Die Live-Karte zeigt Flüge, die gerade verfolgt werden. Sie zeigt nicht jede geplante Route, die gerade niemand fliegt.
+- **Leeres oder abgeschnittenes Embed:** Nutze die URL `/embed/live-map` und vergrößere die Höhe des HTML-Elements. Die normale Seite `/live-map` und andere FlyHub-Seiten können nicht eingebettet werden.
+- **Deine Website blockiert externe Embeds:** Prüfe, ob ihre Embed-Einstellungen Inhalte von `https://flyhub.app` erlauben.
+
+## Aktualisierungsverhalten
+
+Die Live-Karte aktualisiert sich automatisch.
+
+Sie aktualisiert häufiger, wenn viel Verkehr herrscht, und seltener, wenn die Seite im Hintergrund ist oder wenig passiert.
+
+Wird ein ausgewählter Flug entfernt oder veraltet, hebt FlyHub die Auswahl auf.
+
+## Häufige Fehler
+
+- Erwarten, dass Offline-Flüge echte Telemetrie zeigen.
+- Suchen, während eine Flugkarte ausgewählt ist.
+- Annehmen, dass jeder aktive Flug öffentlich oder sichtbar ist.
+- Erwarten, dass ein veralteter Online-Flug für immer auf der Karte bleibt.

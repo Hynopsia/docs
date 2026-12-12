@@ -1,0 +1,149 @@
+---
+title: Career-Wertungseffekte
+description: Verstehe, wie Flugwertungen Schulung, Reputation, Line Checks, Verwarnungen, Ermüdung und den Career-Fortschritt beeinflussen.
+---
+
+Der Karrieremodus nutzt die FlyHub-Flugwertung als Teil des Fortschritts.
+
+Die vollständige Anleitung zur Wertung findest du unter [Wertung und XP](/de/scoring-xp). Diese Seite erklärt, worauf sich die Wertung im Karrieremodus konkret auswirkt.
+
+## Was die Career-Wertung beeinflussen kann
+
+Die Career-Flugwertung kann Folgendes beeinflussen:
+
+- Schulungsfortschritt.
+- Bestehen oder Durchfallen bei einer Musterberechtigung.
+- Wöchentliche Leistungsbewertungen.
+- Verwarnungen.
+- Ergebnisse von Line Checks.
+- Reputation.
+- Beförderungsbereitschaft.
+- Attraktivität im Job-Markt.
+- Künftige Angebote.
+- Career-Logbuchverlauf.
+
+Genaue Reputationsschwellen und Abzüge findest du unter [Career-Reputation](/de/career-reputation).
+
+## Schulung
+
+Schulungsverträge verlangen einen Mindestdurchschnitt bei der Wertung.
+
+Liegt dein Schulungsdurchschnitt unter der Vertragsvorgabe, kannst du das Schulungsprogramm nicht bestehen.
+
+Prüfe den Vertrag immer, bevor du startest. Der Schwierigkeitsgrad für Einsteiger und die Angebotsart können den geforderten Durchschnitt ändern.
+
+Siehe [Karriere-Musterberechtigungen und Training](/de/career-type-ratings-training).
+
+## Wöchentliche Leistung
+
+Aktive Career-Flüge werden wöchentlich überprüft.
+
+Liegt der Wochendurchschnitt unter 7,5/10, kannst du eine Verwarnung erhalten. Zwei Verwarnungen in einem Monat können zur Kündigung führen, sofern kein Schutz greift.
+
+Siehe [Karriere-Regeln](/de/career-compliance).
+
+## Line Checks
+
+Line Checks sind strenger als normale Flüge.
+
+Ein Line Check muss mit mehr als 9,0/10 bewertet werden, um zu bestehen.
+
+Ein Prüfkapitän fliegt nach jeweils 20 Career-Flügen eine Etappe mit. Fällt dieser Flug zu schwach aus, fliegt der Prüfkapitän deinen nächsten Flug erneut ohne Kosten mit. Ein zweites Verfehlen setzt dich am Boden, bis du eine Simulator-Wiederholungsprüfung bezahlst. Siehe [Karriere-Regeln](/de/career-compliance).
+
+## Ermüdungsabzüge
+
+Wenn du in kurzer Zeit zu viele Career-Flüge machst, kann FlyHub einen Ermüdungsabzug anwenden.
+
+Die Career-Ermüdung beruht auf der realen erfassten Flugzeit, der jüngeren Career-Aktivität, realer Ruhezeit und der Nutzung der Simulationsgeschwindigkeit. Eine hohe Nutzung der Simulationsgeschwindigkeit kann zusätzlichen Druck erzeugen, weil große Career-Einsätze in kürzere reale Sitzungen gepackt werden.
+
+Ermüdungsabzüge wirken nur auf die Career-Wertung und sind auf 4 Punkte begrenzt. FlyHub wendet keinen separaten harten Abzug für die Anzahl der Flüge an; jüngste Flüge wirken über den Ermüdungswert selbst.
+
+Das kann Schulung, Line Checks, die wöchentliche Leistung und die Reputation schädigen. Wenn ein Prüfkapitän deinen nächsten Flug begleitet, ruh dich vorher aus.
+
+Beispiele und Erholungsdetails findest du unter [Karriere-Ermüdung](/de/career-fatigue).
+
+## Pünktlichkeit beim Abflug
+
+Der Karrieremodus kann außerdem bewerten, ob du pünktlich abgeflogen bist.
+
+FlyHub vergleicht die geplante OUT-Zeit aus dem SimBrief-OFP mit dem von FlyHub erkannten tatsächlichen Abflug.
+
+Diese Prüfung nutzt die reale UTC-Zeit. Sie nutzt nicht die Uhr des Simulators.
+
+Abflüge haben ein Toleranzfenster von 15 Minuten vor und nach der OFP-OUT-Zeit.
+
+Startest du mehr als 15 Minuten vor oder nach der OFP-OUT-Zeit, wertet FlyHub nur die vollen Minuten über dieser Toleranz mit 0,05 Punkten pro Minute.
+
+Der Abzug für Pünktlichkeit beim Abflug ist auf 2,50 Punkte begrenzt.
+
+Beispiel:
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1944Z
+Deviation: 14 minutes
+Scored minutes: 0 minutes
+Penalty: 0.00 points
+```
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1946Z
+Late departure: 16 minutes
+Scored minutes: 1 minute
+Penalty: 0.05 points
+```
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1914Z
+Early departure: 16 minutes
+Scored minutes: 1 minute
+Penalty: 0.05 points
+```
+
+Das heißt: Erzeuge oder importiere das OFP vor dem Flug, prüfe die geplante OUT-Zeit und starte möglichst nah an dieser Zeit.
+
+Die vollständige betriebliche Wertungserklärung, einschließlich OFP-Gewichtung, Treibstoff, Reserven und Rollkontrollen, findest du unter [Wertung und XP](/de/scoring-xp).
+
+## Offline-Tracking
+
+Offline-Career-Flüge brauchen trotzdem die erforderlichen Check-ins und Nachbesprechungsangaben.
+
+Die Offline-Wertung hängt von den Angaben ab, die du machst, von den erforderlichen Kontrollpunkten, der Plausibilität, der Pünktlichkeit und dem Vertrauen.
+
+Die vollständige Anleitung findest du unter [Manueller und Offline-Modus](/de/manual-mode).
+
+## Online-Tracking
+
+Online-Tracking liefert FlyHub Telemetriedaten von unterstützten Simulator-Setups.
+
+Diese Telemetrie kann den Flug genauer bewerten, einschließlich der flugzeugspezifischen Klappenkonfiguration, der Landekonfiguration, Heckaufsetzer, Flügel- oder Triebwerksaufsetzer, Rückenwind, Seitenwind, Flugzeughandling, Landung, Geschwindigkeit, Höhe, Lichter, Höhenmesser, Streckenverhalten und andere Flugereignisse. Dieselben Wertungsregeln gelten auch im Freien-Flug-Modus; der Karrieremodus fügt danach seine eigenen Fortschritts- und Compliance-Effekte hinzu.
+
+Einrichtung und Nutzung findest du unter [Online-Tracking](/de/online-tracking).
+
+## Gute Gewohnheiten für eine Career-Wertung
+
+- Nutze den richtigen Tracking-Modus.
+- Mache die nötigen Offline-Check-ins, wenn du offline fliegst.
+- Erzeuge oder importiere das OFP, wenn es nötig ist.
+- Starte nah an der geplanten OUT-Zeit des OFP.
+- Starte nah am Abflughafen.
+- Vermeide Eile bei der Vorbereitung.
+- Vermeide Ermüdungsabzüge.
+- Behandle Schulungsflüge und Line Checks wie ernsthafte Bewertungen.
+- Prüfe den Flugeintrag nach dem Abschluss, um zu sehen, was die Wertung beeinflusst hat.
+
+## Wo du eine Career-Wertung ansiehst
+
+Öffne den abgeschlossenen Flugeintrag im Career-Profil oder im Career-Logbuch.
+
+Der Flugeintrag kann zeigen:
+
+- Wertung.
+- Wertungsaufschlüsselung.
+- Aufgezeichnete Telemetrie.
+- Strecke und Flugzeug.
+- Zeitdaten.
+- Flugereignisse.
+- Career-Auswirkungen.

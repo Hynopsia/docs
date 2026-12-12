@@ -1,0 +1,62 @@
+---
+title: Historial de gestión de la aerolínea
+description: Revisa y filtra el historial administrativo de una aerolínea virtual.
+---
+
+# Gestionar aerolínea: Historial de gestión
+
+El **Historial de gestión** es un registro de solo lectura de los cambios administrativos y del sistema que afectan a una aerolínea. Úsalo para entender qué cambió, cuándo cambió, quién o qué lo inició y por qué se registró un motivo.
+
+## Abrir Historial de gestión
+
+1. Abre una aerolínea activa desde **Aerolíneas**.
+2. Abre su perfil y selecciona **Gestionar aerolínea**.
+3. Selecciona **Historial de gestión** en el encabezado de gestión.
+
+El Historial de gestión está disponible para los miembros activos del grupo correspondiente con acceso al historial. Los dueños, gerentes y gerentes de pilotos normalmente lo reciben. Los roles personalizados dependen del acceso que se les haya asignado. No es lo mismo que la etiqueta **Auditoría** que a veces aparece en Personas, y tampoco es un historial de vuelos ni de finanzas.
+
+## Leer una entrada del historial
+
+Cada entrada es una oración simple que describe lo que pasó, como **Aceptó a Juan**, **Arrendó N123FH** o **Pausó el horario FH101**. El piloto, la aeronave, el vuelo, el tour o el aeropuerto se nombra cuando FlyHub todavía puede encontrarlo. Debajo de la oración ves:
+
+- el área a la que pertenece, como Pilotos, Flota, Horarios o Reportes de vuelo;
+- el motivo, cuando se dio uno;
+- quién hizo el cambio;
+- la fecha y la hora.
+
+**Quién hizo el cambio** es el nombre visible del miembro. Un miembro sin nombre visible aparece como **Miembro sin nombre**. **Personal de FlyHub** significa que un administrador de FlyHub hizo el cambio desde las herramientas propias de FlyHub. **FlyHub (automático)** significa que una tarea programada o una corrección del sistema lo hizo, sin intervención de una persona.
+
+Expande una entrada para ver **Qué cambió**. Cada campo modificado muestra su valor anterior y su valor nuevo, por ejemplo Estado: Borrador → Activo. Los campos sin cambios se omiten. Cuando algo se creó o se eliminó no hay nada que comparar, así que la entrada muestra **Detalles guardados** en su lugar. El dinero se muestra en FH$, las fechas y horas usan tu formato local, los ajustes de sí/no se muestran como Sí o No, y los ID internos de los registros están ocultos.
+
+Cuando el cambio tiene que ver con un piloto, un vuelo, una aeronave, un tour o un aeropuerto, la entrada expandida tiene botones para abrir el perfil del piloto, el reporte del vuelo en el diario de vuelo, la flota, el tour o la página del aeropuerto.
+
+El historial puede incluir cambios en la identidad y el contenido del perfil, banners y recursos, grupos y membresías, roles y rangos, rutas y horarios, flota y arrendamientos, vuelos y resultados, finanzas y liquidaciones, tours e integraciones.
+
+## Buscar y filtrar
+
+Usa los controles disponibles para:
+
+- buscar por persona o motivo;
+- tipo de cambio;
+- fecha de inicio;
+- fecha de fin.
+
+Selecciona **Aplicar** para ejecutar los filtros y **Limpiar** para volver a la lista sin filtrar. Buscar el nombre visible de un miembro encuentra los cambios que ese miembro hizo. La búsqueda también coincide con el texto del motivo.
+
+El gráfico **Actividad de gestión** resume los últimos 30 días por Personas, Operaciones, Flota, Finanzas, Red y Otros. El gráfico es un resumen aparte y no cambia cuando se aplican los filtros de la tabla.
+
+## Páginas y límites
+
+La lista del historial muestra 20 entradas por página. Usa **Anterior** y **Siguiente** para recorrer el registro disponible. El texto de búsqueda y los filtros de acción tienen un límite práctico de longitud, y el gráfico de actividad se limita a su ventana reciente de 30 días.
+
+La lista puede tardar un momento en reflejar un cambio nuevo. La página no ofrece exportación a CSV, JSON ni PDF, y no tiene ninguna acción de edición, eliminación, revisión ni recuperación para una entrada del historial.
+
+## Grupos y alcance
+
+Parte de los datos de gestión se comparte a nivel de grupo, mientras que las aerolíneas operadoras conservan sus propios horarios, flota y rendimiento. La consulta del historial se limita a la aerolínea seleccionada. No es una auditoría consolidada de todas las aerolíneas operadoras de un grupo. Revisa cada contexto de aerolínea relevante cuando investigues un cambio que afecte a todo el grupo.
+
+## Estados vacíos, de carga y de error
+
+Durante la carga inicial, la página muestra filas de marcador de posición. Si ninguna entrada coincide con los filtros actuales, limpia o amplía los filtros. Si todavía no hay historial, puede aparecer el mismo estado vacío.
+
+Si la página no puede cargar, vuelve a Gestionar aerolínea y ábrela de nuevo, o recarga la página. Actualmente no existe un botón específico para reintentar el historial. Sigue la instrucción de recuperación que muestre la página.

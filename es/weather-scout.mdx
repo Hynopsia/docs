@@ -1,0 +1,294 @@
+---
+title: "Weather Scout"
+description: "Encuentra rutas de FlyHub según el METAR actual, las condiciones VFR, llegadas exigentes, escenarios, TAF y tarjetas de ruta ordenadas por clima."
+---
+
+Weather Scout te ayuda a elegir una ruta de FlyHub según el clima actual de los aeropuertos.
+
+Úsalo cuando no solo quieras una aerolínea o un aeropuerto específico, sino un vuelo que coincida con el clima que te apetece volar.
+
+Ejemplos:
+
+- Una salida VFR limpia con una llegada más exigente.
+- Una ruta corta hacia IFR o baja visibilidad.
+- Una ruta con ráfagas, viento cruzado, niebla, nieve, lluvia o tormenta eléctrica.
+- Un vuelo VFR escénico que toque aeropuertos de tu Escáner de escenarios.
+- Una ruta de oferta manual de VIP con clima más interesante.
+
+Weather Scout usa datos METAR actuales, rutas de FlyHub, tus filtros, datos opcionales de escenarios y la aeronave seleccionada para ordenar las rutas que coinciden.
+
+## Dónde encontrarlo
+
+Weather Scout aparece en varias áreas de FlyHub:
+
+| Página | Dónde aparece | Fuente de rutas |
+| --- | --- | --- |
+| [Horarios](/es/schedules) | Modos de ruta de Vuelo Libre | Horarios oficiales actuales de FlyHub |
+| [Rutas históricas](/es/historical-routes) | Modos de rutas históricas | Catálogo premium de rutas históricas |
+| [VIP Ops](/es/vip-ops) | Pestaña de vuelo VIP manual | Horarios de oferta manual de VIP |
+
+La experiencia es casi la misma en cada lugar. La diferencia es el tipo de ruta que se busca.
+
+## Acceso
+
+Weather Scout sigue las reglas de acceso de la página desde la que lo uses.
+
+| Ubicación | Acceso |
+| --- | --- |
+| Horarios | Los usuarios gratuitos pueden usar las aerolíneas de rotación gratuita disponibles. Los usuarios premium pueden usar todas las aerolíneas oficiales elegibles. |
+| Rutas históricas | Requiere Captain. |
+| VIP Ops | Requiere Captain. |
+
+Los usuarios gratuitos en Horarios siguen las mismas reglas de acceso a aerolíneas que la Oferta manual y el Programador. Las aerolíneas solo premium están bloqueadas.
+
+## Cómo funciona Weather Scout
+
+Weather Scout parte de las rutas de FlyHub que realmente puedes reservar y luego ordena las rutas coincidentes según el clima del origen y del destino.
+
+Por ejemplo:
+
+1. Eliges filtros como aerolínea, aeronave, origen, destino, distancia o tiempo calzo a calzo.
+2. FlyHub encuentra las rutas reservables que coinciden.
+3. FlyHub revisa el clima actual de los aeropuertos de origen y destino.
+4. FlyHub ordena esas rutas según tu Perfil de clima, tu Objetivo de clima, las reglas de condición, la preferencia de escenarios y los filtros de aeronave.
+5. Weather Scout devuelve hasta 10 tarjetas de ruta ordenadas.
+
+Así la función se centra en vuelos que puedes reservar, no en aeropuertos al azar sin una ruta de FlyHub asociada.
+
+## Perfiles de clima
+
+El Perfil de clima controla el estilo general del ranking.
+
+| Perfil | Úsalo cuando |
+| --- | --- |
+| Equilibrado | Quieres una mezcla normal de despacho. Considera VFR, IMC, viento, techo, visibilidad y variedad de rutas. |
+| Caza de clima | Quieres clima más difícil. Da más peso a IFR, LIFR, baja visibilidad, RVR, ráfagas, viento, tormentas y señales similares. |
+| Ventana VFR | Quieres volar más limpio. Prefiere VFR, mejor visibilidad, techos más altos, vientos más suaves y menos peligros. |
+| VFR de salida / Desafío de llegada | Quieres una salida limpia hacia un destino más exigente. |
+
+Los perfiles ordenan los resultados. No son lo mismo que los filtros estrictos.
+
+Si eliges Ventana VFR y además exiges Nieve, FlyHub intentará encontrar las rutas más limpias que aun así coincidan con Nieve. Puede que no haya resultados porque los dos objetivos entran en conflicto.
+
+## Objetivo de clima
+
+El Objetivo de clima controla qué extremo de la ruta importa más.
+
+| Objetivo | Qué significa |
+| --- | --- |
+| Ambos extremos | El clima de origen y de llegada importan. |
+| Origen | El clima de salida importa más. El clima de llegada se sigue mostrando como contexto. |
+| Llegada | El clima de destino importa más. El clima de origen se sigue mostrando como contexto. |
+
+Úsalo cuando te interese un tipo concreto de desafío.
+
+Ejemplos:
+
+- Elige Llegada si quieres una aproximación difícil.
+- Elige Origen si quieres una salida difícil.
+- Elige Ambos extremos si quieres clima interesante en toda la ruta.
+
+## Filtros estrictos de condición
+
+Los filtros estrictos de condición son más exigentes que los perfiles.
+
+Cada condición puede ser:
+
+| Ajuste | Significado |
+| --- | --- |
+| `-` | Ignorar esta condición. |
+| `Sí` | Exigir esta condición. |
+| `No` | Rechazar rutas con esta condición. |
+
+Las reglas de condición disponibles pueden incluir:
+
+- Tormenta eléctrica.
+- Precipitación intensa.
+- Nieve.
+- Niebla.
+- IFR.
+- MVFR.
+- RVR.
+- Viento.
+- Ráfagas.
+- Viento cruzado.
+- VFR.
+
+Usa los filtros estrictos con cuidado. Pueden eliminar fácilmente todas las rutas si se combinan con un perfil que apunta en la dirección opuesta.
+
+Ejemplos:
+
+| Configuración | Qué puede pasar |
+| --- | --- |
+| Ventana VFR + exigir Nieve | FlyHub busca las rutas más limpias que todavía tengan nieve. Los resultados pueden ser escasos. |
+| Caza de clima + excluir IFR, MVFR, viento, ráfagas y RVR | Caza de clima tiene menos señales de clima para ordenar, así que los resultados pueden ser suaves o estar vacíos. |
+| Exigir Tormenta eléctrica + distancia corta + un par de aeropuertos específico | Puede que simplemente no haya una ruta actual con ese clima. |
+
+## Filtros de Oferta manual
+
+Weather Scout también usa filtros de ruta similares a los de la Oferta manual.
+
+Según la página, pueden incluir:
+
+- Aerolínea u operador VIP.
+- Versión histórica de la aerolínea.
+- Aeronave.
+- Aeropuerto de origen.
+- Aeropuerto de destino.
+- Rango de distancia.
+- Rango de tiempo calzo a calzo.
+- Año histórico.
+
+Los filtros de aeropuerto admiten códigos ICAO completos y prefijos.
+
+Ejemplos:
+
+- `KJFK` busca un aeropuerto específico.
+- `EG` busca aeropuertos cuyo ICAO empieza con `EG`.
+
+## Preferencia de escenarios
+
+Weather Scout puede usar aeropuertos de tu [Escáner de escenarios](/es/scenery-scanner).
+
+| Opción | Significado |
+| --- | --- |
+| Desactivado | No usar los escenarios como factor de ruta. |
+| Preferir | Preferir rutas que toquen aeropuertos de escenarios escaneados o agregados manualmente. |
+| Solo | Conservar solo las rutas que tocan al menos un aeropuerto de tu lista de escenarios. |
+
+Los perfiles de clima no dependen de los escenarios. Los escenarios se controlan solo en la sección Preferencia de escenarios.
+
+Si Solo elimina demasiadas rutas, cambia a Preferir.
+
+## Aeropuertos con más clima
+
+Aeropuertos con más clima muestra los aeropuertos con clima notable en este momento.
+
+Hay dos modos principales:
+
+| Modo | Qué destaca |
+| --- | --- |
+| Peor clima | Aeropuertos con señales de clima más fuertes, como IFR, LIFR, baja visibilidad, RVR, ráfagas, viento, tormentas, niebla, nieve o varios peligros a la vez. |
+| Mejor clima | Aeropuertos con vuelo más limpio, como VFR, buena visibilidad, techo alto o sin techo, viento suave, sin ráfagas, sin niebla, sin clima convectivo y METAR recientes. |
+
+Al hacer clic en un aeropuerto puedes usarlo como:
+
+- Origen.
+- Destino.
+
+Así un aeropuerto con clima interesante se convierte rápidamente en un filtro de ruta.
+
+## Cuenta regresiva de actualización
+
+Aeropuertos con más clima incluye una cuenta regresiva de actualización.
+
+Cuando la cuenta llega a la ventana de actualización mientras estás en el menú de Weather Scout, FlyHub comprueba automáticamente si hay datos actualizados de la tabla de clima.
+
+## Tarjetas de ruta
+
+Weather Scout devuelve tarjetas de ruta en lugar de una simple cuadrícula.
+
+Cada tarjeta de ruta muestra:
+
+- Número de posición.
+- Número de vuelo o etiqueta de vuelo VIP/oferta manual.
+- Logo de la aerolínea o del operador VIP.
+- Origen y destino.
+- Resumen de la ruta en lenguaje sencillo.
+- Distancia.
+- Tiempo calzo a calzo.
+- Estado de los escenarios.
+- Resumen del clima de salida.
+- Resumen del clima de llegada.
+- METAR completo de origen.
+- METAR completo de llegada.
+- Controles para cargar el TAF.
+- Selección de aeronave.
+- Acción de reserva.
+
+Los resúmenes de salida y llegada te ayudan a ver qué aeropuerto tiene el clima que hizo que la ruta quedara en esa posición.
+
+## METAR y TAF
+
+Weather Scout usa METAR para ordenar según el clima actual.
+
+Las tarjetas de ruta muestran el METAR completo de ambos aeropuertos, además de información interpretada como:
+
+- Categoría de vuelo.
+- Viento.
+- Visibilidad.
+- Techo.
+- RVR.
+- Hora de observación.
+- Avisos de METAR desactualizado.
+
+Los TAF están disponibles desde las tarjetas de ruta cuando quieres contexto de pronóstico.
+
+## Actualidad del clima
+
+Los datos del clima pueden envejecer.
+
+Weather Scout muestra señales de confianza como:
+
+- Hora de actualización.
+- Hora de observación.
+- Avisos de METAR desactualizado.
+- Cuenta regresiva de actualización de la tabla.
+
+Si un METAR está desactualizado, trata el orden por clima como una pista, no como una garantía.
+
+## Sin resultados y mensajes de bloqueo
+
+Si Weather Scout no devuelve rutas, FlyHub explica qué bloqueó la búsqueda.
+
+Ejemplos:
+
+- Ninguna ruta coincide con Nieve + Ventana VFR.
+- Ningún operador VIP seleccionado coincide con la aeronave seleccionada.
+- Los escenarios eliminaron la mayoría o todas las rutas.
+- Ninguna ruta coincidió con los aeropuertos, distancia, tiempo calzo a calzo, aerolíneas o aeronave seleccionados.
+- Las reglas de condición estrictas actuales rechazaron las rutas disponibles.
+- Algunos aeropuertos coincidentes no pudieron colocarse en el mapa.
+- La ruta existe, pero el clima actual no coincidió con el perfil seleccionado con suficiente fuerza.
+
+Usa esos mensajes como guía de la siguiente acción.
+
+Soluciones habituales:
+
+- Quita una regla de condición estricta.
+- Cambia de Ventana VFR a Equilibrado o Caza de clima.
+- Cambia Escenarios de Solo a Preferir.
+- Quita un filtro de aerolínea/operador o de aeronave.
+- Amplía el rango de distancia o de tiempo calzo a calzo.
+- Quita un prefijo de aeropuerto.
+- Vuelve a buscar más tarde cuando cambien los METAR.
+
+## Reservar desde Weather Scout
+
+Weather Scout reserva a través del mismo sistema de reservas que la página desde la que lo abriste.
+
+| Ubicación | Resultado de la reserva |
+| --- | --- |
+| Horarios | Crea una reserva normal de horario de Vuelo Libre. |
+| Rutas históricas | Crea una reserva histórica. |
+| VIP Ops | Crea una reserva de oferta manual VIP. |
+
+Después de reservar, abre [Mis vuelos](/es/my-flights) para iniciar el vuelo.
+
+## Consejos
+
+- Usa Caza de clima + Llegada para aproximaciones exigentes.
+- Usa Ventana VFR + Ambos extremos para vuelo escénico más limpio.
+- Usa VFR de salida / Desafío de llegada cuando quieras una salida manejable y un destino más exigente.
+- Usa primero Aeropuertos con más clima si buscas inspiración.
+- Usa las reglas de condición estrictas solo cuando el perfil básico ya funcione.
+- Usa Preferir escenarios antes que Solo.
+- Si no obtienes resultados, lee los mensajes de bloqueo antes de cambiar filtros al azar.
+
+## Guías relacionadas
+
+- [Horarios](/es/schedules)
+- [Rutas históricas](/es/historical-routes)
+- [VIP Ops](/es/vip-ops)
+- [Escáner de escenarios](/es/scenery-scanner)
+- [Mis vuelos](/es/my-flights)

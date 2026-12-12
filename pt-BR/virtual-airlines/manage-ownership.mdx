@@ -1,0 +1,113 @@
+---
+title: Propriedade da companhia
+description: Gerencie o plano da companhia, as conexões com sites, as notificações do Discord e a aposentadoria permanente.
+---
+
+# Gerenciar companhia: Propriedade
+
+**Propriedade** é a área de gestão para o plano da companhia, as conexões com sites, as notificações do Discord e a aposentadoria permanente. Os controles de plano e de aposentadoria são exclusivos do proprietário; os controles de conexão e de notificação estão disponíveis para proprietários e gerentes com o acesso de Integrações necessário. Esta não é uma página para transferir a propriedade nem para gerenciar pilotos.
+
+## Abrir Propriedade
+
+1. Abra uma companhia ativa em **Companhias**.
+2. Abra o perfil dela e selecione **Gerenciar companhia**.
+3. Selecione **Propriedade**.
+
+Somente o proprietário atual pode gerenciar o plano ou aposentar a companhia. Proprietários e gerentes com acesso a Integrações podem gerenciar as conexões com sites e as notificações do Discord. O fundador é a pessoa que criou originalmente a companhia; o FlyHub não oferece transferência de propriedade por conta própria, sistema de copropriedade nem ação de recuperação de propriedade.
+
+Em um grupo, o contexto normal de gestão é a companhia principal. O plano cobre a lista compartilhada do grupo. Confira o nome da companhia ou do grupo exibido no topo antes de alterar a cobrança ou aposentar uma companhia operadora.
+
+## Plano da companhia
+
+O plano permite uma lista maior de pilotos ativos:
+
+- os primeiros 20 pilotos ativos estão incluídos sem custo;
+- quando a lista chega a 20, a companhia pode continuar operando, mas o piloto 21 exige o plano;
+- com mais de 20 pilotos ativos e sem plano ativo, todas as companhias do grupo ficam suspensas: não há novos voos nem admissões até que o plano seja restabelecido ou a lista volte a 20;
+- o preço atual do plano é **US$ 15 por mês**, mais os impostos aplicáveis;
+- um único plano cobre a lista compartilhada do grupo de companhias, em vez de cobrar separadamente por cada companhia operadora.
+
+A página pode mostrar pilotos ativos, pilotos incluídos, a situação atual da cobrança, o fim do período atual, o preço do plano e qualquer ação necessária. Um plano pode aparecer como ativo, em período de teste, com pagamento pendente, pausado, encerrado, reembolsado, suspenso, isento ou gerenciado pelo FlyHub.
+
+Um pagamento em atraso tem um período de carência de sete dias; se ele terminar sem pagamento, todas as companhias do grupo são suspensas. Um plano pausado, cancelado ou reembolsado não oferece capacidade acima da lista incluída. Companhias do sistema e companhias explicitamente isentas podem seguir regras diferentes.
+
+### Iniciar ou gerenciar o plano
+
+Use a ação da página para iniciar o plano mensal. O pagamento abre o checkout de cobrança externo; depois, Propriedade verifica a confirmação antes de atualizar a situação da companhia.
+
+O portal de cobrança pode oferecer a atualização do método de pagamento e outros controles da conta. O FlyHub pode não mostrar um botão de cancelamento separado dentro de Propriedade. Se o plano pertencer a outro pagador, entre em contato com o Suporte do FlyHub; isso é um problema de conta de cobrança, não uma transferência de propriedade.
+
+Se a situação do plano não for atualizada imediatamente, aguarde a confirmação terminar e recarregue Propriedade. Não inicie outro checkout enquanto um já estiver pendente.
+
+## Conexões com sites
+
+As conexões com sites permitem que um site externo aprovado leia informações selecionadas da companhia. Você pode:
+
+- criar uma chave de conexão;
+- dar a ela um nome descritivo;
+- escolher escopos somente leitura, como perfil, pilotos, voos, frota, programações e estatísticas;
+- opcionalmente, adicionar o escopo **Relatório financeiro** (`finance:read`), que torna visíveis a receita, os custos, o lucro e o caixa da companhia em qualquer lugar onde a chave for usada. Ele fica desligado a menos que você marque a opção;
+- escolher uma validade de 30 dias, 90 dias, um ano ou sem validade;
+- copiar o segredo uma única vez;
+- revogar uma chave.
+
+Você pode ter até 10 chaves ativas. Cada chave pode ler 5.000 linhas por hora, e todas as chaves de uma companhia compartilham um teto de 15.000 linhas por hora; por isso, adicionar chaves não aumenta a quantidade de dados que a companhia pode ler. O segredo é mostrado apenas uma vez, então salve-o antes de fechar a janela. Guarde-o no servidor do seu site, nunca no código do navegador, em código-fonte público ou no Discord. Uma chave revogada deixa de funcionar imediatamente, não pode ser restaurada em Propriedade e não funciona para uma companhia encerrada.
+
+Para o catálogo completo de endpoints, formatos de resposta, escopos, regras de paginação e o padrão seguro de rotação de chaves, veja a [Referência da API das Companhias aéreas virtuais](/pt-BR/virtual-airlines/api-reference). Para tipos de evento do Discord, conteúdo das mensagens, novas tentativas e solução de problemas, veja os [Webhooks das Companhias aéreas virtuais](/pt-BR/virtual-airlines/webhooks).
+
+## Notificações do Discord
+
+Adicione um destino do Discord para enviar eventos selecionados da companhia a um webhook HTTPS válido do Discord. Você pode escolher eventos como:
+
+- voos reservados, cancelados, concluídos, rejeitados ou acertados;
+- candidaturas recebidas ou decididas;
+- pilotos que entraram, saíram, foram suspensos, restabelecidos, removidos ou tiveram os papéis alterados;
+- mudanças na frota ou nas programações;
+- anúncios publicados.
+
+A companhia pode ter até 10 destinos ativos ou pausados. Você pode testar um destino, pausá-lo, retomá-lo ou removê-lo. Um destino com falhas de entrega repetidas pode ser desativado automaticamente. A página não oferece uma ação de editar no lugar para a URL do webhook; remova o destino antigo e crie um novo quando a URL mudar.
+
+Remover um destino interrompe as entregas futuras e não pode ser desfeito. As integrações são desativadas quando a companhia é aposentada permanentemente.
+
+## Aposentar uma companhia permanentemente
+
+A aposentadoria é irreversível no FlyHub. Leia o resumo completo de impacto antes de continuar. Dependendo de você estar aposentando uma companhia independente ou uma companhia operadora, o resumo pode incluir:
+
+- rotas e programações que serão encerradas;
+- aeronaves arrendadas que serão devolvidas;
+- pagamentos de arrendamento que serão interrompidos;
+- aeronaves próprias que serão aposentadas;
+- reservas não concluídas que serão canceladas;
+- o histórico de voos concluídos, que continuará disponível;
+- membros que perderão o acesso a uma companhia independente.
+
+A frase de confirmação precisa corresponder exatamente:
+
+- Companhia independente: `I want to delete my airline`
+- Companhia operadora: `I want to retire this operating airline`
+
+A aposentadoria pode cancelar trabalhos publicados ou reservados, encerrar arrendamentos, aposentar aeronaves, encerrar rotas e programações e limpar o conteúdo ativo da companhia. Voos concluídos, registros do diário de bordo, acertos e a atribuição histórica permanecem disponíveis onde a página diz que serão preservados.
+
+A aposentadoria de uma companhia operadora não dissolve o empregador compartilhado, a lista, os aeroportos, o caixa, as admissões ou a moderação do grupo. Ela encerra a identidade, a frota, as rotas, as programações e as operações atuais dessa companhia operadora. Uma companhia principal não pode ser aposentada enquanto houver companhias operadoras ativas, e uma companhia com um voo em andamento precisa aguardar essa operação terminar.
+
+Não há ação de restaurar, desfazer, transferir a propriedade, copropriedade ou reativação por conta própria em Propriedade. Companhias operadoras também podem exibir uma ação compacta de aposentadoria em **Grupo**; revise o mesmo impacto com cuidado.
+
+## Propriedade e outras páginas de gestão
+
+- **Grupo** gerencia a companhia principal, as companhias operadoras, a lista compartilhada, os aeroportos e o caixa do grupo.
+- **Identidade e perfil** gerencia o nome, os códigos, o aeroporto base, a marca e o perfil publicado.
+- **Pessoas** gerencia candidaturas, mudanças na lista, suspensões e papéis da equipe.
+- **Financeiro** gerencia a visão em FH$ da companhia sobre caixa, acertos, custos e compromissos.
+- **Propriedade** gerencia o plano externo da companhia, as conexões, as notificações e a aposentadoria permanente.
+
+O caixa em FH$ da companhia é separado do plano mensal de cobrança.
+
+## Estados de carregamento, vazio e recuperação
+
+Propriedade pode mostrar estados de carregamento, sem companhia, cobrança, checkout em andamento, confirmação de pagamento, integrações, segredo de uso único, resultado de teste e confirmação de aposentadoria.
+
+Se a cobrança, uma integração ou o resumo de aposentadoria não carregar, use **Tentar novamente** ou recarregue o espaço de trabalho antes de tentar de novo. Se a aposentadoria estiver bloqueada, resolva o voo ativo ou outro item mostrado no resumo de impacto. Uma confirmação que falhou não é prova de que a companhia mudou; reabra Propriedade e verifique o estado atual.
+
+## Cancelamento e registros preservados
+
+Pagamentos em atraso têm sete dias de carência. Um cancelamento agendado mantém a cobertura até o fim efetivo. Com 20 membros ativos ou menos, o plano gratuito continua disponível. Acima de 20 sem cobertura, todas as companhias do grupo são suspensas e novas reservas e admissões ficam bloqueadas; membros existentes, candidaturas pendentes, saldos, reputação, histórico e reservas aceitas continuam sob as regras normais. Veja [o guia completo de cobrança](/pt-BR/virtual-airlines/billing) antes de alterar o plano.

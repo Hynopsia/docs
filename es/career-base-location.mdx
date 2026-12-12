@@ -1,0 +1,205 @@
+---
+title: Base y ubicación actual en Carrera
+description: Entiende la base, la ubicación actual, los viajes y el bono de base, el estatus en la base, la reubicación, los desplazamientos y el jumpseat en el Modo Carrera.
+---
+
+El Modo Carrera hace seguimiento tanto de tu base como de tu ubicación actual.
+
+No siempre son lo mismo.
+
+## Base
+
+Tu base es el aeropuerto al que te asigna tu aerolínea.
+
+La base afecta a:
+
+- El enrutamiento de Carrera.
+- Las opciones de despacho.
+- La planificación de la compañía.
+- Las decisiones de reubicación.
+- Los viajes y el bono de base. Consulta Viajes.
+- Algunas lógicas de costos y desplazamientos.
+
+Normalmente eliges una base durante el alta inicial o al aceptar una oferta de trabajo. También puedes cambiar de base desde Mi empresa cuando la aplicación lo permita.
+
+## Ubicación actual
+
+Tu ubicación actual es el lugar donde está tu piloto en este momento.
+
+Puede cambiar después de:
+
+- Completar un vuelo de Carrera.
+- Usar el jumpseat.
+- Aceptar ciertas asignaciones.
+- Reubicarte por una reserva o por un contrato nuevo.
+
+El Despacho puede tener en cuenta tu ubicación actual, porque tu piloto tiene que estar físicamente en posición para trabajar.
+
+## Por qué importa la diferencia
+
+Puedes tener tu base en un aeropuerto y estar ubicado en otro.
+
+Ejemplo:
+
+- Tu base es KATL.
+- Vuelas de KATL a KJFK.
+- Tu ubicación actual ahora es KJFK, y estás en un viaje.
+- Puedes seguir volando desde KJFK, o volver a KATL para terminar el viaje y cobrar tu bono de base.
+
+Esto hace que el Modo Carrera se comporte como un rol real y no como un simple selector de rutas.
+
+## Viajes
+
+Como un piloto de línea real, sales de tu base, vuelas algunos tramos y vuelves a casa. FlyHub llama a esto un **viaje**.
+
+- **Salir de tu base inicia un viaje.** Tu primer vuelo de Carrera que sale de tu base y aterriza en otro lugar lo inicia.
+- **Volver a casa lo termina.** El viaje termina cuando aterrizas en tu base o cuando la aerolínea te trae de vuelta.
+- Un vuelo que sale de tu base y regresa directamente a ella no inicia un viaje.
+
+Cada vuelo de Carrera completado cuenta como un tramo de tu viaje, incluidos los vuelos del Tablón de solicitudes, de reserva y de línea de servicio. Los vuelos de Operaciones históricas no cuentan.
+
+El Panel muestra dónde estás, bajo tu base:
+
+| Etiqueta | Significado |
+| --- | --- |
+| **En base** | Estás en tu base. |
+| **Viaje · tramo 3 de 8** | Estás en un viaje. Has volado 3 de los 8 tramos que puede tener tu viaje. |
+| **Toca volver a base** | Tu viaje ha usado todos sus tramos. Es hora de volver a casa. |
+
+Mientras estás en un viaje, el Panel también muestra una franja con una casilla por tramo. Los tramos volados muestran el aeropuerto donde aterrizaste, y los tramos limpios aparecen subrayados.
+
+### Bono de base
+
+Cada **tramo limpio** de un viaje suma al bono de base. Un tramo limpio es un vuelo de Carrera con una puntuación de **7.5/10 o superior**.
+
+- Cada tramo limpio suma **1.5%** del pago de vuelo del viaje.
+- El bono tiene un tope: **10%** al inicio, y más alto a medida que crece tu estatus en la base.
+- El pago de vuelo del viaje es el pago horario normal de vuelo de cada tramo. Los extras, como el pago por puntualidad o por reserva, no forman parte.
+- El bono solo se paga cuando el viaje termina en tu base.
+
+Ejemplo, con base en KATL:
+
+| Tramo | Puntuación | Pago de vuelo | ¿Limpio? |
+| --- | --- | --- | --- |
+| KATL → KJFK | 8.5 | $400 | Sí |
+| KJFK → KBOS | 6.9 | $400 | No |
+| KBOS → KATL | 8.5 | $400 | Sí |
+
+El viaje tuvo 3 tramos, 2 de ellos limpios, y $1,200 de pago de vuelo. El bono de base es 2 × 1.5% = **3%**, así que se pagan **$36** cuando aterrizas en KATL.
+
+Durante el viaje, el Panel muestra **Bono de base hasta ahora**: el porcentaje que has ganado y lo que pagaría si el viaje terminara en ese momento.
+
+Cuando el viaje termina, aparece un panel de **Viaje completado** en el Panel con la ruta, los tramos, los tramos limpios, el porcentaje de bono y el importe pagado. El bono va directamente a tu saldo de Carrera y aparece en el libro mayor como **Bono de base por un viaje de 3 tramos (3%)**. También recibes una notificación.
+
+Un tramo de MAYDAY cuenta como tramo de tu viaje, pero nunca como tramo limpio, y su pago no suma al bono.
+
+### Cómo puede terminar un viaje
+
+| Cómo vuelves a casa | Bono de base | Cuenta para el estatus en la base |
+| --- | --- | --- |
+| Vuelas el último tramo hasta tu base. | Se paga | Sí |
+| Operaciones te reubica en tu base después de un vuelo. | Se paga | Sí |
+| Estás pendiente de volver a casa y tomas el traslado gratuito desde el Jumpseat. | Se paga | Sí |
+| Compras tu propio boleto de jumpseat hasta tu base. | No se paga | No |
+
+Si compras tu propio boleto de vuelta, el viaje se cierra sin bono y el Panel muestra **Viaje cerrado**. Para conservar el bono, vuela el último tramo hasta la base, o espera a que te toque volver a casa para el traslado gratuito.
+
+### Duración del viaje y toca volver a base
+
+Un viaje puede durar un número fijo de tramos: **8** al inicio. Tu estatus en la base y la habilidad **Commuter** (+2 tramos) lo alargan.
+
+El límite cuenta **tramos, no días**. El tiempo sin conexión no consume tu viaje.
+
+Cuando hayas volado todos los tramos, toca **volver a base**:
+
+- **El Despacho solo acepta planes que terminen en tu base.** Los itinerarios generados y las líneas de servicio se planifican para terminar en tu base. Si ningún plan con tus filtros termina allí, prueba con otro número de vuelos o de aeronaves, o toma el traslado gratuito a casa.
+- **El traslado a casa es gratuito.** En el [Jumpseat](/es/career-jumpseat), todas las opciones hasta tu base cuestan nada y conservan tu bono de base. Si ninguna aerolínea vuela hasta allí, la compañía organiza el transporte.
+- **Las líneas del Tablón de solicitudes y las llamadas de reserva no están restringidas.** Igualmente pueden llevarte a otro lugar, y esos tramos cuentan. El tope de tu bono sigue siendo el mismo.
+- Los pilotos que todavía están en formación no están sujetos a la regla del Despacho.
+
+### Estatus en la base
+
+Cada viaje que termina en tu base con el bono pagado suma un viaje completado a tu **estatus** en esa base. Un viaje que se cierra porque compraste tu propio boleto de vuelta no cuenta.
+
+| Estatus | Viajes completados en esta base | Duración del viaje | Tope del bono de base |
+| --- | --- | --- | --- |
+| Nuevo en la base | 0 | 8 tramos | 10% |
+| Establecido | 10 | 9 tramos | 12% |
+| Veterano en la base | 25 | 10 tramos | 15% |
+
+La habilidad Commuter suma 2 tramos sobre estos.
+
+Cuando estás en casa, el Panel muestra tu estatus, cuántos tramos puede durar tu próximo viaje, tu tope de bono y cuántos viajes más necesitas para el siguiente nivel.
+
+- **Cambiar de base** cierra cualquier viaje abierto sin bono y conserva **la mitad** de tus viajes completados, redondeando hacia abajo. Por ejemplo, 11 viajes pasan a 5.
+- **Unirte a una nueva aerolínea** reinicia tu estatus desde cero.
+
+### Descansado en casa
+
+Descansa al menos **10 horas** en tu base antes de una salida, y ese vuelo empieza más fresco: suma hasta **2 puntos menos de fatiga**. Es el mismo alivio que un informe de reserva descansado, y ambos no se acumulan.
+
+Estando en casa, el Panel muestra **Descansado en casa** con **Sí**, o la hora UTC desde la que estarás descansado. Consulta [Fatiga en Carrera](/es/career-fatigue).
+
+## Cambio de base
+
+Cambiar de base modifica la base asignada por tu compañía.
+
+Antes de cambiar, revisa:
+
+- Las bases disponibles.
+- El costo.
+- Tu estatus en la base. Un cambio conserva solo la mitad. Consulta Estatus en la base.
+- La red de rutas.
+- La flota del empleador.
+- Tus habilitaciones de tipo.
+- Cómo afecta el cambio al despacho futuro.
+
+Un cambio de base de la compañía tiene un precio de **6 horas de pago**, redondeado a $10: $870 con $104 por hora, o $1,480 con $305 por hora. Como cualquier precio de progresión, crece más despacio que tu pago ([cómo funciona](/es/career-finance)). Usa tu tarifa de contrato completa, incluso mientras cobras el pago de formación. Mi empresa muestra el precio y las horas en que se basa. Las habilidades de piloto lo reducen:
+
+| Habilidad | Costo del cambio de base |
+| --- | --- |
+| Vuelos de posicionamiento | −10% |
+| Subsidio de reubicación | −25% en rango 1, −50% en rango 2 |
+| Movilidad global | Gratis |
+
+Cambiar de base también modifica tu alojamiento y tu desplazamiento, así que revisa la vista previa en Vida del piloto. No lo hagas a menos que te ayude en tu plan a largo plazo.
+
+## Jumpseat
+
+El jumpseat cambia tu ubicación actual sin registrar un vuelo de Carrera asignado.
+
+Usa el jumpseat cuando necesites:
+
+- Volver a base. Cuando te toca volver a casa, el viaje hasta tu base es gratuito y conserva tu bono de base. Antes de eso, un boleto que compras para volver cierra tu viaje sin bono.
+- Llegar al origen de una asignación.
+- Gestionar una reubicación de reserva.
+- Posicionarte para un contrato nuevo.
+
+Para la guía completa, consulta [Jumpseat en Carrera](/es/career-jumpseat).
+
+## Desplazamientos y gastos fuera de base
+
+Estar fuera de la base afecta al posicionamiento, pero las pernoctas que exige la compañía las cubre la aerolínea.
+
+Cómo funciona:
+
+- Tu base es el aeropuerto al que te asigna tu aerolínea.
+- Tu ubicación actual es donde está tu piloto en este momento.
+- Si son diferentes, FlyHub puede considerarte fuera de base para el Despacho y el posicionamiento.
+- Los vuelos asignados por la aerolínea fuera de base no generan cargos de hotel ni de pernocta.
+- Si tu próxima asignación aceptada o tu reserva activa o próxima empieza desde tu aeropuerto actual fuera de base, quedarte allí es un posicionamiento válido para la compañía.
+- Si te quedas fuera de base más de 48 horas sin trabajo de la compañía desde ese aeropuerto, puede aplicarse un pequeño costo personal limitado por exceso de estancia. Commuter y Crash Pad te dan más tiempo antes de que empiece. Este costo cuenta en horas reales, a diferencia de la duración del viaje, que cuenta tramos.
+- Las acciones de reposicionamiento explícitas, como el Jumpseat de Carrera, pueden tener tarifa, salvo que las patrocine la aerolínea.
+
+Volver a base termina el periodo fuera de base y tu viaje. No necesitas volver solo para evitar un cargo normal de alojamiento nocturno. Las razones para volver a casa son tu bono de base, tu estatus en la base y un inicio descansado para tu próximo vuelo.
+
+Para los detalles financieros, consulta [Finanzas de Carrera](/es/career-finance) y [Nómina y libro mayor de Carrera](/es/career-payroll-ledger).
+
+## Errores comunes
+
+- Dar por hecho que la base y la ubicación actual siempre son lo mismo.
+- Cambiar de base sin revisar el costo.
+- Olvidar usar el jumpseat antes de una asignación.
+- Buscar rutas desde la base cuando tu ubicación actual está en otro lugar.
+- Ignorar los requisitos de reubicación en las reservas o en las ofertas de trabajo.
+- Comprar tu propio boleto de jumpseat de vuelta durante un viaje. Eso cierra el viaje sin bono de base. Vuela el último tramo hasta la base, o espera a que te toque volver a casa para el traslado gratuito.

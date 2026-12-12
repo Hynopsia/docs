@@ -1,0 +1,85 @@
+---
+title: "Airline verwalten: Identität und Profil"
+description: Richte Identität, Branding, öffentliches Profil und die Richtlinien für Piloten einer Airline ein.
+---
+
+# Airline verwalten: Identität und Profil
+
+Nutze **Identität und Profil**, um die öffentliche Identität der Airline, das Branding, Begrüßungsinhalte, Anforderungen für Piloten und die Betriebsrichtlinien zu pflegen.
+
+## Identitätsfelder
+
+Du kannst einstellen:
+
+- Name der Airline: 3 bis 120 Zeichen;
+- Kurzname: 2 bis 32 Zeichen;
+- ICAO-Code: drei Buchstaben oder Ziffern, in Großbuchstaben angezeigt;
+- Rufzeichen: 2 bis 32 Buchstaben, Ziffern oder Leerzeichen;
+- Heimatflughafen: ein gültiger vierstelliger Flughafencode aus dem gemeinsamen Netzwerk;
+- öffentliche Zusammenfassung: bis zu 2.000 Zeichen;
+- rundes Logo und breites Logo.
+
+Das Land auf dem öffentlichen Profil wird aus dem gewählten Heimatflughafen abgeleitet. Es ist kein eigenes Feld zum Bearbeiten.
+
+## Branding und öffentliche Inhalte
+
+Das Profil kann ein Banner, ein rundes Logo, ein breites Logo, eine veröffentlichte Startseite, Anforderungen für Piloten und eine Begrüßungsnachricht enthalten. Nutze den **Basis-Editor** für unterstützte Formatierung und Medien. Der **HTML- & CSS-Editor** steht für die Startseite und die Anforderungen zur Verfügung, wenn du mehr Kontrolle brauchst.
+
+Vor dem Veröffentlichen bereinigt FlyHub die Inhalte und entfernt unsichere Skripte, Formulare, Ereignishandler und Links. Gültige Links müssen HTTPS oder mailto verwenden, und Bilder müssen aus freigegebenen Quellen stammen.
+
+## Speichern und veröffentlichen
+
+- Nutze **Identität speichern**, um die Identitätsfelder zu sichern.
+- Lade ein Logo oder breites Logo hoch, um die aktuelle Vorschau zu ersetzen.
+- Ändere die **Heimatbasis** über den Bestätigungsschritt. Die Änderung kostet FH$1.000.000, und der Flughafen muss im gemeinsamen Netzwerk liegen. Siehe [Heimatbasis-Wechsel](#heimatbasis-wechsel).
+- Nutze **Veröffentlichen**, damit eine neue Inhaltsversion für Piloten sichtbar wird.
+- Nutze **Richtlinie veröffentlichen**, um die Flug-, Zulassungs- und Moderationsrichtlinie gemeinsam zu veröffentlichen.
+- Wechselst du von HTML & CSS zum Basis-Editor, werden nach Bestätigung erweiterte Struktur und Gestaltung entfernt.
+
+Die Position des Banners lässt sich auf dem öffentlichen Profil mit den Positionsreglern anpassen. Die Seite bietet keine sichtbare Löschaktion für Branding-Dateien und keinen vollständigen Entwurfs- oder Rückgabeverlauf.
+
+### Heimatbasis-Wechsel
+
+Die neue Heimat wird unter Flughäfen als Drehkreuz hinzugefügt (oder reaktiviert) und beginnt, tägliche Flughafen- und Drehkreuzgebühren zu zahlen. Die alte Heimat bleibt in deinem Netzwerk als Drehkreuz und zahlt weiter, außer du hast bereits 10 Drehkreuze. Dann wird sie zu einem normalen Flughafen.
+
+### Flug- und Moderationsrichtlinie
+
+Flugregeln und Pilotenregeln werden gemeinsam mit **Richtlinie veröffentlichen** gespeichert.
+
+- **Freiflüge pro Pilot und Monat**: ein Limit für Passagier-, Fracht- und VIP-Freiflüge. Lass ein Feld leer für kein Limit oder gib 0 ein, um diesen Typ zu schließen. Jedes Teilstück zählt als ein Flug. Stornierte oder abgelaufene Buchungen geben den Flug zurück. Touren, Events, Charter, Wochen-Cup-Versuche, Duell-Etappen und Wartungsüberführungen zählen nie. Die Zähler werden am 1. jedes Monats (UTC) zurückgesetzt.
+  - **Kein Limit für**: wähle einen Rang (dieser Rang und höher) oder einen Ehrenrang (dessen Inhaber), deren Piloten so viele Freiflüge fliegen dürfen, wie sie wollen. Dafür müssen Ränge in den Belohnungen aktiviert sein.
+- **Wo Flugzeuge stehen müssen**: die Grundregel für jeden Flug. Ein gebuchtes oder fliegendes Flugzeug ist nie verfügbar.
+  - **Flugzeug muss am Abflughafen stehen**: jeder Flug braucht ein freies Flugzeug am Abflughafen, auch Charter und Events. Steht keins dort, können Piloten es nicht buchen.
+  - **Nur Charter und Events können überall starten**: Charter und Events können jedes freie Flugzeug nutzen und es dort lassen, wo es geparkt war. Jeder andere Flug braucht das Flugzeug am Abflughafen.
+  - **Flugzeug kann überall starten**: jedes freie Flugzeug kann jeden Flug an jedem Flughafen starten.
+- **Ausnahmen**: Flüge, die überall starten können, ohne das Flugzeug zu verlegen, unabhängig von der Grundregel.
+  - **Freiflüge können überall starten**: Passagier-, Fracht- und VIP-Freiflüge. Das Flugzeug bleibt dort geparkt, wo es war, damit Flugplanflüge es dort noch finden.
+  - **Touren können überall starten**: dasselbe für Tour-Etappen. Das Flugzeug muss trotzdem frei sein und für die Tour zugelassen.
+- **Was Piloten bekommen**: eine Zusammenfassung unter diesen Einstellungen, die zeigt, wo jeder Flugtyp starten kann und wo das Flugzeug anschließend steht.
+- Charter und Events verlegen das Flugzeug in keinem Modus.
+- **Hinweise zum Flugplan**: Text, der auf jedem neuen SimBrief-Flugplan (OFP) der Buchung gedruckt wird.
+- **Mindestflüge**, **Mindeststunden** und **Mindestdurchschnittswertung**: was ein Pilot über alle FlyHub-Virtual-Airlines hinweg mitbringen muss, bevor er sich bewerben kann. 0 heißt keine Mindestanforderung.
+- **Automatische Moderation**: die unten beschriebenen Verwarnungs- und Aktivitätsregeln laufen nur, wenn sie eingeschaltet ist.
+- **Mindestflüge pro Monat**: Piloten unter dieser Zahl in einem abgeschlossenen UTC-Monat werden automatisch entfernt und verlieren ihre Rollen. Neue Mitglieder überspringen ihren ersten Monat. 0 deaktiviert die Regel.
+- **Letzte Aktivität**: Piloten ohne abgeschlossenen VA-Flug in so vielen Tagen werden automatisch entfernt und verlieren ihre Rollen. Piloten, die nie geflogen sind, zählen ab ihrem Beitritt. 0 deaktiviert die Regel.
+
+Nur abgeschlossene VA-Flüge zählen für diese Regeln. Der Inhaber wird nie automatisch entfernt.
+
+## Berechtigungen und Gruppen
+
+Den Bereich zu sehen braucht Zugriff auf die Profilansicht. Identität, Branding und Inhalte zu bearbeiten braucht Zugriff auf die Profilverwaltung. Richtlinien zu bearbeiten braucht außerdem Zugriff auf die Richtlinienverwaltung. Inhaber und Manager erhalten den Profilzugriff standardmäßig, spezialisierte Rollen nicht automatisch.
+
+In einer Gruppe behält eine betreibende Airline ihre eigene Identität, ICAO, ihr Rufzeichen, ihr Logo, ihre Flotte, Routen und Flugpläne. Das Flaggschiff teilt das Arbeitgeberprofil, Richtlinien, Anforderungen, die Begrüßungsnachricht und die öffentliche Startseite mit der Gruppe.
+
+## Grenzen
+
+- PNG-, JPEG- und WebP-Bilder bis 5 MiB.
+- Alternativtext ist Pflicht und hat 1 bis 300 Zeichen.
+- Eingabebilder dürfen bis zu 40 Millionen Pixel haben.
+- Breite Logos sollten mindestens 600×200 Pixel haben und ein Seitenverhältnis von 1,5:1 bis 5:1.
+- Quellinhalt und HTML sind auf 512 KiB begrenzt, CSS auf 128 KiB.
+- Begrüßungsnachrichten sind auf 16.000 Zeichen begrenzt und nutzen den Basis-Editor.
+
+## Wenn Speichern oder Laden fehlschlägt
+
+Prüfe das Feldformat, die ICAO-Verfügbarkeit, die Eignung der Heimatbasis, das Guthaben, die Inhaltsgrenzen und die Moderationsanforderungen. Lade den Bereich neu, wenn er im Ladezustand hängen bleibt, und folge dann der Aktion, die die Seite anzeigt.

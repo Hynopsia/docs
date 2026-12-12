@@ -1,0 +1,60 @@
+---
+title: "Aerolíneas virtuales: Mis vuelos"
+description: Inicia, sigue, recupera y termina tus vuelos de aerolíneas virtuales.
+---
+
+# Mis vuelos
+
+**Mis vuelos** es la cola operativa de tus vuelos de aerolíneas virtuales. La vista VA usa el mismo espacio de vuelo que el resto de FlyHub, pero mantiene el contexto de la aerolínea, la ruta, la aeronave y la actividad asociado a cada operación.
+
+## La cola
+
+Los vuelos pueden aparecer como:
+
+- **Activo**: el vuelo está en curso.
+- **Siguiente**: el siguiente vuelo de tu cola.
+- **Pendiente del anterior**: un vuelo anterior debe completarse o resolverse primero.
+- **Pendiente**: reservado y esperando su ventana operativa.
+
+La cola también puede mostrar el clima y el contexto de la aerolínea de la operación. Un vuelo activo puede incluir la aeronave, la carga de pago, el peso sin combustible, el peso al despegue, el plan operacional de vuelo y el estado del seguimiento.
+
+## Iniciar o reanudar un vuelo
+
+1. Abre el vuelo desde la cola.
+2. Revisa la ruta, la aeronave, la carga de pago y el día operativo.
+3. Genera, importa o introduce el plan operacional de vuelo.
+4. Elige **Seguimiento en línea** o **Informe sin conexión**.
+5. Selecciona **Iniciar** o **Reanudar** y sigue el flujo del vuelo.
+
+El seguimiento en línea conecta la operación con el flujo de telemetría compatible. El informe sin conexión te permite introducir el resultado después del vuelo. Los controles disponibles dependen del estado del vuelo y del método de seguimiento.
+
+## Recuperación y otras acciones
+
+Usa **Recuperar** cuando FlyHub identifique una operación interrumpida que todavía se puede recuperar. Revisa los detalles de recuperación antes de continuar. Solo puedes reiniciar o cancelar cuando el estado actual lo permite.
+
+Mientras un vuelo está interrumpido, su aeronave de la aerolínea queda reservada para ti: nadie más puede reservarla hasta que reanudes o se cierre el vuelo. Cuando aplica un plazo de recuperación, los gestores de tu aerolínea lo ven como una cuenta regresiva; después de que pase, el vuelo se cierra y la aeronave queda liberada.
+
+Puedes eliminar un vuelo en cola o reordenar los vuelos en cola cuando la cola lo permite. Los itinerarios se mantienen en su orden planificado y no se pueden reordenar como vuelos independientes.
+
+Un plan operacional de vuelo para la siguiente reserva caduca a las dos horas si no se usa, la misma ventana que tienes para iniciar el seguimiento de una reserva confirmada. Las comprobaciones del día operativo usan UTC, y no puedes crear una ruta activa duplicada cuando ya hay otra operación en conflicto abierta.
+
+## Finalizar o abortar
+
+Cierra el vuelo solo cuando esté completo y se haya registrado la información necesaria. Si abortas o cierras una operación, revisa el resultado que muestra FlyHub antes de iniciar otra.
+
+**MAYDAY** es una acción de emergencia. Es irreversible y no otorga puntuación de vuelo, XP, progresión ni liquidación para esa operación. Úsala solo cuando el vuelo realmente no pueda continuar.
+
+## Límites y solución de problemas
+
+- La cola inicial puede contener hasta 100 vuelos.
+- Un programador puede agregar hasta 25 vuelos en cola.
+- Un itinerario de Despacho puede contener de 1 a 12 tramos, según el tipo de operación.
+- La ventana del plan operacional del siguiente vuelo es limitada, así que prepáralo cerca de la hora en que piensas volar.
+
+Si una acción falla, mantén el vuelo abierto y revisa su estado actual antes de intentarlo de nuevo. Recarga Mis vuelos si un vuelo recién reservado no aparece, y luego sigue la instrucción de recuperación que muestre la página.
+
+## Qué pasa después de Finalizar
+
+Finalizar un vuelo inicia la validación; no garantiza al instante una liquidación exitosa. FlyHub revisa la ruta, la aeronave, los tiempos, la carga de pago, la puntuación operativa y el cumplimiento de las políticas. Un resultado aceptado se liquida una sola vez en el libro de la aerolínea, mientras que un resultado inválido o de emergencia puede cerrarse sin la puntuación, el XP ni la liquidación normales de la aerolínea.
+
+Consulta [Del despacho a la liquidación](/es/virtual-airlines/flight-lifecycle) para ver el ciclo de vida completo y [Economía y precios de los tickets de las aerolíneas virtuales](/es/virtual-airlines/economy-and-pricing) para entender la diferencia entre la carga de pago reconocida, los ingresos, los costos y el flujo de efectivo de la aerolínea.

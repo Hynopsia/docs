@@ -1,0 +1,244 @@
+---
+title: Economía y precios de Virtual Airlines
+description: Entiende FH$, la demanda, las tarifas, la carga, los costos, los arrendamientos, los aeropuertos, las rutas y la rentabilidad de la aerolínea.
+---
+
+# Economía y precios de Virtual Airlines
+
+La economía de Virtual Airlines plantea una pregunta práctica: ¿tu aerolínea puede ofrecer un servicio que los clientes quieren, operarlo de forma confiable y quedarse con más FH$ de los que gasta?
+
+No necesitas calcular cada valor a mano. El Despacho te da la cotización actual, y Finanzas les da a los gestores el resultado registrado. Los conceptos de esta página explican por qué esas cifras cambian, para que tomes mejores decisiones en lugar de tratar la cotización como un misterio.
+
+## Qué significa FH$
+
+FH$ es la moneda de Virtual Airlines. En las operaciones normales de una aerolínea pertenece a la tesorería de la aerolínea; la única excepción es la parte de la nómina de tripulación que le corresponde al piloto que vuela, que se acredita en su billetera personal. Las tarifas de pasajeros, los ingresos por carga, los ingresos accesorios, los ingresos por contratos, los costos de vuelo, los arrendamientos, las tasas de aeropuerto y los cargos de programación mueven el saldo de la aerolínea.
+
+Una aerolínea nueva e independiente recibe actualmente FH$10,000,000 de capital inicial. La pantalla de creación muestra el saldo inicial del caso que estás creando; los casos de grupo o sembrados pueden seguir otras reglas, y una identidad operativa dentro de un grupo no genera automáticamente otra concesión inicial.
+
+El capital inicial es margen de maniobra, no ganancia gratis. Debe financiar los arrendamientos de lanzamiento, las rutas, los aeropuertos, las programaciones, las operaciones de vuelo y los resultados inesperados hasta que los ingresos recurrentes de la aerolínea sean confiables.
+
+El progreso del piloto se registra por separado, mediante vuelos completados, horas, puntuación operativa, XP, rango e historial de admisión. La recompensa del piloto aparece como nómina de tripulación en la liquidación de la aerolínea. Ese es el costo total de la tripulación; el piloto que vuela recibe una parte (60% en ligeras, 40% en regionales y de pasillo único, 25% en fuselaje ancho) en su billetera de FH$, que puede usar para el reto diario, la Copa Semanal y los duelos. Consulta [Pago al piloto y competencia](./competition).
+
+## De dónde vienen los ingresos de un vuelo
+
+Un vuelo aceptado puede generar varios tipos de ingreso:
+
+| Ingreso | Qué representa |
+| --- | --- |
+| Ingresos por pasajeros | Pasajeros reconocidos multiplicados por la tarifa aplicable y los factores de pasajeros. |
+| Ingresos por carga | Peso de carga reconocido y facturable multiplicado por el rendimiento de carga y los factores aplicables. |
+| Ingresos accesorios | Una pequeña contribución de servicio por pasajero reconocido. |
+| Ingresos por contrato | Ingreso asociado a un contrato elegible, evento u otra operación especial. |
+
+Solo la carga reconocida o transportada genera ingresos. Los asientos vacíos, la capacidad de carga no utilizada y la carga que la operación completada no valida no generan ingresos.
+
+## El embudo de la demanda
+
+La demanda de pasajeros y de carga no se basa solo en el tamaño máximo de la aeronave. FlyHub atraviesa varias capas:
+
+1. El mercado semanal crea una demanda direccional finita alrededor de cada aeropuerto: un fondo por dirección para pasajeros y otro para carga.
+2. Todas las aerolíneas usan el mismo fondo. No hay una porción privada por ruta ni por aerolínea: quien vuele en esa dirección lo toma, y lo que una aerolínea transporta deja de estar disponible para las demás esa semana.
+3. El fondo se abre a lo largo de la semana (ver Liberación diaria más abajo), así que la cantidad disponible para una salida depende de su día.
+4. El destino debe poder absorber el tráfico: un vuelo también está limitado por el fondo del destino en la dirección opuesta.
+5. Los asientos de la aeronave, los límites de carga, el peso, la condición y la configuración limitan lo que se puede ofrecer con seguridad.
+6. Tu precio, tu reputación, la hora de salida, la cabina y la condición de la aeronave determinan qué tan llena se vende la operación. La demanda que no vendes se queda en el fondo para otros vuelos.
+7. La cotización final y la validación del vuelo determinan lo que realmente se reconoce y se transporta.
+
+Las ocho direcciones del mercado son norte, noreste, este, sureste, sur, suroeste, oeste y noroeste. La demanda de aeropuertos y rutas es direccional, así que un aeropuerto concurrido no significa que todas las direcciones o todos los pares de ciudades sean igual de fuertes.
+
+El mercado es compartido. Una aerolínea activa que vuela mucho en una dirección puede llevarse la mayor parte, y eso es intencional: las aerolíneas competidoras deben fijar mejores precios, programar mejor y dar mejor servicio para recuperarla. Sobreofrecer una ruta también puede reducir su factor de rendimiento, lo que significa que agregar asientos puede empeorar la economía cuando el mercado no puede llenarlos.
+
+### Liberación diaria
+
+Cada fondo semanal se abre de forma gradual para que una sola salida grande a principios de semana no vacíe una dirección para todos:
+
+| Día (UTC) | Lun | Mar | Mié | Jue | Vie–Dom |
+| --- | --- | --- | --- | --- | --- |
+| Parte de la semana abierta | 3/7 (43%) | 4/7 (57%) | 5/7 (71%) | 6/7 (86%) | Todo |
+
+La demanda que nadie usa queda abierta para días posteriores, así que el total semanal nunca se reduce. El día que cuenta es el primero entre la salida y el momento en que reservas; por eso, reservar un vuelo del viernes el lunes solo ve la parte del lunes. El fondo se reinicia con la siguiente semana ISO.
+
+**Ejemplo:** Bogotá (SKBO) tiene 6,700 unidades de carga por semana hacia el suroeste (Quito, Guayaquil, Cali). El lunes, 2,870 están abiertas para todas las aerolíneas. Un carguero que toma 1,300 el lunes deja 1,570 para cualquiera ese día, y el martes se abren otras 960.
+
+## Tarifa de referencia frente al precio final del boleto
+
+La tarifa de referencia por pasajero es un punto de partida basado en la distancia. En palabras sencillas, FlyHub empieza con un monto base, suma valor por distancia y reduce la tasa de aumento en rutas muy largas. Tiene límites para que las rutas cortas no bajen de FH$65 y las largas no superen FH$1,200 antes de aplicar los factores posteriores.
+
+La curva de referencia actual es aproximadamente:
+
+Tarifa de referencia = base FH$55 + 0.7 × distancia en millas náuticas elevada a una curva de rendimientos decrecientes
+
+La cotización exacta sigue siendo la referencia definitiva. Estos ejemplos son tarifas de referencia ilustrativas por pasajero, antes de la política de precios de la aerolínea, la demanda, la cabina, la aeronave, la ruta y los factores de carga reconocida:
+
+| Distancia de la ruta | Tarifa de referencia ilustrativa |
+| ---: | ---: |
+| 0 NM | FH$65 |
+| 50 NM | FH$71 |
+| 100 NM | FH$83 |
+| 250 NM | FH$113 |
+| 500 NM | FH$156 |
+| 1,000 NM | FH$231 |
+| 2,000 NM | FH$361 |
+| 3,000 NM | FH$478 |
+| 5,000 NM | FH$692 |
+| 8,000 NM | FH$983 |
+| 10,000 NM | FH$1,164 |
+
+La tarifa de referencia no es lo que paga automáticamente cada pasajero. Piénsala como la vara de medir del mercado.
+
+## Tu multiplicador de precio
+
+El multiplicador de precio de boletos de la aerolínea normalmente va de 0.50× a 2.00×. Una política de 1.00× parte de la referencia del mercado. Una política de 0.75× es un descuento de introducción, mientras que una de 1.50× es un precio premium. La carga tiene su propio multiplicador, con el mismo rango.
+
+Defines ambos al crear la aerolínea, y puedes cambiarlos en cualquier momento en **Virtual Airlines → Identidad y perfil → Políticas → Precios**. Mueve el control deslizante **Precios de boletos** o **Precios de carga** y luego selecciona **Publicar política**. Necesitas el permiso de gestionar políticas o de gestionar el perfil de la aerolínea. Los nuevos precios se aplican a las reservas hechas después de publicar. Los vuelos ya reservados mantienen el precio con el que se cotizaron.
+
+El precio cambia dos cosas al mismo tiempo:
+
+- Cambia el monto que se gana por cada pasajero o unidad de carga reconocidos.
+- Cambia cuánto del mercado está dispuesto a elegir a la aerolínea.
+
+Los precios bajos pueden mejorar la ocupación, sobre todo mientras la reputación es baja, pero cada cliente aporta menos. Los precios altos pueden aumentar el ingreso por cliente solo si quedan suficientes clientes. La satisfacción con el precio también contribuye a la reputación de la experiencia de pasajeros.
+
+El siguiente es un factor de demanda ilustrativo, antes de la disponibilidad de la ruta, la capacidad, la cabina, la condición y otras restricciones. No es una promesa de ocupación final:
+
+| Reputación de la aerolínea | 0.75× | 1.00× | 1.25× | 1.50× | 1.75× | 2.00× |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nueva / baja, alrededor de 1 | 1.11 | 0.84 | 0.58 | 0.31 | 0.20 | 0.20 |
+| Establecida, alrededor de 5 | 1.15 | 1.13 | 0.90 | 0.68 | 0.45 | 0.23 |
+| Muy confiable, alrededor de 10 | 1.15 | 1.15 | 1.15 | 1.00 | 0.83 | 0.65 |
+
+Los valores por encima de 1.00 significan que el precio ayuda a la demanda en relación con la cantidad de mercado sin ajustar; no crean pasajeros ilimitados. El modelo limita el beneficio y luego aplica los límites finales de ruta y capacidad. Si necesitas una respuesta exacta para una ruta, usa su cotización en el Despacho.
+
+El flujo de creación presenta los precios de boletos y de carga como insumos de liquidación. El editor de políticas de gestión puede mostrar un conjunto de controles distinto según tu rol y la configuración de la aerolínea, así que no asumas que toda página de gestión ofrece un control de precio en vivo. La política y la cotización actual del Despacho son la referencia.
+
+## Clases de cabina y valor del servicio
+
+Los aviones de pasajeros comunes pueden tener varias clases de cabina. Los asientos premium económicos, ejecutivos y de primera ocupados generan más ingreso por pasajero que un asiento económico ocupado, con pesos de ingreso actuales de aproximadamente:
+
+- Premium económica: 1.35 veces la económica
+- Ejecutiva: 2.2 veces la económica
+- Primera: 3.5 veces la económica
+
+Estos son pesos de ingreso por pasajeros ocupados, no asientos adicionales. Las cabinas premium también son más sensibles a la reputación, la condición de la aeronave y la comodidad. Una cabina económica llena puede seguir superando a una cabina de primera vacía.
+
+Los asientos premium también ocupan más espacio de cabina: la premium económica usa 1.25 asientos económicos de espacio, la ejecutiva 2 y la primera 3 (ver [Gestionar aerolínea: Flota](./manage-fleet)). Un asiento premium ocupado genera un poco más por unidad de espacio que uno económico, así que las cabinas premium rinden cuando la reputación de la aerolínea las llena, y cuestan capacidad cuando no lo hace.
+
+## Precio y peso de la carga
+
+El rendimiento de la carga crece con la distancia por tramos. El rendimiento base actual es de unos FH$0.85 por kilogramo físico antes de aplicar los factores de distancia y de aerolínea, con un límite inferior y superior acotados.
+
+El peso físico de la carga sigue siendo la referencia de seguridad y manipulación. El peso dimensional puede agregar peso facturable cuando la carga ocupa más espacio del que sugiere su masa física; solo se factura una parte de ese exceso. En el modelo actual, el 40% de la prima dimensional por encima del peso físico es facturable. Esto no permite que una operación supere la carga útil física ni los límites de manipulación de la aeronave.
+
+La carga tiene el mismo compromiso que los boletos: un multiplicador más bajo puede ayudar a la aerolínea a captar una mayor parte del fondo disponible, mientras que uno más alto genera más por cada kilogramo reconocido solo si la demanda se mantiene.
+
+Además, el envío de cada vuelo (express, perecederos, farmacéuticos y demás), la dirección de la ruta y la temporada cambian la tarifa, y las reclamaciones de carga pueden quitar una parte. Consulta [Operaciones de carga](./cargo-operations).
+
+## Operaciones VIP
+
+VIP es una economía de servicio aparte. Las operaciones de aviación general y de jets ejecutivos usan un modelo de servicio premium de aeronave completa, no la demanda ordinaria de pasajeros y carga. Una aeronave VIP no llena algunos asientos con pasajeros comunes y el resto con carga.
+
+Las cotizaciones VIP usan la curva de distancia normal como referencia y luego aplican un multiplicador premium con conciencia de costos. Los multiplicadores VIP actuales están acotados entre aproximadamente 1.8× y 20×, y la carga objetivo crece con la reputación de la aerolínea sin requerir una cabina completa. Por eso, VIP consiste en atender a menos clientes a un precio premium, no en maximizar el número de asientos comunes.
+
+Los charters VIP y la política VIP de la aerolínea están relacionados pero no son idénticos. Un charter especial puede tener sus propias reglas bloqueadas, mientras que las operaciones VIP comunes siguen la elegibilidad de aerolínea y de aeronave que muestra el Despacho.
+
+## Cuánto cuesta un vuelo
+
+Los costos de liquidación de un vuelo pueden incluir:
+
+| Costo | Cuándo pensarlo |
+| --- | --- |
+| Combustible | Basado en el combustible requerido y en el multiplicador de precio de combustible vigente. Salir desde fuera de tu red cuesta 25% más de combustible y no recibe descuento por manipulación. |
+| Aeropuerto y aterrizaje | El tamaño, el peso y el número de aterrizajes de la aeronave afectan el cargo. |
+| Manipulación de pasajeros | Por pasajero reconocido. |
+| Manipulación de carga | Por kilogramo reconocido. |
+| Navegación | Un cargo operativo basado en la distancia. |
+| Servicio | Un cargo por servicio o catering por pasajero. |
+| Operación de flota | El costo operativo por vuelo y por hora de la aeronave. |
+| Mantenimiento | Las horas de bloque y los ciclos consumen la reserva de mantenimiento. |
+| Seguro | Un cargo por tiempo ligado al valor de referencia de la aeronave. |
+| Ambiental | Un costo ambiental basado en el combustible. |
+| Recompensa del piloto / nómina de tripulación | Lo que cuesta toda la tripulación de vuelo a la aerolínea. El piloto que vuela recibe una parte (60% en ligeras, 40% en regionales y de pasillo único, 25% en fuselaje ancho). |
+| Penalizaciones y compensaciones | Pueden añadirse después de un resultado deficiente, interrumpido o que afecte a los pasajeros. |
+| Mantenimiento anormal | Mantenimiento adicional cuando la operación genera una condición anormal. |
+
+El arrendamiento diario no se cobra por segunda vez dentro de la liquidación del vuelo. El arrendamiento de la aeronave, las tasas de red de aeropuertos, las tasas de hub, las tasas de programaciones activas y las tasas de programas son costos recurrentes de la aerolínea que se registran por separado. Se descuentan del efectivo de la aerolínea cada noche a las 00:10 UTC, incluso cuando el saldo ya está por debajo de cero. Las pantallas de rutas y programaciones muestran **Ganancia del vuelo** antes de estas tasas diarias.
+
+## Costos recurrentes de la red
+
+### Abrir una ruta y publicar una programación
+
+Abrir una ruta cuesta actualmente una tarifa única basada en la distancia. Empieza en FH$1,000 y sube con la distancia, hasta un techo de FH$30,000 a 8,000 NM y más.
+
+Una programación activa también tiene una tarifa operativa diaria, que solo se cobra en sus días de operación UTC. La fórmula actual es aproximadamente el 80% de (FH$30 más FH$0.18 por milla náutica), es decir, unos FH$24 más FH$0.144 por milla náutica. Incluso una programación muy corta tiene un pequeño cargo diario. La tarifa de la programación no multiplica los ingresos ni crea demanda de forma oculta; es simplemente un compromiso operativo.
+
+La cotización que muestra la página actual de Red es la referencia definitiva si estos saldos cambian.
+
+### Aeropuertos y hubs
+
+Establecer un aeropuerto y designar un hub son decisiones separadas. Un hub cuesta más de establecer, y tanto el acceso a la red como el estatus de hub tienen costos diarios:
+
+| Tamaño del aeropuerto | Establecer | Extra de hub | Red diaria | Hub diario |
+| --- | ---: | ---: | ---: | ---: |
+| Grande | FH$100,000 | FH$200,000 | FH$800 | FH$2,000 |
+| Mediano | FH$50,000 | FH$100,000 | FH$400 | FH$800 |
+| Pequeño | FH$20,000 | FH$40,000 | FH$160 | FH$280 |
+
+Estas tarifas son compromisos, no una garantía de pasajeros. Un aeropuerto puede ser estratégicamente útil mientras una ruta concreta desde él es débil.
+
+### Arrendamientos de aeronaves
+
+Las aeronaves se arriendan para operar. El flujo de creación muestra el arrendamiento diario, el efecto del primer día en el saldo y el compromiso de 30 días. Cada arrendamiento de lanzamiento tiene un plazo mínimo de 30 días; devolverlo antes puede seguir cobrando el compromiso de 30 días ya fijado. Los controles de flota y la cotización de arrendamiento vigente son la referencia para futuras incorporaciones o cambios.
+
+### Precio en espera
+
+Los compromisos inactivos durante 14 días o más pasan a un cargo de espera hasta el siguiente vuelo: las programaciones activas y las estaciones de aeropuerto pagan el 25% de su tarifa diaria (nunca el aeropuerto base), y las aeronaves arrendadas pagan el 40% de su arrendamiento diario. Las estaciones de aeropuerto con menos de 3 vuelos entre llegadas y salidas en 30 días pagan el 50%. No hay que configurar nada, y aún se pueden volar. En programaciones y aeronaves, un vuelo restaura el precio completo; un aeropuerto vuelve al precio completo con 3 vuelos en 30 días.
+
+### Programas operativos
+
+Los programas son contratos diarios opcionales para catering, entrenamiento de tripulación, mantenimiento, atención en tierra, marketing y suministro de combustible. Aumentan los ingresos o reducen los costos de cada vuelo liquidado, y algunos elevan el techo de reputación. Consulta [Gestionar aerolínea: Programas](./manage-programs).
+
+## Resultado del vuelo frente al flujo de caja de la aerolínea
+
+Los gestores deben separar tres ideas:
+
+- **Ingreso del vuelo**: el ingreso asociado a una operación aceptada.
+- **Neto del vuelo**: los ingresos de esa operación menos sus costos de liquidación.
+- **Flujo de caja de la aerolínea**: los resultados de vuelo más los cargos recurrentes, las aperturas de rutas, las acciones en aeropuertos, los arrendamientos y otros movimientos de tesorería en el periodo seleccionado.
+
+Un vuelo individual puede ser rentable mientras la aerolínea pierde dinero en conjunto, porque varias aeronaves, aeropuertos o programaciones se pagan cada día. Finanzas muestra el efectivo después de la reserva, **Si nadie vuela** (cuántos días cubre el efectivo los costos fijos sin ingresos de vuelo), la actividad de equilibrio y proyecciones para hacer visible esa diferencia. Resumen, Finanzas y Programas muestran **El efectivo dura**, que incluye los últimos 30 días de vuelos. Consulta [Gestionar aerolínea: Finanzas](./manage-finance).
+
+Las proyecciones mantienen aproximadamente constantes la actividad reciente y los compromisos actuales. Tómalas como advertencias y herramientas de planificación, no como ingresos futuros garantizados.
+
+## Un ejemplo sencillo
+
+Supón que una operación es de 500 NM y la cotización reconoce 100 pasajeros comunes. La tarifa de referencia ilustrativa por pasajero es de unos FH$156. Con una política de boletos de 0.90×, la señal de tarifa inicial es de unos FH$140, antes de los factores de cabina, aeronave, ruta, demanda y otros. Los ingresos por pasajeros empezarían alrededor de FH$14,000, y la contribución accesoria sería de unos FH$800, antes de que la cotización final y la liquidación apliquen sus modificadores exactos.
+
+Eso no significa que la aerolínea gane FH$14,800. Aún hay que descontar combustible, aeropuerto, manipulación, navegación, servicio, flota, mantenimiento, seguro, ambiental, tripulación y costos recurrentes. Si el vuelo completado reconoce menos pasajeros que la cotización, el ingreso baja con ellos. El desglose de liquidación en Finanzas es la respuesta final.
+
+## Cómo tomar buenas decisiones económicas
+
+Para una aerolínea nueva:
+
+1. Mantén la flota lo bastante pequeña para que los arrendamientos diarios no consuman el margen de caja.
+2. Empieza cerca de la referencia del mercado o con un descuento de introducción moderado mientras la reputación es baja.
+3. Mantén las aeronaves en buen estado: una condición por debajo de 40% exige mantenimiento, y una aeronave sana recibe más demanda. Reserva [servicios](./manage-maintenance) en los huecos tranquilos y elige la opción más barata que resuelva el problema.
+4. Revisa la contribución de cada ruta y el factor de ocupación antes de agregar frecuencias, aeropuertos o hubs.
+5. Guarda una reserva para los cargos recurrentes y para una semana mala.
+6. Sube los precios solo cuando la aerolínea pueda demostrar demanda confiable y tenga suficiente reputación para sostenerlos.
+
+No existe un único mejor precio para todas las rutas. Una ruta corta de alta demanda, una ruta de largo alcance con poco tráfico, un corredor de carga y un servicio VIP deben evaluarse por separado.
+
+## Aceleración de tiempo y ganancias
+
+Cuando se permite la aceleración de tiempo, los costos operativos no desaparecen. Las ganancias positivas y el XP se reducen para reflejar el tiempo acelerado, y una operación ya débil o vacía puede seguir sin ser rentable. Si la aerolínea u operación no permite la aceleración elegida, el resultado puede rechazarse como inválido, sin liquidación normal ni XP.
+
+## Lectura siguiente
+
+- [Cómo funcionan las Virtual Airlines](./how-virtual-airlines-works)
+- [Del despacho a la liquidación](./flight-lifecycle)
+- [Despacho](./dispatch)
+- [Gestionar aerolínea: Finanzas](./manage-finance)
+- [Gestionar aerolínea: Auditoría de mercado](./manage-market)
+- [Gestionar aerolínea: Red](./manage-network)
+- [Gestionar aerolínea: Aeropuertos](./manage-airports)
+- [Gestionar aerolínea: Flota](./manage-fleet)

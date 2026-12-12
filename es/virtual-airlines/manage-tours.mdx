@@ -1,0 +1,159 @@
+---
+title: "Gestionar aerolínea: Tours"
+description: Crea, publica y mantiene tours estructurados de varios tramos para una aerolínea virtual.
+---
+
+# Gestionar aerolínea: Tours
+
+Usa **Tours** dentro de Gestionar aerolínea para crear recorridos estructurados para tus pilotos. Un tour es una colección de tramos de vuelo con un orden definido, una aerolínea operadora, una ventana de disponibilidad y aeronaves elegibles.
+
+La gestión de tours es independiente del tablero de [Tours](/es/virtual-airlines/tours) que ven los pilotos y de [Recompensas](/es/virtual-airlines/manage-rewards). Sirve para crear y publicar tours; no muestra el progreso de los pilotos ni otorga insignias de tour de forma manual.
+
+## Abrir la gestión de tours
+
+1. Abre una aerolínea activa desde **Aerolíneas**.
+2. Abre su perfil y selecciona **Gestionar aerolínea**.
+3. Selecciona **Tours**.
+
+En un grupo, los tours se gestionan desde la aerolínea principal. Cada tour se asigna a una sola aerolínea operadora activa del grupo. La aerolínea operadora determina la identidad y la flota que se usan para el tour. Una vez que el tour se guarda por primera vez, no se puede cambiar su aerolínea operadora.
+
+La gestión de tours normalmente requiere el acceso de rol que tienen los Dueños, Gerentes, Operaciones, Gerentes de horarios o Planificadores de red. Las acciones disponibles dependen de tu rol actual.
+
+## Biblioteca de tours
+
+La biblioteca puede mostrar:
+
+- todos los tours;
+- borradores;
+- tours activos;
+- tours archivados (incluidos los completados);
+- la cantidad de tours en cada estado.
+
+Busca por título o descripción del tour, selecciona un filtro de estado y usa los controles de página para ver más resultados. La biblioteca normalmente muestra 20 tours por página.
+
+Una tarjeta de tour puede mostrar su banner, insignia, código de la aerolínea operadora, estado, título, primer y último aeropuerto, descripción, número de tramos, regla de finalización, tipos de aeronave seleccionados, fecha de creación y fecha de caducidad cuando exista. La biblioteca de gestión no muestra los pilotos inscritos, el progreso de finalización de cada piloto, las insignias obtenidas ni un historial completo de cambios.
+
+## Crear un tour
+
+Selecciona **Crear tour** para abrir el **Editor de tours**. Para cambiar un tour existente, selecciona **Editar tour** en su tarjeta. Completa las secciones obligatorias antes de guardar:
+
+1. Elige la aerolínea operadora activa.
+2. Escribe el título y la descripción del tour.
+3. Agrega las ilustraciones de insignia y de banner.
+4. Agrega y ordena los tramos de vuelo.
+5. Elige la regla de finalización.
+6. Define las fechas de inicio y de caducidad opcionales.
+7. Selecciona los tipos de aeronave permitidos para el tour.
+8. Revisa el mapa y el resumen de publicación.
+9. Selecciona **Guardar borrador**.
+
+Aunque la acción se llame **Guardar borrador**, el formulario actual no guarda un tour incompleto. Exige un título válido, las ilustraciones, la aerolínea operadora, al menos un tipo de aeronave, tramos completos y fechas válidas cuando se usa una ventana de fechas.
+
+## Construir la ruta
+
+Cada tramo tiene un aeropuerto de origen y uno de destino. Los aeropuertos deben estar activos, tener datos de ubicación utilizables y usar un código de aeropuerto válido de cuatro letras. El origen y el destino de un mismo tramo deben ser distintos.
+
+Puedes:
+
+- agregar un tramo;
+- buscar un aeropuerto por código o nombre;
+- reordenar los tramos;
+- eliminar un tramo;
+- revisar la ruta en el mapa.
+
+Un tour contiene de 1 a 100 tramos. El editor mantiene al menos un tramo en el formulario. Cuando eliges **En orden**, los pilotos deben completar los tramos configurados en el orden indicado. **Cualquier orden** permite completar los tramos configurados en otro orden.
+
+El orden es el que se guarda en el tour. Revisa cada transición en el mapa antes de publicar; el editor no convierte tramos separados en una ruta de forma automática.
+
+## Identidad y arte del tour
+
+### Texto
+
+- Título: de 3 a 160 caracteres.
+- Descripción: hasta 8,000 caracteres.
+
+El formulario normaliza los caracteres de control no seguros y el formato que no se admite en el contenido del tour.
+
+### Insignia
+
+- PNG, JPEG o WebP.
+- Hasta 2 MiB.
+- Al menos 220 × 88 píxeles.
+- Relación de aspecto 5:2.
+
+### Banner
+
+- PNG, JPEG o WebP.
+- Hasta 5 MiB.
+- Al menos 600 × 200 píxeles.
+- Orientación horizontal.
+- Relación de aspecto final 3:1.
+
+El formulario proporciona el texto alternativo estándar para las ilustraciones del tour. El editor actual reemplaza una imagen cuando subes otra; no ofrece un control separado para quitar la imagen.
+
+## Definir disponibilidad y finalización
+
+La fecha de inicio es opcional. Sin ella, el tour queda disponible al publicarse. La fecha de caducidad también es opcional, pero cuando se usa debe ser posterior a la fecha de inicio. Un tour sin caducidad sigue abierto hasta que se archive o llegue a otro estado final.
+
+Cuando un tour publicado supera su fecha de caducidad, la biblioteca lo muestra como **Finalizado**. Los pilotos ya no pueden unirse ni volar sus tramos. Elige la fecha de caducidad con cuidado: un tour publicado no se puede editar.
+
+Elige una regla de finalización:
+
+- **En orden** — completa cada tramo en el orden guardado.
+- **Cualquier orden** — completa todos los tramos requeridos en cualquier orden.
+
+La gestión de tours no ofrece campos para pagos por tramo, XP, puntuaciones personalizadas, recompensas alternativas ni insignias por etapa. La insignia de un tour se otorga al completar el tour, no desde la página de Recompensas.
+
+## Elegir aeronaves elegibles
+
+Selecciona tipos de aeronave individuales de la flota activa de la aerolínea operadora elegida. Un tour requiere al menos un tipo y puede listar hasta 500 tipos. Los códigos de tipo se normalizan y se eliminan los duplicados.
+
+El selector reutilizable de aeronaves puede mostrar opciones por propósito, tamaño, categoría, inclusiones, exclusiones o aeronaves futuras, pero el editor de tours guarda los tipos individuales seleccionados. No supongas que una selección por propósito o tamaño incluirá automáticamente las aeronaves que se agreguen después; revisa la lista guardada antes de publicar.
+
+## Guardar, publicar y archivar
+
+### Borradores
+
+Puedes abrir y editar un borrador hasta que esté listo. Usa **Guardar borrador** para conservar los cambios. El editor pasa a la página propia del tour después de guardar un borrador nuevo.
+
+### Publicar
+
+Antes de publicar, confirma la aerolínea operadora, la ruta, las ilustraciones, la ventana de fechas, la regla de finalización y las aeronaves elegibles. Al publicar:
+
+- el tour queda disponible según sus fechas;
+- se registra su publicación;
+- la ruta y las reglas quedan bloqueadas para que el progreso de los pilotos sea consistente;
+- se impide seguir editando desde el editor de tours.
+
+Solo se puede publicar un borrador completo.
+
+### Archivar
+
+Archiva un tour activo cuando ya no deba aceptar nuevo progreso. Archivarlo impide que los pilotos lo inicien, pero conserva el progreso y el historial existentes. El espacio de trabajo no ofrece deshacer ni reactivar, y los tours archivados o completados no se pueden editar.
+
+### Eliminar un borrador
+
+Solo se pueden eliminar borradores desde el espacio de gestión. Revisa la confirmación con cuidado: la eliminación no se puede deshacer en la página. Los tours publicados, archivados o completados usan sus controles de ciclo de vida en lugar de la eliminación de borradores.
+
+Si una aerolínea operadora se cierra, sus tours pueden archivarse automáticamente. La aerolínea principal y el grupo se mantienen separados del ciclo de vida de los tours de esa aerolínea operadora.
+
+## Grupos y aerolíneas operadoras
+
+La aerolínea principal proporciona el contexto de gestión compartido. La aerolínea operadora seleccionada debe pertenecer al mismo grupo y seguir activa. Su flota aporta las opciones de aeronaves, y los vuelos del tour se operan bajo la identidad de esa aerolínea.
+
+No puedes gestionar un tour del grupo desde una aerolínea operadora cuando la página requiere el contexto de la aerolínea principal. Si la aerolínea operadora está cerrada, resuelve el ciclo de vida de su tour mediante el comportamiento de archivado disponible antes de planear nuevos vuelos.
+
+## Estados de carga, vacíos y recuperación
+
+La biblioteca y el editor pueden mostrar estados de carga, de falta de aerolínea, de permisos, de sin resultados y de sin tours. La búsqueda de aeropuertos puede no devolver coincidencias sin un mensaje específico; prueba con un nombre de aeropuerto más largo o con un código válido.
+
+Si una lista, la búsqueda de aeropuertos, la subida de una imagen, el guardado, la publicación o el archivado fallan, recarga la página y verifica el estado del tour antes de repetir la acción. Un borrador no está publicado hasta que la página lo confirme. Sigue la instrucción de recuperación que muestre la página.
+
+## En qué se diferencia la gestión de tours de otras páginas
+
+- **Tours** permite a los pilotos buscar tours, unirse a ellos y reservar sus tramos requeridos.
+- **Despacho** crea las reservas de vuelo individuales que hacen avanzar un tour.
+- **Recompensas** gestiona los rangos, los logros de la aerolínea y el acceso a aeronaves.
+- **Perfil público → Tours y premios** muestra los tours publicados y los logros activos de la aerolínea.
+
+La gestión de tours define el recorrido y sus reglas. No reemplaza al Despacho, no muestra la plantilla de pilotos ni un informe de progreso, y no otorga recompensas de forma manual.

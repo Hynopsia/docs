@@ -1,0 +1,245 @@
+---
+title: Economia e preço das passagens em companhias aéreas virtuais
+description: Entenda FH$, demanda, tarifas, carga, custos, leasing, aeroportos, rotas e a rentabilidade da companhia aérea.
+---
+
+# Economia e preço das passagens em companhias aéreas virtuais
+
+A economia das companhias aéreas virtuais se resume a uma pergunta prática: a sua companhia consegue oferecer um serviço que os clientes querem, operá-lo com confiabilidade e ficar com mais FH$ do que gasta?
+
+Você não precisa calcular cada valor na mão. O Despacho mostra a cotação atual, e as Finanças mostram aos gestores o resultado registrado. Os conceitos desta página explicam por que esses números mudam, para que você tome decisões melhores em vez de tratar a cotação como um mistério.
+
+## O que significa FH$
+
+FH$ é a moeda das companhias aéreas virtuais. Na operação normal de uma companhia aérea, ela pertence ao tesouro da companhia; a única exceção é a parte do piloto que voa na folha de pagamento da tripulação, que é creditada na carteira pessoal dele. Tarifas de passageiros, receita de carga, receita acessória, receita de contratos, custos de voo, leasing, taxas de aeroporto e taxas de programação movimentam o saldo da companhia.
+
+Uma companhia aérea independente nova recebe atualmente FH$10.000.000 de capital inicial. A tela de criação mostra o saldo inicial do caso que você está criando; casos em grupo ou com dados pré-carregados podem seguir regras diferentes, e uma identidade operacional dentro de um grupo não gera automaticamente outra doação inicial.
+
+O capital inicial é pista de decolagem, não lucro livre. Ele precisa financiar arrendamentos de lançamento, rotas, aeroportos, programações, operações de voo e resultados inesperados até que a receita recorrente da companhia seja confiável.
+
+A progressão do piloto é acompanhada separadamente, por meio de voos concluídos, horas, pontuação operacional, XP, patente e histórico de admissão. A recompensa do piloto aparece como folha de pagamento da tripulação na liquidação da companhia. Esse é o custo da tripulação inteira; o piloto que voa recebe uma parte dele (60% em aeronaves leves, 40% em regionais e narrowbody, 25% em widebody), creditada na carteira de FH$ dele, que pode ser usada no desafio diário, na Copa Semanal e nos duelos. Veja [Pagamento de pilotos e competição](./competition).
+
+## De onde vem a receita dos voos
+
+Um voo aceito pode gerar vários tipos de receita:
+
+| Receita | O que representa |
+| --- | --- |
+| Receita de passageiros | Passageiros reconhecidos multiplicados pela tarifa aplicável e pelos fatores de passageiros. |
+| Receita de carga | Peso de carga reconhecido e faturável multiplicado pelo rendimento de carga e pelos fatores aplicáveis. |
+| Receita acessória | Uma pequena contribuição de serviço por passageiro reconhecido. |
+| Receita de contratos | Receita vinculada a um contrato elegível, evento ou outra operação especial. |
+
+Somente a carga reconhecida ou transportada gera receita. Assentos vazios, capacidade de carga não utilizada e carga que a operação concluída não valida não geram receita.
+
+## O funil da demanda
+
+A demanda de passageiros e de carga não se baseia apenas no tamanho máximo da aeronave. O FlyHub passa por várias camadas:
+
+1. O mercado semanal cria uma demanda direcional finita em torno de cada aeroporto: um pool por direção para passageiros e um para carga.
+2. Todas as companhias aéreas disputam o mesmo pool. Não há fatia privada por rota ou por companhia: quem voa naquela direção consome o pool, e o que uma companhia transporta deixa de estar disponível para as outras naquela semana.
+3. O pool se abre ao longo da semana (veja [Liberação diária](#liberação-diária)), então a quantidade disponível para uma partida depende do dia.
+4. O destino precisa conseguir absorver o tráfego: um voo também é limitado pelo pool do destino na direção oposta.
+5. Assentos da aeronave, limites de carga, peso, condição e configuração limitam o que pode ser oferecido com segurança.
+6. Seu preço, sua reputação, o horário de partida, a cabine e a condição da aeronave determinam o quanto o voo vai vender. A demanda que você não vende continua no pool para outros voos.
+7. A cotação final e a validação do voo determinam o que é efetivamente reconhecido e transportado.
+
+As oito direções do mercado são norte, nordeste, leste, sudeste, sul, sudoeste, oeste e noroeste. A demanda de aeroportos e rotas é direcional, então um aeroporto movimentado não significa que todas as direções ou todos os pares de cidades sejam igualmente fortes.
+
+O mercado é compartilhado. Uma companhia ativa que voa muito em uma direção pode ficar com a maior parte dela, e isso é intencional: as companhias concorrentes precisam ter preços, horários e serviço melhores para recuperá-la. Oferecer mais do que a demanda comporta em uma rota também pode reduzir seu fator de rendimento, o que significa que adicionar assentos pode piorar a economia quando o mercado não consegue preenchê-los.
+
+### Liberação diária
+
+Cada pool semanal se abre gradualmente, para que um único voo grande no começo da semana não esvazie uma direção para todos:
+
+| Dia (UTC) | Seg | Ter | Qua | Qui | Sex–Dom |
+| --- | --- | --- | --- | --- | --- |
+| Parcela da semana aberta | 3/7 (43%) | 4/7 (57%) | 5/7 (71%) | 6/7 (86%) | Tudo |
+
+A demanda que ninguém usa permanece aberta para os dias seguintes, então o total semanal nunca é reduzido. O dia que conta é o mais antigo entre a partida e o momento em que você reserva; assim, reservar um voo de sexta-feira na segunda-feira só enxerga a parcela de segunda-feira. O pool é reiniciado na semana ISO seguinte.
+
+**Exemplo:** Bogotá (SKBO) tem 6.700 unidades de carga por semana em direção ao sudoeste (Quito, Guayaquil, Cali). Na segunda-feira, 2.870 estão abertas para todas as companhias. Um cargueiro que pegar 1.300 na segunda-feira deixa 1.570 para qualquer outra companhia naquele dia, e na terça-feira abre mais 960.
+
+## Tarifa de referência versus preço final da passagem
+
+A tarifa de referência do passageiro é um ponto de partida baseado na distância. Em termos simples, o FlyHub começa com um valor base, acrescenta valor pela distância e reduz a velocidade de aumento em rotas muito longas. Há um limite para que rotas curtas não fiquem abaixo de FH$65 e rotas longas não ultrapassem FH$1.200 antes de fatores posteriores.
+
+A curva de referência atual é aproximadamente:
+
+Tarifa de referência = base FH$55 + 0,7 × distância em milhas náuticas elevada a uma curva de retorno decrescente
+
+A cotação exata continua sendo a definitiva. Estes exemplos são tarifas de referência ilustrativas por passageiro, antes da política de preços da companhia, da demanda, da cabine, da aeronave, da rota e dos fatores de carga reconhecida:
+
+| Distância da rota | Tarifa de referência ilustrativa |
+| ---: | ---: |
+| 0 NM | FH$65 |
+| 50 NM | FH$71 |
+| 100 NM | FH$83 |
+| 250 NM | FH$113 |
+| 500 NM | FH$156 |
+| 1.000 NM | FH$231 |
+| 2.000 NM | FH$361 |
+| 3.000 NM | FH$478 |
+| 5.000 NM | FH$692 |
+| 8.000 NM | FH$983 |
+| 10.000 NM | FH$1.164 |
+
+A tarifa de referência não é o que cada passageiro paga automaticamente. Pense nela como a régua do mercado.
+
+## Seu multiplicador de preço
+
+O multiplicador de preço da passagem da companhia normalmente varia de 0,50× a 2,00×. Uma política de 1,00× começa na referência do mercado. Uma política de 0,75× é um desconto de lançamento, enquanto uma política de 1,50× é um preço premium. A carga tem seu próprio multiplicador, na mesma faixa.
+
+Você define os dois ao criar a companhia aérea e pode alterá-los a qualquer momento em **Virtual Airlines → Identidade e perfil → Políticas → Preços**. Mova o controle **Preços das passagens** ou **Preços de carga** e selecione **Publicar política**. Você precisa da permissão de gerenciar políticas ou de gerenciar perfil da companhia aérea. Os novos preços valem para as reservas feitas depois da publicação. Voos já reservados mantêm o preço cotado.
+
+O preço muda duas coisas ao mesmo tempo:
+
+- Altera o valor recebido por passageiro ou unidade de carga reconhecida.
+- Altera quanto do mercado está disposto a escolher a companhia.
+
+Preços mais baixos podem melhorar a ocupação, especialmente enquanto a reputação está baixa, mas cada cliente contribui menos. Preços mais altos podem aumentar a receita por cliente somente quando clientes suficientes permanecem. A satisfação com o preço também contribui para a reputação de experiência do passageiro.
+
+A seguir, um fator de demanda ilustrativo, antes das restrições de disponibilidade de rota, capacidade, cabine, condição e outras limitações. Não é uma promessa de ocupação final:
+
+| Reputação da companhia | 0,75× | 1,00× | 1,25× | 1,50× | 1,75× | 2,00× |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nova / baixa, cerca de 1 | 1,11 | 0,84 | 0,58 | 0,31 | 0,20 | 0,20 |
+| Consolidada, cerca de 5 | 1,15 | 1,13 | 0,90 | 0,68 | 0,45 | 0,23 |
+| Altamente confiável, cerca de 10 | 1,15 | 1,15 | 1,15 | 1,00 | 0,83 | 0,65 |
+
+Valores acima de 1,00 significam que o preço está ajudando a demanda em relação à quantidade de mercado sem ajuste; eles não criam passageiros ilimitados. O modelo limita o benefício e aplica depois os limites finais da rota e da capacidade. Se você precisar de uma resposta exata para uma rota, use a cotação dela no Despacho.
+
+A tela de criação apresenta os preços de passagens e de carga como insumos de liquidação. O editor de políticas do gestor pode expor um conjunto diferente de controles, dependendo do seu papel e da configuração da companhia, então não presuma que toda página de gestão ofereça um controle de preço ao vivo. A política e a cotação atual do Despacho são a autoridade.
+
+## Classes de cabine e valor do serviço
+
+Aeronaves de passageiros comuns podem ter várias classes de cabine. Assentos premium econômica, executiva e primeira classe ocupados geram mais receita de passageiros do que um assento econômico ocupado, com pesos de receita atuais de aproximadamente:
+
+- Premium econômica: 1,35 vez a econômica
+- Executiva: 2,2 vezes a econômica
+- Primeira classe: 3,5 vezes a econômica
+
+Esses são pesos de receita para passageiros ocupados, não assentos extras. As cabines premium também são mais sensíveis à reputação, à condição da aeronave e ao conforto. Uma cabine econômica cheia ainda pode superar uma primeira classe vazia.
+
+Assentos premium também ocupam mais espaço de cabine: a premium econômica usa 1,25 assento econômico de espaço, a executiva 2 e a primeira classe 3 (veja [espaço de cabine](./manage-fleet)). Um assento premium preenchido rende um pouco mais por unidade de espaço do que um assento econômico, então as cabines premium compensam quando a reputação da companhia as preenche, e custam capacidade quando não as preenche.
+
+## Preço de carga e peso
+
+O rendimento da carga cresce com a distância, em faixas. O rendimento base atual é de cerca de FH$0,85 por quilo físico, antes da aplicação dos fatores de distância e da companhia, com um limite inferior e superior de rendimento.
+
+O peso físico da carga continua sendo a autoridade de segurança e de manuseio. O peso dimensional pode acrescentar peso faturável quando a carga ocupa mais espaço do que sua massa física sugere; apenas parte desse excesso é cobrada. No modelo atual, 40% do prêmio dimensional acima do peso físico é faturável. Isso não permite que uma operação exceda a carga útil física ou os limites de manuseio da aeronave.
+
+O preço da carga tem o mesmo equilíbrio das passagens: um multiplicador menor pode ajudar a companhia a capturar mais do pool disponível, enquanto um multiplicador maior rende mais por quilo reconhecido, mas só se a demanda se mantiver.
+
+Além disso, o tipo de envio de cada voo (expresso, perecíveis, farmacêuticos e assim por diante), a direção da rota e a temporada alteram a tarifa, e as reclamações de frete podem tirar parte dela de volta. Veja [Operações de carga](./cargo-operations).
+
+## Operações VIP
+
+VIP é uma economia de serviço separada. Operações de aviação geral e de jatos executivos usam um modelo de serviço premium de aeronave inteira, e não a demanda comum de passageiros e carga. Uma aeronave VIP não preenche alguns assentos com passageiros comuns e o resto com carga.
+
+As cotações VIP usam a curva de distância normal como referência e depois aplicam um multiplicador premium, consciente de custos. Os multiplicadores VIP atuais ficam limitados entre cerca de 1,8× e 20×, e a carga-alvo cresce com a reputação da companhia, sem exigir uma cabine cheia. VIP, portanto, significa atender menos clientes a um preço premium, e não maximizar o número de assentos comuns.
+
+Fretamentos VIP e a política VIP da companhia estão relacionados, mas não são idênticos. Um fretamento especial pode ter regras travadas próprias, enquanto as operações VIP comuns seguem a elegibilidade de companhia e aeronave mostrada pelo Despacho.
+
+## Quanto custa um voo
+
+Os custos de liquidação de um voo podem incluir:
+
+| Custo | Quando pensar nele |
+| --- | --- |
+| Combustível | Baseado no combustível necessário e no multiplicador atual do preço do combustível. Partir de fora da sua rede custa 25% a mais em combustível e não recebe desconto de manuseio. |
+| Aeroporto e pouso | O tamanho, o peso e o número de pousos da aeronave afetam a cobrança. |
+| Manuseio de passageiros | Por passageiro reconhecido. |
+| Manuseio de carga | Por quilo reconhecido. |
+| Navegação | Uma cobrança operacional baseada na distância. |
+| Serviço | Uma cobrança por passageiro para serviço ou catering. |
+| Operação da frota | O custo operacional por voo e por hora da aeronave. |
+| Manutenção | As horas de bloco e os ciclos consomem a reserva de manutenção. |
+| Seguro | Uma cobrança por tempo, vinculada ao valor de referência da aeronave. |
+| Ambiental | Um custo ambiental baseado no combustível. |
+| Recompensa do piloto / folha de pagamento da tripulação | Quanto toda a tripulação de voo custa para a companhia. O piloto que voa recebe uma parte (60% em leves, 40% em regionais e narrowbody, 25% em widebody). |
+| Multas e compensações | Podem ser acrescentadas após um resultado ruim, interrompido ou que afete passageiros. |
+| Manutenção anormal | Manutenção extra quando a operação cria uma condição anormal. |
+
+O leasing diário não é cobrado uma segunda vez dentro da liquidação do voo. Leasing de aeronave, taxas de rede de aeroporto, taxas de hub, taxas de programação ativa e taxas de programas são custos recorrentes da companhia, registrados separadamente. Eles são retirados do caixa da companhia todas as noites às 00:10 UTC, mesmo quando o saldo já está negativo. As telas de rota e de programação mostram o **Lucro do voo** antes dessas taxas diárias.
+
+## Custos recorrentes da rede
+
+### Abrir uma rota e publicar uma programação
+
+Abrir uma rota custa atualmente uma taxa única baseada na distância. Ela começa em FH$1.000 e sobe com a distância, chegando a um teto de FH$30.000 a 8.000 NM e além.
+
+Uma programação ativa também tem uma taxa operacional diária, cobrada somente nos dias de operação em UTC. A fórmula atual é aproximadamente 80% de (FH$30 mais FH$0,18 por milha náutica), ou cerca de FH$24 mais FH$0,144 por milha náutica. Até uma programação muito curta tem uma pequena cobrança diária. A taxa da programação não multiplica a receita nem cria demanda às escondidas; ela é apenas um compromisso operacional.
+
+A cotação mostrada pela página Rede atual é a definitiva se esses saldos mudarem.
+
+### Aeroportos e hubs
+
+Estabelecer um aeroporto e designar um hub são decisões separadas. Um hub custa mais para ser estabelecido, e tanto o acesso à rede quanto o status de hub têm custos diários:
+
+| Porte do aeroporto | Estabelecer | Extra do hub | Rede diária | Hub diário |
+| --- | ---: | ---: | ---: | ---: |
+| Grande | FH$100.000 | FH$200.000 | FH$800 | FH$2.000 |
+| Médio | FH$50.000 | FH$100.000 | FH$400 | FH$800 |
+| Pequeno | FH$20.000 | FH$40.000 | FH$160 | FH$280 |
+
+Essas taxas são compromissos, não garantia de passageiros. Um aeroporto pode ser estrategicamente útil enquanto uma rota específica a partir dele é fraca.
+
+### Leasing de aeronaves
+
+As aeronaves são alugadas para as operações. A tela de criação exibe o leasing diário, o efeito no saldo do primeiro dia e o compromisso de 30 dias. Cada leasing de lançamento tem um prazo mínimo de 30 dias; devolvê-lo antes disso ainda pode cobrar o compromisso congelado de 30 dias. Os controles da frota e a cotação atual de leasing são a autoridade para acréscimos ou alterações posteriores.
+
+### Preço em espera
+
+Compromissos ociosos por 14 dias ou mais passam para uma cobrança de espera até o próximo voo: programações ativas e estações de aeroporto pagam 25% da taxa diária (nunca a do aeroporto base), e aeronaves arrendadas pagam 40% do aluguel diário. Estações de aeroporto com menos de 3 voos de chegada e partida em 30 dias pagam 50%. Nada precisa ser configurado, e elas ainda podem ser voadas. Para programações e aeronaves, um voo restaura o preço integral; um aeroporto volta ao preço integral com 3 voos em 30 dias.
+
+### Programas operacionais
+
+Programas são contratos diários opcionais para catering, treinamento de tripulação, manutenção, serviços de solo, marketing e fornecimento de combustível. Eles aumentam a receita ou reduzem os custos de todo voo liquidado, e alguns elevam o teto de reputação. Veja [Gerenciar companhia aérea: Programas](./manage-programs).
+
+## Resultado do voo versus fluxo de caixa da companhia
+
+Gestores devem separar três ideias:
+
+- **Receita do voo**: a receita vinculada a uma operação aceita.
+- **Lucro líquido do voo**: a receita da operação menos seus custos de liquidação.
+- **Fluxo de caixa da companhia**: os resultados dos voos somados às cobranças recorrentes, às aberturas de rota, às ações em aeroportos, aos leasings e a outros movimentos do tesouro no período selecionado.
+
+Um voo individual pode ser lucrativo enquanto a companhia perde dinheiro no total, porque várias aeronaves, aeroportos ou programações estão sendo pagos todos os dias. As Finanças mostram o caixa após a reserva, **Se ninguém voar** (quantos dias de caixa cobrem os custos fixos sem receita de voos), a atividade de equilíbrio e as projeções que tornam essa diferença visível. Visão geral, Finanças e Programas mostram **Caixa dura**, que inclui os últimos 30 dias de voos. Veja [Dois números de pista](./manage-finance).
+
+As projeções mantêm aproximadamente constantes a atividade recente e os compromissos atuais. Trate-as como alertas e ferramentas de planejamento, não como receita futura garantida.
+
+## Um exemplo simples
+
+Suponha uma operação de 500 NM em que a cotação reconhece 100 passageiros comuns. A tarifa de referência ilustrativa de passageiro é de cerca de FH$156. Com uma política de passagens de 0,90×, o sinal inicial de tarifa fica em cerca de FH$140, antes dos fatores de cabine, aeronave, rota, demanda e outros. A receita de passageiros começaria em torno de FH$14.000, e a contribuição acessória seria de cerca de FH$800, antes de a cotação final e a liquidação aplicarem seus modificadores exatos.
+
+Isso não significa que a companhia ganha FH$14.800. Combustível, aeroporto, manuseio, navegação, serviço, frota, manutenção, seguro, ambiental, tripulação e custos recorrentes ainda precisam ser deduzidos. Se o voo concluído reconhecer menos passageiros do que a cotação, a receita cai junto com eles. O detalhamento da liquidação nas Finanças é a resposta final.
+
+## Como tomar boas decisões econômicas
+
+Para uma companhia aérea nova:
+
+1. Mantenha a frota pequena o bastante para que os leasings diários não consumam a pista de decolagem.
+2. Comece perto da referência do mercado ou use um desconto de lançamento moderado enquanto a reputação estiver baixa.
+3. Mantenha as aeronaves em boa condição; condição abaixo de 40% exige manutenção, e uma aeronave saudável recebe demanda mais forte. Agende [serviços](./manage-maintenance) nos intervalos calmos e escolha a opção mais barata que resolve o problema.
+4. Mantenha as aeronaves em boa condição; condição abaixo de 40% exige manutenção, e uma aeronave saudável recebe demanda mais forte.
+5. Acompanhe a contribuição das rotas e o fator de ocupação antes de adicionar frequências, aeroportos ou hubs.
+6. Mantenha uma reserva para as cobranças recorrentes e para uma semana ruim.
+7. Aumente os preços somente depois que a companhia puder demonstrar demanda confiável e reputação suficiente para sustentá-los.
+
+Não existe um único melhor preço para todas as rotas. Uma rota curta de alta demanda, uma rota longa de baixo volume, um corredor de carga e um serviço VIP devem ser avaliados separadamente.
+
+## Aceleração de tempo e ganhos
+
+Quando a aceleração de tempo é permitida, os custos operacionais não desaparecem. Os ganhos positivos e o XP são reduzidos para refletir o tempo acelerado, e uma operação já fraca ou vazia pode continuar sem lucro. Se a aceleração escolhida não for permitida pela companhia ou pela operação, o resultado pode ser recusado como inválido, sem liquidação normal nem XP.
+
+## Leia a seguir
+
+- [Como funcionam as companhias aéreas virtuais](./how-virtual-airlines-works)
+- [Do despacho à liquidação](./flight-lifecycle)
+- [Despacho](./dispatch)
+- [Gerenciar companhia aérea: Finanças](./manage-finance)
+- [Gerenciar companhia aérea: Auditoria de mercado](./manage-market)
+- [Gerenciar companhia aérea: Rede](./manage-network)
+- [Gerenciar companhia aérea: Aeroportos](./manage-airports)
+- [Gerenciar companhia aérea: Frota](./manage-fleet)

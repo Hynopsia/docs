@@ -1,0 +1,154 @@
+---
+title: Vom Dispatch bis zur Abrechnung
+description: Verfolge einen Virtual-Airlines-Flug von Angebot und Buchung über Prüfung, Wiederherstellung, Wertung und Finance.
+---
+
+# Vom Dispatch bis zur Abrechnung
+
+Ein Virtual-Airlines-Flug hat einen Lebenszyklus. Die Zahl, die du bei Dispatch siehst, ist eine Prognose für eine bestimmte Chance; die Zahl in Finance ist das erfasste Ergebnis, nachdem der Flug geprüft wurde. Wenn du die Phasen kennst, verstehst du, warum ein gebuchter Flug sich noch ändern, scheitern oder anders abgerechnet werden kann als seine erste Vorschau.
+
+## Der Lebenszyklus im Überblick
+
+| Phase | Was passiert | Was du prüfen solltest |
+| --- | --- | --- |
+| Angebot | FlyHub berechnet eine aktuelle Gelegenheit aus Route, Markt, Flugzeug, Preis und Nutzlast. | Stimmen Route, Flugzeug, Zeit und angebotene Nutzlast für dich? |
+| Halten | Die gewählte Gelegenheit wird für kurze Zeit gehalten, normalerweise zwei Stunden. | Buche vor Ablauf des Haltens und aktualisiere, wenn sich der Markt ändert. |
+| Buchung | Route, Flugzeug, Airline-Richtlinie, Aktivitätsregeln und angeforderte Nutzlast werden erfasst. | Lies die endgültige Buchungsübersicht; sie ist maßgeblich. |
+| Vorbereitung | Du planst den Flug und wählst Tracking oder Debrief. | Nutze das gebuchte Flugzeug, die Route, den Betriebstag und die erlaubte Simulationsgeschwindigkeit. |
+| Flug | Der Einsatz wird geflogen, verfolgt, wiederhergestellt oder unterbrochen. | Halte den Flugstatus korrekt und bewahre die Nachweise, die die Seite verlangt. |
+| Abschluss | FlyHub empfängt den Endstatus und prüft den Einsatz. | Schließe erst ab, wenn Route, Nutzlast, Zeit und Ergebnisdetails bereit sind. |
+| Prüfung | Das Ergebnis wird auf Berechtigung, Qualität, Nutzlast, Zeit und Richtlinienkonformität geprüft. | Ein Ergebnis kann angenommen, bestraft, wiederhergestellt oder abgelehnt werden. |
+| Abrechnung | Ein angenommenes Ergebnis wird im Airline-Kontobuch genau einmal gutgeschrieben und belastet. | Prüfe die Aufschlüsselung unter Meine Flüge oder Finance. |
+
+## 1. Angebot und Markthaltung
+
+Wenn du [Dispatch](./dispatch) öffnest, kombiniert FlyHub:
+
+- die Airline und deine Mitgliedschaft;
+- die Route oder Aktivitätsquelle;
+- den aktuellen wöchentlichen und stündlichen Markt;
+- Standort, Typ, Zustand, Sitze und Gewicht des Flugzeugs;
+- die Ticket- und Frachtpreisrichtlinie der Airline;
+- Reputation der Airline und Flugfrequenz;
+- Abflugzeit und Regeln für Betriebstage;
+- Beschränkungen für Passagiere, Fracht, VIP, Tour, Charter oder Event.
+
+Das Ergebnis ist ein Angebot: eine Momentaufnahme dessen, was der Einsatz jetzt tragen kann. Es kann die Passagieranzahl, das Frachtgewicht, Treibstoff, Zero-Fuel-Gewicht, Startgewicht und erwartete finanzielle Informationen enthalten.
+
+Das Halten im Markt ist vorübergehend. Wenn ein anderer Einsatz Nachfrage bindet, das Flugzeug seinen Status ändert, der wöchentliche Markt wechselt oder das Halten abläuft, kann ein aktualisiertes Angebot abweichen.
+
+## 2. Die Buchung friert die wichtigen Entscheidungen ein
+
+Die Buchung bestätigt Route, Airline, Flugzeug, Betriebsrichtlinie, Aktivitätsregeln und die vom Piloten angeforderte Nutzlast. Ein Event oder eine Tour kann noch mehr dieser Felder sperren. Wenn die Route aus einer Tour oder einem Charter stammt, nimm nicht an, dass sie nach der Buchung durch einen gewöhnlichen Plan ersetzt werden kann.
+
+Die angeforderte Nutzlast ist die vom Piloten gewählte Passagier- oder Frachtmenge innerhalb der Angebotsobergrenze. Sie ist noch nicht dasselbe wie die erfasste Nutzlast nach einem Flug. FlyHub prüft, was der abgeschlossene Einsatz tatsächlich befördert hat.
+
+Buchungsgrenzen sind bewusst strenger als manche Angebots- oder Planervorschauen. Eine normale Buchung unterstützt derzeit bis zu vier Abschnitte, während ein Planer ein größeres Muster innerhalb der Grenzen dieser Seite erstellen kann. Die Bestätigungsaktion und das endgültige Buchungsergebnis sind maßgeblich.
+
+## 3. Vorbereiten und starten
+
+Prüfe den Einsatz unter [Meine Flüge](./my-flights), bevor du startest:
+
+- Airline und betreibende Airline;
+- Route und Flugzeug;
+- geplanter Betriebstag und UTC-Zeit;
+- Passagiere, Fracht und Gewichte;
+- Zero-Fuel- und Startgewicht;
+- den Flugplan oder die Debrief-Methode;
+- Tracking-, Wiederherstellungs- und Zeitbeschleunigungs-Entscheidungen.
+
+Online-Tracking verbindet den Einsatz mit unterstützter Telemetrie. Offline-Debrief erlaubt dir, das Ergebnis nach dem Flug einzugeben, wenn der Einsatz dies zulässt. Die verfügbaren Aktionen hängen vom aktuellen Status und den Aktivitätsregeln ab.
+
+## 4. Fliegen mit den gebuchten Fakten im Blick
+
+Der Flug wird gegen die Buchung bewertet. Halte Route und Flugzeug konsistent, respektiere das Betriebsfenster und überschreite nicht die physische Nutzlast oder Gewichtshülle.
+
+Zeitbeschleunigung ist eine Richtlinienentscheidung, kein Weg, Kosten zu entfernen. Wenn sie erlaubt ist, bleiben die Kosten bestehen, und positive Einnahmen und XP werden verringert. Wenn sie verboten ist, kann ein Ergebnis als ungültig behandelt werden, ohne normale Abrechnung oder XP, und das Flugzeug bleibt an seiner ursprünglichen Position.
+
+Betriebstage und mehrere Zeitfenster verwenden UTC. Ein Überschreiten der Mitternacht in deiner Ortszeit kann daher zu einem anderen Betriebstag gehören als dem, den dein Computer anzeigt.
+
+## 5. Abschluss und erfasste Nutzlast
+
+Beim Abschluss prüft FlyHub mehr als nur, ob das Flugzeug das Ziel erreicht hat. Es bewertet Route, Flugzeug, Zeit, Nutzlast, operative Wertung und Richtlinienkonformität.
+
+Der Unterschied zwischen angeforderter und erfasster Nutzlast ist wichtig:
+
+| Nutzlast-Begriff | Bedeutung |
+| --- | --- |
+| Marktverfügbarkeit | Was der gemeinsame Markt zum Zeitpunkt des Angebots bieten konnte. |
+| Angebotsobergrenze | Die maximale Passagier- oder Frachtmenge, die der gewählte Einsatz anfordern könnte. |
+| Angeforderte Nutzlast | Was du bei der Buchung gewählt hast. |
+| Physische Nutzlast | Was das Flugzeug unter seinen Gewichts- und Konfigurationsgrenzen sicher tragen könnte. |
+| Erfasste Nutzlast | Was der abgeschlossene und geprüfte Flug mit Einnahmen verbuchen darf. |
+
+Einnahmen beruhen auf erfassten Passagieren und Fracht. Wenn ein Flug mit weniger erfasster Nutzlast als angefordert abschließt, sinken die Einnahmen entsprechend. Nicht genutzte Sitze und ungenutzte Frachtkapazität werden nicht bezahlt.
+
+Die Kabinennachfrage kann außerdem die Zusammensetzung der erfassten Passagiere verändern. Premium-, Business- und First-Class-Passagiere haben höhere Ertragsgewichte, wenn ihre Sitze belegt sind, aber diese Sitze reagieren empfindlicher auf Reputation, Zustand, Komfort und Nachfrage. Ein unbesetzter Premium-Sitz bringt nichts.
+
+## 6. Wertung und operatives Ergebnis
+
+Ein angenommener Flug erhält ein operatives Ergebnis und eine Wertung für den Piloten. Eine Wertung unter 8,2 kann eine Airline-Strafe von FH$350 für jeden Punkt unter der Schwelle auslösen. Schlechte Ausführung kann das Flugergebnis daher senken, auch wenn das Flugzeug eine nützliche Nutzlast befördert hat.
+
+Weitere Ergebnisse können sein:
+
+| Ergebnis oder Status | Was es bedeutet |
+| --- | --- |
+| Normal | Der Einsatz wurde unter normalen Regeln abgeschlossen und kann normal abgerechnet werden. |
+| Verspätet | Der Einsatz wurde außerhalb der bevorzugten Zeit abgeschlossen und kann ein schwächeres Ergebnis oder Strafen erhalten. |
+| Umgeleitet | Das Flugzeug hat das geplante Städtepaar nicht erreicht; folge dem Ergebnis und der Wiederherstellungsanleitung von FlyHub. |
+| Wiederhergestellt / wiederherstellbar | FlyHub hat genug Status bewahrt, damit du den Einsatz fortsetzen oder wiederherstellen kannst. |
+| Abgelehnt / ungültig | Das Ergebnis hat eine Prüfung zu Richtlinie, Telemetrie, Route, Flugzeug, Zeit oder Integrität nicht bestanden und erhält keine normale Abrechnung. |
+| Geschlossen | Der Einsatz ist nicht mehr offen. Dazu gehören ein abgeschlossenes, abgelehntes, abgebrochenes, aufgegebenes oder abgelaufenes Ergebnis. |
+| MAYDAY | Ein unumkehrbarer Notfallabschluss. Er gewährt keine normale Wertung, XP, Fortschritt oder Abrechnung. |
+
+Geschlossen bedeutet nicht immer erfolgreich. Manager sollten [Betrieb](./manage-operations) und das Flugergebnis nutzen, um zu verstehen, was tatsächlich passiert ist.
+
+## 7. Abrechnung
+
+Ein angenommenes Ergebnis wird einmal in das Airline-Kontobuch geschrieben. Es kombiniert:
+
+- Passagier-, Fracht-, Neben- und berechtigte Vertragseinnahmen;
+- Treibstoff, Flughafen, Abfertigung, Navigation, Service, Flotte, Wartung, Versicherung und Umweltkosten;
+- Crew- oder Pilotenbelohnung;
+- Strafen, Passagierentschädigung oder außerplanmäßige Wartung, wenn zutreffend.
+
+Das Kontobuch ist nur anhängbar. Finance ist schreibgeschützt, daher wird eine frühere Abrechnung nicht stillschweigend bearbeitet. Wird eine Korrektur nötig, erscheint sie als separater Buchungseintrag oder als aktualisiertes Ergebnis, je nach Korrekturablauf des Produkts.
+
+Der Kontostand der Airline ist die maßgebliche Quelle für das Geld der Airline. Die Crew-Gehaltszeile wird auf die FH$-Wallet des Piloten gutgeschrieben (Profil → Gehalt); der Pilotenfortschritt wird über Pilotenakte, Wertung, XP, Flüge und Stunden angezeigt.
+
+## Wiederherstellung und Position
+
+Nutze **Wiederherstellen**, wenn FlyHub einen unterbrochenen Einsatz als wiederherstellbar markiert. Lies die Wiederherstellungsdetails, bevor du ihn neu startest. Eine Wiederherstellung kann den Einsatz bewahren, während eine Stornierung oder ein MAYDAY ihn mit einem anderen Ergebnis schließen kann.
+
+Ein unterbrochener Flug hält sein Flugzeug, bis der Pilot ihn fortsetzt oder der Flug geschlossen wird. Wenn eine Wiederherstellungsfrist gilt, zeigen die Bildschirme Flotte und Betrieb der Airline sie an; danach wird der Versuch verworfen und das Flugzeug freigegeben.
+
+Ein abgelehnter Flug wirkt sich außerdem auf das Flugzeug aus:
+
+- **Absturz**: FH$1.000.000 Belastung, 10 Verschleißpunkte an jedem System und eine 24-stündige Bodensperre.
+- **Betrug**: keine Bezahlung, keine XP und kein Verschleiß; das Flugzeug bleibt dort, wo es vor dem Flug war.
+- **Andere Ablehnungen**: keine Bezahlung oder XP; das Flugzeug wird dort erfasst, wo es tatsächlich gelandet ist, sofern bekannt.
+
+Normale und planmäßige Flüge bewegen das Flugzeug nach einem gültigen Abschluss in der Regel zum Ziel des Einsatzes. Freie Flüge tun dies ebenfalls, es sei denn, die Airline erlaubt Freie Flüge ohne Verlegen des Flugzeugs von überall; dann bleibt es dort geparkt, wo es war. Manche Event- und Charterabläufe behalten die gespeicherte Position entsprechend ihren Aktivitätsregeln. Die Position, die FlyHub nach der Abrechnung anzeigt, ist maßgeblich; nimm nicht manuell an, dass sich jeder Sondereinsatz wie eine planmäßige Route verhält.
+
+## Wenn das Ergebnis nicht deinen Erwartungen entspricht
+
+Prüfe in dieser Reihenfolge:
+
+1. Die endgültige Buchungsübersicht statt eines frühen Angebots.
+2. Die erfasste Passagier- oder Frachtmenge.
+3. Das operative Wertungs- und Zeitergebnis.
+4. Zustand des Flugzeugs, Gewicht und Richtlinienprüfungen.
+5. Die Abrechnungsaufschlüsselung in Finance oder im Wirtschaftsprotokoll.
+6. Ob sich der Markt oder eine wiederkehrende Gebühr nach dem ersten Angebot geändert hat.
+
+Buche kein Duplikat, solange Meine Flüge oder Finance noch aktualisiert. Lade die Seite neu und nutze zuerst ihre Wiederherstellungsaktion.
+
+## Weiterlesen
+
+- [So funktionieren Virtual Airlines](./how-virtual-airlines-works)
+- [Wirtschaft und Ticketpreise der Virtual Airlines](./economy-and-pricing)
+- [Dispatch](./dispatch)
+- [Meine Flüge](./my-flights)
+- [Kalender](./calendar)
+- [Airline verwalten: Finance](./manage-finance)
+- [Airline verwalten: Betrieb](./manage-operations)

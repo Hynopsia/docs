@@ -1,0 +1,728 @@
+---
+title: "客舱广播"
+description: "设置自动客舱广播，创建自定义音效包，并通过当前飞行侧边栏控制播放。"
+---
+
+客舱广播是一项桌面端功能，可以在追踪中的航班期间播放航空公司风格的机上广播音频。FlyHub 会监控你的当前飞行、模拟器遥测、所选机型、航空公司代码、运营类型、可用时的 GSX 状态以及你的广播设置，从而决定接下来播放什么。
+
+该功能基于本地音频包。你可以使用内置的默认音效包，也可以让 FlyHub 指向自定义的广播文件夹，或者为特定航空公司、货运运营、VIP 运营、机型系列、机场和一天中的不同时段创建音效包。
+
+FlyHub 的自定义音效包系统参考了[Fenix 客舱广播指南](https://support.fenixsim.com/hc/en-us/articles/12374580682383-Cabin-Announcements-Guide)中描述的文件夹与事件命名方式，但 FlyHub 有自己的音效包选择规则、运营文件夹、支持的文件类型、标签和自动触发条件。你可以把 Fenix 指南当作 `Announcements` 文件夹这一通用思路的参考，然后在制作或改编音效包时遵循下面的 FlyHub 规则。
+
+## 要求
+
+使用客舱广播需要：
+
+- FlyHub 桌面端。
+- 当前飞行页面中有一个正在追踪的航班。
+- 已在当前飞行侧边栏中启用客舱广播。
+- 一个可读取的广播文件夹，其中包含受支持的音频文件。
+- 来自 MSFS（通过 SimConnect）或 X-Plane（通过 FlyHub 插件）的模拟器遥测。
+
+支持的音频格式：
+
+| 格式 | 说明 |
+| --- | --- |
+| `.ogg` | 推荐用于音效包。必须是真正的 Ogg/Vorbis 文件，而不是改了扩展名的文件。 |
+| `.wav` | 支持。文件越大占用的磁盘空间越多。 |
+| `.mp3` | 桌面端音频播放器支持。 |
+
+FlyHub 会忽略不受支持、过大、位于所选文件夹之外或未按已知广播名称命名的文件。每个音频文件必须为 50 MB 或更小。
+
+## 启用广播
+
+首先，请确保在应用设置中已启用客舱广播。
+
+<Frame>
+  ![设置中的广播](/images/settings-announcements.png)
+</Frame>
+
+1. 打开 FlyHub 桌面端。
+2. 开始或打开一个活动航班。
+3. 打开当前飞行页面的右侧边栏。
+4. 打开“客舱广播”面板。
+   <Frame>
+     ![叠加层 3](/images/overlay-3.png)
+   </Frame>
+5. 启用客舱广播。
+   <Frame>
+     ![叠加层 4](/images/overlay-4.png)
+   </Frame>
+6. 如果使用自定义音效包，请打开“文件”标签页，选择你的广播根文件夹。
+7. 打开“音频”标签页，选择输出设备并调节音量。
+
+如果没有选择自定义文件夹，FlyHub 会使用内置的广播文件夹。
+
+## 叠加层使用
+
+飞行期间，你可以在当前飞行侧边栏中管理客舱广播。模拟器桌面叠加层还提供了模拟器内的快捷控制，包括“播放下一条”、“跳过”、暂停/继续、手动触发、静音和音量。侧边栏负责设置、音效包选择、文件扫描、设备选择和详细微调。
+
+推荐的使用流程：
+
+1. 在 FlyHub 桌面端开始当前航班。
+2. 如果你使用模拟器内状态显示，请打开模拟器叠加层。
+3. 在当前飞行侧边栏中保持客舱广播处于启用状态。
+4. 使用侧边栏更换音效包、强制切换阶段、预览文件或停止播放。
+5. 飞行期间使用叠加层进行被动监控。
+
+叠加层并不能替代广播侧边栏。文件扫描、设备选择、手动播放、单项广播开关、微调和 GSX 设置都位于侧边栏中。
+
+你可以在叠加层上控制基本播放。
+
+<Frame>
+  ![叠加层 1](/images/overlay-1.png)
+</Frame>
+
+<Frame>
+  ![叠加层 2](/images/overlay-2.png)
+</Frame>
+
+## 播放工作原理
+
+FlyHub 会为当前活动航班保留一个广播会话。飞行期间，它会检查：
+
+- 当前飞行阶段。
+- 飞机是在地面还是在空中。
+- 离地高度（AGL）。
+- 地速以及起飞或着陆的检测。
+- 发动机、驻车刹车、信标灯、着陆灯、频闪灯以及可用时的摄像机/视角状态。
+- SimBrief 飞行计划详情，包括航空公司、航班号、机型 ICAO、出发地和目的地。
+- 运营类型：客运、货运或 VIP。
+- 启用 MSFS 集成时的 GSX 登机与下机状态。
+- 你的设置中每条广播是启用还是跳过。
+
+广播通常按以下顺序播放：
+
+| 阶段 | 典型广播 |
+| --- | --- |
+| 登机 | `BoardingWelcome`、`BoardingWelcomePilot`、`BoardingMusic`、`DepartureDelayed`、`BoardingComplete` |
+| 舱门与安全 | `ArmDoors`、`PreSafetyBriefing`、`SafetyBriefing` |
+| 起飞 | `CabinDimTakeoff`、`CrewSeatsTakeoff`、`CallCabinSecureTakeoff` |
+| 爬升与巡航 | `AfterTakeoff`、`TopOfClimbPilot`、`FastenSeatbelt`、`CruiseElapsed` |
+| 下降与进近 | `TopOfDescentPilot`、`DescentSeatbelts`、`CrewSeatsLanding`、`CallCabinSecureLanding` |
+| 着陆与到达 | `AfterLanding`、`AfterLandingMusic`、`DisarmDoors`、`DisembarkStarted` |
+
+你可以在侧边栏中手动播放、跳过、停止、继续或强制切换阶段。手动操作只影响当前会话。
+
+## GSX 行为
+
+GSX 支持仅适用于 MSFS。启用 GSX 集成后：
+
+| GSX 状态 | FlyHub 的行为 |
+| --- | --- |
+| 登机状态 `5` | 视为登机已开始或正在进行，并可触发 `BoardingWelcome`。 |
+| 登机状态 `6` | 视为登机已完成，并可触发 `BoardingComplete`。 |
+| 下机状态 `4` 或 `5` | 可在到达后开始下机流程。 |
+| 下机状态 `6` | 视为下机已完成，并清除到达会话状态。 |
+
+GSX 并不会取代正常的飞行逻辑。当这些信号可用时，它只是为 FlyHub 提供更可靠的登机和下机信号。
+
+## X-Plane 行为
+
+X-Plane 没有与 GSX 对应的功能。
+
+部分机型不提供可靠的灯光或客舱相关 datarefs。如果 X-Plane 中的自动登机没有启动，请使用客舱广播侧边栏中的手动控制。
+
+## 当前飞行侧边栏
+
+打开当前飞行页面，并使用右侧边栏中的“客舱广播”面板。
+
+### 状态标签页
+
+使用“状态”来查看并控制当前的广播会话。
+
+| 控件 | 作用 |
+| --- | --- |
+| 启用客舱广播 | 开启或关闭桌面端播放功能。 |
+| 播放下一条 | 立即播放下一条符合条件的广播。 |
+| 跳过 | 在当前会话中跳过下一条符合条件的广播。 |
+| 停止 / 继续 | 停止当前播放，或继续已暂停的播放。 |
+| 手动播放 | 让你选择一条特定广播并按需播放。 |
+| 阶段按钮 | 将广播会话强制切换到某个阶段，例如登机、巡航、下降或到达后。 |
+| 指标 | 显示连接状态、阶段、播放状态、下一条广播、机型、航空公司、运营类型以及所选音效包。 |
+| 等待条件 | 显示下一条自动广播尚未触发的原因。 |
+| 即将播放 | 显示即将播放的广播以及已跳过的项目。 |
+
+当遥测或机型相关数据不完整时，请使用手动阶段控制。
+
+### 音频标签页
+
+使用“音频”来控制广播的播放位置和音量大小。
+
+| 设置 | 作用 |
+| --- | --- |
+| 音频设备 | 选择扬声器、耳机、虚拟声卡或系统默认输出。 |
+| 刷新 | 重新扫描可用的输出设备。 |
+| 添加设备 | 在桌面运行时支持的情况下，打开操作系统的输出设备选择器。 |
+| 广播音量 | 语音广播的总音量。 |
+| 音乐音量 | 登机音乐和着陆后音乐的单独音量。 |
+| 静音 | 静音广播播放，但不关闭该功能。 |
+| 仅在窗口聚焦时播放 | 只有 FlyHub 桌面端处于聚焦状态时才播放广播。 |
+| 摄像机音量 | 当模拟器提供相关数据时，根据驾驶舱、客舱或外部摄像机状态调整播放音量。 |
+| 机内视角音量 | 启用“摄像机音量”后，驾驶舱或机内视角使用的音量。 |
+| 外部视角音量 | 启用“摄像机音量”后，外部视角使用的音量。 |
+| 恢复音乐 | 语音广播结束后，恢复已暂停的登机或到达音乐。 |
+
+音频设备设置会在会话之间保存。
+
+### 文件标签页
+
+使用“文件”来选择并检查音效包文件夹。
+
+| 控件 | 作用 |
+| --- | --- |
+| 根文件夹 | 显示 FlyHub 正在扫描的广播文件夹。 |
+| 选择文件夹 | 打开文件夹选择器，选择你的自定义广播根目录。 |
+| 重新扫描 | 重新扫描所选文件夹中的有效音频文件。 |
+| 音效包列表 | 显示检测到的音效包文件夹以及当前所选的音效包。 |
+| 文件列表 | 显示 FlyHub 找到的有效广播文件。 |
+| 预览 | 直接播放一个文件，方便你测试音频。 |
+
+选择你希望 FlyHub 扫描的自定义音效包文件夹。该文件夹可以包含 `PAX`、`Cargo`、`VIP`、`AAL` 或 `UAE_Cargo` 等音效包文件夹，也可以直接包含广播文件。
+
+如果你正在改编 Fenix 风格的下载音效包，通常需要的是下载包中的 `Announcements` 文件夹。Fenix 风格的音效包通常采用如下结构：
+
+```text
+Any folder name/
+  Announcements/
+    AIRLINE/
+      BoardingWelcome.ogg
+      SafetyBriefing.ogg
+```
+
+对于这种结构，请选择 `Announcements`。对于你自己的自定义音效包，请选择包含你希望 FlyHub 使用的音效包或文件的那个文件夹。
+
+### 广播标签页
+
+使用“广播”来选择允许播放的广播事件。
+
+| 设置 | 作用 |
+| --- | --- |
+| 音效包 | 手动选择一个已检测到的音效包，而不是使用自动的航空公司或运营匹配。 |
+| 所选音效包文件缺失时使用运营默认音效包 | 当所选的航空公司-运营音效包或手动音效包中没有匹配的文件时，允许 FlyHub 回退到对应的运营默认音效包，例如 `PAX`、`Cargo` 或 `VIP`。货运和 VIP 的自动回退只会停留在货运/VIP 默认音效包内，以免无意中借用客运客舱的音频。 |
+| 广播开关 | 启用或禁用单个事件，例如 `SafetyBriefing`、`AfterLanding` 或 `DisembarkStarted`。 |
+
+禁用某条广播意味着即使文件存在，FlyHub 也会跳过该事件。
+
+### 微调标签页
+
+当你的模拟器、机型或附加组件以不同方式提供信号时，请使用“微调”。
+
+| 设置 | 改变的内容 |
+| --- | --- |
+| 登机重复 | 在登机仍在进行时，登机欢迎或登机音乐逻辑的重复频率。 |
+| 起飞检测 AGL | 用于检测起飞已经发生的离地高度。 |
+| 下降检测 AGL | 用于与下降相关广播的离地高度。 |
+| 着陆时机组就座 AGL | 用于“着陆时机组就座”呼叫的离地高度。 |
+| 延误阈值 | 预定起飞后经过多少分钟，登机期间才可以播放 `DepartureDelayed`。 |
+| 着陆后延迟 | 着陆后延迟多久才可以播放到达广播。 |
+| 跳过第一条登机欢迎 | 跳过本会话中的第一条登机欢迎呼叫。 |
+| 自动预位舱门 | 如果缺少正常的飞机移动或发动机信号，则在登机完成后自动播放 `ArmDoors`。 |
+| 起飞时使用着陆灯 | 使用着陆灯而不是频闪灯来触发起飞时的机组就座呼叫。 |
+| 忽略不兼容的机型灯光 | 即使当前机型未知会提供兼容的灯光状态，也允许基于灯光的触发。 |
+
+### 集成标签页
+
+使用“集成”来配置模拟器附加组件。
+
+| 设置 | 作用 |
+| --- | --- |
+| GSX 集成 | 为 MSFS 启用 GSX 的登机与下机信号。 |
+| 当前 GSX 状态 | 当 FlyHub 能够读取时，显示当前的登机和下机状态。 |
+
+X-Plane 中会隐藏“集成”标签页，因为那里没有 GSX。
+
+## 设置保存
+
+FlyHub 会将客舱广播设置保存在桌面应用的数据文件夹中。所选的广播根文件夹与音频、广播、微调和集成设置分开保存。
+
+保存的设置包括：
+
+- 所选的音频设备。
+- 音量与静音设置。
+- 摄像机音量行为。
+- 恢复音乐行为。
+- 已启用和已禁用的广播。
+- 已选择或自动的音效包模式。
+- 运营默认回退。
+- 微调数值。
+- GSX 集成状态。
+- 自定义广播根文件夹。
+
+这些设置会在桌面端的各次会话之间保留。
+
+## 音效包文件夹结构
+
+音效包根文件夹是 FlyHub 扫描的文件夹。选择一个便于管理的文件夹，然后在其中放入一个或多个音效包文件夹。
+
+根文件夹可以使用任何名称。本维基的示例使用 `Announcements`，因为很多社区广播音效包都使用这个名称。关键在于 FlyHub 指向的是包含你的音效包文件夹或音频文件的那个文件夹。
+
+### 应该选择什么
+
+选择包含你希望 FlyHub 扫描的音效包的文件夹。
+
+合适的选择：
+
+```text
+Announcements/
+  PAX/
+  AAL/
+  UAE_Cargo/
+```
+
+```text
+My FlyHub Cabin Packs/
+  PAX/
+  VIP/
+  DAL/
+```
+
+```text
+Simple Pack/
+  BoardingWelcome.ogg
+  SafetyBriefing.ogg
+```
+
+如果你下载的音效包遵循 Fenix 风格的 `任意文件夹名/Announcements/AIRLINE` 结构，请选择 `Announcements` 文件夹。
+
+除非你希望 FlyHub 扫描其下的所有内容，否则不要选择比目标高出一级的文件夹。
+
+### 推荐结构
+
+```text
+Announcements/
+  PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+    AfterLanding.ogg
+  AAL/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+  DAL/
+    BoardingWelcome.ogg
+  Cargo/
+    BoardingWelcome.ogg
+  VIP/
+    BoardingWelcome.ogg
+```
+
+将运营文件夹用作通用的回退音效包：
+
+| 文件夹 | 用途 |
+| --- | --- |
+| `PAX` | 通用客运航班。 |
+| `Cargo` | 通用货运航班。 |
+| `VIP` | 通用 VIP 或私人航班。 |
+
+当广播应与特定航空公司相匹配时，使用航空公司文件夹：
+
+```text
+Announcements/
+  AVA/
+    BoardingWelcome.ogg
+  AVA_PAX/
+    BoardingWelcome.ogg
+  AVA_Cargo/
+    BoardingWelcome.ogg
+  UAE_PAX/
+    BoardingWelcome.ogg
+  UAE_Cargo/
+    BoardingWelcome.ogg
+```
+
+当同一家航空公司需要为客运、货运或 VIP 使用不同的广播时，使用“航空公司加运营”的文件夹：
+
+```text
+Announcements/
+  UAE_PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+  UAE_Cargo/
+    BoardingWelcome.ogg
+    ArmDoors.ogg
+```
+
+推荐的文件夹命名：
+
+| 文件夹名称 | 用途 |
+| --- | --- |
+| 航空公司 ICAO 或代码，例如 `AAL`、`DAL`、`UAE` | 特定航空公司的音效包。 |
+| `PAX` | 通用客运运营音效包。 |
+| `Cargo` | 通用货运运营音效包。 |
+| `VIP` | 通用 VIP/私人运营音效包。 |
+| `Default` | 可选的通用音效包，可手动选择，或在所选根文件夹本身就是一个直接音效包时使用。 |
+| `<Airline>_PAX` | 特定航空公司的客运音效包。 |
+| `<Airline>_Cargo` | 特定航空公司的货运音效包。 |
+| `<Airline>_VIP` | 特定航空公司的 VIP/私人音效包。 |
+
+音效包文件夹名称在匹配时不区分大小写。
+
+## 音效包选择优先级
+
+启用自动音效包选择后，FlyHub 会检查航班上下文，并按以下顺序查找匹配的音频：
+
+1. 侧边栏中选择的手动音效包覆盖（如果已选择）。
+2. 直接的所选根文件夹音效包，前提是所选根目录本身包含广播文件。
+3. 航空公司加运营的文件夹，例如 `UAE_Cargo`。
+4. 航空公司文件夹，例如 `UAE`，仅适用于客运航班。
+5. 运营文件夹，例如 `PAX`、`Cargo` 或 `VIP`，前提是启用了运营回退。
+
+如果找不到匹配的文件，FlyHub 会跳过该条广播。
+
+示例：一个客运的阿联酋航班，如果安装了 `UAE_PAX`、`UAE` 和 `PAX`，则依次使用 `UAE_PAX`，然后是 `UAE`，最后是 `PAX`。
+
+示例：一个货运的阿联酋航班，如果安装了 `UAE_Cargo`、`UAE`、`PAX` 和 `Cargo`，则依次使用 `UAE_Cargo`，然后是 `Cargo`。它不会自动使用 `UAE` 或 `PAX`，因为默认这些音效包包含的是客运客舱用语。如果你确实希望本次航班使用这些音频，请手动选择音效包。
+
+### 航班上下文来源
+
+FlyHub 会先从活动预订中构建广播上下文，然后在需要实时数据或预订信息不够详细时，再使用模拟器遥测。
+
+| 上下文 | 来源优先级 |
+| --- | --- |
+| 航空公司文件夹 | 呼号的 ICAO 前缀（如果与 SimBrief 航空公司不同）；然后是 SimBrief `general.icao_airline`；然后是预订时刻表中的 `airline_icao`；然后是三位字母的机尾号前缀；最后是 `Default`。 |
+| 运营类型 | VIP 预订 = `VIP`；预订时刻表中航空公司的 `type = cargo` 表示 `Cargo`；预订时刻表中航空公司的 `type = pax/cargo` 属于模糊情况，在用户选择客运或货运音效包之前默认为 `PAX`；其他所有时刻表航班均为 `PAX`。 |
+| 机型 | 预订中所选/实际生效的机型，然后是遥测中的 `ATC TYPE`、型号或机型标题解析。 |
+| 出发地/目的地 | 可用时取 SimBrief 航路机场，然后是预订时刻表中的出发地/目的地。 |
+| 一天中的时段 | 可用时取模拟器本地时间，然后是广播上下文的本地时间，最后是系统时钟。 |
+| 巡航高度 | SimBrief `general.initial_altitude`，然后是 SimBrief 航路表中的巡航高度。 |
+| 航班号变体种子 | 呼号、航班种子或预订 ID。这使得带编号的变体对每个航班都是确定的，而不是每个时钟周期随机变化。 |
+
+所以可以说：航空公司、运营类型、航线、计划时间和计划机型都由预订和 OFP 决定。实时遥测仍然重要，它用于当前机型的回退判断、模拟器时间、高度、灯光、安全带灯、发动机状态、GSX 状态以及是否在地面等。
+
+对于像阿联酋（`UAE`）这样的双运营航空公司（其航空公司记录为 `pax/cargo`），FlyHub 不会仅凭航空公司就推测为货运。自动模式从客运运营开始，在可用时同时显示客运和货运音效包选项，并且如果你选择了航空公司货运或 `Cargo` 音效包，则应用货运运营规则。这样做避免了让每个阿联酋客运航班都听起来像 SkyCargo，同时又允许阿联酋的货运预订使用 `UAE_Cargo` 或 `Cargo`。
+
+## 文件命名规则
+
+每个文件名都必须以已知的 FlyHub 广播名称开头。可选标签放在名称之后的方括号中。基本名称未知的文件会被忽略。
+
+基本文件：
+
+```text
+BoardingWelcome.ogg
+SafetyBriefing.ogg
+AfterLanding.ogg
+```
+
+带标签的文件：
+
+```text
+BoardingWelcome[A320].ogg
+BoardingWelcome[Morning].ogg
+AfterLanding[KJFK].ogg
+SafetyBriefing[737][1].ogg
+BoardingWelcome[mute].ogg
+```
+
+巡航进度文件使用百分比后缀：
+
+```text
+CruiseElapsed25Percent.ogg
+CruiseElapsed50Percent.ogg
+CruiseElapsed75Percent.ogg
+```
+
+文件名中推荐只使用以下字符：
+
+```text
+字母、数字、空格、短横线、下划线、圆括号、方括号和点
+```
+
+避免使用特殊的 shell 字符、表情符号以及隐藏的扩展名，例如 `BoardingWelcome.ogg.mp3`。
+
+FlyHub 接受 `.ogg`、`.wav` 和 `.mp3`，但为了音效包的可移植性，推荐使用 `.ogg`。
+
+### 改编 Fenix 风格的音效包
+
+Fenix 风格的音效包是很好的起点，因为它们已经按 `Announcements` 文件夹和事件名称对音频进行了组织。FlyHub 可以使用这种大体结构，但两者存在以下差异：
+
+| 主题 | FlyHub 的行为 |
+| --- | --- |
+| 文件夹选择 | 选择 FlyHub 应该扫描的文件夹。对于 Fenix 风格的音效包，通常是 `Announcements`。 |
+| 航空公司匹配 | 使用诸如 `AAL`、`DAL` 或 `UAE` 之类的航空公司文件夹。 |
+| 运营匹配 | FlyHub 也能识别 `PAX`、`Cargo`、`VIP` 以及诸如 `UAE_Cargo` 之类的航空公司-运营文件夹。 |
+| 音频格式 | FlyHub 支持 `.ogg`、`.wav` 和 `.mp3`。 |
+| 必需文件 | 你可以只提供想要的广播文件。缺失的文件会被跳过，或通过回退音效包解析。 |
+| 触发条件 | FlyHub 使用自己的活动航班状态、SimConnect 或 X-Plane 插件遥测、GSX 状态以及侧边栏设置。 |
+
+## 广播文件
+
+请使用以下确切的基本名称。
+
+| 文件基本名称 | 触发条件或用途 |
+| --- | --- |
+| `BoardingWelcome` | 手动或通过 GSX 开始登机时的第一条客舱欢迎广播。 |
+| `BoardingWelcomePilot` | 登机开始后的机长欢迎广播。 |
+| `BoardingMusic` | 登机进行期间循环播放的登机音乐。 |
+| `DepartureDelayed` | 登机时间超过已配置的延误阈值时的延误广播。 |
+| `BoardingComplete` | 登机完成呼叫。 |
+| `ArmDoors` | 登机完成后或滑行前的舱门预位呼叫。 |
+| `PreSafetyBriefing` | 安全须知之前的引导语。 |
+| `SafetyBriefing` | 安全演示或安全须知。 |
+| `CabinDimTakeoff` | 起飞前调暗客舱灯光或做准备的呼叫。 |
+| `CrewSeatsTakeoff` | 机组起飞就座呼叫。 |
+| `CallCabinSecureTakeoff` | 起飞前后客舱安全确认的呼叫。 |
+| `AfterTakeoff` | 起飞后的广播。 |
+| `TopOfClimbPilot` | 接近巡航高度时的机长广播。 |
+| `FastenSeatbelt` | 起飞后的安全带灯或颠簸相关广播。 |
+| `CruiseElapsed` | 巡航进度广播。使用百分比后缀来区分不同的时间版本。 |
+| `TopOfDescentPilot` | 下降顶点时的机长广播。 |
+| `DescentSeatbelts` | 下降期间的安全带或客舱准备呼叫。 |
+| `CrewSeatsLanding` | 机组着陆就座呼叫。 |
+| `CallCabinSecureLanding` | 着陆时的客舱安全确认呼叫。 |
+| `AfterLanding` | 着陆后的到达广播。 |
+| `AfterLandingMusic` | 到达或滑入停机位时循环播放的音乐。 |
+| `DisarmDoors` | 到达后的舱门解除预位呼叫。 |
+| `DisembarkStarted` | 下机或告别广播。 |
+
+你不必提供所有文件。一个音效包可以只包含你想自定义的广播。
+
+### 运营默认音效包
+
+FlyHub 对客运、货运和 VIP 航班使用相同的事件逻辑，但内置的运营音效包可以静音不适合该运营的事件。
+
+| 运营 | 内置默认行为 |
+| --- | --- |
+| `PAX` | 完整的客运客舱流程，包括登机音乐、安全、爬升/巡航/下降、着陆、到达和下机呼叫。 |
+| `Cargo` | 货运安全子集。客运客舱音乐和大部分客运客舱呼叫被静音。`TopOfClimbPilot` 和 `TopOfDescentPilot` 不会为货运运营触发。 |
+| `VIP` | VIP 安全子集。如果启用，机长的爬升/下降呼叫可以触发，但音乐和许多客舱乘务呼叫被静音。 |
+
+`TopOfClimbPilot` 和 `TopOfDescentPilot` 默认禁用。它们可以为客运和 VIP 航班启用，但货运航班始终跳过它们。
+
+## 标签
+
+标签允许同一个文件夹中包含同一条广播的多个版本。
+
+### 机型标签
+
+使用机型系列或机型 ICAO 标签：
+
+```text
+SafetyBriefing[A320].ogg
+SafetyBriefing[A321].ogg
+SafetyBriefing[737].ogg
+SafetyBriefing[B738].ogg
+```
+
+常见的机型系列标签包括：
+
+```text
+737, 747, 757, 767, 777, 787, 320, 330, 340, 350, 380, A220,
+MD80, DC9, CRJ, ERJ, EJET, 146, ATR, DH8, F100, Citation
+```
+
+机型标签会匹配解析出的机型 ICAO 或其 FlyHub 机型系列。例如，`A35K` 航班可以匹配 `[A35K]` 和 `[350]`；`B738` 航班可以匹配 `[B738]` 和 `[737]`。
+
+### 时段标签
+
+使用一天中不同时段的版本：
+
+```text
+BoardingWelcome[Morning].ogg
+BoardingWelcome[Afternoon].ogg
+BoardingWelcome[Evening].ogg
+BoardingWelcome[Night].ogg
+```
+
+在可用时，时段标签使用模拟器的本地时间：
+
+| 标签 | 时间段 |
+| --- | --- |
+| `[Morning]` | 06:00 至 11:59 |
+| `[Afternoon]` | 12:00 至 17:59 |
+| `[Evening]` | 18:00 至 23:59 |
+| `[Night]` | 00:00 至 05:59 |
+
+### 机场标签
+
+当某个文件专门针对出发或到达机场时，使用机场 ICAO 代码：
+
+```text
+AfterLanding[KJFK].ogg
+AfterLanding[EGLL].ogg
+```
+
+机场标签对于出发阶段的广播匹配出发机场，对于到达阶段的广播匹配目的机场。如果你希望强制让标签表示出发或到达，请添加 `[DEP]` 或 `[ARR]`。支持使用 `*` 或 `#` 作为通配符，例如 `KJ*`。
+
+### 变体标签
+
+使用数字标签表示多个版本：
+
+```text
+SafetyBriefing[1].ogg
+SafetyBriefing[2].ogg
+BoardingWelcome[A320][1].ogg
+```
+
+数字变体根据航班种子或预订 ID 确定性地选择，因此同一个航班始终保持同一个变体。
+
+### 静音标签
+
+当某个音效包希望有意让某个事件静音时，使用 `[mute]`：
+
+```text
+BoardingWelcome[mute].ogg
+```
+
+当货运或 VIP 音效包应该抑制某个回退事件，而不是播放客运用语时，这很有用。FlyHub 内置的货运和 VIP 默认音效包对于那些在这些运营中会显得别扭或不切实际的事件采用了这种做法。
+
+### 带标签文件的选择方式
+
+FlyHub 首先根据音效包优先级规则选择最合适的文件夹，然后在该文件夹中选择最合适的文件。
+
+文件上的所有非数字标签都必须与当前航班匹配。未知标签会使文件失去资格。`[mute]`、`[arr]`、`[dep]` 和数字标签属于特殊的控制标签。
+
+当同一文件夹中有多个符合条件的文件时，FlyHub 按以下顺序为它们评分：
+
+| 匹配项 | 评分优先级 |
+| --- | --- |
+| GSX 加油进行时的 `[Refueling]` | 最高 |
+| 与航班号匹配的数字标签 | 非常高 |
+| 精确的机型标签，例如 `[A320]` 或 `[B738]` | 高 |
+| 机型系列标签，例如 `[320]` 或 `[737]` | 中高 |
+| 机场标签，例如 `[KJFK]` 或 `[EGLL]` | 中 |
+| 时段标签，例如 `[Evening]` | 较低 |
+| 任何数字变体 | 平局决胜 |
+| 未静音的文件 | 平局决胜 |
+
+如果仍有并列的文件，FlyHub 会按显示名称排序，并使用确定性的航班种子来选择其中一个。
+
+## 航班状态转换表
+
+下表描述了 FlyHub 使用的自动状态机。手动的叠加层/侧边栏触发仍可直接播放已启用的文件，但自动流程遵循以下这些门槛条件。
+
+| 要播放的文件 | FlyHub 检查的内容 | 时间逻辑 |
+| --- | --- | --- |
+| `BoardingWelcome` | 启用了 GSX 的 MSFS：在地面，信标关闭，GSX 登机状态为 `5`。否则为手动登机开始。 | 在 GSX 登机开始或已处于活动状态时播放一次。可以按照已配置的登机重复间隔重复播放，直到 `BoardingComplete`。 |
+| `BoardingWelcomePilot` | 已启用，`BoardingWelcome` 已完成，仍在 `BoardingComplete` 之前的登机阶段。 | 在第一条 `BoardingWelcome` 之后 20 秒播放一次。 |
+| `BoardingMusic` | `BoardingWelcome` 已完成，可选的机长欢迎已完成或已禁用，尚未播放 `BoardingComplete`。 | 循环播放，直到 `BoardingComplete` 或其他广播打断它。 |
+| `DepartureDelayed` | 存在计划的推出/出发时间，登机已开始，尚未播放 `BoardingComplete`，并且已超过阈值。 | 每个登机会话播放一次。它可以打断登机音乐；如果启用了恢复，音乐会继续播放。 |
+| `BoardingComplete` | 在地面且信标开启，或 GSX 登机已完成。必须已完成 `BoardingWelcome`，且没有非循环的广播正在播放。 | 当满足门槛条件时播放一次。 |
+| `ArmDoors` | 在地面且发动机运行中，或地速超过 1 kt；或在 `BoardingComplete` 之后启用了自动预位舱门微调。 | 自动预位舱门微调会在 `BoardingComplete` 之后等待 30 秒。 |
+| `PreSafetyBriefing` | 已完成 `ArmDoors` 且发动机运行中。 | 在 `ArmDoors` 之后播放。 |
+| `SafetyBriefing` | 已完成 `PreSafetyBriefing`。 | 在 `PreSafetyBriefing` 之后播放。 |
+| `CabinDimTakeoff` | 已启用，存在可播放的文件，已完成 `SafetyBriefing`，模拟器时间为夜间。 | 在 `SafetyBriefing` 之后等待 10 秒。白天检查结果缓存 60 秒，并在起飞窗口过去后停止。 |
+| `CrewSeatsTakeoff` | 在地面，发动机运行中，起飞灯已开启。 | 默认使用着陆灯，如已配置则使用频闪灯。 |
+| `CallCabinSecureTakeoff` | 已完成 `CrewSeatsTakeoff` 且仍在地面。 | 在 `CrewSeatsTakeoff` 之后等待 5 秒。 |
+| `AfterTakeoff` | 飞机已离地，且高于已配置的起飞 AGL 阈值。 | 检测到起飞后等待 2 分钟。默认阈值为 3,000 ft AGL。 |
+| `TopOfClimbPilot` | 已启用，可播放，非货运，已播放 `AfterTakeoff`，接近巡航。 | 有巡航高度时：高度至少为巡航高度减 1,500 ft，且垂直速度在 \+/-1,500 fpm 之内。没有巡航高度时：至少 18,000 ft AGL，且垂直速度在 \+/-700 fpm 之内。 |
+| `FastenSeatbelt` | 已播放 `AfterTakeoff`，安全带灯从关到开。 | 可重复，冷却时间为 2 分钟。手动播放可在任何阶段进行，且不会重新初始化状态机。 |
+| `CruiseElapsed` | 已进入巡航，存在匹配的 `CruiseElapsedXXPercent` 文件，不在地面，也不处于着陆或到达后阶段。 | 最多每 30 秒检查一次，每个百分比文件播放一次，当没有剩余的进度文件时停止轮询。 |
+| `TopOfDescentPilot` | 已启用，非货运，已进入巡航超过 2 分钟，进度超过 50%，正在低于巡航高度下降。 | 要求高度低于巡航高度减 500 ft，且垂直速度不高于 -500 fpm。 |
+| `DescentSeatbelts` | 刚刚开启着陆灯，或在下降过程中低于已配置的下降 AGL。 | 持续下降检查等待 10 秒；冷却时间为 5 分钟。 |
+| `CrewSeatsLanding` | AGL 低于已配置的机组着陆阈值，垂直速度低于 -300 fpm，着陆灯已开启。 | 默认阈值为 3,000 ft AGL。 |
+| `CallCabinSecureLanding` | 已完成 `CrewSeatsLanding`，且 AGL 低于机组阈值加 2,000 ft。 | 在 `CrewSeatsLanding` 之后等待 10 秒。 |
+| `AfterLanding` | 在地面，飞机曾在空中，已到达着陆程序，地速低于 15 kt。 | 播放前应用可选的着陆后延迟微调。 |
+| `AfterLandingMusic` | 已完成 `AfterLanding`，且尚未播放 `DisembarkStarted`。 | 到达后循环播放。缺少的可选音乐会被一次性标记为完成，不会阻塞到达后的流程。 |
+| `DisarmDoors` | 发动机已关闭，驻车刹车已设置，已完成 `AfterLanding`。 | 可以打断/恢复到达音乐。 |
+| `DisembarkStarted` | 已完成 `DisarmDoors`，且信标已关闭或当前 GSX 下机状态为 `4` 或 `5`。 | 播放一次。GSX 下机完成状态 `6` 会为下一个航班重置会话。 |
+
+## 手动阶段选项
+
+手动选择阶段会将之前的广播标记为已完成，使下一次自动触发从一个合理的节点开始。
+
+| 手动阶段 | 被标记为已播放的广播 | 下一个自动门槛 |
+| --- | --- | --- |
+| `Preflight` | 无 | `BoardingWelcome` |
+| `Taxi` | `BoardingWelcome`、`BoardingMusic`、`BoardingComplete` | `ArmDoors` |
+| `Takeoff` | 从登机到 `CabinDimTakeoff` | `CrewSeatsTakeoff` |
+| `Climb` | 从登机到 `CallCabinSecureTakeoff` | `AfterTakeoff` |
+| `Cruise` | 从登机到 `AfterTakeoff` | `FastenSeatbelt`、巡航/下降门槛 |
+| `Descent` | 从登机到 `AfterTakeoff` | `DescentSeatbelts` |
+| `Approach` | 从登机到 `DescentSeatbelts` | `CrewSeatsLanding` |
+| `Landing` | 从登机到 `CallCabinSecureLanding` | `AfterLanding` |
+| `Postflight` | 从登机到 `AfterLanding` | `DisarmDoors` |
+| `Done` | 所有广播 | 不再有广播 |
+
+## 制作音效包
+
+1. 创建或选择一个根文件夹。`Announcements` 很常见，但该文件夹可以使用任何名称。
+2. 在其中为你的音效包创建一个文件夹，例如 `PAX`、`Cargo`、`VIP`、`AAL`、`UAE_PAX` 或 `UAE_Cargo`。
+3. 使用上表中的确切广播名称添加文件。
+4. 使用 `.ogg`、`.wav` 或 `.mp3`。
+5. 确保每个文件都小于 50 MB。
+6. 打开“当前飞行”\> “客舱广播”\> “文件”。
+7. 选择包含你的音效包文件夹的根文件夹。
+8. 点击“重新扫描”。
+9. 使用“预览”测试文件。
+10. 在“广播”标签页中选择音效包，或保持自动选择处于启用状态。
+
+对于简单的个人音效包，你可以省略音效包文件夹，直接将文件放入所选根目录：
+
+```text
+My Cabin Pack/
+  BoardingWelcome.ogg
+  SafetyBriefing.ogg
+  AfterLanding.ogg
+```
+
+对于可复用的音效包，使用文件夹会更好，因为 FlyHub 可以自动匹配它们。
+
+最小可用音效包：
+
+```text
+Announcements/
+  PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+    AfterLanding.ogg
+    DisembarkStarted.ogg
+```
+
+客运航空公司音效包：
+
+```text
+Announcements/
+  AAL_PAX/
+    BoardingWelcome.ogg
+    BoardingWelcomePilot.ogg
+    BoardingMusic.ogg
+    BoardingComplete.ogg
+    ArmDoors.ogg
+    SafetyBriefing[A320].ogg
+    SafetyBriefing[737].ogg
+    AfterTakeoff.ogg
+    TopOfDescentPilot.ogg
+    AfterLanding[KDFW].ogg
+    DisarmDoors.ogg
+    DisembarkStarted.ogg
+```
+
+货运音效包：
+
+```text
+Announcements/
+  FDX_Cargo/
+    BoardingWelcome.ogg
+    ArmDoors.ogg
+    AfterTakeoff.ogg
+    TopOfDescentPilot.ogg
+    AfterLanding.ogg
+    DisarmDoors.ogg
+```
+
+## 故障排除
+
+| 问题 | 需要检查的内容 |
+| --- | --- |
+| 没有出现任何音频设备 | 点击“刷新”。如果设备仍未出现，点击“添加设备”，从操作系统选择器中选中它，然后在 FlyHub 中选择它。 |
+| 音频从错误的设备播放 | 在“音频”标签页中选择设备。如果希望由 Windows 进行路由，请使用“系统默认”。 |
+| 重新扫描找不到文件 | 确保所选文件夹包含音效包文件夹或广播音频文件。对于 Fenix 风格的下载，通常是下载包中的 `Announcements` 文件夹。 |
+| 文件似乎被忽略 | 检查文件扩展名、大小和基本名称。文件必须以已知的广播名称开头。 |
+| `MEDIA_ELEMENT_ERROR: Format error` | 浏览器音频引擎无法解码该文件。请确认它是真正的 `.ogg`、`.wav` 或 `.mp3`，而不是改了扩展名的文件或不受支持的编解码器。 |
+| 登机没有自动开始 | 使用手动的“登机”阶段或“播放下一条”。对于 MSFS，如果你依赖 GSX 登机，请启用 GSX 集成。对于 X-Plane，你的机型可能不提供可靠的登机信号。 |
+| 播放了错误的航空公司音效包 | 检查 SimBrief 航空公司代码和音效包选择优先级。如有需要，使用手动音效包覆盖。 |
+| 播放的是运营默认文件而不是航空公司文件 | 将缺失的文件添加到航空公司音效包中，或禁用运营回退。 |
+| 音乐没有恢复 | 在“音频”标签页中启用“恢复音乐”。 |
+| 外部视角没有声音 | 检查“摄像机音量”和“外部视角音量”。 |
+
+## 最佳实践
+
+- 保留 `PAX`、`Cargo` 和 `VIP` 文件夹，作为运营级别的回退。
+- 只有在你希望手动选择一个通用音效包，或所选根目录本身就是直接音效包时，才使用 `Default`。
+- 客舱的航空公司身份请使用通用的航空公司文件夹。当货运或 VIP 航班需要自己的用语时，使用诸如 `DAL_Cargo` 或 `DAL_VIP` 之类的航空公司-运营文件夹。
+- 将与机型相关的安全须知放在带标签的文件中，而不是单独的文件夹中。
+- 只在确实提及机场的广播中使用机场标签。
+- 重新扫描后预览每个文件。
+- 文件名保持简单、准确。
+- 优先使用真正的 Ogg/Vorbis 音频编码的 `.ogg` 文件。
+- 当货运或 VIP 音效包应当抑制在该运营中听起来不真实的事件时，有意使用 `[mute]`。

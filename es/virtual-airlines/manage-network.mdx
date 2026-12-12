@@ -1,0 +1,110 @@
+---
+title: Red de la aerolínea
+description: Crea y gestiona los horarios de rutas de una aerolínea virtual.
+---
+
+# Gestionar aerolínea: Red
+
+Usa **Gestión de aerolínea → Red** para crear y gestionar los horarios de las rutas. Esto es distinto de la pestaña **Red** del perfil público, que es solo de vista.
+
+## Abrir Red
+
+1. Abre una aerolínea activa desde **Aerolíneas**.
+2. Abre su perfil y selecciona **Gestionar aerolínea**.
+3. Selecciona **Red**.
+
+En un grupo, elige una **Aerolínea operadora** cuando el selector esté disponible. Los horarios y la flota pertenecen a la aerolínea operadora seleccionada; los aeropuertos y los fondos pueden ser compartidos por el grupo.
+
+El acceso a Red está disponible para Dueños, Gerentes, Operaciones, Gerentes de horarios y Planificadores de red según el acceso que se les haya asignado. Crear o editar horarios requiere acceso de gestión de horarios. Abrir una nueva ruta también requiere acceso a rutas y a finanzas.
+
+## Resumen de la red y lista de horarios
+
+La franja de resumen muestra cada cifra con su período debajo:
+
+| Cifra | Período | Qué cuenta |
+| --- | --- | --- |
+| **Efectivo de la aerolínea** | En este momento | El efectivo compartido por tu grupo de aerolíneas. |
+| **En vuelo** | En este momento | Horarios que publican vuelos, de entre todos los horarios incluidos los pausados y retirados. |
+| **Vuelos realizados** | Todo el tiempo | Vuelos liquidados de los horarios que aparecen en esta página. |
+| **Ingresos** | Todo el tiempo | Ingresos por boletos y carga de esos vuelos. |
+| **Beneficio de vuelos** | Todo el tiempo | Resultados de vuelos liquidados, antes de la cuota del horario, las cuotas de aeropuertos y las cuotas de apertura de rutas. |
+
+Los horarios eliminados quedan fuera de estos totales; los horarios retirados permanecen en ellos.
+
+Cada fila de horario muestra:
+
+- número de vuelo y estado (**En vuelo**, **Pausado** o **Retirado**);
+- la ruta, con pasajeros o carga, distancia y duración estimada debajo;
+- los días de operación (UTC);
+- las aeronaves elegibles;
+- los vuelos realizados y los ingresos, ambos de todo el tiempo.
+
+Busca por número de vuelo, aeropuerto o tipo de aeronave. El filtro de estado muestra **En vuelo y pausados** por defecto, o solo **En vuelo**, **Pausados**, **Retirados** o **Todos los horarios**. Ordena por vuelos o ingresos y usa los controles de página para ver más resultados. Cuando nada coincide, la página indica si la causa es la búsqueda o el filtro, y ofrece **Limpiar búsqueda y filtro**. Si la red tiene menos de dos aeropuertos, te indica primero ir a Aeropuertos.
+
+Selecciona un horario para abrir sus detalles: su estado y lo que sigue, los días de operación, la duración, la cuota por día de vuelo, los vuelos y el beneficio de todo el tiempo, las estimaciones de aeronaves y los vuelos próximos (esperando un piloto, o reservados y en vuelo).
+
+## Mapa de la red
+
+Cambia de **Horarios** a **Mapa** para ver la red en un mapa. Muestra cada aeropuerto activo de la red de tu grupo, las rutas abiertas de la aerolínea operadora seleccionada y dónde están estacionadas sus aeronaves. Activa o desactiva **Rutas** y **Flota**, usa **Ajustar la red** para verlo todo, o busca por aeropuerto, ciudad, matrícula o tipo de aeronave. Selecciona un aeropuerto para ver sus conexiones y aeronaves, y luego elige **Mostrar horarios en** para volver a la lista de horarios filtrada para ese aeropuerto. El mapa se actualiza después de crear, cambiar, importar o eliminar horarios.
+
+## Crear o editar un horario
+
+1. Selecciona **Nuevo horario** o elige **Editar** en un horario existente.
+2. Selecciona aeropuertos de origen y destino distintos que estén activos en la red del grupo.
+3. Elige pasajeros o carga.
+4. Define el sufijo del número de vuelo y los días de operación. Los días son días UTC.
+5. Elige los tipos de aeronave, categorías, tamaños o inclusiones y exclusiones dinámicas.
+6. Revisa la duración y la estimación de costo.
+7. Guarda el horario.
+
+Dos horarios pueden compartir un número de vuelo cuando vuelan rutas distintas, por ejemplo un tramo de ida y otro de vuelta. El mismo número de vuelo en la misma ruta solo se permite una vez.
+
+Antes de guardar, FlyHub verifica los aeropuertos, los días, la elegibilidad de las aeronaves, el estado de la aerolínea, el formato del número, la distancia y la duración. La duración guardada se recalcula con las reglas operativas actuales. Los horarios con vuelos abiertos no pueden editarse hasta que esos vuelos se resuelvan.
+
+## Elegibilidad de las aeronaves
+
+Las aeronaves de pasajeros pueden servir horarios de pasajeros, las aeronaves de carga pueden servir horarios de carga, y las aeronaves Combi pueden atender ambos. Un tipo marcado como **Otro** no se puede usar hasta que tenga una clasificación válida.
+
+Puedes elegir tipos de aeronave exactos, o un tamaño o una categoría completa. Con un tamaño o una categoría, las aeronaves de ese tipo que arriendes más adelante se suman automáticamente al horario. Si no hay aeronaves activas elegibles, agrega o configura una aeronave elegible en [Flota](/es/virtual-airlines/manage-fleet) antes de guardar.
+
+## Costo y ciclo de vida de la ruta
+
+Una combinación existente de origen, destino y operación puede reutilizarse. Una ruta suspendida puede reabrirse si tienes acceso a rutas. Abrir una ruta nueva requiere fondos suficientes del grupo y el acceso requerido de rutas y finanzas; FlyHub cobra la cuota de apertura del efectivo de la aerolínea cuando crea la ruta. La cuota es única y se basa en la distancia, hasta FH$30,000. Si falta efectivo, el botón de guardar queda deshabilitado y la página indica cuánto más se necesita.
+
+Cada horario en vuelo también tiene una cuota por día de vuelo, que se cobra a las 00:10 UTC solo en sus días de operación UTC, incluso si el efectivo está por debajo de cero. Si la ruta no tiene ningún vuelo completado en 14 días, la cuota baja al 25% hasta que alguien vuelva a volarla.
+
+Los horarios pueden estar **En vuelo**, **Pausados** o **Retirados**.
+
+- **Pausar** detiene los vuelos nuevos y cancela los vuelos próximos que ningún piloto haya reservado. Los vuelos reservados sí salen.
+- **Activar** hace que un horario pausado vuelva a volar cuando la aerolínea, la ruta, los aeropuertos y las aeronaves siguen siendo válidos.
+- **Retirar** detiene el horario de forma definitiva y lo pasa a la lista de Retirados, donde sus vuelos y ganancias quedan registrados. No se puede deshacer.
+- **Eliminar** quita el horario y sus totales de la página de Red de forma definitiva. Los diarios de vuelo de los pilotos conservan los vuelos que ya volaron. Úsalo para horarios creados por error; retira un horario que ya voló si quieres conservar su registro aquí.
+
+Retirar y Eliminar no están disponibles mientras un piloto tenga un vuelo reservado o en curso en el horario. Espera a que esos vuelos terminen o se cancelen. Los vuelos próximos que ningún piloto haya reservado se cancelan con cualquiera de las dos acciones. Si eliminas el último horario de una ruta, la ruta se pausa y deja de cobrar.
+
+## Reglas de aeropuertos
+
+Abre **Red > Reglas de aeropuertos** para restringir un aeropuerto para la aerolínea operadora seleccionada. Los dueños, gerentes, personal de operaciones, planificadores de red y gerentes de horarios pueden agregar reglas.
+
+- **Aplica a**: salidas, llegadas o ambas.
+- **Quién todavía puede volar allí**: *Nadie* cierra el aeropuerto (mal clima, una huelga, un evento). *Solo pilotos de un rango* lo mantiene abierto para ese rango y superiores, o para los titulares de un rango honorario, de modo que los pilotos tengan un aeropuerto al que aspirar. Las reglas por rango solo se aplican mientras los rangos estén activados en Recompensas.
+- **Inicia / Termina**: deja Inicia vacío para comenzar ahora y Termina vacío para mantener la regla hasta que la levantes. Las reglas pueden planificarse con antelación, por ejemplo para una tormenta pronosticada para mañana.
+- **Nota para pilotos**: opcional, se muestra en Despacho junto a la regla.
+
+Las reglas se aplican a cada nueva reserva de esa aerolínea: horarios, vuelos libres, tours, eventos y charters. Una regla bloquea un vuelo cuando está activa en la hora de salida planificada (lado de salida) o en la hora de llegada planificada (lado de llegada). Los vuelos ya reservados no se cancelan, y los desvíos no se ven afectados. **Levantar** reabre el aeropuerto de inmediato. Cada cambio queda registrado en el historial de auditoría de la aerolínea.
+
+## Importar y exportar
+
+**Exportar** descarga un CSV con los horarios en vuelo y pausados, incluidas las selecciones de tamaño o categoría y la información de duración.
+
+**Importar** acepta archivos CSV de FlyHub y de Newsky. La página valida el archivo completo y muestra una vista previa antes de que confirmes. Un mismo número de vuelo puede volar varias rutas; las filas repetidas idénticas se omiten y se cuentan en la vista previa. El mismo número de vuelo y la misma ruta con datos distintos se reportan para que conserves una sola. La importación reemplaza los horarios actuales de la aerolínea operadora seleccionada, conserva las reservas existentes y el historial completado, y elimina el inventario futuro no reclamado de los horarios que se reemplazan. No cambia otras aerolíneas operadoras.
+
+El diálogo de importación valida el archivo antes de aplicarlo. Respeta los límites de tamaño y de horarios que muestra el diálogo, y revisa la vista previa antes de confirmar el reemplazo.
+
+## Límites y recuperación
+
+La lista de horarios empieza con 25 filas por página y admite tamaños de página mayores dentro de los controles de la página. Ambos aeropuertos deben estar activos en la red compartida. Un horario debe tener al menos un día de operación y una aeronave elegible.
+
+Si la Red está vacía, usa **Nuevo horario** después de configurar Aeropuertos y Flota. Si un horario no puede guardarse, revisa el par de aeropuertos, los días de operación, la elegibilidad de las aeronaves, los permisos, el saldo disponible y los vuelos abiertos. Si una carga o una actualización falla, actualiza la página y vuelve a abrir la sección. Las importaciones, los retiros y las eliminaciones no tienen acción de deshacer.
+
+La página de mapa de la red del perfil público no puede crear ni editar horarios. Usa esta página de gestión para esas acciones.

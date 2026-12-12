@@ -1,0 +1,159 @@
+---
+title: Gérer les tours de la compagnie
+description: Créez, publiez et tenez à jour des tours structurés en plusieurs étapes pour une Virtual Airline.
+---
+
+# Gérer la compagnie : Tours
+
+Utilisez **Tours** dans Gérer la compagnie pour créer des parcours structurés pour vos pilotes. Un tour est un ensemble d'étapes de vol avec un ordre défini, une compagnie d'exploitation, une fenêtre de disponibilité et des appareils éligibles.
+
+La gestion des tours est distincte du tableau [Tours](./tours) destiné aux pilotes et de [Récompenses](./manage-rewards). Elle crée et publie les tours ; elle n'affiche pas la progression des pilotes et n'attribue pas manuellement de badges de tour.
+
+## Ouvrir la gestion des tours
+
+1. Ouvrez une compagnie active depuis **Compagnies**.
+2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+3. Sélectionnez **Tours**.
+
+Dans un groupe, les tours sont gérés depuis la compagnie principale. Chaque tour est attribué à une seule compagnie d'exploitation active du groupe. La compagnie d'exploitation détermine l'identité et la flotte utilisées pour le tour. Une fois le tour enregistré pour la première fois, son choix de compagnie d'exploitation ne peut plus être modifié.
+
+La gestion des tours exige normalement l'accès attribué aux rôles Propriétaire, Responsable, Opérations, Responsable des plannings ou Planificateur réseau. Les actions disponibles dépendent de votre rôle actuel.
+
+## Bibliothèque de tours
+
+La bibliothèque peut afficher :
+
+- tous les tours ;
+- les brouillons ;
+- les tours actifs ;
+- les tours archivés (y compris les tours terminés) ;
+- le nombre de tours dans chaque état.
+
+Recherchez par titre ou description du tour, sélectionnez un filtre de statut et utilisez les contrôles de pagination pour parcourir davantage de résultats. La bibliothèque affiche normalement 20 tours par page.
+
+Une carte de tour peut afficher sa bannière, son badge, le code de la compagnie d'exploitation, son statut, son titre, les premier et dernier aéroports, sa description, le nombre d'étapes, la règle d'achèvement, les types d'appareils sélectionnés, la date de création et la date d'expiration lorsqu'elle existe. La bibliothèque de gestion n'affiche ni les pilotes inscrits, ni la progression des pilotes, ni les badges obtenus, ni l'historique complet des modifications.
+
+## Créer un tour
+
+Sélectionnez **Créer un tour** pour ouvrir l'**Éditeur de tour**. Pour modifier un tour existant, sélectionnez **Modifier le tour** sur sa carte. Complétez les sections requises avant d'enregistrer :
+
+1. Choisissez la compagnie d'exploitation active.
+2. Saisissez le titre et la description du tour.
+3. Ajoutez les visuels du badge et de la bannière.
+4. Ajoutez les étapes de vol et organisez-les.
+5. Choisissez la règle d'achèvement.
+6. Définissez les dates de début et d'expiration facultatives.
+7. Sélectionnez les types d'appareils autorisés pour le tour.
+8. Examinez la carte et le résumé de publication.
+9. Sélectionnez **Enregistrer le brouillon**.
+
+Bien que l'action s'appelle **Enregistrer le brouillon**, le formulaire actuel n'enregistre pas un tour incomplet. Il exige un titre valide, des visuels, une compagnie d'exploitation, au moins un type d'appareil, des étapes complètes et des dates valides lorsqu'une fenêtre de dates est utilisée.
+
+## Construire l'itinéraire
+
+Chaque étape comporte un aéroport d'origine et un aéroport de destination. Les aéroports doivent être actifs, disposer de données de localisation exploitables et utiliser un code aéroport valide de quatre lettres. L'origine et la destination d'une même étape doivent être différentes.
+
+Vous pouvez :
+
+- ajouter une étape ;
+- rechercher un aéroport par code ou par nom ;
+- réordonner les étapes ;
+- supprimer une étape ;
+- examiner l'itinéraire sur la carte.
+
+Un tour comporte de 1 à 100 étapes. L'éditeur conserve au moins une étape dans le formulaire. Lorsque vous choisissez **Dans l'ordre**, les pilotes doivent effectuer les étapes configurées dans l'ordre. **Dans n'importe quel ordre** permet aux pilotes de les effectuer dans un autre ordre.
+
+L'ordre retenu est celui enregistré dans le tour. Vérifiez chaque transition sur la carte avant de publier : l'éditeur ne relie pas automatiquement des étapes distinctes pour former un itinéraire.
+
+## Identité et visuels du tour
+
+### Texte
+
+- Titre : entre 3 et 160 caractères.
+- Description : jusqu'à 8 000 caractères.
+
+Le formulaire normalise les caractères de contrôle dangereux et la mise en forme non prise en charge dans le contenu des tours.
+
+### Badge
+
+- PNG, JPEG ou WebP.
+- Jusqu'à 2 Mio.
+- Au moins 220 × 88 pixels.
+- Un rapport d'aspect de 5:2.
+
+### Bannière
+
+- PNG, JPEG ou WebP.
+- Jusqu'à 5 Mio.
+- Au moins 600 × 200 pixels.
+- Orientation paysage.
+- Un rapport d'aspect final de 3:1.
+
+Le formulaire fournit un texte alternatif standard pour les visuels du tour. L'éditeur actuel remplace une image lorsque vous en téléversez une autre ; il ne propose pas de commande distincte pour supprimer l'image.
+
+## Définir la disponibilité et l'achèvement
+
+La date de début est facultative. Sans date, le tour devient disponible à sa publication. La date d'expiration est également facultative, mais lorsqu'elle est utilisée, elle doit être postérieure à la date de début. Un tour sans expiration reste ouvert jusqu'à son archivage ou jusqu'à atteindre un autre état final.
+
+Une fois qu'un tour publié dépasse sa date d'expiration, la bibliothèque l'affiche comme **Terminé**. Les pilotes ne peuvent plus le rejoindre ni voler ses étapes. Choisissez la date d'expiration avec soin : un tour publié ne peut plus être modifié.
+
+Choisissez une règle d'achèvement :
+
+- **Dans l'ordre** — effectuer chaque étape dans l'ordre enregistré.
+- **Dans n'importe quel ordre** — effectuer toutes les étapes requises dans n'importe quel ordre.
+
+La gestion des tours ne propose pas de champs pour des paiements par étape, de l'XP, des notes personnalisées, des récompenses alternatives ou des badges propres à une étape. Un badge de tour est attribué à l'achèvement du tour, et non depuis la page Récompenses.
+
+## Choisir les appareils éligibles
+
+Sélectionnez des types d'appareils individuels parmi la flotte active de la compagnie d'exploitation choisie. Un tour exige au moins un type et peut en lister jusqu'à 500. Les codes de type sont normalisés et les doublons sont supprimés.
+
+Le sélecteur d'appareils réutilisable peut proposer des options de fonction, de taille, de catégorie, d'inclusions, d'exclusions ou d'appareils futurs, mais l'éditeur de tour enregistre les types individuels sélectionnés. Ne supposez pas qu'une sélection par fonction ou par taille inclura automatiquement les appareils ajoutés plus tard ; vérifiez la liste enregistrée avant de publier.
+
+## Enregistrer, publier et archiver
+
+### Brouillons
+
+Vous pouvez ouvrir et modifier un brouillon tant qu'il n'est pas prêt. Utilisez **Enregistrer le brouillon** pour conserver vos modifications. L'éditeur passe à la page propre au tour après l'enregistrement d'un nouveau brouillon.
+
+### Publier
+
+Avant de publier, vérifiez la compagnie d'exploitation, l'itinéraire, les visuels, la fenêtre de dates, la règle d'achèvement et les appareils éligibles. La publication :
+
+- rend le tour disponible selon ses dates ;
+- enregistre sa publication ;
+- verrouille l'itinéraire et les règles afin que la progression des pilotes reste cohérente ;
+- empêche toute modification ultérieure depuis l'éditeur de tour.
+
+Seul un brouillon complet peut être publié.
+
+### Archiver
+
+Archivez un tour actif lorsqu'il ne doit plus accepter de nouvelle progression. L'archivage empêche les pilotes de le démarrer, mais conserve la progression et l'historique existants. L'espace de travail ne propose ni annulation ni réactivation, et un tour archivé ou terminé ne peut plus être modifié.
+
+### Supprimer un brouillon
+
+Seuls les brouillons peuvent être supprimés depuis l'espace de gestion. Lisez attentivement la confirmation : la suppression est irréversible depuis la page. Les tours publiés, archivés ou terminés utilisent leurs contrôles de cycle de vie au lieu de la suppression de brouillon.
+
+Si une compagnie d'exploitation est fermée, ses tours peuvent être archivés automatiquement. Le groupe et la compagnie principale restent séparés du cycle de vie des tours de cette compagnie d'exploitation.
+
+## Groupes et compagnies d'exploitation
+
+La compagnie principale fournit le contexte de gestion commun. La compagnie d'exploitation sélectionnée doit appartenir au même groupe et rester active. Sa flotte fournit les choix d'appareils, et les vols du tour sont opérés sous l'identité de cette compagnie.
+
+Vous ne pouvez pas gérer un tour de groupe depuis une compagnie d'exploitation lorsque la page exige le contexte de la compagnie principale. Si la compagnie d'exploitation est fermée, réglez le cycle de vie de ses tours via le comportement d'archivage disponible avant de planifier de nouveaux vols.
+
+## États de chargement, vides et de reprise
+
+La bibliothèque et l'éditeur peuvent afficher des états de chargement, d'absence de compagnie, d'autorisation, sans résultat et sans tour. La recherche d'aéroport peut ne renvoyer aucun résultat sans message dédié ; essayez alors un nom d'aéroport plus long ou un code valide.
+
+Si une liste, une recherche d'aéroport, un téléversement d'image, un enregistrement, une publication ou un archivage échoue, rechargez la page et vérifiez l'état du tour avant de recommencer. Un brouillon n'est publié que lorsque la page confirme la publication. Suivez l'instruction de reprise affichée par la page.
+
+## En quoi la gestion des tours diffère des autres pages
+
+- **Tours** permet aux pilotes de trouver des tours, de les rejoindre et de réserver leurs étapes requises.
+- **Dispatch** crée les réservations de vols individuelles qui font progresser un tour.
+- **Récompenses** gère les grades, les succès de compagnie et l'accès aux appareils.
+- **Profil public → Tours et récompenses** affiche les tours publiés et les succès actifs de la compagnie.
+
+La gestion des tours définit le parcours et ses règles. Elle ne remplace ni Dispatch, ni l'effectif de pilotes ou le rapport de progression, et n'accorde aucune récompense manuellement.

@@ -1,0 +1,180 @@
+---
+title: Suivi en ligne
+description: Suivez les vols FlyHub avec la télémétrie en direct de MSFS ou X-Plane.
+---
+
+Le suivi en ligne est la méthode de suivi complète de FlyHub, fondée sur la télémétrie.
+
+Utilisez-le lorsque vous volez sur PC et que FlyHub peut se connecter à votre simulateur pendant que le vol est actif.
+
+## Ce que fait le suivi en ligne
+
+Le suivi en ligne enregistre les données en direct du simulateur pendant votre vol.
+
+FlyHub utilise ces données pour détecter :
+
+- La position de l'avion.
+- L'altitude.
+- La vitesse sol.
+- La vitesse indiquée.
+- La vitesse verticale.
+- Le cap.
+- L'état au sol.
+- Les phases de vol.
+- Le train, les feux et les autres événements de l'avion.
+- Les données de toucher des roues et d'atterrissage.
+- Les signaux de crash, d'atterrissage dur, de rebond et d'approche instable.
+- La progression sur la route et la distance totale.
+
+Vous n'avez pas besoin de saisir le résultat manuellement. FlyHub construit l'enregistrement du vol à partir de la télémétrie.
+
+## Simulateurs pris en charge
+
+| Simulateur | Prérequis |
+| --- | --- |
+| Microsoft Flight Simulator 2020 | FlyHub Desktop et SimConnect. |
+| Microsoft Flight Simulator 2024 | FlyHub Desktop et SimConnect. |
+| X-Plane 12 | FlyHub Desktop et le plugin FlyHub pour X-Plane. |
+
+Microsoft Flight Simulator n'a pas besoin de plugin FlyHub. Il se connecte via SimConnect.
+
+X-Plane nécessite le plugin FlyHub pour X-Plane. Voir [Plugin X-Plane](/fr/x-plane-plugin).
+
+## Avant de commencer
+
+Avant de démarrer un vol suivi en ligne :
+
+1. Installez FlyHub Desktop.
+2. Ouvrez votre simulateur.
+3. Ouvrez FlyHub Desktop.
+4. Assurez-vous d'être connecté.
+5. Réservez ou sélectionnez le vol dans FlyHub.
+6. Apparaissez à l'aéroport de départ prévu.
+7. Démarrez le vol dans FlyHub avant le départ.
+8. Choisissez En ligne si FlyHub vous demande une méthode de suivi.
+
+N'attendez pas la croisière pour démarrer le vol. FlyHub a besoin du début du vol pour comprendre l'opération complète.
+
+## Déroulement normal d'un vol en ligne
+
+1. Lancez le simulateur.
+2. Ouvrez FlyHub Desktop.
+3. Ouvrez votre vol réservé.
+4. Cliquez sur Démarrer le vol.
+5. Choisissez En ligne.
+6. Volez normalement.
+7. Atterrissez à destination.
+8. Roulez jusqu'à votre place.
+9. Utilisez Clôturer le vol lorsque FlyHub vous le demande.
+10. Consultez le vol enregistré dans votre carnet de vol.
+
+## Ce que FlyHub attend pendant le suivi en ligne
+
+FlyHub attend que le simulateur et l'application de bureau restent connectés pendant le vol.
+
+Pour de meilleurs résultats :
+
+- Gardez FlyHub Desktop ouvert.
+- Ne fermez pas le simulateur avant d'avoir clôturé le vol dans FlyHub.
+- Démarrez à l'aéroport de départ réservé.
+- Volez la route réservée honnêtement.
+- Atterrissez à la destination prévue lorsque c'est possible.
+- Utilisez l'assistant de récupération si le simulateur plante.
+- Installez les mises à jour du plugin X-Plane lorsque FlyHub vous le demande.
+
+## Phases de vol
+
+FlyHub suit automatiquement la phase de vol.
+
+Les phases courantes sont :
+
+- Préparation.
+- Roulage.
+- Décollage.
+- Montée.
+- Croisière.
+- Descente.
+- Approche.
+- Atterrissage.
+- Roulage à l'arrivée.
+
+Ces phases aident FlyHub à savoir quand surveiller certains événements. Par exemple, les données d'atterrissage comptent au toucher des roues, tandis que les données de croisière comptent pendant la partie en route.
+
+## Atterrissage et notation
+
+Le suivi en ligne fournit à FlyHub les données de notation les plus complètes.
+
+FlyHub peut noter ou détecter :
+
+- La force G au toucher des roues.
+- Les conditions de crash.
+- Les rebonds.
+- L'approche instable.
+- Le comportement au toucher de piste.
+- Le comportement par rapport à l'axe de piste.
+- La gestion du train.
+- L'utilisation des feux.
+- Le calage altimétrique.
+- Les comportements de décalage ou de téléportation.
+- Les pénalités de vitesse de simulation lorsque les données de vol le permettent.
+
+Les vols en ligne obtiennent normalement l'XP complète avant les pénalités.
+
+L'XP peut être réduite en cas de problèmes de notation graves, de crash, de triche ou de pénalités de vitesse de simulation.
+
+## Clôturer le vol
+
+Après l'atterrissage, FlyHub peut afficher une invite Clôturer le vol sur la page Vol actif ou dans la superposition du simulateur.
+
+Clôturez le vol après l'arrivée, et non avant l'atterrissage.
+
+Déroulement recommandé :
+
+1. Atterrissez.
+2. Quittez la piste.
+3. Roulez jusqu'au parking ou à la porte.
+4. Arrêtez l'avion.
+5. Utilisez Clôturer le vol dans FlyHub.
+6. Confirmez le résultat.
+
+Si vous fermez d'abord le simulateur, FlyHub peut perdre la dernière télémétrie nécessaire pour terminer proprement.
+
+## Prise en charge de la récupération
+
+Le suivi en ligne prend en charge les instantanés de récupération.
+
+Si votre simulateur plante, si votre PC redémarre, si FlyHub se ferme ou si l'alimentation est coupée, FlyHub peut vous proposer l'Assistant de récupération à votre retour.
+
+La récupération n'est disponible que si FlyHub disposait de suffisamment de télémétrie en ligne pour enregistrer des données de récupération. Les instantanés de récupération expirent après un délai limité.
+
+Voir l'[Assistant de récupération](/fr/recovery-wizard) pour le guide complet.
+
+## Bonus réseau en ligne
+
+Si vous renseignez votre CID VATSIM ou votre VID IVAO dans les Paramètres, FlyHub peut détecter les vols sur le réseau correspondant.
+
+Lorsque FlyHub confirme votre présence sur le réseau, le vol peut recevoir :
+
+- Un badge réseau.
+- Un bonus d'XP de +10 %.
+
+L'identifiant VATSIM ou IVAO enregistré doit correspondre au compte que vous utilisez en ligne.
+
+## Problèmes courants du suivi en ligne
+
+| Problème | Ce qu'il faut vérifier |
+| --- | --- |
+| FlyHub ne détecte pas MSFS | Lancez MSFS d'abord, puis FlyHub Desktop, et vérifiez que SimConnect est disponible. |
+| FlyHub ne détecte pas X-Plane | Installez ou mettez à jour le plugin FlyHub pour X-Plane, puis redémarrez X-Plane. |
+| Le vol a été démarré en hors ligne par erreur | Annulez ou terminez selon l'état actuel, puis démarrez le vol suivant avec En ligne sélectionné. |
+| Aucune invite de clôture n'apparaît | Ouvrez la page Vol actif et vérifiez si la télémétrie est toujours connectée. |
+| La récupération n'apparaît pas | La récupération nécessite des instantanés de télémétrie en ligne et doit être utilisée avant leur expiration. |
+
+## Bonnes pratiques
+
+- Utilisez le suivi en ligne chaque fois que vous volez sur un simulateur PC pris en charge.
+- Démarrez FlyHub avant le pushback.
+- Gardez l'application de bureau ouverte jusqu'à l'enregistrement du vol.
+- Utilisez la superposition si vous voulez les invites de clôture dans le simulateur.
+- Gardez le plugin X-Plane à jour.
+- N'utilisez le mode manuel et hors ligne que lorsque la télémétrie est indisponible ou non souhaitée.

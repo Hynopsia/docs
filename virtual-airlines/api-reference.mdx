@@ -79,13 +79,13 @@ Give a key only the scopes it needs. Scopes cannot write to the airline.
 
 | Scope | Resource | Includes |
 | --- | --- | --- |
-| `airline:read` | `airline` | Name, codes, home base, status, business model, application mode, summary, and counts. |
+| `airline:read` | `airline`, `reputation` | Name, codes, home base, status, business model, application mode, summary, and counts; reputation score, tier, trend, and pillars. |
 | `pilots:read` | `pilots`, `leaderboard` | Active roster names, avatars, ranks, membership dates, activity, flights, hours, contribution points, and reliability; pilot rankings. |
 | `flights:read` | `flights`, `flights/live` | Public logbook activity (routes, aircraft, times, duration, distance, score, result status, pilot, landing, load, network, simulator, operation type) and flights in progress. |
 | `fleet:read` | `fleet` | Active aircraft registrations, types, stations, condition, maintenance state, hours, cycles, and availability. |
-| `schedules:read` | `schedules` | Published network schedules, routes, days, planned block time, eligible aircraft, and schedule status. |
+| `schedules:read` | `schedules`, `routes` | Published network schedules, routes, days, planned block time, eligible aircraft, and schedule status; weekly route health (load factor, pool share, status, next step). |
 | `statistics:read` | `statistics`, `insights` | Aggregate airline, pilot, fleet, schedule, contribution, and reliability totals; monthly activity, top airports, routes and aircraft, and network, simulator, and landing breakdowns. |
-| `finance:read` | `finance`, plus `economics` on `flights` | Revenue, costs, net result, margin, revenue and cost breakdowns, daily or monthly results, and current cash; with `flights:read` too, each flight's revenue, costs, net result and line-by-line breakdown. Opt-in: grant it only if you want your finances public. |
+| `finance:read` | `finance`, plus `economics` on `flights`, `profit` on `routes`, and the profitability pillar on `reputation` | Revenue, costs, net result, margin, revenue and cost breakdowns, daily or monthly results, current cash, and one income statement per airline in a group; with `flights:read` too, each flight's revenue, costs, net result and line-by-line breakdown. Opt-in: grant it only if you want your finances public. |
 
 The available scope names are shown in the Ownership integration screen. A key may contain one or more scopes, up to all seven. No key gets `finance:read` unless an owner ticks it when creating the key.
 
@@ -175,10 +175,12 @@ The supported public error codes are `unauthorized`, `forbidden`, `not_found`, `
 | `GET` | `/api/v1/va/flights/live` | `flights:read` | Flights in progress right now, up to 100. |
 | `GET` | `/api/v1/va/fleet` | `fleet:read` | Non-retired aircraft, paginated. |
 | `GET` | `/api/v1/va/schedules` | `schedules:read` | Active and suspended schedules, paginated. |
+| `GET` | `/api/v1/va/routes` | `schedules:read` | Route health from the Market audit: load, pool share, status and next step, paginated. |
 | `GET` | `/api/v1/va/statistics` | `statistics:read` | Aggregate statistics object. |
 | `GET` | `/api/v1/va/insights` | `statistics:read` | Totals, monthly activity, top lists, and breakdowns in one object. |
 | `GET` | `/api/v1/va/leaderboard` | `pilots:read` | Pilots ranked by one metric over a period. |
-| `GET` | `/api/v1/va/finance` | `finance:read` | Public finance report: profit and loss, breakdowns, results over time, and cash. |
+| `GET` | `/api/v1/va/finance` | `finance:read` | Public finance report: profit and loss, breakdowns, results over time, cash, and per-airline statements for a group. |
+| `GET` | `/api/v1/va/reputation` | `airline:read` | Reputation per airline: score, tier, trend, what holds it back, and history. |
 
 There are no public `POST`, `PATCH`, or `DELETE` endpoints under `/api/v1/va`. A `POST` to a public resource is not a way to book a flight or update an airline.
 
@@ -192,10 +194,12 @@ There are no public `POST`, `PATCH`, or `DELETE` endpoints under `/api/v1/va`. A
 | `GET /api/v1/va/flights/live` | [Live flights](https://docs.flyhub.app/virtual-airlines/api/flights-live) |
 | `GET /api/v1/va/fleet` | [Fleet](https://docs.flyhub.app/virtual-airlines/api/fleet) |
 | `GET /api/v1/va/schedules` | [Schedules](https://docs.flyhub.app/virtual-airlines/api/schedules) |
+| `GET /api/v1/va/routes` | [Routes](https://docs.flyhub.app/virtual-airlines/api/routes) |
 | `GET /api/v1/va/statistics` | [Statistics](https://docs.flyhub.app/virtual-airlines/api/statistics) |
 | `GET /api/v1/va/insights` | [Insights](https://docs.flyhub.app/virtual-airlines/api/insights) |
 | `GET /api/v1/va/leaderboard` | [Leaderboard](https://docs.flyhub.app/virtual-airlines/api/leaderboard) |
 | `GET /api/v1/va/finance` | [Finance](https://docs.flyhub.app/virtual-airlines/api/finance) |
+| `GET /api/v1/va/reputation` | [Reputation](https://docs.flyhub.app/virtual-airlines/api/reputation) |
 
 ## `GET /api/v1/va/airline`
 
@@ -254,7 +258,7 @@ Each item contains:
 | `avatarUrl` | Public FlyHub avatar URL, or `null` when the pilot has no avatar. |
 | `rank` | Current rank in this airline. |
 | `joinedAt` | Time the active membership began. |
-| `lastActivityAt` | Most recent tracked airline activity, when available. |
+| `lastActivityAt` | Most recent airline activity, including the pilot's latest completed flight, or `null` when the pilot has not flown yet. |
 | `completedFlights` | Completed-flight total in the airline pilot statistics. |
 | `completedHours` | Completed hours, rounded to one decimal place. |
 | `contributionPoints` | Contribution points attributed to the pilot in this airline. |
@@ -409,10 +413,13 @@ curl \
   "https://flyhub.app/api/v1/va/fleet?limit=100"
 ```
 
+Group scope works like the flights endpoint: a flagship key includes the aircraft of its non-closed subsidiaries, and `airlineIcao` names the airline each aircraft is assigned to.
+
 Each item contains:
 
 | Field | Meaning |
 | --- | --- |
+| `airlineIcao` | ICAO code of the airline the aircraft is assigned to. |
 | `registration` | Aircraft registration. |
 | `displayName` | Airline name for the aircraft, when set. |
 | `aircraftTypeIcao` | Aircraft type code. |
@@ -587,8 +594,55 @@ curl   -H "Authorization: Bearer ${FHVA_API_KEY}"   "https://flyhub.app/api/v1/v
 | `costBreakdown` | The same per cost group: fleet (aircraft costs, leases, maintenance, insurance), fuel, routes and schedules, airports, crew/handling/service, operating programs, penalties and incidents, other. |
 | `bucket` / `series` | `{ period, revenue, costs, netResult }` per day for periods up to 92 days, per month beyond. Days without activity are included as zero. |
 | `highlights` | `bestDay` and `worstDay` (`{ date, netResult }`), `profitableDays` of `totalDays`, and `averageDailyResult`. |
+| `airlines` | Flagship key of a group only (otherwise `null`): one income statement per airline, flagship first. Each item has `airlineIcao`, `name`, `role` (`flagship` or `subsidiary`), `status`, `summary`, `previous`, `revenueBreakdown`, and `costBreakdown`. The airlines' summaries add up to the group `summary`. Each airline carries its own flights, aircraft, airports, and schedules; group programs are booked on the flagship. Cash is shared, so it is not split. |
 
 The report counts revenue and costs only. Launch capital, group capital transfers, and restructuring support change cash but are not performance, so they are left out of `summary` and appear only in `cashBalance`.
+
+## `GET /api/v1/va/routes`
+
+The Market audit for your website: which routes are on track, which need flights, and how full they fly. Each item is an open route with an active schedule. It needs `schedules:read` and costs the rows returned. A flagship key covers the whole group; `airlineIcao` names the operator.
+
+```bash
+curl -H "Authorization: Bearer ${FHVA_API_KEY}" "https://flyhub.app/api/v1/va/routes?limit=50"
+```
+
+| Parameter | Default | Values |
+| --- | --- | --- |
+| `limit` / `offset` | `25` / `0` | Standard paging, `limit` up to `100`. |
+| `operationType` | all | `passenger`, `cargo`, or `vip`. |
+| `airport` | all | An ICAO code; only routes from or to it. |
+
+`data` has `currentWeek` (ISO week, for example `2026-W50`), `loadTargetPercent` (65, the load routes should reach), and `routes`. Each route has `airlineIcao`, `originIcao`, `destinationIcao`, `operationType`, `distanceNm`, `openedAt`, `weeksFlown`, `status`, `latestWeek`, and `history` (newest first, up to five weeks).
+
+`status` is the same verdict managers see: `key`, `label`, `detail`, and `nextStep`.
+
+| `status.key` | `label` | Meaning |
+| --- | --- | --- |
+| `idle` | No flights | Nothing flown on the route in the latest week. A good list of routes for pilots to pick up. |
+| `no_data` | Not flown yet | The route has no week on record. |
+| `capacity_mismatch` | Plane too big | Under the load target two flown weeks running. |
+| `demand_headroom` | Room to grow | Almost full, profitable, and demand is left in the pool. |
+| `margin_watch` / `persistent_losses` | Lost money this week / Losing money | Only with `finance:read`. |
+| `needs_review` | Needs review | Without `finance:read`, in place of the two loss statuses above. |
+| `monitor` | On track | Nothing to act on. |
+
+Each week (`latestWeek` and `history`) has `week`, `weekStart` (its Monday, UTC), `final` (`false` while the week runs), `flown`, `loadFactorPercent`, `carried`, `pool` (the origin's weekly demand in that direction, shared by every airline), `poolSharePercent` (`carried` as a share of `pool`), and `profit` (FH$ from flights before daily fees, `null` without `finance:read`).
+
+## `GET /api/v1/va/reputation`
+
+Airline reputation for your website. It needs `airline:read` and costs 5 rows. `data` is a list with one item per airline: the key's own airline first, then, for a flagship key, the rest of the group. Results refresh about once a minute; reputation itself updates every Monday.
+
+| Field | Meaning |
+| --- | --- |
+| `airlineIcao` / `airlineName` | The airline. |
+| `reputation` / `outOf` | Score out of `10`. |
+| `tier` / `nextTier` | `{ key, label, from, to }` of the current tier, and the next one (`null` at the top). |
+| `weeksToNextTier` | Estimate at the current pace; `null` when out of reach or unknown. |
+| `changeSinceLastUpdate` | Change at the latest weekly update. |
+| `nextUpdateEstimate` | Where next Monday's update would land if the week ended now. |
+| `heldBackBy` | `{ key, label }` of the pillar holding the score back, or `null`. |
+| `pillars` | `{ key, label, score }` out of 10: flight quality, reliability, activity, track record, and, with `finance:read`, profitability. |
+| `updatedAt` / `history` | Latest update, and up to 16 updates oldest first (`{ date, reputation }`). |
 
 ## Rate limits and safe retries
 
@@ -597,7 +651,7 @@ Every key has two allowances:
 - a **request rate** per key and IP address, counted per minute;
 - an **hourly row budget**, counted in rows.
 
-A list costs the rows it actually returns, so `?limit=100` on a 23-pilot roster costs 23. `airline` costs 1 row, `statistics` 10, `insights` and `finance` 20, and `flights/live` at most 5. All keys of one airline also share an airline-wide hourly ceiling, so creating more keys does not multiply the allowance.
+A list costs the rows it actually returns, so `?limit=100` on a 23-pilot roster costs 23. `airline` costs 1 row, `reputation` 5, `statistics` 10, `insights` and `finance` 20, and `flights/live` at most 5. All keys of one airline also share an airline-wide hourly ceiling, so creating more keys does not multiply the allowance.
 
 | Header | Meaning |
 | --- | --- |

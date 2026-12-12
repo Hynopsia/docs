@@ -1,0 +1,205 @@
+---
+title: "Base e localização atual na Carreira"
+description: "Entenda a base, a localização atual, as viagens e o bônus de retorno, o status na base, a realocação, o deslocamento e o jumpseat no Modo Carreira."
+---
+
+O Modo Carreira acompanha tanto a sua base quanto a sua localização atual.
+
+Elas nem sempre são a mesma coisa.
+
+## Base
+
+A sua base é o aeroporto para o qual a companhia atribui você.
+
+A base afeta:
+
+- Roteamento na Carreira.
+- Opções de despacho.
+- Planejamento da companhia.
+- Decisões de realocação.
+- Viagens e bônus de retorno. Veja [Viagens](#viagens).
+- Alguma lógica de custo e deslocamento.
+
+Normalmente você escolhe uma base durante a integração ou em uma oferta de emprego. Você também pode mudar de base em Minha companhia, quando o app permitir.
+
+## Localização atual
+
+A sua localização atual é onde o seu piloto está agora.
+
+Ela pode mudar depois de:
+
+- Concluir um voo da Carreira.
+- Usar o jumpseat.
+- Aceitar certas atribuições.
+- Realocar-se para uma reserva ou um novo contrato.
+
+O Despacho pode considerar a localização atual porque o seu piloto precisa estar fisicamente posicionado para trabalhar.
+
+## Por que a diferença importa
+
+Você pode ter base em um aeroporto e estar localizado em outro.
+
+Exemplo:
+
+- Sua base é KATL.
+- Você voa de KATL para KJFK.
+- Sua localização atual agora é KJFK, e você está em uma viagem.
+- Você pode continuar voando a partir de KJFK ou voltar para KATL para concluir a viagem e receber o seu bônus de retorno.
+
+Isso faz o Modo Carreira se comportar como uma escala real, e não como um simples seletor de rotas.
+
+## Viagens
+
+Como um piloto de linha de verdade, você deixa a sua base, voa algumas etapas e volta para casa. A FlyHub chama isso de **viagem**.
+
+- **Sair da sua base inicia uma viagem.** Seu primeiro voo da Carreira que parte da sua base e pousa em outro lugar a inicia.
+- **Voltar para casa a encerra.** A viagem termina quando você pousa na sua base, ou quando a companhia leva você de volta.
+- Um voo que sai da sua base e volta direto para ela não inicia uma viagem.
+
+Cada voo da Carreira concluído conta como uma etapa da sua viagem, incluindo voos do Quadro de solicitações, de sobreaviso e de Linha de jornada. Voos de Operações Históricas não contam.
+
+O Painel mostra onde você está, abaixo da sua base:
+
+| Rótulo | Significado |
+| --- | --- |
+| **Em casa** | Você está na sua base. |
+| **Viagem · etapa 3 de 8** | Você está em uma viagem. Já voou 3 das 8 etapas que a sua viagem pode ter. |
+| **Retorno devido** | Sua viagem usou todas as etapas. Hora de voltar para casa. |
+
+Enquanto você está em uma viagem, o Painel também mostra uma faixa com uma caixa para cada etapa. As etapas já voadas mostram o aeroporto em que você pousou, e as etapas limpas ficam sublinhadas.
+
+### Bônus de retorno
+
+Cada **etapa limpa** de uma viagem soma ao bônus de retorno. Uma etapa limpa é um voo da Carreira com nota **7,5/10 ou mais**.
+
+- Cada etapa limpa soma **1,5%** do pagamento de voo da viagem.
+- O bônus tem um teto: **10%** no início, mais alto conforme o seu [status na base](#status-na-base) cresce.
+- O pagamento de voo da viagem é o pagamento horário normal de voo de cada etapa da viagem. Extras como pontualidade ou pagamento de sobreaviso não fazem parte dele.
+- O bônus só é pago quando a viagem termina na sua base.
+
+Exemplo, com base em KATL:
+
+| Etapa | Nota | Pagamento de voo | Limpa? |
+| --- | --- | --- | --- |
+| KATL → KJFK | 8,5 | $400 | Sim |
+| KJFK → KBOS | 6,9 | $400 | Não |
+| KBOS → KATL | 8,5 | $400 | Sim |
+
+A viagem teve 3 etapas, 2 delas limpas, e $1,200 de pagamento de voo. O bônus de retorno é 2 × 1,5% = **3%**, então **$36** são pagos quando você pousa em KATL.
+
+Durante a viagem, o Painel mostra **Bônus de retorno até agora**: o percentual que você já ganhou e quanto ele pagaria se a viagem terminasse agora.
+
+Quando a viagem termina, um painel **Viagem concluída** aparece no Painel com a rota, as etapas, as etapas limpas, o percentual do bônus e o valor pago. O bônus vai direto para o saldo da sua Carreira e aparece no extrato como **Bônus de retorno de uma viagem de 3 etapas (3%)**. Você também recebe uma notificação.
+
+Uma etapa de MAYDAY conta como uma etapa da sua viagem, mas nunca como uma etapa limpa, e o seu pagamento não soma ao bônus.
+
+### Como uma viagem pode terminar
+
+| Como você volta para casa | Bônus de retorno | Conta para o status na base |
+| --- | --- | --- |
+| Você voa a última etapa até a sua base. | Pago | Sim |
+| A operação realoca você para a sua base depois de um voo. | Pago | Sim |
+| Você está com retorno devido e pega a carona gratuita para casa pelo Jumpseat. | Pago | Sim |
+| Você compra o seu próprio bilhete de jumpseat até a sua base. | Não pago | Não |
+
+Se você comprar o seu próprio bilhete para voltar, a viagem é encerrada sem bônus e o Painel mostra **Viagem encerrada**. Para manter o bônus, voe a última etapa até a base, ou espere até estar com retorno devido para a carona gratuita.
+
+### Duração da viagem e retorno devido
+
+Uma viagem pode ter um número fixo de etapas: **8** no início. O seu [status na base](#status-na-base) e a habilidade **Commuter** (+2 etapas) a deixam mais longa.
+
+O limite conta **etapas, não dias**. Tempo offline não consome a sua viagem.
+
+Quando você voou todas as etapas, fica com **retorno devido**:
+
+- **O Despacho só aceita planos que terminam na sua base.** Itinerários gerados e Linhas de jornada são planejados para terminar na sua base. Se nenhum plano com os seus filtros terminar ali, tente um número diferente de voos ou de aeronaves, ou pegue a carona gratuita para casa.
+- **A carona para casa é gratuita.** No [Jumpseat](/pt-BR/career-jumpseat), todas as opções até a sua base custam nada e mantêm o seu bônus de retorno. Se nenhuma companhia voa para lá, a empresa organiza o transporte para você.
+- **Linhas do Quadro de solicitações e chamadas de sobreaviso não são restritas.** Elas ainda podem levar você para outro lugar, e essas etapas continuam contando. O teto do seu bônus permanece o mesmo.
+- Pilotos que ainda estão em treinamento não estão sujeitos à regra do Despacho.
+
+### Status na base
+
+Cada viagem que termina na sua base com o bônus pago soma uma viagem concluída ao seu **status** naquela base. Uma viagem que é encerrada porque você comprou o próprio bilhete de volta não conta.
+
+| Status | Viagens concluídas nesta base | Duração da viagem | Teto do bônus de retorno |
+| --- | --- | --- | --- |
+| Novo na base | 0 | 8 etapas | 10% |
+| Estabelecido | 10 | 9 etapas | 12% |
+| Veterano na base | 25 | 10 etapas | 15% |
+
+A habilidade Commuter soma 2 etapas a esses valores.
+
+Em casa, o Painel mostra o seu status, por quanto tempo a sua próxima viagem pode durar, o seu teto de bônus e quantas viagens faltam para o próximo nível.
+
+- **Mudar de base** encerra qualquer viagem aberta sem bônus e mantém **metade** das suas viagens concluídas, arredondada para baixo. Por exemplo, 11 viagens viram 5.
+- **Entrar em uma nova companhia** recomeça o seu status do zero.
+
+### Descansado em casa
+
+Descanse pelo menos **10 horas** na sua base antes de uma partida, e esse voo começa mais descansado: ele reduz **até 2 de fadiga**. Esse alívio é o mesmo de um relatório de sobreaviso descansado, e os dois não se acumulam.
+
+Em casa, o Painel mostra **Descansado em casa** com **Sim**, ou o horário UTC a partir do qual você estará descansado. Veja [Fadiga na Carreira](/pt-BR/career-fatigue).
+
+## Mudança de base
+
+Mudar de base altera a base atribuída pela sua companhia.
+
+Antes de mudar, revise:
+
+- Bases disponíveis.
+- Custo.
+- Seu status na base. Uma mudança mantém apenas metade dele. Veja [Status na base](#status-na-base).
+- Rede de rotas.
+- Frota da empregadora.
+- Suas habilitações de tipo.
+- Como a mudança afeta o despacho futuro.
+
+Uma mudança de base da companhia aparece por **6 horas de pagamento**, arredondadas para $10: $870 com $104 por hora, ou $1,480 com $305 por hora. Como todo preço de progressão, ele cresce mais devagar do que o seu pagamento ([como funciona](/pt-BR/career-finance)). Ele usa a sua taxa de contrato completa, mesmo quando você está recebendo pagamento de treinamento. Minha companhia mostra o preço e as horas que o compõem. As Habilidades de piloto reduzem esse custo:
+
+| Habilidade | Custo da mudança de base |
+| --- | --- |
+| Voos de posicionamento | −10% |
+| Auxílio de realocação | −25% no cargo 1, −50% no cargo 2 |
+| Mobilidade global | Grátis |
+
+Mudar de base também altera a sua moradia e o seu deslocamento, então confira a prévia na Vida de piloto. Não mude a menos que isso ajude o seu plano de longo prazo.
+
+## Jumpseat
+
+O Jumpseat muda a sua localização atual sem registrar um voo da Carreira.
+
+Use o Jumpseat quando precisar:
+
+- Voltar para a base. Quando você está com retorno devido, a viagem até a sua base é gratuita e mantém o seu bônus de retorno. Antes disso, um bilhete que você compra para voltar encerra a sua viagem sem o bônus.
+- Chegar à origem de uma atribuição.
+- Lidar com a realocação de sobreaviso.
+- Posicionar-se para um novo contrato.
+
+Para o guia completo, veja [Jumpseat na Carreira](/pt-BR/career-jumpseat).
+
+## Deslocamento e despesas fora da base
+
+Estar fora da base afeta o posicionamento, mas as pernoites exigidas pela companhia são cobertas pela companhia.
+
+Como funciona:
+
+- Sua base é o aeroporto para o qual a companhia atribui você.
+- Sua localização atual é onde o seu piloto está agora.
+- Se forem diferentes, a FlyHub pode considerar você fora da base para o Despacho e o posicionamento.
+- Voos atribuídos pela companhia fora da base não geram cobrança de hotel nem de pernoite.
+- Se a sua próxima atribuição aceita ou uma reserva ativa ou futura começar do aeroporto onde você está, permanecer ali é um posicionamento válido da companhia.
+- Se você ficar fora da base por mais de 48 horas sem trabalho da companhia saindo desse aeroporto, pode incidir um pequeno custo pessoal de permanência com teto. Commuter e Crash Pad dão mais tempo antes que ele comece. Esse custo roda em horas reais, diferente da duração da sua viagem, que conta etapas.
+- Ações explícitas de reposicionamento, como o Jumpseat da Carreira, ainda podem ter uma tarifa, a não ser que sejam patrocinadas pela companhia.
+
+Voltar para a base encerra o período fora da base e a sua viagem. Você não precisa voltar apenas para evitar uma cobrança normal de hospedagem noturna. Os motivos para voltar são o seu [bônus de retorno](#bônus-de-retorno), o seu [status na base](#status-na-base) e um [início descansado](#descansado-em-casa) para o seu próximo voo.
+
+Para detalhes financeiros, veja [Finanças da Carreira](/pt-BR/career-finance) e [Folha de pagamento e extrato da Carreira](/pt-BR/career-payroll-ledger).
+
+## Erros comuns
+
+- Presumir que base e localização atual são sempre iguais.
+- Mudar de base sem verificar o custo.
+- Esquecer de usar o Jumpseat antes de uma atribuição.
+- Procurar rotas a partir da base quando a sua localização atual é outro lugar.
+- Ignorar os requisitos de realocação em sobreaviso ou em ofertas de emprego.
+- Comprar o seu próprio bilhete de jumpseat para voltar durante uma viagem. Isso encerra a viagem sem bônus de retorno. Voe a última etapa até a base, ou espere estar com retorno devido para a carona gratuita.

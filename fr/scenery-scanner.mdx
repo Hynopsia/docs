@@ -1,0 +1,96 @@
+---
+title: "Scanner de scènerie"
+description: "Analysez les paquets de scènerie de votre simulateur et ajoutez manuellement les aéroports chiffrés ou manquants."
+---
+
+Le Scanner de scènerie analyse les paquets de scènerie de votre simulateur installés et les affiche sur une carte du monde.
+
+Il prend en charge Microsoft Flight Simulator 2020, Microsoft Flight Simulator 2024 et X-Plane 12.
+
+## Ouvrir le scanner
+
+<Frame>
+  ![Scenery Scanner 1](/images/scenery-scanner-1.png)
+</Frame>
+
+1. Ouvrez FlyHub Desktop.
+2. Allez dans Paramètres.
+3. Sélectionnez Simulateur.
+4. Repérez Scanner de scènerie.
+5. Cliquez sur Ouvrir.
+
+## Analyser vos scènes
+
+1. Ouvrez le Scanner de scènerie.
+2. Cliquez sur Analyser les scènes.
+3. Attendez que FlyHub analyse les simulateurs pris en charge.
+4. Consultez la carte et les nombres de résultats.
+
+Après l'analyse, FlyHub peut afficher les paquets de scènerie par simulateur. Vous pouvez filtrer la carte par Tous, MSFS 2020, MSFS 2024, X-Plane 12 ou Manuel.
+
+## Pourquoi certains aéroports doivent être ajoutés manuellement
+
+<Frame>
+  ![Scenery Scanner 3](/images/scenery-scanner-3.png)
+</Frame>
+
+Certaines scènes de Microsoft Flight Simulator ne peuvent pas être analysées comme des scènes classiques.
+
+Les scènes achetées sur le marketplace et certains paquets de scènerie par défaut peuvent être chiffrés. Lorsqu'un paquet est chiffré, FlyHub ne peut pas lire directement ses fichiers. C'est normal et ne signifie pas que la scène est défectueuse.
+
+Si FlyHub ne peut pas analyser un aéroport parce qu'il est chiffré ou masqué, ajoutez-le manuellement avec son code OACI.
+
+## Ajouter un aéroport manuellement
+
+1. Ouvrez le Scanner de scènerie.
+2. Cliquez sur Ajouter.
+3. Saisissez le code OACI à 4 lettres, comme `KJFK` ou `EGLL`.
+4. Cliquez sur Ajouter un aéroport.
+
+FlyHub enregistre les entrées manuelles sur votre ordinateur. Elles restent disponibles après la fermeture et la réouverture de l'application.
+
+## Supprimer un aéroport manuel
+
+1. Ouvrez le Scanner de scènerie.
+2. Cliquez sur Ajouter pour afficher les entrées manuelles.
+3. Repérez la puce de l'aéroport.
+4. Cliquez sur la croix de la puce.
+
+## Ajouter des chemins de simulateur personnalisés
+
+<Frame>
+  ![Scenery Scanner 4](/images/scenery-scanner-4.png)
+</Frame>
+
+Utilisez des chemins personnalisés si votre simulateur est installé dans un dossier non standard ou si FlyHub ne l'a pas trouvé automatiquement.
+
+1. Ouvrez le Scanner de scènerie.
+2. Cliquez sur Chemins.
+3. Choisissez le type de simulateur.
+4. Cliquez sur Parcourir.
+5. Sélectionnez le dossier.
+6. Relancez Analyser les scènes.
+
+## Quel dossier choisir ?
+
+| Simulateur | Dossier à choisir |
+| --- | --- |
+| MSFS 2020 | Le dossier Packages qui contient Community et Official. |
+| MSFS 2024 | Le dossier Packages qui contient Community et Official. |
+| X-Plane 12 | Le dossier racine de X-Plane. |
+
+Pour X-Plane, choisissez le dossier principal de X-Plane, et non uniquement `Custom Scenery`.
+
+## Supprimer un chemin personnalisé
+
+1. Ouvrez le Scanner de scènerie.
+2. Cliquez sur Chemins.
+3. Repérez le chemin enregistré.
+4. Cliquez sur l'icône de suppression à côté.
+5. Relancez l'analyse si nécessaire.
+
+## Résultats de l'analyse
+
+La carte affiche les paquets de scènerie que FlyHub a pu identifier et associer à des aéroports connus.
+
+Si un paquet apparaît dans l'analyse mais pas sur la carte, FlyHub n'a peut-être pas pu l'associer à des coordonnées d'aéroport valides.

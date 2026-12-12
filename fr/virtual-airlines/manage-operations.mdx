@@ -1,0 +1,142 @@
+---
+title: Gérer les opérations de la compagnie
+description: Suivez les vols, consultez les résultats et examinez l'historique opérationnel d'une Virtual Airline.
+---
+
+# Gérer la compagnie : Opérations
+
+Utilisez **Opérations** pour superviser les vols exploités par votre compagnie ou votre groupe de compagnies. Cet espace réunit l'activité en cours, les vols à venir, les opérations terminées, les résultats faibles et les tendances opérationnelles.
+
+Opérations est un outil de contrôle et de suivi. Ce n'est pas là que vous réservez un vol, que vous établissez un OFP, que vous lancez un suivi, que vous récupérez le vol d'un autre pilote, que vous modifiez une route ou que vous réglez un vol.
+
+## Ouvrir Opérations
+
+1. Ouvrez une compagnie active depuis **Compagnies**.
+2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+3. Sélectionnez **Opérations**.
+
+Vous devez disposer de l'accès Opérations pour consulter cet espace. Examiner un résultat faible exige l'accès supplémentaire à la gestion des vols attribué par votre compagnie. Les pages et actions disponibles dépendent de votre rôle.
+
+## Choisir une vue
+
+Opérations propose cinq vues :
+
+- **Tableau de bord des opérations** — Voyez la charge de travail actuelle, les types de vols et les notes des vols.
+- **À traiter** — Trouvez les vols notés sous 7,0 au cours des 30 derniers jours et qui n'ont pas été examinés. Cette liste est distincte de la règle de sanction de votre compagnie.
+- **En vol maintenant** — Voyez les vols en cours, interrompus ou en reprise.
+- **À venir** — Voyez les vols publiés ou réservés qui n'ont pas encore commencé.
+- **Terminés** — Voyez les vols achevés d'une façon ou d'une autre : payés, rejetés, annulés, abandonnés ou expirés.
+
+Le résumé en haut indique combien de vols sont à traiter, en vol maintenant, à venir ou terminés. Certaines catégories peuvent se chevaucher. Par exemple, un vol terminé noté sous 7,0 peut rester dans **À traiter** tant qu'un responsable ne l'a pas marqué comme examiné.
+
+## Filtrer et rechercher des opérations
+
+Utilisez le sélecteur de compagnie d'exploitation, lorsqu'il est disponible, pour afficher l'ensemble du groupe ou une seule compagnie d'exploitation. Recherchez par numéro de vol ou par aéroport, puis validez la recherche. Utilisez les contrôles de pagination pour parcourir d'autres résultats.
+
+La vue de groupe garde la compagnie d'exploitation visible, afin que vous sachiez quelle compagnie a effectué chaque vol. Les compagnies d'exploitation fermées peuvent rester dans l'historique même si elles n'acceptent plus de nouvelles opérations.
+
+## Lire une opération
+
+Sélectionnez une ligne pour ouvrir son détail. Selon le vol, le panneau de détail peut inclure :
+
+- le numéro de vol et la route ;
+- l'heure de départ prévue et la source du vol ;
+- le statut d'exploitation et le statut de suivi ;
+- l'immatriculation, le type et la position actuelle de l'appareil, lorsqu'ils sont disponibles ;
+- le pilote et la réservation ;
+- la note et le statut du résultat ;
+- le statut de paiement, ainsi que le mois dont les résultats sont comptés pour ce vol ;
+- l'issue, par exemple Conforme au plan, Arrivée en retard, Dérouté ou Atterrissage d'urgence ;
+- la destination réelle ;
+- pour un vol rejeté, le motif du rejet et son coût (voir ci-dessous) ;
+- les événements opérationnels récents ;
+- des boutons pour ouvrir le profil du pilote et le rapport de journal de bord du vol.
+
+La vue de détail sert à l'inspection. Elle ne donne pas à un responsable le contrôle du vol actif d'un autre pilote.
+
+## Examiner un résultat faible
+
+Lorsqu'un résultat inférieur à 7,0 apparaît dans **À traiter**, ouvrez-le et sélectionnez **Marquer comme examiné**, si cette action est disponible pour vous.
+
+Marquer un résultat comme examiné :
+
+- enregistre que l'équipe l'a vérifié ;
+- le retire du compteur des éléments non examinés, lorsque c'est approprié ;
+- ne modifie pas le résultat, la note, le règlement ni l'entrée du journal de bord ;
+- ne rouvre pas, ne valide pas, ne corrige pas et ne récupère pas le vol ;
+- ne retire pas d'avertissements. Les avertissements sont comptés séparément dans [Personnes](./manage-people).
+
+La validation du vol a lieu à la fin du vol. Opérations enregistre seulement l'examen administratif, une fois le résultat créé.
+
+## Statistiques et historique
+
+Le **Tableau de bord des opérations** comporte trois graphiques :
+
+- **Charge de travail actuelle** compte chaque vol selon son état actuel : à traiter, actif, à venir ou clôturé.
+- **Types de vols** compte les vols prévus au départ au cours des 30 derniers jours, selon leur origine (planning, charter, vol libre, etc.).
+- **Notes des vols** compte les vols contrôlés au cours des 30 derniers jours dans les tranches suivantes : 9,0–10,0, 8,0–8,9, 7,0–7,9, inférieur à 7,0, sans note, et invalidé pour infraction aux règles.
+
+Les types de vols et les notes portent toujours sur les mêmes 30 jours, quelle que soit la page de vols que vous consultez. Si une compagnie a plus de 5 000 vols sur cette période, le tableau de bord l'indique et ne compte que les 5 000 premiers.
+
+Le panneau d'historique opérationnel peut couvrir :
+
+- les 30 derniers jours ;
+- les 90 derniers jours ;
+- la dernière année ;
+- toute la période disponible.
+
+Ce graphique aide à repérer les tendances. Il est distinct du détail de chaque vol et ne remplace pas les pages financières, réseau ou d'historique de gestion.
+
+## Statuts et reprise
+
+Les statuts utilisent des libellés simples, accompagnés d'une courte indication :
+
+| Libellé | Signification |
+| --- | --- |
+| En vol | En cours. |
+| Interrompu | Le simulateur ou l'application s'est arrêté en plein vol. L'appareil reste réservé jusqu'à ce que le pilote reprenne le vol ou que celui-ci soit clôturé. |
+| Reprise | Le pilote restaure la position sauvegardée. |
+| Vérification | En attente de la vérification du rapport de vol. |
+| Payé | Accepté et réglé. |
+| Rejeté | Échec de la validation. Aucun paiement. |
+| Annulé | Aucun paiement et aucun coût. |
+| Abandonné | Clôturé avant la fin. Aucun paiement. |
+| Expiré | Jamais démarré à temps. |
+
+L'exécution et la reprise d'un vol relèvent du pilote assigné, dans **Mes vols** et **Vol actif**. Les responsables ne peuvent pas reprendre ni récupérer le vol d'un autre pilote depuis Opérations. Lorsqu'un délai de récupération s'applique à un vol interrompu, l'indication affiche jusqu'à quand le pilote peut reprendre. Passé ce délai, le vol est clôturé et l'appareil est libéré. Une tentative clôturée ne crée ni nouvel enregistrement de vol ni nouveau règlement.
+
+### Vols rejetés
+
+Un vol rejeté affiche une fois **Motif du rejet**, en termes simples, suivi de ce que le rejet a coûté :
+
+- **Crash** — aucun paiement ni XP. Le détail indique le montant facturé à la compagnie, le nombre de points d'état perdus par chaque élément de l'appareil et la date de fin de l'immobilisation de l'appareil. Ces chiffres sont lus dans le résultat enregistré, ils correspondent donc toujours à ce qui a été réellement appliqué (actuellement FH$1 000 000, 10 points et 24 heures).
+- **Infraction aux règles** — l'enregistreur a détecté une accélération du temps que les règles de la compagnie ne permettent pas, ou un déplacement de l'appareil impossible en vol réel (par exemple un glissement ou une téléportation). Le vol est invalidé : aucune note, aucun paiement, aucun XP et aucune usure. L'appareil reste à l'endroit où il se trouvait avant le vol. Les listes affichent ces vols sous **Infraction aux règles** ou **Invalidé** au lieu d'une note.
+- **Autres rejets** — par exemple une mauvaise route, ou un rapport hors ligne lorsque la compagnie n'accepte que le suivi en direct. Aucun paiement ni XP. L'appareil est enregistré à l'endroit où il a réellement atterri, lorsque cela est connu.
+
+## Limites et délais
+
+- L'espace de travail affiche normalement 25 opérations par page.
+- Les recherches et les tailles de page sont limitées par les contrôles actuels de l'espace de travail.
+- Le détail d'un vol affiche un nombre limité d'événements opérationnels récents.
+- La file de révision des résultats faibles couvre les résultats récents, normalement les 30 derniers jours.
+- Les activités nouvellement terminées ou examinées peuvent mettre un court instant à apparaître.
+
+Les contrôles actuels de la page font foi si ces limites changent.
+
+## États de chargement, vides et de reprise
+
+Opérations peut afficher des états de chargement distincts pour les vérifications d'autorisation, la liste des opérations et les données historiques. Chaque liste a son propre message vide, qui indique ce qui devrait y apparaître : par exemple **Personne ne vole en ce moment** dans En vol maintenant, ou une note invitant à lancer un planning ou à proposer un charter dans À venir. Une recherche sans résultat le signale et suggère de vérifier le numéro de vol ou le code aéroport.
+
+Si la liste ne se charge pas, utilisez **Réessayer** ou rechargez Opérations. Si une action d'examen est indisponible, vérifiez que le résultat est inférieur à 7,0, qu'il est toujours éligible à l'examen et que votre rôle comprend l'accès requis. Suivez l'instruction de reprise affichée par la page.
+
+## En quoi Opérations diffère des autres pages
+
+- **Dispatch** trouve, chiffre et réserve les vols.
+- **Mes vols / Vol actif** permet au pilote assigné de préparer, suivre, terminer, abandonner ou récupérer un vol.
+- **Calendrier** organise vos propres vols planifiés et réservés.
+- **Réseau** gère les aéroports, les routes, les plannings et l'éligibilité des appareils.
+- **Finances** affiche la trésorerie, les coûts, les règlements et les engagements.
+- **Audit du marché** affiche la demande, la santé des routes et la réputation.
+- **Historique de gestion** enregistre les modifications administratives et leurs motifs.
+
+Utilisez Opérations pour comprendre ce qui s'est passé sur le plan opérationnel et savoir si un résultat doit être examiné. Utilisez les autres pages pour l'action qui suit.

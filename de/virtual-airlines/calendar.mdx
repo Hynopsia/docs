@@ -1,0 +1,45 @@
+---
+title: Virtual-Airlines-Kalender
+description: Plane VA-Flüge in deinem Betriebskalender.
+---
+
+# Kalender
+
+Der VA-Kalender zeigt deinen eigenen Virtual-Airlines-Dienstplan. Nutze ihn, um berechtigte gebuchte Flüge auf Betriebstage zu legen, frühere Flüge zu prüfen und die Kartenansicht deines geplanten Netzwerks zu öffnen.
+
+## Kalenderansicht
+
+Der Kalender verwendet UTC und läuft von Montag bis Sonntag. Mit den Monatssteuerungen oder **Heute** bewegst du dich im Kalender. Eine Routenkarte nutzt unterschiedliche Farben für geplante und abgeschlossene Aktivität.
+
+Die Übersicht kann enthalten:
+
+- **Nicht terminiert**: gebuchte Flüge ohne Betriebstag.
+- **Gebucht**: Flüge, die im Kalender platziert, aber noch nicht abgeschlossen sind.
+- **Abgeschlossen**: beendete Flüge im gewählten Verlaufszeitraum.
+- **Flughäfen**: Flughäfen, die in den aktuellen Daten des Kalenders vorkommen.
+
+Mit den Verlaufssteuerungen zeigst du die letzten 7 Tage, 30 Tage, 6 Monate, ein Jahr oder den gesamten verfügbaren Verlauf. Wenn du künftige Arbeit planst, kannst du abgeschlossene Flüge ausblenden.
+
+## Einen Flug terminieren
+
+1. Suche einen Flug in der Liste der nicht terminierten Flüge.
+2. Ziehe ihn auf einen Betriebstag oder nutze die verfügbare Datumsaktion.
+3. Prüfe das UTC-Datum und die Route.
+4. Öffne Meine Flüge, wenn du bereit bist, den Flug durchzuführen.
+
+Du kannst einen Flug zurück nach **Nicht terminiert** ziehen, um sein geplantes Datum zu entfernen. Änderungen werden im Kalender sofort übernommen. Schlägt das Speichern fehl, wird die vorherige Platzierung wiederhergestellt.
+
+## Regeln und Grenzen
+
+- Du kannst nur deinen eigenen VA-Kalender verwalten.
+- Aktive und abgeschlossene Flüge sind nur lesbar.
+- Die aktuellen und eingereihten Flugdaten können bis zu 200 Vorgänge umfassen.
+- Der Verlauf ist in Blöcken zu 500 paginiert, bis zu 10.000 Datensätze.
+- FlyHub prüft, ob der gewählte Betriebstag für den Flug gültig ist.
+- Ein aktiver Vorgang ohne Datum kann als gebucht zählen und bleibt dabei zum Bearbeiten gesperrt.
+
+## Leere, Lade- und Fehlerzustände
+
+Der Kalender kann leer sein, wenn du keine gebuchten Flüge oder im gewählten Zeitraum keinen abgeschlossenen Verlauf hast. Eine Route kann auch fehlen, wenn ihre Flughafeninformationen nicht verfügbar sind.
+
+Schlägt eine Datumsänderung fehl, warte, bis die ursprüngliche Position zurückkehrt, und versuche es erneut. Ist die Karte nicht verfügbar, nutze weiter die Kalenderliste und lade später neu. Folge der Wiederherstellungsanweisung, die die Seite anzeigt.

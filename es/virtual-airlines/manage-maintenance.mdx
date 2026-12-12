@@ -1,0 +1,199 @@
+---
+title: Mantenimiento de la aerolínea
+description: Opciones de servicio, bahías de hangar, hallazgos, elementos diferidos, confiabilidad y el planificador de mantenimiento.
+---
+
+# Gestionar aerolínea: Mantenimiento
+
+Cada vuelo desgasta tus aeronaves. El mantenimiento es donde decides cuándo, dónde y cuánto arreglar, intercambiando tiempo fuera de servicio por dinero y por confiabilidad. Nada se cobra sin mostrarse antes, y una aerolínea que descuida el mantenimiento durante un tiempo sigue volando, solo que cada vez peor.
+
+El mantenimiento está en dos lugares:
+
+- **Flota → Control de aeronaves → Salud** para una sola aeronave: sus sistemas, opciones de servicio, hallazgos, elementos abiertos, quién la desgastó y su historial.
+- **Flota → Mantenimiento** para toda la flota: hangares, la lista de espera, decisiones, sugerencias, el planificador de 7 días, la confiabilidad y los pilotos.
+
+Necesitas el permiso de **mantenimiento** o de **aeronaves** para actuar. Comprar bahías de hangar y devolver una aeronave al servicio también requieren permiso de **finanzas**.
+
+## Salud y desgaste
+
+- La salud de la aeronave es una mezcla ponderada de cuatro sistemas: célula 32%, motores 34%, tren de aterrizaje 19%, frenos 15%.
+- Cada sistema se lee **Bueno** con 65% o más, **Desgastándose** por debajo de 65%, **Servicio pendiente** por debajo de 40% y **En tierra** por debajo de 20%.
+- Cada vuelo desgasta los sistemas. Las horas y los ciclos desgastan todas las aeronaves; los aterrizajes por encima de 300 fpm agregan más desgaste cuanto más duros son, y las puntuaciones bajas y los pesos de aterrizaje altos también agregan desgaste. Un piloto suave mantiene un avión comercial por encima del 80% durante unos 75 vuelos, uno promedio durante unos 45, y uno que aterriza a 500-600 fpm durante unos 15. **Salud** muestra qué causó el desgaste del último vuelo.
+- Los sistemas envejecen: a medida que una aeronave acumula ciclos, cada sistema se desgasta un poco más rápido, hasta un 50% más rápido después de unos 4,000 ciclos. Una revisión mayor reinicia este efecto.
+- Por debajo del 90% de salud, la aeronave recibe menos reservas y cuesta más por vuelo. Al 40%, eso llega a hasta un 34% menos de pasajeros y carga y hasta un +35% de costo de la aeronave.
+
+El mantenimiento pasa a **pendiente** cuando un sistema baja de 40%, la aeronave llega a su próxima revisión (horas o ciclos), o un elemento diferido se vence. Mientras esté pendiente, los pilotos no pueden reservarla salvo que elijas **Volar de todos modos por 7 días** (se rechaza por debajo de 55% de salud). Si la salud general está por debajo del 40%, la aeronave debe recibir servicio en un hub, o trasladarse allí vacía primero.
+
+## Opciones de servicio
+
+Selecciona **Planear servicio** en la pestaña **Salud** de la aeronave. Las opciones aparecen una al lado de otra, cada una con su precio, tiempo, salud resultante por sistema, próxima revisión y la probabilidad de que la tripulación encuentre algo.
+
+| Servicio | Tiempo | Qué hace | Ideal para |
+| --- | --- | --- | --- |
+| **Revisión rápida** | 6 h | Los sistemas por debajo de 85% suben a 85%. Extiende el límite de revisión unas 50 horas o 20 ciclos. | Devolverla al servicio para los vuelos de esta noche |
+| **Reparación dirigida** | 3–10 h (las aeronaves más grandes tardan más) | Un sistema sube a 95%. Los demás se quedan como están. | Solo los frenos o el tren están bajos |
+| **Servicio estándar** | 24 h | Cada sistema sube al menos a 95%. Próxima revisión en 200 horas o 60 ciclos. | El servicio normal |
+| **Revisión mayor** | 72 h | Todo sube a 100%, el envejecimiento se reinicia, próxima revisión en 300 horas o 90 ciclos. | Aeronaves muy usadas y semanas tranquilas |
+
+Un sistema nunca baja durante el mantenimiento: uno que ya está por encima del objetivo conserva su valor.
+
+### Precio
+
+El precio depende del tipo de aeronave y de cuántos puntos de salud se recuperan realmente, así que las aeronaves desgastadas cuestan más y las pequeñas cuestan poco. Un servicio de Cessna cuesta unos cientos de FH$; un servicio estándar de A320 con 80% de salud cuesta unos FH$32,000, y un 777 unos FH$125,000. Los servicios en tu base de mantenimiento cuestan 15% menos, y la primera revisión mayor de una aerolínea nueva es gratis.
+
+El precio se vuelve a fijar cuando empieza el trabajo, así que un servicio reservado para más adelante refleja el estado de la aeronave en ese momento. Se cobra cuando la aeronave vuelve al servicio, junto con cualquier hallazgo que hayas elegido arreglar.
+
+### Iniciar ahora o reservar para después
+
+- **Iniciar ahora** arranca el trabajo de inmediato cuando la aeronave está en un hub activo, no está reservada para un vuelo y hay una bahía libre.
+- **Reservar para después** te deja elegir una hora de hasta 30 días adelante y cualquier hub activo. Los vuelos anteriores al servicio todavía pueden reservarse; los que se superponen con la ventana del servicio no.
+
+Si el trabajo todavía no puede empezar, el servicio espera y arranca solo en cuanto pueda. El detalle de la aeronave indica por qué está esperando:
+
+| Línea de espera | Qué significa |
+| --- | --- |
+| Reservado para … | La hora reservada todavía no llega. |
+| Esperando una bahía en … | Todas las bahías de ese hub están ocupadas. |
+| Empieza cuando llegue a … | La aeronave todavía no está en el hub de servicio. Vuélala o muévela allí. |
+| Empieza después de su vuelo reservado | Está reservada o en vuelo. |
+| No puede empezar: … | Algo más lo impide, por ejemplo que el hangar no sea uno de tus hubs activos. |
+
+Puedes cancelar un servicio reservado o en curso en cualquier momento. No se cobra nada, y los hallazgos ya detectados permanecen en la aeronave.
+
+Cuando termina el tiempo de trabajo y todos los hallazgos están decididos, la aeronave vuelve al servicio sola en menos de un minuto, o puedes seleccionar **Volver al servicio**. Una aerolínea que no puede pagar mantiene la aeronave en el hangar hasta que pueda.
+
+## Hangares y tu base de mantenimiento
+
+Cada hub activo tiene bahías de hangar. Una bahía aloja una aeronave mientras hay trabajo en curso; las bahías las comparten todas las aerolíneas de un grupo.
+
+| Tamaño del hub | Bahías |
+| --- | ---: |
+| Pequeño | 1 |
+| Mediano | 2 |
+| Grande | 3 |
+| Tu base de mantenimiento | +1 |
+
+Puedes comprar hasta 3 bahías extra por hub en **Flota → Mantenimiento**. Cada una cuesta más que la anterior: FH$40,000 / 60,000 / 90,000 para un hub pequeño / mediano / grande, multiplicado por la cantidad de bahías ya compradas más una. Las bahías son una compra única sin cuota diaria.
+
+Cada hub activo puede hacer cualquier servicio, incluidas las revisiones mayores, así que cada hub que abres también es una estación de mantenimiento. Tu **base de mantenimiento** es el hub que eliges como principal: tiene una bahía extra y los servicios allí cuestan 15% menos. Hasta que elijas una, tu aeropuerto base es la base si es un hub. Cámbiala con **Establecer como base**.
+
+## Hallazgos
+
+Cuando empieza el trabajo, la tripulación inspecciona la aeronave y puede encontrar algo: hasta 3 hallazgos por servicio, como máximo uno por sistema. Las revisiones mayores buscan con más profundidad, así que encuentran más, pero lo arreglan barato. Las revisiones rápidas y las reparaciones dirigidas encuentran menos.
+
+Cada hallazgo es una fila con dos opciones:
+
+- **Arreglar**: suma sus horas y su costo al servicio. El tiempo extra por hallazgos está limitado a 24 horas por servicio.
+- **Diferir**: volar con él durante una cantidad de vuelos. La fila dice exactamente qué hace diferirlo.
+
+Algunos hallazgos deben arreglarse. Una aeronave monomotor no puede volar con una falla de motor, y todo lo vencido debe arreglarse. Las notas son cosméticas y no requieren decisión.
+
+Si no decides, la aeronave espera hasta 24 horas después de terminado el trabajo, y luego cada hallazgo sin decidir se difiere. Si la aeronave ya lleva 3 elementos diferidos, se arregla en su lugar.
+
+### Qué hace un elemento diferido
+
+| Efecto | Ejemplo |
+| --- | --- |
+| Desgaste más rápido | Unidades de freno desgastadas: los frenos se desgastan 1.5× |
+| Tope de salud | Holgura en superficies de control: los servicios no pueden subir la célula por encima de 80% |
+| Costo operativo | APU fuera de servicio: +2% en el costo de cada vuelo (energía en tierra) |
+| Límite de tramo | Falla de presurización: solo tramos de menos de 2 h |
+| Los pasajeros lo notan | Desgaste de cabina: cuenta contra la confiabilidad |
+
+Cada vuelo descuenta un diferimiento. Con 2 vuelos restantes recibes un recordatorio. Cuando se agota, el elemento pasa a **vencido**, la aeronave pasa a **Mantenimiento pendiente**, y el siguiente servicio debe arreglarlo. Algunos elementos crecen si se dejan demasiado tiempo: una abolladura de manipulación en tierra se convierte en corrosión, y la corrosión se convierte en una reparación estructural.
+
+Una aeronave puede llevar como máximo **3 elementos diferidos**. Cualquier servicio puede arreglarlos; una reparación dirigida arregla los elementos de su propio sistema.
+
+### Un sistema para cada aeronave
+
+Los hallazgos funcionan igual desde un Cessna 152 hasta un A380. Cada tipo de aeronave tiene un perfil (tamaño, pistón, turbohélice o jet, cantidad de motores, tren fijo o retráctil, presurizada o no, APU, cabina de pasajeros, carga o VIP), y cada hallazgo solo aparece en las aeronaves que le corresponden. Un Cessna puede tener bujías ensuciadas; un A380 puede tener un hallazgo de boroscopio en su motor n.º 3. El tiempo de reparación crece con el tamaño de la aeronave, y el costo de la reparación sigue el precio de servicio propio de la aeronave.
+
+### Qué hace más probables los hallazgos
+
+- Aterrizajes firmes, sobre todo para el tren y los frenos.
+- Muchos ciclos u horas desde el último servicio.
+- Muchos ciclos totales (antigüedad).
+- Un accidente en los últimos 180 días.
+- Tramos muy cortos o muy largos.
+- Elementos ya diferidos.
+
+El vuelo cuidadoso se nota: una aeronave volada con suavidad produce menos hallazgos. Un servicio sin hallazgos hace que el siguiente sea un poco más afortunado; un hallazgo lo reinicia.
+
+El programa **Proveedor de mantenimiento** hace que los hallazgos sean menos frecuentes y más baratos de arreglar. El nivel 3 (Socio de mantenimiento pesado) también arregla un hallazgo al mes sin costo. Consulta [Programas](/es/virtual-airlines/manage-programs).
+
+### Reportes de pilotos
+
+Algunos hallazgos aparecen entre servicios:
+
+- Un aterrizaje **severo** (2.8 g o más, o 1,200 fpm o más) crea una **Inspección por aterrizaje duro**: inspecciona el tren dentro de los 2 vuelos.
+- Un aterrizaje **firme** (más de 600 fpm o 2.0 g) solo queda registrado. Nunca deja la aeronave en tierra, pero el tren se desgasta un poco más rápido hasta el próximo servicio que revise el tren. Un tercer aterrizaje firme antes de ese servicio exige la inspección.
+- En raras ocasiones, un piloto escribe un reporte después de un vuelo, como un impacto de ave, un impacto de rayo o un APU fuera de servicio.
+
+El hallazgo indica el piloto y la velocidad de descenso del aterrizaje. Si el vuelo se elimina después, su reporte también desaparece.
+
+### Avisos de flota
+
+Aproximadamente cada dos meses, FlyHub puede emitir un aviso de flota, como una inspección del tren en aeronaves con muchos ciclos o una revisión de soportes de motor en aeronaves de turbina. Llega a cada aeronave que corresponda con unos 20 vuelos para cumplirlo, y cualquier servicio puede resolverlo.
+
+## Confiabilidad
+
+La confiabilidad es la proporción de vuelos que tus aeronaves realizaron en buen estado durante los últimos 30 y 90 días. Estos casos la reducen:
+
+| En un vuelo | Cuenta como |
+| --- | --- |
+| Volado mientras el mantenimiento estaba pendiente (volar de todos modos) | 1 vuelo perdido |
+| Volado con un elemento vencido | 1 vuelo perdido |
+| Un mayday | 3 vuelos perdidos |
+| Volado con la cabina desgastada | ¼ de vuelo |
+| Volado con elementos diferidos | ⅒ de vuelo |
+
+La confiabilidad alimenta la [reputación](/es/virtual-airlines/reputation-and-progress) de tu aerolínea: el puntaje de confiabilidad de la reputación no puede ser mayor que la confiabilidad de mantenimiento, y una confiabilidad baja recorta la parte de calidad de vuelo de la reputación (90% de confiabilidad cuesta 0.2 puntos, 50% cuesta 1 punto, como máximo 2).
+
+## Herramientas de planificación
+
+**Flota → Mantenimiento** reúne todo:
+
+- **Hangares**: las bahías de cada hub, qué hay en ellas, cuándo está lista cada aeronave y la lista de espera.
+- **Esperando tu decisión**: hallazgos que requieren una decisión.
+- **Sugerencias**: aeronaves que necesitan atención, con el servicio que resuelve el problema más barato, por ejemplo una reparación dirigida cuando un sistema va atrasado, o una revisión rápida para un elemento vencido. Las sugerencias nunca actúan por sí solas.
+- **Pronóstico**: cuántas aeronaves vencen en los próximos 7 días al ritmo actual, frente a tus bahías.
+- **Planificador de 7 días**: vuelos y servicios reservados en una línea de tiempo por aeronave, para que puedas reservar servicios en los huecos tranquilos.
+- **Elementos diferidos y vencidos** de toda la flota.
+- **Aterrizajes más suaves**: pilotos ordenados según cuánto desgaste causan por vuelo, con su aterrizaje promedio y sus aterrizajes firmes de los últimos 30 días. La pestaña **Salud** de cada aeronave tiene la misma tabla que **Quién la desgastó**.
+
+Las aeronaves también ganan **hitos**, como 1,000 horas de célula, 500 ciclos, Revisión mayor n.º 2 o varios servicios limpios seguidos.
+
+## Piloto automático
+
+Opcional. En **Flota → Mantenimiento**, **Piloto automático → Configuración** (requiere acceso de mantenimiento o de aeronaves). Revisa cada 10 minutos y reserva a través de tus hangares y precios normales, así que todo lo que reserve aparece en el hangar y puede cancelarse como tus propias reservas.
+
+- **Reservar servicios**: **Apagado**, **Solo seguridad** (reserva solo lo que no puede volar sin servicio: elementos vencidos, revisiones vencidas, por debajo del piso seguro) o **Mantener la flota sana** (también lo que venza dentro de los días que elijas, diferimientos a punto de agotarse y un sistema débil). Elige el servicio más barato que resuelve el problema, por ejemplo una reparación del tren de aterrizaje para una inspección del tren vencida.
+- **Decidir hallazgos por mí**: arregla los hallazgos hasta el monto que definas y difiere los más caros cuando pueden esperar. Los elementos que deben arreglarse siempre se arreglan. Aun así puedes cambiar cualquier decisión.
+- **Salvaguardas**: un presupuesto mensual, un saldo por debajo del cual nunca baja, los hubs que puede usar y una opción para dejar una bahía libre para tus propias reservas. Nunca reserva una revisión mayor ni toma una aeronave que tenga un vuelo reservado.
+- **Trabajos de traslado**: cuando una aeronave necesita un hub, cada piloto recibe un trabajo en la Bandeja de entrada para llevarla al hub permitido más cercano. El primer piloto que reserve esa ruta con esa aeronave la toma, y a los demás se les informa quién la tomó. Si ese piloto la abandona, vuelve a abrirse. Si la aeronave se mueve de otra forma, el trabajo se cierra y se avisa a los pilotos. Las aeronaves que vencen necesitan tu aceptación de riesgo para volar, así que el piloto automático las deja en tus manos.
+- **Resumen del lunes**: una nota semanal en la Bandeja de entrada para todos los que tienen acceso de mantenimiento: qué se reservó y decidió, cuánto costó el mantenimiento, qué espera tu decisión, los aterrizajes firmes y severos, y qué hub tuvo aeronaves esperando una bahía, con el precio de otra bahía allí.
+
+## Alertas
+
+Los gerentes con acceso de mantenimiento reciben notificaciones en la Bandeja de entrada cuando:
+
+- los hallazgos necesitan una decisión;
+- el trabajo terminó pero los hallazgos siguen sin decidir;
+- un servicio reservado empieza, o una aeronave vuelve al servicio;
+- un piloto escribe un reporte;
+- un elemento diferido tiene 2 vuelos restantes, se vence o crece hasta algo mayor;
+- llega un aviso de flota.
+
+Cada notificación abre la aeronave o la vista de Mantenimiento. Los canales de Discord también pueden recibir **Novedades de mantenimiento** (servicio iniciado, vuelta al servicio, avisos de flota). Consulta [Webhooks](/es/virtual-airlines/webhooks).
+
+## Preguntas
+
+**¿Por qué cambió mi precio entre la reserva y el inicio?** El precio se vuelve a fijar cuando empieza el trabajo, a partir del estado de la aeronave en ese momento y del hub donde se le da servicio.
+
+**¿Por qué no puedo diferir este hallazgo?** Es obligatorio (una aeronave monomotor no puede diferir una falla de motor), está vencido, o la aeronave ya lleva 3 elementos diferidos.
+
+**¿Por qué mi aeronave no vuelve al servicio?** El tiempo de trabajo no ha terminado, hay un hallazgo sin decidir, o la aerolínea todavía no puede pagar. La pestaña **Salud** indica cuál de los casos es.
+
+**¿Por qué mi servicio reservado sigue esperando?** Lee la línea de espera: todas las bahías están ocupadas, la aeronave no está en el hub, o está en un vuelo. Compra una bahía, mueve la aeronave o espera; el servicio arranca solo.
+
+**¿Por qué los pilotos no pueden reservar un vuelo largo?** Un elemento diferido limita la duración de los tramos. Repáralo en el próximo servicio.

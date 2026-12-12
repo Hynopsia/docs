@@ -1,0 +1,129 @@
+---
+title: "Profils d'airframe personnalisés SimBrief"
+description: "Créez des airframes personnalisées dans SimBrief, enregistrez leurs identifiants internes dans FlyHub et choisissez le bon profil lors de la génération d'un OFP."
+---
+
+Les profils d'airframe personnalisés SimBrief permettent à FlyHub de générer un OFP avec la configuration exacte de votre avion dans le simulateur.
+
+Utilisez-les lorsqu'un même code OACI d'avion présente plusieurs variantes dans le simulateur, des options moteur différentes, des aménagements différents ou des profils de performance distincts.
+
+Exemples :
+
+| Code OACI d'avion | Nom du profil FlyHub | Identifiant interne SimBrief |
+| --- | --- | --- |
+| A320 | Fenix A320 CFM | `90588_1780596614666` |
+| A320 | ToLiss A320 IAE | `90588_1780582170413` |
+| B38M | iFly 737 MAX 8 | `90588_1714947818386` |
+
+FlyHub conserve toujours le code OACI habituel de l'avion réservé. Le profil personnalisé modifie uniquement ce que FlyHub envoie à SimBrief pour la génération de l'OFP.
+
+## Comment cela s'intègre au parcours FlyHub
+
+Le parcours est le même en Vol libre et en Mode Carrière :
+
+1. Réservez ou recevez un vol.
+2. Ouvrez Mes vols.
+3. Démarrez le vol pour ouvrir le Vol en cours.
+4. Dans le Vol en cours, cliquez sur Générer l'OFP.
+5. Si vous avez enregistré un ou plusieurs profils pour cet avion, FlyHub vous demande lequel utiliser.
+6. Choisissez Par défaut ou l'un de vos profils enregistrés.
+7. FlyHub envoie la valeur d'avion sélectionnée à SimBrief et enregistre l'OFP généré sur le vol.
+
+Le sélecteur de profil n'apparaît que lorsque FlyHub trouve des profils enregistrés pour l'avion du vol en cours.
+
+## Par défaut ou profil personnalisé
+
+| Choix | Ce que FlyHub envoie à SimBrief | À utiliser quand |
+| --- | --- | --- |
+| Par défaut | Le code OACI de l'avion, comme `A320` ou `B738`. | Vous voulez le profil d'avion standard de SimBrief. |
+| Profil enregistré | L'identifiant interne SimBrief, comme `90588_1780596614666`. | Vous voulez une airframe SimBrief enregistrée en particulier. |
+
+Par défaut est toujours disponible lorsque le sélecteur apparaît. Vous pouvez donc utiliser le type d'avion SimBrief habituel sans modifier les paramètres.
+
+S'il n'existe aucun profil enregistré pour l'avion, FlyHub ignore le sélecteur et génère l'OFP normalement.
+
+## Créer l'airframe dans SimBrief d'abord
+
+FlyHub ne crée pas et ne lit pas automatiquement vos airframes privées SimBrief. Vous créez l'airframe dans SimBrief, puis vous copiez son identifiant interne dans FlyHub.
+
+1. Ouvrez [SimBrief Airframes](https://dispatch.simbrief.com/airframes).
+2. Connectez-vous avec votre compte Navigraph/SimBrief.
+3. Créez une nouvelle airframe ou modifiez une airframe existante.
+4. Renseignez les détails de l'avion dans SimBrief, comme le type de base, le code OACI, le type de moteur, l'immatriculation, l'aménagement, les unités et les commentaires.
+5. Cliquez sur Enregistrer l'airframe.
+6. Repérez l'identifiant interne en haut de l'éditeur d'airframe SimBrief.
+7. Copiez l'identifiant interne.
+
+L'identifiant interne ressemble à ceci :
+
+```text
+90588_1780596614666
+```
+
+Ne copiez pas le code OACI de l'avion, l'immatriculation ou le numéro de dérive dans le champ d'identifiant interne de FlyHub. FlyHub a besoin de l'identifiant interne SimBrief.
+
+## Enregistrer le profil dans FlyHub
+
+Après avoir copié l'identifiant interne depuis SimBrief :
+
+1. Ouvrez FlyHub Desktop.
+2. Ouvrez les Paramètres.
+3. Sélectionnez Profils SimBrief.
+4. Choisissez le code OACI de l'avion, comme `A320`, `B738` ou `B38M`.
+5. Saisissez un nom de profil qui vous aide à reconnaître l'avion du simulateur.
+6. Collez l'identifiant interne SimBrief.
+7. Enregistrez le profil.
+
+Les bons noms de profil sont courts et précis :
+
+- Fenix A320 CFM
+- Fenix A320 IAE
+- ToLiss A320 CFM
+- PMDG 737-800 BW
+- iFly B38M MAX
+
+Vous pouvez enregistrer jusqu'à 20 profils par code OACI d'avion.
+
+## Choisir le profil lors de la génération de l'OFP
+
+Lorsque le vol en cours utilise un avion ayant des profils enregistrés, FlyHub affiche un sélecteur de profil d'airframe avant d'ouvrir le parcours de génération SimBrief.
+
+Choisissez :
+
+- Par défaut pour utiliser le code OACI habituel de l'avion.
+- Le nom d'un profil enregistré pour utiliser cet identifiant interne SimBrief.
+
+Après votre choix, poursuivez le parcours SimBrief comme d'habitude. FlyHub enregistre l'OFP généré sur le vol en cours.
+
+## Comportement important
+
+Les profils d'airframe personnalisés correspondent exactement à l'avion.
+
+Par exemple, un profil `A320` apparaît pour un vol en `A320`. Il n'apparaît pas automatiquement pour `A20N`, `A321` ou d'autres avions de la même famille.
+
+Les modifications que vous apportez ensuite dans SimBrief s'appliquent immédiatement. Si vous modifiez l'airframe dans SimBrief, les futures générations d'OFP dans FlyHub utilisant cet identifiant interne utiliseront l'airframe mise à jour.
+
+Si vous supprimez l'airframe dans SimBrief, les futures générations d'OFP avec cet identifiant interne enregistré peuvent échouer avec une erreur d'avion inconnu. Supprimez ou mettez à jour le profil FlyHub correspondant si cela se produit.
+
+## Dépannage
+
+### Je ne vois pas le sélecteur de profil
+
+Vérifiez les points suivants :
+
+- Le vol a été démarré depuis Mes vols et est ouvert dans le Vol en cours.
+- Vous cliquez sur Générer l'OFP dans le Vol en cours.
+- Le profil FlyHub enregistré utilise le même code OACI d'avion que le vol en cours.
+- Le profil a été enregistré dans Paramètres > Profils SimBrief.
+
+### SimBrief indique que l'avion est inconnu
+
+L'identifiant interne est peut-être erroné, supprimé ou non enregistré dans SimBrief.
+
+Ouvrez [SimBrief Airframes](https://dispatch.simbrief.com/airframes), vérifiez que l'airframe existe toujours, enregistrez-la à nouveau si nécessaire, puis recopiez l'identifiant interne dans FlyHub.
+
+### J'ai choisi le mauvais profil
+
+Générez ou importez un nouvel OFP avant de démarrer le suivi.
+
+Une fois l'OFP généré, le plan, le carburant, les données de route et les données SimBrief propres à l'avion sont liés à ce choix.

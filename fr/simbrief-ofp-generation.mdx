@@ -1,0 +1,99 @@
+---
+title: "Générer un OFP SimBrief"
+description: "Générez un OFP depuis Mes vols et laissez FlyHub enregistrer votre identifiant pilote SimBrief."
+---
+
+FlyHub peut générer un OFP SimBrief depuis Mes vols.
+
+Lorsque le processus SimBrief réussit, FlyHub peut lire votre identifiant pilote SimBrief dans le nouvel OFP et l'enregistrer automatiquement dans les Paramètres.
+
+## Avant de commencer
+
+Assurez-vous de disposer :
+
+- D'un compte FlyHub.
+- D'un vol réservé dans Mes vols.
+- D'un compte SimBrief.
+
+## Générer l'OFP
+
+1. Ouvrez FlyHub Desktop.
+2. Allez dans Mes vols.
+3. Ouvrez le vol que vous voulez préparer.
+4. Choisissez l'option SimBrief ou de génération d'OFP.
+   <Frame>
+     ![Ofp](/images/ofp.png)
+   </Frame>
+5. Connectez-vous à SimBrief lorsque la fenêtre SimBrief s'ouvre.
+   <Frame>
+     ![Capture d'écran 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
+   </Frame>
+   <Frame>
+     ![Capture d'écran 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
+   </Frame>
+   <Frame>
+     ![Capture d'écran 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
+   </Frame>
+6. Examinez le plan généré.
+   <Frame>
+     ![Capture d'écran 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
+   </Frame>
+7. Enregistrez ou revenez dans FlyHub lorsque le processus est terminé.
+
+Une fois l'OFP généré, FlyHub enregistre les données de l'OFP sur la réservation.
+
+## Profils d'airframe personnalisés
+
+Si vous avez enregistré des profils d'airframe SimBrief personnalisés dans FlyHub, FlyHub peut vous demander lequel utiliser avant de générer l'OFP.
+
+Choisissez Par défaut pour utiliser le code OACI habituel de l'avion, comme `A320` ou `B738`.
+
+Quelques codes d'avion n'ont pas de type propre dans SimBrief. Pour ceux-ci, FlyHub envoie le type SimBrief de la même cellule, afin que l'OFP ne soit pas rejeté :
+
+| Avion réservé | Envoyé à SimBrief comme |
+| --- | --- |
+| `E75L`, `E75S` (Embraer 175) | `E175` |
+| `E45X` (ERJ-145XR) | `E145` |
+| `B74D` (747-400 domestique) | `B744` |
+| `C130` (C-130 Hercules) | `C30J` |
+
+Votre réservation conserve le code d'avion d'origine.
+
+Choisissez un profil enregistré pour utiliser à la place l'identifiant interne de l'airframe SimBrief correspondante. C'est utile pour les variantes d'avion comme Fenix A320 CFM, ToLiss A320 IAE, les variantes PMDG 737 ou d'autres configurations propres au simulateur.
+
+Pour la configuration, consultez [Profils d'airframe personnalisés SimBrief](/fr/simbrief-custom-profiles).
+
+## Remplissage automatique de l'identifiant pilote
+
+Si votre identifiant pilote SimBrief est vide dans les Paramètres, FlyHub peut le remplir automatiquement après une génération d'OFP réussie.
+
+Cela fonctionne parce que l'OFP généré contient l'identifiant utilisateur SimBrief. FlyHub lit cette valeur et la stocke dans votre profil pour les futurs plans de vol.
+
+## Se connecter avec e-mail et mot de passe
+
+Si SimBrief ou Navigraph ouvre une fenêtre de connexion dans FlyHub Desktop, utilisez votre connexion par e-mail et mot de passe.
+
+Les méthodes de connexion Google, Apple, Microsoft ou d'autres OAuth peuvent échouer dans la fenêtre de connexion de l'application de bureau. La connexion par e-mail et mot de passe fonctionne généralement.
+
+Il s'agit d'un problème de la fenêtre de connexion Navigraph, et non d'un problème de FlyHub.
+
+## Si la génération de l'OFP n'est pas rattachée à votre compte
+
+Essayez ceci :
+
+1. Ouvrez les Paramètres.
+2. Allez dans Général.
+3. Vérifiez l'identifiant pilote SimBrief.
+4. S'il est vide, générez à nouveau l'OFP et assurez-vous de vous connecter pendant le processus SimBrief.
+5. Si besoin, saisissez manuellement votre identifiant pilote SimBrief numérique.
+6. Cliquez sur Enregistrer les modifications.
+
+## Unités utilisées pour la génération de l'OFP
+
+FlyHub utilise votre réglage d'unités SimBrief défini dans Paramètres \> Général.
+
+Choisissez Kilogrammes (KGS) ou Livres (LBS) avant de générer un OFP si vous voulez que le plan utilise un système d'unités précis.
+
+<Frame>
+  ![Capture d'écran 2026 05 02 201923](/images/Screenshot-2026-05-02-201923.png)
+</Frame>

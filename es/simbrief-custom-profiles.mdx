@@ -1,0 +1,129 @@
+---
+title: "Perfiles de airframe personalizados de SimBrief"
+description: "Crea airframes personalizados en SimBrief, guarda sus ID internos en FlyHub y elige el perfil correcto al generar un OFP."
+---
+
+Los perfiles de airframe personalizados de SimBrief permiten que FlyHub genere un OFP con la configuración exacta de la aeronave que usas en el simulador.
+
+Úsalos cuando un mismo ICAO de aeronave tiene varias variantes de simulador, opciones de motor, distribuciones o perfiles de rendimiento.
+
+Ejemplos:
+
+| ICAO de aeronave | Nombre del perfil en FlyHub | ID interno de SimBrief |
+| --- | --- | --- |
+| A320 | Fenix A320 CFM | `90588_1780596614666` |
+| A320 | ToLiss A320 IAE | `90588_1780582170413` |
+| B38M | iFly 737 MAX 8 | `90588_1714947818386` |
+
+FlyHub sigue manteniendo el ICAO normal de la aeronave reservada. El perfil personalizado solo cambia lo que FlyHub envía a SimBrief para generar el OFP.
+
+## Cómo encaja en el flujo de FlyHub
+
+El flujo es el mismo en el Modo Vuelo Libre y en el Modo Carrera:
+
+1. Reserva o recibe un vuelo.
+2. Abre Mis vuelos.
+3. Inicia el vuelo para abrir Vuelo activo.
+4. En Vuelo activo, haz clic en Generar OFP.
+5. Si guardaste uno o más perfiles para esa aeronave, FlyHub te pregunta cuál usar.
+6. Elige Predeterminado o uno de tus perfiles guardados.
+7. FlyHub envía a SimBrief el valor de aeronave seleccionado y guarda el OFP generado en el vuelo.
+
+El selector de perfiles aparece solo cuando FlyHub encuentra perfiles guardados para la aeronave del vuelo activo.
+
+## Predeterminado o perfil personalizado
+
+| Opción | Qué envía FlyHub a SimBrief | Úsalo cuando |
+| --- | --- | --- |
+| Predeterminado | El ICAO de la aeronave, como `A320` o `B738`. | Quieres el perfil estándar de aeronave de SimBrief. |
+| Perfil guardado | El ID interno de SimBrief, como `90588_1780596614666`. | Quieres un airframe específico de SimBrief que guardaste. |
+
+Predeterminado siempre está disponible cuando aparece el selector, así que puedes usar el tipo de aeronave normal de SimBrief sin cambiar ajustes.
+
+Si no hay perfiles guardados para la aeronave, FlyHub omite el selector y genera el OFP normalmente.
+
+## Crear primero el airframe en SimBrief
+
+FlyHub no crea ni lee tus airframes privados de SimBrief automáticamente. Tú creas el airframe en SimBrief y luego copias su ID interno en FlyHub.
+
+1. Abre [Airframes de SimBrief](https://dispatch.simbrief.com/airframes).
+2. Inicia sesión con tu cuenta de Navigraph/SimBrief.
+3. Crea un airframe nuevo o edita uno existente.
+4. Configura los datos de la aeronave en SimBrief, como tipo base, código ICAO, tipo de motor, matrícula, distribución, unidades y comentarios.
+5. Haz clic en Guardar airframe.
+6. Busca el ID interno cerca de la parte superior del editor de airframes de SimBrief.
+7. Copia el ID interno.
+
+El ID interno se ve así:
+
+```text
+90588_1780596614666
+```
+
+No copies el ICAO de la aeronave, la matrícula ni el número de cola en el campo de ID interno de FlyHub. FlyHub necesita el ID interno de SimBrief.
+
+## Guardar el perfil en FlyHub
+
+Después de copiar el ID interno de SimBrief:
+
+1. Abre FlyHub Desktop.
+2. Abre Ajustes.
+3. Selecciona Perfiles de SimBrief.
+4. Elige el ICAO de la aeronave, como `A320`, `B738` o `B38M`.
+5. Escribe un nombre de perfil que te ayude a reconocer la aeronave del simulador.
+6. Pega el ID interno de SimBrief.
+7. Guarda el perfil.
+
+Los buenos nombres de perfil son cortos y específicos:
+
+- Fenix A320 CFM
+- Fenix A320 IAE
+- ToLiss A320 CFM
+- PMDG 737-800 BW
+- iFly B38M MAX
+
+Puedes guardar hasta 20 perfiles por ICAO de aeronave.
+
+## Elegir el perfil al generar el OFP
+
+Cuando el vuelo activo usa una aeronave con perfiles guardados, FlyHub muestra un selector de Perfil de airframe antes de abrir el flujo de generación de SimBrief.
+
+Elige:
+
+- Predeterminado para usar el ICAO normal de la aeronave.
+- El nombre de un perfil guardado para usar ese ID interno de SimBrief.
+
+Después de elegir, continúa el flujo de SimBrief como de costumbre. FlyHub guarda el OFP generado en el vuelo activo.
+
+## Comportamiento importante
+
+Los perfiles de airframe personalizados coinciden de forma exacta con la aeronave.
+
+Por ejemplo, un perfil de `A320` aparece para un vuelo `A320`. No aparece automáticamente para `A20N`, `A321` u otras aeronaves de la misma familia.
+
+Los cambios que hagas después en SimBrief se aplican de inmediato. Si editas el airframe en SimBrief, las futuras generaciones de OFP en FlyHub que usen ese ID interno usarán el airframe actualizado.
+
+Si eliminas el airframe en SimBrief, las futuras generaciones de OFP con ese ID interno guardado pueden fallar con un error de aeronave desconocida. Elimina o actualiza el perfil correspondiente en FlyHub si eso ocurre.
+
+## Solución de problemas
+
+### No veo el selector de perfiles
+
+Revisa estos puntos:
+
+- El vuelo se inició desde Mis vuelos y está abierto en Vuelo activo.
+- Estás haciendo clic en Generar OFP dentro de Vuelo activo.
+- El perfil guardado en FlyHub usa el mismo ICAO de aeronave que el vuelo activo.
+- El perfil se guardó en Ajustes > Perfiles de SimBrief.
+
+### SimBrief dice que la aeronave es desconocida
+
+Es posible que el ID interno sea incorrecto, se haya eliminado o no esté guardado en SimBrief.
+
+Abre [Airframes de SimBrief](https://dispatch.simbrief.com/airframes), confirma que el airframe sigue existiendo, guárdalo de nuevo si hace falta y luego copia otra vez el ID interno en FlyHub.
+
+### Elegí el perfil equivocado
+
+Genera o importa un nuevo OFP antes de iniciar el seguimiento.
+
+Una vez generado el OFP, el plan, el combustible, los datos de ruta y la salida específica de la aeronave en SimBrief quedan ligados a esa elección.

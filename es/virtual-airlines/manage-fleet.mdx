@@ -1,0 +1,216 @@
+---
+title: Flota de la aerolínea
+description: Arrienda, configura, posiciona, mantén y monitorea la flota de una aerolínea virtual.
+---
+
+# Gestionar aerolínea: Flota
+
+Usa **Flota** para controlar las aeronaves que opera una aerolínea. El espacio de trabajo combina el rendimiento de la flota con el control de aeronaves, arrendamientos, configuración, posicionamiento, mantenimiento y devoluciones de arrendamientos.
+
+La página administrativa de Flota es distinta de la pestaña **Flota** de solo lectura en el perfil público de una aerolínea. También es distinta de **Despacho**, donde un piloto selecciona una aeronave elegible para un vuelo.
+
+## Abrir Flota
+
+1. Abre una aerolínea activa desde **Aerolíneas**.
+2. Abre su perfil y selecciona **Gestionar aerolínea**.
+3. Selecciona **Flota**.
+
+La aerolínea operadora seleccionada determina qué aeronaves y resultados operativos estás gestionando. En un grupo, las aeronaves pertenecen a su aerolínea operadora aunque la red de aeropuertos y la tesorería sean compartidas. Tu rol controla si puedes ver la flota, cambiarla o gestionar arrendamientos y costos.
+
+## Panel de flota
+
+La fila superior cubre los últimos 12 meses de cada aeronave activa: cantidad de aeronaves (y cuántas están en tierra), vuelos liquidados, ingresos brutos, costos operativos y neto de la flota (ingresos menos costos).
+
+El **Panel** muestra después **Qué hay que hacer**: una línea por cada aeronave que necesita acción, la más urgente primero, con el motivo y el siguiente paso. Haz clic en una aeronave para abrirla en **Control de aeronaves**.
+
+| Motivo | Cuándo aparece | Siguiente paso |
+| --- | --- | --- |
+| En tierra | Un sistema rastreado está por debajo del 20%, o la aeronave está en tierra. | Reserva una reparación en la pestaña **Salud**. |
+| Servicio pendiente | Un sistema está por debajo del 40%, o se alcanzó un límite de revisión. Muestra qué sistema y su %. | Haz el servicio antes del próximo vuelo. |
+| Inactiva N días | Ningún vuelo liquidado en 14 días o más (se cuenta desde que entró a la flota si nunca voló). Un arrendamiento aparcado muestra su renta diaria reducida. | Asígnala a una ruta o devuelve el arrendamiento. |
+| Perdiendo dinero | Resultado neto por debajo de cero en los últimos 12 meses, después de al menos 3 vuelos liquidados. | Muévela a una mejor ruta o devuelve el arrendamiento. |
+| Servicio pronto | Un sistema está por debajo del 65%, o la salud está en la franja de advertencia. | Planea un servicio en un hub en los próximos vuelos. |
+
+Las aeronaves que están volando, generando ingresos o ya en mantenimiento no aparecen en la lista. Debajo de la lista, **Mejores ingresos** y **Mayores pérdidas** ordenan las cinco aeronaves principales por resultado neto de los últimos 12 meses. Tanto la lista como los rankings cubren toda la flota, no solo una página. Una flota nueva puede tener poco o ningún historial todavía.
+
+## Control de aeronaves
+
+Abre **Control de aeronaves** para:
+
+- buscar por matrícula, tipo de aeronave o estación;
+- ordenar por aeronave, estación, salud, combustible a bordo, vuelos, ingresos, costos o resultado neto;
+- navegar por páginas de aeronaves;
+- seleccionar una aeronave;
+- actualizar los datos actuales.
+
+La lista muestra la aeronave, la estación y el estado, la salud, el combustible a bordo y los vuelos, ingresos, costos y resultado neto de los últimos 12 meses. **Salud** es la salud general de la aeronave; debajo ves el sistema más desgastado con su propio % y estado (por ejemplo *Motores 38% · Servicio pendiente*), o **Todos los sistemas bien**. Selecciona una aeronave para abrir detalles como **Resumen**, **Salud**, **Economía**, **Vuelos** y **Configuración**. En **Vuelos**, un vuelo cuyo dinero todavía no se ha liquidado muestra **Aún no liquidado** en lugar de un resultado neto.
+
+El estado de la aeronave dice **Lista para volar**, **Reservada para un vuelo**, **Volando ahora**, **En mantenimiento** o **En tierra**. La propiedad dice **Propiedad de la aerolínea** o **Arrendada**.
+
+Los detalles pueden incluir vuelos recientes, trabajos de mantenimiento, movimientos y eventos de componentes. Una aeronave retirada no forma parte de la lista activa de Flota, pero sus registros históricos pueden seguir disponibles en otras partes.
+
+## Por qué una aeronave no puede volar
+
+Una aeronave bloqueada siempre muestra su motivo: una línea en la lista, y la lista completa bajo **Por qué [matrícula] no puede volar** en su panel de detalle. Cada motivo indica qué lo libera. Las retenciones que terminan solas muestran una cuenta regresiva en vivo.
+
+| Motivo | Qué significa | Qué lo libera |
+| --- | --- | --- |
+| Retención por accidente | En tierra durante 24 horas después de un accidente. | Se libera sola; luego FlyHub verifica si hace falta mantenimiento. |
+| Vuelo interrumpido | Un vuelo se detuvo antes de terminar. | Queda retenida hasta que el piloto reanude o se cierre el vuelo. Cuando aplica un plazo de recuperación, la cuenta regresiva lo muestra; después, el intento se descarta y la aeronave queda liberada. |
+| En vuelo / Reservada | Un piloto la está volando o la reservó. | Termina con el vuelo. Una reserva no iniciada se libera cuando termina su retención. |
+| En mantenimiento | Hay trabajo de servicio en curso. | Vuelve al servicio sola cuando termina el trabajo y todas las decisiones sobre hallazgos. |
+| Sistema por debajo del 20% | Un sistema rastreado está en tierra. | Programa mantenimiento (muévela primero a un hub si hace falta). |
+| Mantenimiento obligatorio | Salud por debajo del 40% en un hub. | Haz el servicio en ese hub. |
+| En tierra por un gerente | Un gerente cambió su estado, con el motivo si se dio uno. | Un gerente la devuelve al servicio. |
+| Temporalmente no disponible | Una retención con tiempo límite. | Se libera sola. |
+| Traslado a un hub | Salud por debajo del 40% lejos de un hub. Solo se permite un traslado sin carga de pago. | Vuélala vacía a un hub, o muévela allí. |
+| Mantenimiento pendiente | Un sistema está por debajo del 40%, se alcanzó un límite de revisión (horas o ciclos), o un elemento diferido está vencido. | Haz el servicio, o usa **Volar de todos modos por 7 días**. |
+| Mantenimiento reservado | Hay un servicio reservado. Los vuelos que se superponen con la ventana del servicio no pueden reservarse. | Comienza solo cuando llegue su hora; **Iniciar ahora** una vez llegue el momento. |
+| Solo tramos de menos de N h | Un hallazgo diferido limita la duración de los tramos. | Repáralo en el próximo servicio. |
+
+Si un estado no tiene una causa registrada, la página lo indica. Contacta al soporte de FlyHub con la matrícula.
+
+## Arrendar una aeronave
+
+Selecciona **Arrendar aeronave** para elegir del catálogo de arrendamiento disponible de FlyHub.
+
+1. Busca o filtra el catálogo por fabricante o familia.
+2. Revisa la base de la aeronave, el tipo y la información operativa.
+3. Elige el perfil de SimBrief cuando haya más de uno disponible.
+4. Configura la matrícula, el nombre, la capacidad de cabina y de carga.
+5. Revisa el costo diario y las condiciones.
+6. Confirma el arrendamiento.
+
+Los arrendamientos son continuos. La renta diaria se fija al firmar y sigue corriendo cada día hasta que devuelvas la aeronave; un arrendamiento nunca termina solo. Los primeros 30 días son un plazo mínimo: devolverla después de esa fecha es gratis, pero devolverla antes cuesta 30 días extra de renta además de la renta ya pagada. Flota muestra la renta diaria, la fecha en que la aeronave queda libre para devolverla y la tarifa por devolución anticipada.
+
+Para firmar, la aerolínea necesita efectivo suficiente para 30 días del nuevo arrendamiento, más 7 días de sus costos operativos actuales (arrendamientos, cuotas de aeropuertos y hubs, cuotas de horarios) y cualquier mantenimiento reservado. La pantalla de arrendamiento muestra este monto y deshabilita la firma cuando el saldo es insuficiente.
+
+Una aeronave arrendada que lleva más de 14 días en la flota y no tiene ningún vuelo liquidado en los últimos 14 días se factura al 40% de su renta diaria mientras está aparcada. Su próximo vuelo liquidado la devuelve a la tarifa completa.
+
+Flota no ofrece una acción de compra directa. Las aeronaves nuevas se adquieren mediante el flujo de arrendamiento o de lanzamiento disponible.
+
+## Configurar una aeronave
+
+Desde la configuración de una aeronave, puedes cambiar elementos compatibles como:
+
+- matrícula;
+- nombre para mostrar;
+- perfil de SimBrief;
+- distribución de asientos de pasajeros;
+- configuración de carga;
+- preajustes de cabina.
+
+Los límites actuales del formulario incluyen:
+
+- matrícula: de 2 a 12 caracteres y única dentro del ámbito correspondiente;
+- hasta 1,000 asientos por clase;
+- hasta 10,000 m³ de carga;
+- hasta 1,000,000 kg de peso de carga;
+- sin pesos personalizados más allá de las especificaciones publicadas de la aeronave.
+
+Las aeronaves de pasajeros necesitan al menos un asiento de pasajero. Las aeronaves solo de carga no pueden llevar pasajeros. Las aeronaves VIP usan una configuración fija. Las especificaciones publicadas de la aeronave siguen siendo la autoridad final.
+
+### Espacio de cabina
+
+El máximo de pasajeros de una aeronave es su capacidad toda en económica. Los asientos más grandes ocupan más piso de cabina, medido en asientos económicos:
+
+| Clase | Espacio por asiento |
+| --- | ---: |
+| Económica | 1 |
+| Premium economy | 1.25 |
+| Business | 2 |
+| Primera | 3 |
+
+La cabina cabe cuando el espacio total se mantiene dentro del máximo de pasajeros. En una aeronave con 853 asientos, 14 de primera, 76 business y 427 económicos usan 621 de 853, así que caben. 180 de primera y 260 business usan 1,060, así que no caben. Los controles deslizantes se detienen en lo que todavía cabe, y los preajustes de cabina construyen distribuciones que caben. Las cabinas VIP de aviación general y de jets ejecutivos están exentas.
+
+Cuando se introdujo el espacio de cabina, FlyHub corrigió las aeronaves cuyas cabinas no cabían. Se mantuvieron los asientos económicos y las clases premium se redujeron juntas hasta que la cabina cupo. Cada aeronave corregida puede reconfigurarse una vez gratis dentro de los 60 días; Flota muestra la fecha, y el dueño de la aerolínea recibió un aviso en la Bandeja de entrada. El historial de gestión registra el cambio.
+
+Puedes crear un perfil personal de SimBrief cuando lo necesites. Debe pertenecerte y coincidir con el tipo de aeronave.
+
+## Reservar una aeronave
+
+Abre una aeronave y busca **Quién puede volarla** en su Resumen. Puedes reservar la aeronave para ciertos tipos de trabajo, para ciertos pilotos, o para ambos:
+
+- **Trabajo que puede volar**: rutas programadas, vuelos libres, tours y charters y eventos (misiones de tablero de charters y eventos de red). Haz clic en **Solo charters** para una aeronave dedicada a charters.
+- **Pilotos que pueden volarla**: todos los pilotos que pueden volar el tipo, o desde un rango determinado en adelante. Esto requiere tener los rangos activados en Recompensas. El personal con acceso a todas las aeronaves siempre puede volarla.
+
+Los pilotos ven las aeronaves reservadas con una etiqueta como **Flota de charters**, y la escalera de rangos las muestra bajo el rango que las desbloquea. Una aeronave reservada sigue las reglas normales de acceso a aeronaves, así que un piloto necesita ambas cosas. Los vuelos ya reservados no se ven afectados cuando cambias una reserva.
+
+## Agregar una foto de la aeronave
+
+El flujo de fotos acepta una imagen JPEG, PNG o WebP en formato horizontal. El formulario actual exige al menos 1,280 × 720 píxeles y un archivo de no más de 4 MiB. FlyHub crea una versión privada optimizada para mostrarla.
+
+Si una foto es rechazada, usa un formato compatible, una imagen horizontal y el tamaño que muestra el formulario. Una foto faltante no impide que la aeronave opere.
+
+## Mover una aeronave
+
+Desde **Resumen**, elige como destino un aeropuerto activo de la red de la aerolínea. Busca por código ICAO o nombre del aeropuerto, y selecciona una de las estaciones mostradas.
+
+- Moverla a un hub activo y consolidado es gratis.
+- Moverla a otro aeropuerto activo de la red tiene una tarifa por distancia, que se muestra antes de confirmar.
+- La tarifa se cobra al confirmar el traslado.
+- En lugar de pagar, un piloto puede volar la aeronave hasta allí vacía.
+- El destino debe pertenecer a la red activa.
+- Un traslado de mantenimiento debe terminar en un hub activo.
+- Un traslado de mantenimiento opera sin pasajeros ni carga.
+
+La aeronave debe estar disponible para moverse. Un vuelo reservado o activo, o un estado de mantenimiento incompatible, pueden bloquear la acción.
+
+### Combustible
+
+El combustible a bordo se traslada entre vuelos. Solo se factura el combustible agregado encima. El precio del combustible depende de dónde sale el vuelo: hub ×0.85, otro aeropuerto de la red ×1.00, fuera de la red ×1.25. Los programas pueden modificar estos precios.
+
+## Mantener una aeronave
+
+El mantenimiento tiene su propia página: [Mantenimiento](/es/virtual-airlines/manage-maintenance). En resumen:
+
+- Abre la pestaña **Salud** de una aeronave y selecciona **Planear servicio** para comparar una **Revisión rápida** (6 h), una **Reparación dirigida** (un sistema), un **Servicio estándar** (24 h) y una **Revisión mayor** (72 h). Inicia ahora o reserva una hora en cualquier hub.
+- Cada hub tiene bahías de hangar. Cuando están llenas, un servicio reservado espera y empieza solo.
+- La tripulación puede encontrar algo durante el servicio. Tú decides si lo arreglas ahora o lo difieres durante una cantidad de vuelos.
+- **Flota → Mantenimiento** muestra los hangares, las decisiones pendientes, las sugerencias, un planificador de 7 días, la confiabilidad y los aterrizajes más suaves.
+
+La salud de la aeronave puede leerse **Buena**, **Servicio pronto**, **Mantenimiento pendiente**, **Traslado a un hub**, **Servicio en hub**, **En mantenimiento** o **En tierra**. Mientras haya mantenimiento pendiente, los pilotos no pueden reservar la aeronave salvo que un gerente elija **Volar de todos modos por 7 días** (se rechaza por debajo del 55% de salud).
+
+## Devolver una aeronave arrendada
+
+Antes de seleccionar **Devolver aeronave**, resuelve todos los vuelos reservados o activos. La aeronave debe estar disponible o en tierra, y el personal que actúa debe tener el acceso requerido a aeronaves, arrendamientos y finanzas.
+
+La confirmación muestra lo que se cobra ahora: nada después del plazo mínimo, o 30 días de renta extra antes de él. Tras confirmar, la renta diaria se detiene, la aeronave sale de la flota activa y su historial sigue disponible. La página no tiene una acción de deshacer directa.
+
+## Transferir una aeronave dentro de un grupo
+
+Si tu grupo opera más de una aerolínea, Flota puede ofrecer una transferencia a otra aerolínea operadora activa del mismo grupo. Selecciona el destino y completa el motivo que pide el formulario.
+
+La aeronave debe estar disponible o en tierra, sin vuelos reservados ni activos y sin mantenimiento programado o en curso. El origen y el destino deben ser aerolíneas activas del grupo, y el personal que actúa debe tener el acceso requerido en ambos contextos. Un motivo de transferencia normalmente tiene entre 3 y 500 caracteres.
+
+## Roles y acciones bloqueadas
+
+Los dueños y gerentes normalmente tienen acceso amplio a Flota. El personal de Flota puede gestionar el trabajo relacionado con aeronaves, mientras que operaciones y otros roles pueden tener acceso de solo lectura o limitado. Cada acción se verifica contra el rol y el estado actual de la aerolínea.
+
+Motivos comunes por los que una acción no está disponible:
+
+- un vuelo activo o reservado;
+- mantenimiento en curso;
+- una aeronave fuera de un hub requerido;
+- condición insuficiente;
+- fondos insuficientes del grupo;
+- una matrícula duplicada;
+- una configuración no válida;
+- un destino fuera de la red;
+- un permiso faltante en la aerolínea operadora seleccionada.
+
+Si un botón está visible pero la confirmación es rechazada, actualiza Flota y verifica el estado de la aeronave, el destino, los fondos y el acceso del rol antes de intentarlo de nuevo.
+
+## Flota, perfiles públicos y Despacho
+
+La pestaña Flota del perfil público es de solo lectura y puede mostrar una flota de todo el grupo con filtros y actividad resumida. No puede arrendar, configurar, mantener, mover, transferir ni retirar aeronaves.
+
+Despacho solo lista las aeronaves elegibles para la operación seleccionada. Verifica el propósito de la aeronave, el tipo, la estación, la disponibilidad, el estado, el estado de mantenimiento y los requisitos de la ruta. Un traslado de mantenimiento en Despacho es un vuelo especial sin pasajeros ni carga; no es lo mismo que un traslado administrativo de Flota.
+
+Flota no ofrece compra directa, retiro individual de aeronaves ni controles de ejecución de vuelos. Usa [Despacho](/es/virtual-airlines/dispatch), [Mis vuelos](/es/virtual-airlines/my-flights) y [Operaciones](/es/virtual-airlines/manage-operations) para esas partes de la experiencia.
+
+## Estados de carga, vacíos y recuperación
+
+Flota puede mostrar estados de carga separados para el acceso, la lista de flota, la aeronave seleccionada, el catálogo de arrendamiento, los perfiles de SimBrief, las imágenes y los comandos. También puede mostrar que no hay aeronave seleccionada, que no hay resultados de búsqueda, que no hay vuelos completados, que no hay costos o que no hay historial de mantenimiento.
+
+Si Flota no puede cargar, usa **Actualizar** o vuelve a cargar la página. Si un comando falla, no des por hecho que se aplicó: vuelve a abrir la aeronave y confirma su estación, condición, arrendamiento y disponibilidad. Sigue el mensaje que muestre la página para el siguiente paso.

@@ -1,0 +1,188 @@
+---
+title: "Mapa ao vivo"
+description: "Acompanhe o tráfego ao vivo da FlyHub, filtre voos e incorpore um mapa da companhia aérea no seu site."
+---
+
+O Mapa ao vivo mostra o tráfego ativo da FlyHub em um mapa-múndi.
+
+Use-o para acompanhar os seus próprios voos e os de outros pilotos visíveis.
+
+<Frame>
+  ![Screenshot 2026 05 02 203155](/images/Screenshot-2026-05-02-203155.png)
+</Frame>
+
+## O que o Mapa ao vivo mostra
+
+O Mapa ao vivo pode mostrar:
+
+- Tráfego de Voo Livre.
+- Tráfego de Carreira.
+- Tráfego de companhias aéreas virtuais.
+- Voos rastreados online.
+- Voos offline/manuais com progresso simulado.
+- Linhas de rota.
+- Trajetórias de voo.
+- Cartões de piloto.
+- Selos de rede quando detectados.
+
+## Filtros de tráfego
+
+O cabeçalho permite ativar ou desativar:
+
+- Tráfego de Voo Livre.
+- Tráfego de Carreira.
+- Tráfego de companhias aéreas virtuais.
+
+O contador mostra quantos voos estão visíveis em relação aos voos ativos. Desligar um tipo de tráfego oculta os voos desse tipo no mapa.
+
+Se o mapa estiver reconectando, o contador pode mostrar a última contagem de tráfego conhecida.
+
+## Pesquisa
+
+Quando nenhum voo está selecionado, você pode pesquisar.
+
+A pesquisa pode encontrar:
+
+- Indicativo de chamada.
+- ICAO da companhia aérea.
+- Nome do piloto.
+
+Selecione um resultado para focar esse voo no mapa.
+
+## Selecionando um voo
+
+Clique em um marcador de avião para selecioná-lo.
+
+O cartão do voo selecionado pode mostrar:
+
+- Logo ou ICAO da companhia aérea.
+- Indicativo de chamada.
+- Tipo de aeronave.
+- Selo de histórico quando relevante.
+- Origem e destino.
+- Barra de progresso.
+- Milhas náuticas voadas.
+- Milhas náuticas restantes.
+- Nome e avatar do piloto.
+- Rótulo de nível.
+- Faixa de rede quando VATSIM ou IVAO for detectado.
+
+Clique no fundo do mapa ou no botão de fechar para limpar o voo selecionado.
+
+## Voos online
+
+Os voos online usam telemetria recente do simulador.
+
+Eles mostram:
+
+- Posição atual.
+- Proa.
+- Progresso da rota.
+- Trajetória quando há pontos suficientes.
+- Rótulos da rota e dos waypoints do OFP quando disponíveis.
+
+Se a telemetria ficar desatualizada, o voo pode sumir do mapa até ser atualizado novamente.
+
+## Voos offline
+
+Voos offline podem aparecer no Mapa ao vivo usando o progresso offline.
+
+Como não há telemetria ao vivo do simulador, a FlyHub estima a posição ao longo da rota planejada.
+
+Voos offline podem mostrar:
+
+- Selo de offline.
+- Estado Aguardando check-in.
+- Progresso estimado.
+- Distância restante.
+- Fase atual quando disponível.
+
+Os marcadores offline se movem de forma diferente dos marcadores com telemetria online, porque a posição é estimada.
+
+## Camadas do mapa
+
+O mapa pode mostrar:
+
+- Marcadores de avião.
+- Rótulos de indicativo.
+- Pontos de origem e destino.
+- Linha de rota.
+- Trajetória real ou estimada.
+- Rótulos da rota e dos waypoints do OFP.
+
+O estilo do mapa segue o modo claro ou escuro.
+
+## Incorpore o Mapa ao vivo no seu site
+
+Você pode incorporar o mapa público ao vivo em qualquer site que aceite iframes HTML, incluindo um site próprio, WordPress, Squarespace, Webflow ou Wix. Os visitantes podem acompanhar o tráfego, pesquisar e selecionar voos sem entrar na FlyHub.
+
+O mapa incorporado mantém a interface limpa. Defina os filtros de tráfego na URL do iframe; o mapa não tem barra de filtros nem painel de configuração de incorporação.
+
+<Steps>
+  <Step title="Escolha a URL do mapa">
+    Comece com `https://flyhub.app/embed/live-map` para mostrar todo o tráfego público. Adicione os parâmetros opcionais de URL abaixo para escolher uma companhia aérea, tipo de aeronave, aeroporto, método de rastreamento ou tipos de tráfego.
+
+    Por exemplo, `?airline=FHW&traffic=virtual_airlines` mostra apenas as operações da companhia aérea virtual FlyHub First Wings. Substitua `FHW` pelo código ICAO de três letras da sua companhia. Omita `airline` para incluir todas as companhias aéreas.
+  </Step>
+  <Step title="Adicione o iframe ao seu site">
+    Copie o exemplo de HTML abaixo e edite a URL do `src` para os seus filtros. Cole-o no bloco de HTML personalizado ou no elemento de incorporação do seu site, ou diretamente no HTML de um site próprio.
+
+    Por exemplo, use um bloco **HTML personalizado** no WordPress ou um elemento **Incorporar HTML** no Wix. O exemplo ocupa toda a largura disponível e tem 650 pixels de altura; ajuste a altura conforme a sua página.
+  </Step>
+</Steps>
+
+Por exemplo, esta incorporação mostra o tráfego da companhia aérea virtual FlyHub First Wings com o tema escuro. Substitua `FHW` pelo código ICAO da sua companhia, ou remova `airline=FHW` para mostrar o tráfego de todas as companhias aéreas:
+
+```html
+<iframe
+  src="https://flyhub.app/embed/live-map?airline=FHW&amp;traffic=virtual_airlines&amp;theme=dark"
+  title="FlyHub First Wings live traffic"
+  width="100%"
+  height="650"
+  style="border:0"
+  loading="lazy">
+</iframe>
+```
+
+### Filtre o tráfego pela URL
+
+Você pode alterar as configurações opcionais da URL de incorporação:
+
+| Configuração | Exemplo | O que faz |
+| --- | --- | --- |
+| `airline` | `airline=FHW` | Mostra os voos pertencentes ao ICAO daquela companhia aérea. |
+| `aircraft` | `aircraft=A320` | Mostra aquele tipo de aeronave. |
+| `airport` | `airport=EGLL` | Mostra partidas ou chegadas naquele aeroporto. |
+| `tracking` | `tracking=offline` | Aceita `all`, `online` ou `offline`. |
+| `traffic` | `traffic=virtual_airlines` | Aceita `free_flight`, `career` e `virtual_airlines`, separados por vírgula. Use `none` para ocultar todos os tipos de tráfego. |
+| `theme` | `theme=light` | Aceita `dark` ou `light`. O tema padrão da incorporação é o escuro. |
+
+Deixe um filtro de fora para incluir todos os voos desse filtro. Sem a configuração `traffic`, os três tipos de tráfego são incluídos.
+
+Os filtros se combinam: `airline=FHW&airport=EGLL` mostra apenas voos FHW que partem de ou chegam a EGLL. O filtro de companhia aérea compara o ICAO da companhia do voo, não um prefixo de indicativo. Rastreamento se refere à telemetria online ou ao progresso offline, não ao VATSIM ou IVAO.
+
+Para mudar o tráfego exibido, edite a URL `src` do iframe. Esses filtros controlam apenas a exibição do tráfego público; não concedem acesso a dados privados nem exigem chave de API.
+
+O mapa se atualiza automaticamente. O link **FlyHub** abre o Mapa ao vivo completo do site em uma nova aba.
+
+### Mapa vazio ou incorporação que não carrega
+
+- **Nenhum voo ao vivo corresponde a esses filtros:** pode não haver voos ativos para a companhia aérea selecionada, ou os outros filtros podem estar excluindo esses voos. Remova ou amplie os parâmetros de filtro na URL do iframe.
+- **Esperando a rede de rotas inteira:** o Mapa ao vivo mostra os voos que estão sendo rastreados no momento. Ele não mostra todas as rotas programadas quando ninguém está voando nelas.
+- **Incorporação em branco ou cortada:** use a URL `/embed/live-map` e aumente a altura do elemento HTML. A página normal `/live-map` e outras páginas da FlyHub não podem ser incorporadas.
+- **Seu site bloqueia incorporações externas:** verifique se as configurações de incorporação permitem conteúdo de `https://flyhub.app`.
+
+## Comportamento de atualização
+
+O Mapa ao vivo se atualiza automaticamente.
+
+Ele atualiza com mais frequência quando há tráfego ativo e com menos frequência quando a página está oculta ou sem movimento.
+
+Se um voo selecionado desaparecer ou ficar desatualizado, a FlyHub limpa a seleção.
+
+## Erros comuns
+
+- Esperar que voos offline mostrem telemetria real.
+- Pesquisar enquanto um cartão de voo está selecionado.
+- Supor que todo voo ativo é público ou visível.
+- Esperar que um voo online desatualizado continue no mapa para sempre.

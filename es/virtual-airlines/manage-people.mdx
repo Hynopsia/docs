@@ -1,0 +1,96 @@
+---
+title: "Gestionar aerolínea: Personal"
+description: Revisa solicitudes, gestiona la plantilla y asigna roles del personal para una aerolínea virtual.
+---
+
+# Gestionar aerolínea: Personal
+
+Usa **Personal** para gestionar las solicitudes de membresía, la plantilla activa, los roles del personal y la actividad de los pilotos. Es una página administrativa; la pestaña [Pilotos](/es/virtual-airlines/airline-pilots) del perfil público es de solo lectura.
+
+## Abrir Personal
+
+1. Abre una aerolínea activa desde **Aerolíneas**.
+2. Abre su perfil y selecciona **Gestionar aerolínea**.
+3. Selecciona **Personal**.
+
+Personal usa la **plantilla compartida del grupo**. Las solicitudes, los pilotos y los roles del personal pertenecen al grupo cuando la aerolínea forma parte de uno, aunque cada aerolínea operadora conserve sus propias aeronaves, rutas, horarios y resultados de vuelo.
+
+Personal está disponible para los miembros activos con acceso a Personal. Normalmente lo tienen los roles de Dueño, Gerente y Gerente de Pilotos. Los roles solo de piloto no pueden gestionar Personal. Las acciones sobre membresías requieren acceso para gestionar membresías, y asignar o revocar roles del personal requiere acceso para gestionar roles.
+
+## Resumen de pilotos
+
+La pestaña **Resumen de pilotos** muestra:
+
+- pilotos activos;
+- solicitudes pendientes;
+- pilotos inactivos durante 30 días o más;
+- miembros del personal.
+
+También puede mostrar la actividad de la plantilla, las puntuaciones de los pilotos, los **XP de aerolínea** por piloto, la distribución de rangos, el estado de la membresía, el historial de desempeño de cada piloto y el historial de participación. Usa el rango de 30 días, 90 días, un año o desde la fundación, cuando esté disponible. Las puntuaciones y la participación se basan en los vuelos VA aceptados.
+
+## Solicitudes
+
+Solicitudes contiene las solicitudes de membresía pendientes. Selecciona un solicitante para revisar su perfil, sus vuelos aceptados, el tiempo de bloque, la puntuación, los strikes, los XP de aerolínea, el rango actual del solicitante, la fecha de solicitud, el último vuelo y la información de inactividad.
+
+### Aceptar una solicitud
+
+1. Selecciona una solicitud pendiente.
+2. Revisa el perfil del solicitante y el historial de vuelos disponible.
+3. Selecciona **Aceptar solicitud**.
+4. Confirma **Aceptar piloto**.
+
+Al aceptar, la membresía se activa, se registra la versión de política vigente, se crean las estadísticas VA del piloto, se le asigna el rol de Piloto y se le envía la notificación de bienvenida a través de la Bandeja de entrada. Aceptar no pide un motivo aparte.
+
+### Rechazar una solicitud
+
+Selecciona **Rechazar**, escribe un motivo de al menos tres caracteres y confirma. La solicitud queda rechazada y el motivo queda registrado.
+
+## Acciones sobre la plantilla
+
+La plantilla incluye miembros activos y suspendidos. Busca por nombre o rango y usa **Anterior** y **Siguiente** para navegar 25 pilotos por página. El número al final de cada fila es **días inactivo**: los días desde el último vuelo del piloto o su última actividad en la aerolínea.
+
+Los **XP de aerolínea** de un registro de piloto son los XP que ese piloto ha ganado en los vuelos de esta aerolínea. Los vuelos y las horas migrados nunca suman a este valor.
+
+## Migrar vuelos y horas
+
+¿Vas a pasar tu aerolínea desde Newsky, smartCARS, vAMSYS, phpVMS, VAM u otro sistema? Abre un piloto y elige **Migrar vuelos y horas**. Introduce el número de vuelos, las horas o ambos, indica la plataforma anterior y explica cómo los verificaste, por ejemplo con una exportación de la bitácora.
+
+Los vuelos y las horas migrados cuentan para los requisitos de rango y de logros, así que el piloto asciende directamente al rango que su historial le da. Se muestran por separado de los vuelos de FlyHub («FlyHub · migrado») y nunca crean entradas de bitácora ni XP de aerolínea. Si ya migraste las horas de un piloto, añade una segunda migración solo con los vuelos.
+
+El personal con permiso de gestión de personas puede revocar una migración. Los rangos que el piloto ya tiene se conservan; usa las herramientas de rango si alguno debe cambiar.
+
+- **Suspender** a un piloto activo con un motivo.
+- **Restaurar** a un piloto suspendido; la interfaz pide un motivo.
+- **Eliminar** a un miembro suspendido con un motivo.
+
+La página puede exigir que un piloto activo esté suspendido antes de poder eliminarlo. Terminar una membresía revoca sus permisos de personal activos.
+
+## Strikes y moderación automática
+
+El registro de un piloto muestra **Último vuelo VA hace N días** (vuelos VA completados o desviados en cualquier parte del grupo).
+
+Cuando la aerolínea activa la moderación automática, el registro también muestra las reglas que aplican a ese piloto:
+
+- **Strikes** aparecen como «N de M», donde M es el siguiente paso (suspensión o eliminación). Un strike es un vuelo aceptado con una puntuación inferior a la calificación de advertencia de la aerolínea. Los strikes se reinician cada mes UTC; el registro indica el mes que se cuenta (por ejemplo, octubre de 2026).
+- **Inactividad**: el piloto es eliminado automáticamente después del número de días establecido sin un vuelo VA completado.
+- **Mínimo mensual**: el registro muestra cuántos vuelos VA tiene el piloto este mes frente al mínimo; los pilotos por debajo se eliminan al cierre del mes.
+
+El Dueño nunca recibe moderación automática. Con la moderación automática desactivada, ninguna de estas reglas se aplica. Marcar un puntaje bajo como revisado en [Operaciones](/es/virtual-airlines/manage-operations) no quita un strike.
+
+## Rangos y roles del personal
+
+**Rangos** es una vista de solo lectura que muestra el número de pilotos, vuelos, horas y puntuación media por rango. Los requisitos de rango, los ascensos, los rangos honoríficos y los bloqueos de rango se gestionan en [Recompensas](/es/virtual-airlines/manage-rewards); usa **Editar rangos en Recompensas** si tu rol incluye Recompensas.
+
+**Roles del personal** muestra a todos los miembros activos que tienen un rol de personal, con el mismo total que aparece en la pestaña, y las secciones que incluye cada rol. Los usuarios con acceso para gestionar roles pueden **Otorgar** o **Revocar** un rol elegible a un miembro activo. El rol de Dueño no se puede cambiar desde Personal; la propiedad se gestiona en [Propiedad](/es/virtual-airlines/manage-ownership).
+
+## Límites y salvaguardas
+
+La vista estándar de la plantilla solicita 25 filas y admite de 10 a 50 filas por página. Una plantilla compartida gratuita admite hasta 20 pilotos activos; el Fundador debe desbloquear más capacidad mediante el plan disponible antes de poder superar ese límite. La admisión sigue las reglas publicadas de la aerolínea.
+
+Las acciones que cambian membresías o roles requieren confirmación. Las revocaciones y las acciones destructivas sobre membresías requieren un motivo. FlyHub protege contra envíos repetidos, así que espera el resultado antes de enviar la misma acción otra vez.
+
+## Estados de carga, vacíos y error
+
+Si no hay ninguna aerolínea seleccionada, elige una desde el espacio de gestión. Si tu rol no incluye Personal, pide acceso al Fundador o a un Gerente. Cada lista tiene su propio mensaje vacío, como **No hay solicitudes en espera** o **Aún no hay personal**, y una búsqueda sin resultados lo indica.
+
+Si una lista o un historial no cargan, actualiza la vista correspondiente o recarga la página. Un problema temporal de carga no debe interpretarse como una decisión sobre la membresía. Sigue la instrucción de recuperación que muestre la página.

@@ -1,0 +1,96 @@
+---
+title: Pessoas da companhia
+description: Analise candidaturas, gerencie a lista de membros e atribua papéis da equipe em uma companhia aérea virtual.
+---
+
+# Gerenciar companhia: Pessoas
+
+Use **Pessoas** para gerenciar candidaturas de associação, a lista ativa de membros, os papéis da equipe e a atividade dos pilotos. Esta é uma página administrativa; a aba [Pilotos](/pt-BR/virtual-airlines/airline-pilots) do perfil público é somente leitura.
+
+## Abrir Pessoas
+
+1. Abra uma companhia ativa em **Companhias**.
+2. Abra o perfil dela e selecione **Gerenciar companhia**.
+3. Selecione **Pessoas**.
+
+Pessoas usa a **lista compartilhada do grupo**. Candidaturas, pilotos e papéis da equipe pertencem ao grupo quando a companhia faz parte de um grupo, mesmo que cada companhia operadora mantenha as próprias aeronaves, rotas, programações e desempenho de voo.
+
+Pessoas está disponível para membros ativos com acesso a Pessoas. Os papéis de Proprietário, Gerente e Gerente de Pilotos normalmente têm esse acesso. Papéis apenas de piloto não podem gerenciar Pessoas. Ações de associação exigem acesso de gestão de membros, e atribuir ou revogar papéis da equipe exige acesso de gestão de papéis.
+
+## Visão geral dos pilotos
+
+A aba **Visão geral dos pilotos** resume:
+
+- pilotos ativos;
+- candidaturas pendentes;
+- pilotos inativos há 30 dias ou mais;
+- membros da equipe.
+
+Ela também pode mostrar a atividade da lista, as notas dos pilotos, o **XP da companhia** por piloto, a distribuição de postos, a situação da associação, o histórico de desempenho e o histórico de participação dos pilotos. Use o intervalo de 30 dias, 90 dias, um ano ou desde a fundação, quando disponível. Notas e participação se baseiam em voos VA aceitos.
+
+## Candidaturas
+
+Candidaturas reúne as solicitações de associação pendentes. Selecione um candidato para revisar o perfil dele, os voos aceitos, as horas de bloco, a nota, as advertências, o XP da companhia, o posto atual do candidato, a data da candidatura, o último voo e as informações de inatividade.
+
+### Aceitar uma candidatura
+
+1. Selecione uma candidatura pendente.
+2. Revise o perfil do candidato e o histórico de voos disponível.
+3. Selecione **Aceitar candidatura**.
+4. Confirme **Aceitar piloto**.
+
+A aceitação ativa a associação, registra a versão atual da política, cria as estatísticas VA do piloto, concede o papel de Piloto e envia a notificação de boas-vindas pela Caixa de entrada. A aceitação não pede um motivo separado.
+
+### Recusar uma candidatura
+
+Selecione **Recusar**, informe um motivo com pelo menos três caracteres e confirme. A candidatura passa a recusada e o motivo fica registrado.
+
+## Ações sobre a lista
+
+A lista inclui membros ativos e suspensos. Pesquise por nome ou posto e use **Anterior** e **Próxima** para navegar por 25 pilotos por página. O número no fim de cada linha são os **dias ociosos**: dias desde o último voo do piloto ou a última atividade na companhia.
+
+O **XP da companhia** em um registro de piloto é o XP que ele ganhou nos voos desta companhia. Voos e horas migrados nunca entram nessa conta.
+
+## Migrar voos e horas
+
+Vai trazer sua companhia de Newsky, smartCARS, vAMSYS, phpVMS, VAM ou outro sistema? Abra um piloto e escolha **Migrar voos e horas**. Informe a quantidade de voos, as horas ou ambos, escolha a plataforma anterior e diga como você conferiu os dados, por exemplo com uma exportação do diário de bordo.
+
+Voos e horas migrados contam para os requisitos de posto e de conquistas, então o piloto é promovido diretamente ao posto que o histórico dele garante. Eles aparecem separados dos voos do FlyHub ("FlyHub · migrado") e nunca criam registros no diário de bordo nem XP da companhia. Se você já migrou as horas de um piloto, faça uma segunda migração apenas com os voos.
+
+A equipe com permissão de gestão de pessoas pode revogar uma migração. Os postos que o piloto já possui são mantidos; use as ferramentas de posto se algum precisar mudar.
+
+- **Suspender** um piloto ativo com um motivo.
+- **Restabelecer** um piloto suspenso; a interface pede um motivo.
+- **Remover** um membro suspenso com um motivo.
+
+A página pode exigir que um piloto ativo seja suspenso antes de poder ser removido. Encerrar uma associação revoga as funções ativas de equipe.
+
+## Advertências e moderação automática
+
+O registro de um piloto mostra **Último voo VA há N dias** (voos VA concluídos ou desviados em qualquer lugar do grupo).
+
+Quando a companhia liga a moderação automática, o registro também mostra as regras que se aplicam ao piloto:
+
+- **Advertências** aparecem como "N de M", em que M é a próxima etapa (suspensão ou remoção). Uma advertência é um voo aceito com nota abaixo da faixa de aviso da companhia. As advertências são zeradas a cada mês UTC; o registro informa o mês que está sendo contado (por exemplo, outubro de 2026).
+- **Inatividade** — o piloto é removido automaticamente após o número de dias definido sem um voo VA concluído.
+- **Mínimo mensal** — o registro mostra quantos voos VA o piloto fez no mês em relação ao mínimo; pilotos abaixo dele são removidos no fim do mês.
+
+O Proprietário nunca é moderado automaticamente. Com a moderação automática desligada, nenhuma dessas regras é aplicada. Marcar uma nota baixa como revisada em [Operações](/pt-BR/virtual-airlines/manage-operations) não remove uma advertência.
+
+## Postos e papéis da equipe
+
+**Postos** é uma visão somente leitura que mostra a quantidade de pilotos, voos, horas e nota média por posto. Os requisitos de posto, as promoções, os postos honorários e os bloqueios de posto são gerenciados em [Recompensas](/pt-BR/virtual-airlines/manage-rewards); use **Editar postos em Recompensas** se o seu papel incluir Recompensas.
+
+**Papéis da equipe** lista todos os membros ativos que têm um papel de equipe, com o mesmo total mostrado na aba, e as seções que cada papel inclui. Usuários com acesso de gestão de papéis podem **Conceder** ou **Revogar** um papel elegível para um membro ativo. O papel de Proprietário não pode ser alterado em Pessoas; a propriedade é gerenciada em [Propriedade](/pt-BR/virtual-airlines/manage-ownership).
+
+## Limites e salvaguardas
+
+A visão padrão da lista solicita 25 linhas e aceita de 10 a 50 linhas por página. Uma lista compartilhada gratuita aceita até 20 pilotos ativos; o Fundador precisa desbloquear mais capacidade pelo plano disponível antes que o limite possa ser ultrapassado. A admissão ainda segue os requisitos publicados pela companhia.
+
+Ações que alteram a associação ou os papéis exigem confirmação. Revogações e ações destrutivas de associação exigem um motivo. O FlyHub protege contra envios repetidos, então aguarde o resultado antes de enviar a mesma ação de novo.
+
+## Estados de carregamento, vazio e erro
+
+Se nenhuma companhia estiver selecionada, escolha uma no espaço de gestão. Se o seu papel não incluir Pessoas, peça acesso ao Fundador ou a um Gerente. Cada lista tem sua própria mensagem de vazio, como **Nenhuma candidatura aguardando** ou **Nenhum membro da equipe ainda**, e uma pesquisa sem resultados informa isso.
+
+Se uma lista ou um histórico não carregar, atualize a visão relevante ou recarregue a página. Um problema temporário de carregamento não deve ser interpretado como uma decisão sobre a associação. Siga a instrução de recuperação mostrada pela página.

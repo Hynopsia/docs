@@ -1,0 +1,60 @@
+---
+title: "Virtuelle Airlines: Meine Flüge"
+description: Starte, verfolge, stelle wieder her und schließe deine Flüge für virtuelle Airlines ab.
+---
+
+# Meine Flüge
+
+**Meine Flüge** ist die Betriebsliste für deine Flüge bei virtuellen Airlines. Die VA-Ansicht nutzt denselben Arbeitsbereich wie der Rest von FlyHub, hält aber Airline, Route, Flugzeug und Aktivitätskontext bei jedem Einsatz bereit.
+
+## Die Warteschlange
+
+Flüge können so erscheinen:
+
+- **Aktiv**: Der Flug läuft gerade.
+- **Als Nächstes**: Der nächste Flug in deiner Warteschlange.
+- **Vorheriger ausstehend**: Ein früherer Flug muss zuerst abgeschlossen oder geklärt werden.
+- **Ausstehend**: Gebucht und wartet auf sein Betriebsfenster.
+
+Die Warteschlange kann außerdem Wetter und den Airline-Kontext des Einsatzes zeigen. Ein aktiver Flug kann Flugzeug, Nutzlast, Zero-Fuel-Gewicht, Startgewicht, den operativen Flugplan und den Tracking-Status enthalten.
+
+## Flug starten oder fortsetzen
+
+1. Öffne den Flug aus der Warteschlange.
+2. Prüfe Route, Flugzeug, Nutzlast und Betriebstag.
+3. Erzeuge, importiere oder gib den operativen Flugplan ein.
+4. Wähle **Online-Tracking** oder **Offline-Nachbereitung**.
+5. Wähle **Starten** oder **Fortsetzen** und folge dem Flugablauf.
+
+Online-Tracking verbindet den Einsatz mit dem unterstützten Telemetrie-Ablauf. Offline-Nachbereitung erlaubt es dir, das Ergebnis nach dem Flug einzutragen. Welche Steuerelemente verfügbar sind, hängt vom Flugstatus und der Tracking-Methode ab.
+
+## Wiederherstellung und weitere Aktionen
+
+Nutze **Wiederherstellen**, wenn FlyHub einen unterbrochenen Einsatz erkennt, der noch wiederherstellbar ist. Prüfe die Details der Wiederherstellung, bevor du fortfährst. Du kannst nur neu starten oder abbrechen, wenn der aktuelle Zustand es erlaubt.
+
+Solange ein Flug unterbrochen ist, bleibt dein Flugzeug der Airline für dich reserviert: Niemand sonst kann es buchen, bis du fortsetzt oder der Flug geschlossen wird. Gilt eine Wiederherstellungsfrist, sehen die Leitungen deiner Airline sie als Countdown. Nach Ablauf wird der Flug geschlossen und das Flugzeug freigegeben.
+
+Du kannst einen Flug aus der Warteschlange entfernen oder Flüge in der Warteschlange neu ordnen, wenn die Warteschlange das unterstützt. Mehrteilige Reiserouten bleiben in ihrer geplanten Reihenfolge und lassen sich nicht wie unabhängige Flüge umsortieren.
+
+Ein operativer Flugplan für die nächste Buchung läuft nach zwei Stunden ab, wenn er nicht genutzt wird. Dasselbe Fenster hast du, um das Tracking für eine reservierte Buchung zu starten. Betriebstagsprüfungen nutzen UTC. Du kannst keine doppelte aktive Route anlegen, wenn bereits ein anderer kollidierender Einsatz offen ist.
+
+## Abschließen oder abbrechen
+
+Schließe den Flug erst ab, wenn er vollständig beendet ist und die nötigen Informationen erfasst wurden. Wenn du einen Einsatz abbrichst oder schließt, prüfe das Ergebnis, das FlyHub anzeigt, bevor du einen neuen startest.
+
+**MAYDAY** ist eine Notfallaktion. Sie ist unumkehrbar und liefert für diesen Einsatz keine Flugwertung, keine Erfahrungspunkte, keinen Fortschritt und keine Abrechnung. Nutze sie nur, wenn der Flug wirklich nicht weitergehen kann.
+
+## Grenzen und Fehlersuche
+
+- Die anfängliche Warteschlange kann bis zu 100 Flüge enthalten.
+- Ein Planer kann bis zu 25 Flüge in die Warteschlange einreihen.
+- Eine Dispatch-Route kann 1–12 Abschnitte enthalten, je nach Einsatzart.
+- Das Betriebsplanfenster des nächsten Flugs ist begrenzt. Bereite ihn deshalb nah an dem Zeitpunkt vor, zu dem du fliegen willst.
+
+Schlägt eine Aktion fehl, lass den Flug offen und prüfe seinen aktuellen Zustand, bevor du es erneut versuchst. Lade Meine Flüge neu, wenn ein neu gebuchter Flug nicht sichtbar ist, und folge danach der Wiederherstellungsanweisung der Seite.
+
+## Was nach „Abschließen“ passiert
+
+Nach dem Abschließen beginnt die Validierung. Das garantiert keine erfolgreiche Abrechnung sofort. FlyHub prüft Route, Flugzeug, Zeit, Nutzlast, Betriebswertung und die Einhaltung der Regeln. Ein angenommenes Ergebnis wird einmal im Airline-Kontobuch abgerechnet. Ein ungültiges oder Notfallergebnis kann ohne die übliche Wertung, Erfahrung oder Airline-Abrechnung geschlossen werden.
+
+Den vollständigen Ablauf findest du unter [Vom Dispatch bis zur Abrechnung](./flight-lifecycle). Den Unterschied zwischen anerkannter Nutzlast, Umsatz, Kosten und Cashflow der Airline erklärt [Wirtschaft und Ticketpreise bei virtuellen Airlines](./economy-and-pricing).

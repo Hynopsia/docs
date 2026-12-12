@@ -1,0 +1,104 @@
+---
+title: Gérer les finances de la compagnie
+description: Consulter la position de trésorerie, les résultats mensuels, les vols payés, les coûts fixes, le seuil de rentabilité et l'historique des transactions d'une compagnie virtuelle.
+---
+
+# Gérer la compagnie : Finances
+
+**Finances** est une vue en lecture seule de la trésorerie de votre compagnie, de ses résultats de vol, de ses engagements récurrents, de ses prévisions et de son historique de transactions. Elle ne propose aucun contrôle pour les paiements manuels, les ajustements ou les modifications de règlements.
+
+## Ouvrir Finances
+
+1. Ouvrez une compagnie active depuis **Compagnies**.
+2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+3. Sélectionnez **Finances**.
+
+Finances est accessible aux membres actifs de la compagnie ou du groupe disposant de l'accès financier. Les propriétaires, les gestionnaires et le personnel financier y ont normalement accès. Les rôles Opérations, Flotte, Horaires, Pilotes, Réseau, Dispatcher et pilote seul n'y ont pas accès par défaut.
+
+## Vue financière d'ensemble
+
+L'en-tête affiche **Trésorerie disponible** ainsi que les **Revenus**, **Coûts** et **Net** du mois choisi, par exemple **Revenus · octobre 2026**. Le mois en cours est indiqué par **jusqu'à présent**. Choisissez un mois ou **Depuis le début** (jusqu'à 12 mois). Les valeurs sont exprimées en FH$.
+
+Lorsqu'un élément limite la compagnie, une ligne **Ce qui limite la compagnie aujourd'hui** indique de quoi il s'agit et propose un bouton vers la page qui permet de le corriger. C'est la même ligne que dans [Programmes](./manage-programs) et dans l'[Aperçu](./manage-overview) de gestion.
+
+Plus bas, **Mouvements de trésorerie** trace sur 30 jours l'argent entrant, l'argent sortant et le solde de trésorerie par jour UTC, ainsi que la destination des fonds.
+
+La vue d'ensemble affiche également :
+
+- **Résultats mensuels** : revenus, coûts et net pour chaque mois civil UTC ;
+- **Résultats par compagnie** (groupes uniquement) : revenus, coûts et net de chaque compagnie pour le mois sélectionné, avec le total du groupe en dessous ;
+- les derniers **Vols payés** ;
+- **La trésorerie tient**, **Coûts fixes par jour**, **Seuil de rentabilité** et les **Prévisions de trésorerie** dans le panneau latéral ;
+- ce que paie la compagnie : avions en location, stations d'aéroport, horaires, programmes et contrats de location.
+
+Les prévisions supposent que les 30 derniers jours de vols et les coûts fixes actuels restent identiques. Ce sont des estimations de planification, pas des revenus garantis.
+
+### Chiffres communs avec Programmes
+
+Finances et [Programmes](./manage-programs) utilisent les mêmes chiffres sous les mêmes noms :
+
+| Nom | Signification |
+| --- | --- |
+| **Coûts fixes par jour** | Ce que la compagnie paie chaque nuit, qu'elle vole ou non : location d'avions, stations d'aéroport, frais d'horaires et frais de programmes, après les réductions en veille. |
+| **Net moyen par vol** | Ce qu'un vol payant rapporte après ses propres coûts et la rémunération de l'équipage, en moyenne sur les 30 derniers jours. |
+| **Seuil de rentabilité** | Nombre de vols par semaine nécessaires pour couvrir les coûts fixes par jour au net moyen par vol. |
+| **La trésorerie tient** | La trésorerie divisée par la perte quotidienne de la compagnie au rythme des 30 derniers jours, revenus de vol inclus. **Couvert par les vols** signifie que les vols rapportent au moins autant que les coûts fixes. |
+
+### Deux indicateurs d'autonomie
+
+**La trésorerie tient** correspond à ce qui se passe si la compagnie continue de voler comme elle le fait. **Si personne ne vole** représente le pire scénario. Finances affiche les deux, ainsi que la réserve :
+
+| Nom | Signification |
+| --- | --- |
+| **Net par jour** | Revenus de vol au rythme des 30 derniers jours moins les coûts fixes par jour. |
+| **Si personne ne vole** | Le pire scénario : la trésorerie moins la maintenance réservée, divisée par les coûts fixes par jour, sans aucun revenu de vol. |
+| **Réserve de 30 jours** | 30 jours de coûts fixes plus la maintenance réservée. **Trésorerie au-dessus de la réserve** ou **Sous la réserve** compare ce montant à la trésorerie. |
+
+Sous **Seuil de rentabilité**, Finances indique la marche à suivre : combien de vols supplémentaires par semaine couvrent les coûts fixes, ou bien que les vols perdent de l'argent en moyenne et que les tarifs ou les coûts par vol doivent être revus.
+
+### Coûts fixes par jour
+
+Les coûts fixes correspondent à la location d'avions, aux stations et hubs d'aéroport, aux frais d'horaires et aux frais de programmes. Il n'existe aucun coût de personnel. Finances affiche ce qui est réellement facturé, après les réductions en veille, et lorsqu'un élément est en veille, il indique aussi le montant économisé et le plein tarif.
+
+Ces coûts sont prélevés sur la trésorerie de la compagnie chaque nuit à **00 h 10 UTC**, même lorsque le solde est déjà négatif. Un horaire n'est facturé que les jours d'exploitation UTC. Lorsque les frais de location ou de station d'aéroport restent à facturer, la page affiche une estimation au plein tarif.
+
+Tout élément inactif depuis 14 jours ou plus coûte moins cher tant qu'il ne vole pas à nouveau : les horaires et les stations d'aéroport paient 25 % (jamais l'aéroport d'attache), et les avions en location paient 40 %. Les stations d'aéroport ayant moins de 3 vols au départ ou à l'arrivée sur 30 jours paient 50 %. Elles peuvent quand même être exploitées. Voir [Tarification en veille](./manage-programs).
+
+La maintenance réservée n'est pas un coût quotidien. Elle est payée une seule fois lorsqu'elle est effectuée, et Finances la répertorie dans les coûts fixes pour vous permettre de la planifier.
+
+## Vols payés
+
+La vue **Vols payés** répertorie les finances de chaque vol accepté : compagnie, vol, date, revenus, coûts, rémunération de l'équipage, net et un lien **Voir le détail**.
+
+Sélectionnez **Voir le détail** pour ouvrir l'enregistrement Économie du vol dans le carnet de vol VA. Les **Coûts** incluent déjà la rémunération de l'équipage ; le **Net** correspond aux revenus moins les coûts.
+
+La liste affiche 25 vols par page. Si un vol terminé n'a pas de rapport, la page indique que le rapport n'est pas disponible.
+
+## Grand livre
+
+Le **Grand livre** répertorie chaque mouvement d'argent. Recherchez par vol, aéroport ou type de coût, choisissez **Argent entrant**, **Argent sortant** ou les deux, et filtrez par mois ou par compagnie lorsque celle-ci fait partie d'un groupe.
+
+Chaque vol correspond à une ligne ; ouvrez **Détail** pour voir chaque coût et chaque revenu. Les frais de location, de station d'aéroport et d'horaire sont additionnés par jour UTC, et les ouvertures de routes par semaine UTC ; ouvrez **Détail** pour voir chaque frais. Les mouvements ponctuels, comme le capital de départ, les frais de mise en place d'un programme, les rénovations de cabine ou les restitutions anticipées de location, affichent une brève note expliquant leur nature.
+
+Le grand livre affiche 25 lignes par page. Une ligne développée affiche jusqu'à 100 lignes de détail. Utilisez les commandes de pagination pour parcourir les résultats plus anciens.
+
+## Groupes et dates
+
+Dans un groupe, la trésorerie est partagée. **Résultats par compagnie** donne à chaque compagnie son propre compte de résultat : ses vols, ses avions, ses aéroports et ses horaires. Les programmes de groupe sont payés par la compagnie amirale. Les lignes additionnées donnent le résultat du groupe. Les Vols payés et le Grand livre comportent une colonne **Compagnie** qui permet de voir quelle compagnie a volé ou payé. Les engagements en cours concernent les compagnies d'exploitation actives ; les résultats historiques peuvent inclure des compagnies retirées.
+
+Les mois sont des mois civils UTC, et les limites de semaine sont également UTC. Un vol ou un frais nouvellement terminé peut mettre un court instant à apparaître dans la vue d'ensemble des Finances.
+
+## États vides et récupération
+
+- **Aucun résultat mensuel pour le moment** signifie qu'aucun vol ni aucun frais quotidien n'a encore été enregistré.
+- **Aucun vol payé pour le moment** signifie qu'aucun vol accepté n'a été payé dans la vue sélectionnée.
+- **Aucune transaction ne correspond** signifie que le mois, le filtre d'argent entrant ou sortant, ou le texte de recherche ne correspond à rien.
+- Si Finances ne se charge pas, utilisez **Réessayer** ou **Actualiser les finances**.
+
+Si la page échoue toujours, rechargez l'espace de gestion et suivez l'instruction de récupération affichée par la page.
+
+## Lire les Finances avec le modèle économique
+
+Finances indique où est passé l'argent de la compagnie ; elle ne détermine pas si une route est intéressante pour vous. Comparez le net de vol avec les coûts fixes par jour (locations, stations d'aéroport, frais d'horaires, frais de programmes), les ouvertures de routes et la réserve de 30 jours. Un vol rentable peut tout de même se trouver dans une compagnie qui perd de l'argent dans l'ensemble, lorsque ses engagements fixes sont trop lourds.
+
+Lisez [Économie et tarification des vols virtuels](./economy-and-pricing) avant d'interpréter un règlement, et [De la préparation au règlement](./flight-lifecycle) pour comprendre pourquoi la charge utile et le score finaux reconnus peuvent différer de l'estimation initiale du Dispatch.

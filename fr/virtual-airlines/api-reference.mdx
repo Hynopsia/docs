@@ -1,0 +1,750 @@
+---
+title: Référence de l'API des compagnies virtuelles
+description: Connectez le site d'une compagnie, un tableau de bord ou un outil privé à l'API des compagnies virtuelles en lecture seule.
+---
+
+# Référence de l'API des compagnies virtuelles
+
+Cette page s'adresse aux propriétaires et aux gestionnaires de compagnies, ainsi qu'aux personnes qui créent un site de compagnie, un tableau de bord, une page d'effectif ou un outil privé.
+
+L'API des compagnies virtuelles permet à une intégration approuvée de lire certaines informations sur une seule compagnie. Elle est volontairement en lecture seule : elle peut afficher le profil d'une compagnie, les pilotes, les vols, la flotte, les horaires, des statistiques agrégées, des analyses, des classements de pilotes et (uniquement si le propriétaire y consent) un rapport financier, mais elle ne peut pas réserver de vols, modifier les prix des billets, déplacer des avions, gérer des personnes, modifier des routes ni dépenser de FH$.
+
+L'API est conçue pour être simple à comprendre et sûre à intégrer. Chaque clé d'API appartient à une seule compagnie, chaque clé dispose de portées en lecture seule explicites, les résultats de liste sont paginés et les réponses ne contiennent que les identifiants nécessaires à une intégration.
+
+Les liens des points de terminaison ci-dessous ouvrent des exemples de requêtes interactifs et des références de champs de réponse. Utilisez une clé ne disposant que des portées dont votre intégration a besoin, et ne collez jamais vos identifiants sur une page publique.
+
+## Pour commencer
+
+1. Le propriétaire de la compagnie ouvre **Gestion de la compagnie → Propriété → Intégrations**.
+2. Créez une clé d'API avec un nom explicite, le plus petit ensemble de portées dont l'intégration a besoin, et une expiration facultative.
+3. Copiez le secret immédiatement. FlyHub ne l'affiche qu'une seule fois.
+4. Stockez-le sur votre site ou sur le serveur de votre service. Ne le placez jamais dans le JavaScript du navigateur, un dépôt public, un embed ou un message Discord.
+5. Appelez le point de terminaison public avec la clé dans l'en-tête `Authorization`.
+
+La base de l'API publique est :
+
+```text
+https://flyhub.app/api/v1/va
+```
+
+Le point de terminaison de ressource est :
+
+```text
+GET https://flyhub.app/api/v1/va/{resource}
+```
+
+Exemple :
+
+```bash
+curl --fail-with-body \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/airline"
+```
+
+La variable `${FHVA_API_KEY}` ne doit exister que dans l'environnement serveur de votre intégration. Une page destinée au navigateur doit appeler votre serveur, et votre serveur doit appeler FlyHub.
+
+## Lecture seule par conception
+
+L'intégration publique est en lecture seule. Utilisez les écrans de FlyHub pour les réservations, les finances, la flotte, les personnes, la modification des routes et les autres actions qui modifient l'état de la compagnie. Ne construisez pas d'intégration tierce à partir d'écrans privés ou de requêtes non documentées.
+
+## Authentification
+
+Envoyez la clé comme identifiant de type Bearer :
+
+```http
+Authorization: Bearer fhva_live_<public-part>_<secret-part>
+```
+
+Les clés d'API FlyHub commencent par `fhva_live_`. Traitez la valeur complète comme un secret.
+
+Le secret n'est renvoyé que dans la réponse réussie qui crée la clé. S'il est perdu, créez une clé de remplacement et révoquez l'ancienne.
+
+La compagnie est déduite de la clé. Il n'existe pas de paramètre de requête `airlineId`, et un appelant ne peut pas utiliser une clé émise pour une compagnie afin de lire une autre compagnie.
+
+### Résultats d'authentification
+
+| Statut | Signification | Que faire |
+| --- | --- | --- |
+| `401` | L'en-tête est absent, ou la clé est invalide, révoquée ou expirée. | Vérifiez le secret serveur, puis créez une clé de remplacement si nécessaire. |
+| `403` | La clé est valide mais ne comporte pas la portée requise par cette ressource. | Ajoutez la portée à une nouvelle clé, ou utilisez une clé qui la possède déjà. |
+| `404` | Le nom de la ressource ne fait pas partie de l'API publique. | Vérifiez le chemin et utilisez l'un des points de terminaison listés ci-dessous. |
+| `429` | Le débit des requêtes est temporairement limité. | Respectez `Retry-After` et les en-têtes de réinitialisation ; réduisez les interrogations et la taille des pages. |
+| `503` | FlyHub ne peut pas traiter la requête en toute sécurité pour le moment. | Réessayez avec un délai croissant. Ne désactivez pas les contrôles de sécurité de votre intégration pour contourner le problème. |
+
+La compagnie rattachée à une clé doit aussi se trouver dans un état d'exploitation accepté par l'API publique. Les compagnies fermées de façon permanente ou autrement indisponibles ne peuvent pas être lues via une clé d'intégration active.
+
+## Portées
+
+Ne donnez à une clé que les portées dont elle a besoin. Les portées ne permettent aucune écriture sur la compagnie.
+
+| Portée | Ressource | Comprend |
+| --- | --- | --- |
+| `airline:read` | `airline`, `reputation` | Nom, codes, aéroport d'attache, statut, modèle économique, mode de candidature, résumé et totaux ; score de réputation, palier, tendance et piliers. |
+| `pilots:read` | `pilots`, `leaderboard` | Noms de l'effectif actif, avatars, grades, dates d'adhésion, activité, vols, heures, points de contribution et fiabilité ; classements des pilotes. |
+| `flights:read` | `flights`, `flights/live` | Activité publique du carnet de vol (routes, avions, heures, durée, distance, score, statut du résultat, pilote, atterrissage, charge, réseau, simulateur, type d'opération) et vols en cours. |
+| `fleet:read` | `fleet` | Immatriculations actives, types d'avions, stations, état, état de maintenance, heures, cycles et disponibilité. |
+| `schedules:read` | `schedules`, `routes` | Horaires du réseau publiés, routes, jours, durée de bloc prévue, avions éligibles et statut des horaires ; santé hebdomadaire des routes (coefficient de remplissage, part du marché, statut, étape suivante). |
+| `statistics:read` | `statistics`, `insights` | Totaux agrégés de la compagnie, des pilotes, de la flotte, des horaires, de la contribution et de la fiabilité ; activité mensuelle, principaux aéroports, routes et avions, et répartitions par réseau, simulateur et atterrissage. |
+| `finance:read` | `finance`, plus `economics` sur `flights`, `profit` sur `routes`, et le pilier de rentabilité sur `reputation` | Revenus, coûts, résultat net, marge, répartition des revenus et des coûts, résultats quotidiens ou mensuels, trésorerie actuelle, et un compte de résultat par compagnie dans un groupe ; avec `flights:read` également, revenus, coûts, résultat net et détail ligne par ligne de chaque vol. Facultatif : accordez-la uniquement si vous souhaitez rendre vos finances publiques. |
+
+Les noms de portées disponibles sont affichés dans l'écran d'intégration de la Propriété. Une clé peut contenir une ou plusieurs portées, jusqu'à sept au total. Aucune clé n'obtient `finance:read` sauf si un propriétaire la coche lors de la création de la clé.
+
+## Paramètres de requête communs
+
+Les ressources de liste acceptent les deux mêmes paramètres de requête :
+
+| Paramètre | Valeur par défaut | Limites | Signification |
+| --- | ---: | ---: | --- |
+| `limit` | `25` | `1`–`100` | Nombre d'enregistrements demandés. |
+| `offset` | `0` | `0`–`10000` | Nombre d'enregistrements ignorés avant la page. |
+
+Exemple :
+
+```text
+GET /api/v1/va/flights?limit=50&offset=100
+```
+
+Les paramètres numériques invalides ou absents reprennent leur valeur par défaut au lieu de renvoyer une erreur de validation. Un `limit` de `0` est traité comme `1`. Les valeurs au-delà du maximum sont plafonnées.
+
+`flights` accepte aussi un `cursor` (voir Pagination et synchronisation des vols ci-dessous), qui n'a pas de plafond d'offset. Utilisez-le pour les carnets de vol de plusieurs milliers d'entrées.
+
+Les paramètres `limit` et `offset` ne modifient pas la forme de `airline`, `statistics` ou `insights`, qui sont des objets uniques.
+
+## Enveloppes de réponse
+
+### Un objet unique
+
+`airline` et `statistics` renvoient :
+
+```json
+{
+  "data": {},
+  "meta": {
+    "apiVersion": "2026-10-25"
+  }
+}
+```
+
+### Une liste paginée
+
+`pilots`, `flights`, `fleet`, `schedules` et `leaderboard` renvoient :
+
+```json
+{
+  "data": [],
+  "pagination": {
+    "offset": 0,
+    "limit": 25,
+    "total": 0,
+    "hasMore": false
+  },
+  "meta": {
+    "apiVersion": "2026-10-25"
+  }
+}
+```
+
+`flights/live` renvoie l'enveloppe de liste sans `pagination`.
+
+`total` correspond au nombre total d'enregistrements disponibles pour la compagnie selon les filtres de la ressource, et non au nombre renvoyé sur la page actuelle. Il vaut `null` sur les pages par curseur de `flights` et sur `leaderboard`. `hasMore` indique si une page supplémentaire existe. `flights` renvoie aussi `nextCursor`.
+
+Les dates et horodatages sont des valeurs ISO 8601 en UTC. Une valeur peut être `null` lorsque FlyHub n'a aucune valeur à communiquer. La version `2026-10-24` de l'API a ajouté des champs à `pilots` et `flights`, ainsi que le point de terminaison `flights/live`. La version `2026-10-25` a ajouté `insights`, `leaderboard`, `finance`, les curseurs et filtres de vols, `createdAt` sur les vols, `hasMore`/`nextCursor` dans `pagination`, ainsi que la revalidation `ETag` ; les champs existants n'ont pas changé. Considérez les champs inconnus comme compatibles avec les versions futures : ignorez ceux que vous ne reconnaissez pas au lieu de faire échouer toute la réponse.
+
+### Enveloppe d'erreur
+
+Les erreurs de l'API publique utilisent cette forme :
+
+```json
+{
+  "error": {
+    "code": "rate_limited",
+    "message": "Request rate temporarily limited"
+  }
+}
+```
+
+Les codes d'erreur publics pris en charge sont `unauthorized`, `forbidden`, `not_found`, `rate_limited` et `service_unavailable`.
+
+## Points de terminaison de l'API publique
+
+| Méthode | Point de terminaison | Portée | Résultat |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/va/airline` | `airline:read` | Un objet profil de compagnie. |
+| `GET` | `/api/v1/va/pilots` | `pilots:read` | Effectif actif, paginé. |
+| `GET` | `/api/v1/va/flights` | `flights:read` | Activité du carnet de vol de la compagnie, paginée. |
+| `GET` | `/api/v1/va/flights/live` | `flights:read` | Vols en cours en ce moment, jusqu'à 100. |
+| `GET` | `/api/v1/va/fleet` | `fleet:read` | Avions non retirés, paginés. |
+| `GET` | `/api/v1/va/schedules` | `schedules:read` | Horaires actifs et suspendus, paginés. |
+| `GET` | `/api/v1/va/routes` | `schedules:read` | Santé des routes issue de l'Audit du marché : remplissage, part du marché, statut et étape suivante, paginés. |
+| `GET` | `/api/v1/va/statistics` | `statistics:read` | Objet de statistiques agrégées. |
+| `GET` | `/api/v1/va/insights` | `statistics:read` | Totaux, activité mensuelle, classements et répartitions dans un seul objet. |
+| `GET` | `/api/v1/va/leaderboard` | `pilots:read` | Pilotes classés selon une métrique sur une période. |
+| `GET` | `/api/v1/va/finance` | `finance:read` | Rapport financier public : compte de résultat, répartitions, résultats dans le temps, trésorerie et comptes par compagnie pour un groupe. |
+| `GET` | `/api/v1/va/reputation` | `airline:read` | Réputation par compagnie : score, palier, tendance, ce qui la freine et historique. |
+
+Il n'existe aucun point de terminaison public `POST`, `PATCH` ou `DELETE` sous `/api/v1/va`. Un `POST` vers une ressource publique ne permet pas de réserver un vol ni de mettre à jour une compagnie.
+
+### Références des points de terminaison
+
+| Point de terminaison | Référence interactive |
+| --- | --- |
+| `GET /api/v1/va/airline` | [Profil de la compagnie](https://docs.flyhub.app/virtual-airlines/api/airline) |
+| `GET /api/v1/va/pilots` | [Pilotes](https://docs.flyhub.app/virtual-airlines/api/pilots) |
+| `GET /api/v1/va/flights` | [Vols](https://docs.flyhub.app/virtual-airlines/api/flights) |
+| `GET /api/v1/va/flights/live` | [Vols en direct](https://docs.flyhub.app/virtual-airlines/api/flights-live) |
+| `GET /api/v1/va/fleet` | [Flotte](https://docs.flyhub.app/virtual-airlines/api/fleet) |
+| `GET /api/v1/va/schedules` | [Horaires](https://docs.flyhub.app/virtual-airlines/api/schedules) |
+| `GET /api/v1/va/routes` | [Routes](https://docs.flyhub.app/virtual-airlines/api/routes) |
+| `GET /api/v1/va/statistics` | [Statistiques](https://docs.flyhub.app/virtual-airlines/api/statistics) |
+| `GET /api/v1/va/insights` | [Analyses](https://docs.flyhub.app/virtual-airlines/api/insights) |
+| `GET /api/v1/va/leaderboard` | [Classement](https://docs.flyhub.app/virtual-airlines/api/leaderboard) |
+| `GET /api/v1/va/finance` | [Finances](https://docs.flyhub.app/virtual-airlines/api/finance) |
+| `GET /api/v1/va/reputation` | [Réputation](https://docs.flyhub.app/virtual-airlines/api/reputation) |
+
+## `GET /api/v1/va/airline`
+
+Renvoie l'identité et le statut général de la compagnie rattachée à la clé. Elle n'est pas paginée.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/airline"
+```
+
+Exemple de réponse :
+
+```json
+{
+  "data": {
+    "name": "Example Air",
+    "shortName": "Example",
+    "slug": "example-air",
+    "summary": "A scheduled international virtual airline.",
+    "icaoCode": "EXA",
+    "callsign": "EXAMPLE",
+    "homeIcao": "SKBO",
+    "homeCountryCode": "CO",
+    "status": "active",
+    "businessModel": null,
+    "applicationMode": "open",
+    "pilotCount": 18,
+    "fleetCount": 7,
+    "createdAt": "2026-07-21T00:00:00.000Z",
+    "updatedAt": "2026-07-21T12:00:00.000Z"
+  },
+  "meta": {
+    "apiVersion": "2026-10-25"
+  }
+}
+```
+
+`pilotCount` compte les adhésions actives à la compagnie. `fleetCount` exclut les avions dont l'état opérationnel est `retired` et utilise le même périmètre de groupe de compagnies que le point de terminaison de flotte.
+
+## `GET /api/v1/va/pilots`
+
+Renvoie l'effectif actif de la compagnie. Les adhésions suspendues, refusées, quittées et supprimées ne sont pas renvoyées.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/pilots?limit=25&offset=0"
+```
+
+Chaque élément contient :
+
+| Champ | Signification |
+| --- | --- |
+| `displayName` | Nom du pilote affiché par FlyHub. |
+| `avatarUrl` | URL publique de l'avatar FlyHub, ou `null` si le pilote n'a pas d'avatar. |
+| `rank` | Grade actuel dans cette compagnie. |
+| `joinedAt` | Date de début de l'adhésion active. |
+| `lastActivityAt` | Dernière activité dans la compagnie, y compris le dernier vol terminé du pilote, ou `null` si le pilote n'a encore jamais volé. |
+| `completedFlights` | Total des vols terminés dans les statistiques pilotes de la compagnie. |
+| `completedHours` | Heures terminées, arrondies à une décimale. |
+| `contributionPoints` | Points de contribution attribués au pilote dans cette compagnie. |
+| `reliabilityScore` | Valeur de fiabilité utilisée par les statistiques de la compagnie, égale à `100` par défaut lorsqu'aucune valeur n'existe. |
+| `lastFlightAt` | Heure du dernier vol terminé, ou `null`. |
+
+La liste est triée par `joinedAt`, du plus ancien au plus récent. Les identifiants utilisateur sont volontairement omis. Utilisez un nom d'affichage avec le contexte de la compagnie pour la présentation, et non comme identifiant permanent garanti.
+
+## `GET /api/v1/va/flights`
+
+Renvoie l'activité publique du carnet de vol de la compagnie, les plus récents en premier. Le résultat est un registre des entrées de vol de la compagnie, et non une commande pour démarrer ou réserver un vol. Vérifiez toujours `status` : une ligne peut décrire un résultat réussi, annulé, refusé ou autrement clôturé.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/flights?limit=25&offset=0"
+```
+
+La clé d'une compagnie amirale inclut aussi les vols effectués par toutes les compagnies d'exploitation non fermées de son propre groupe. La clé d'une compagnie d'exploitation ne renvoie que les vols de cette compagnie ; la clé d'une compagnie indépendante ne renvoie que ses propres vols. Utilisez `airlineIcao` pour distinguer les opérateurs.
+
+Chaque élément contient :
+
+| Champ | Signification |
+| --- | --- |
+| `airlineIcao` | Code OACI de la compagnie qui a effectué le vol. |
+| `status` | Statut actuel de l'entrée du carnet. Considérez-le comme la référence du résultat. |
+| `flightNumber` | Numéro de vol de la compagnie. |
+| `originIcao` | Code OACI de l'aéroport de départ. |
+| `destinationIcao` | Code OACI de l'aéroport d'arrivée. |
+| `aircraftRegistration` | Immatriculation de l'avion utilisé pour l'entrée. |
+| `aircraftTypeIcao` | Code du type d'avion. |
+| `offBlockAt` | Horodatage du retrait des cales, lorsqu'il est disponible. |
+| `onBlockAt` | Horodatage de la mise aux cales, lorsqu'il est disponible. |
+| `blockMinutes` | Temps de bloc enregistré, en minutes. |
+| `distanceNm` | Distance enregistrée, en milles nautiques. |
+| `score` | Score du vol, ou `null` si aucun score n'a été enregistré. |
+| `virtualPeriod` | Période d'exploitation virtuelle rattachée à l'entrée, lorsqu'elle est disponible. |
+| `pilot` | `{ displayName, avatarUrl }` du pilote qui a effectué le vol. `null` sur les lignes refusées et corrigées. |
+| `landingRateFpm` | Vitesse verticale à l'impact, en pieds par minute (négative en descente). |
+| `landingGForce` | Facteur de charge à l'impact, arrondi à deux décimales. |
+| `landingRating` | Note d'atterrissage FlyHub, par exemple `greased`, `great`, `average` ou `hard`. |
+| `passengers` | Passagers transportés, selon la charge du dispatch. |
+| `cargoKg` | Poids du fret en kilogrammes, selon la charge du dispatch. |
+| `network` | `vatsim`, `ivao`, `offline` (vol hors réseau) ou `null` lorsque inconnu. |
+| `simulator` | Nom du simulateur signalé par le suivi FlyHub, lorsqu'il est enregistré. |
+| `operationType` | `schedule`, `charter`, `tour`, `free_flight` (dispatché hors horaire) ou `other`. `null` lorsque l'entrée n'a pas d'opération liée. |
+| `economics` | `{ revenue, costs, netResult, currency, revenueBreakdown, costBreakdown }` pour le vol, en FH$. Uniquement pour les clés disposant de `finance:read` ; voir Économie des vols ci-dessous. |
+| `origin` / `destination` | `{ icao, name, city, countryCode }` détails de l'aéroport. Le nom, la ville et le pays peuvent être `null` pour un aéroport inconnu de FlyHub. |
+| `createdAt` | Moment où FlyHub a enregistré l'entrée. `since`, `until` et les curseurs utilisent cette heure. |
+
+### Économie des vols
+
+Une clé qui détient à la fois `flights:read` et la portée facultative `finance:read` reçoit le résultat réglé de chaque vol :
+
+```json
+"economics": {
+  "revenue": 28781.35, "costs": 12763.48, "netResult": 16017.87, "currency": "FH$",
+  "revenueBreakdown": [
+    { "key": "passengers", "label": "Passenger revenue", "amount": 22419.25 },
+    { "key": "cargo", "label": "Cargo revenue", "amount": 6362.10 }
+  ],
+  "costBreakdown": [
+    { "key": "fuel", "label": "Fuel", "amount": 1666.13 },
+    { "key": "airportFees", "label": "Airport fees", "amount": 1417.36 }
+  ]
+}
+```
+
+`revenue` correspond aux revenus bruts du vol, `costs` à son coût d'exploitation, et `netResult` à ce que la compagnie a conservé. `revenueBreakdown` et `costBreakdown` listent les mêmes lignes que la page du vol, dans le même ordre, avec des montants positifs. Une ligne que le vol n'a pas eue est omise.
+
+| Détail | Clés |
+| --- | --- |
+| `revenueBreakdown` | `passengers`, `cargo`, `ancillary`, `contracts` |
+| `costBreakdown` | `fuel`, `airportFees`, `handling`, `navigation`, `catering`, `aircraftOperating`, `maintenance`, `insurance`, `emissions`, `crewPayroll`, `conditionSurcharge`, `penalty`, `compensation`, `abnormalMaintenance` |
+
+Les clés sont stables ; les libellés peuvent changer de formulation. `fuel` est le carburant acheté à l'aéroport de départ pour ce vol, de sorte que `costBreakdown` regroupé par `originIcao` donne les dépenses de carburant par aéroport. `economics` vaut `null` pour une clé sans `finance:read`, sur les lignes `rejected` et `corrected`, et pour un vol qui n'a pas encore été réglé. Un vol réglé à nouveau après une correction affiche le règlement actuel. Les totaux du rapport financier incluent aussi les coûts non liés à un vol unique (locations, maintenance, frais), de sorte que la somme des résultats par vol ne correspondra pas à `GET /finance`.
+
+Les lignes refusées restent dans la liste afin qu'un site de compagnie puisse les afficher. Les champs pilote, atterrissage, charge, réseau et simulateur valent `null` sur les lignes `rejected` et `corrected`, et l'un quelconque de ces champs peut valoir `null` sur une ligne terminée lorsque FlyHub n'a pas enregistré la valeur.
+
+Ajoutez `status` pour n'afficher qu'un type de ligne, par exemple `?status=completed`. Les valeurs acceptées sont `completed`, `diverted`, `rejected` et `corrected` ; une valeur inconnue est ignorée.
+
+Autres filtres, combinables :
+
+| Paramètre | Exemple | Signification |
+| --- | --- | --- |
+| `aircraft` | `?aircraft=HK-5000` | Uniquement les entrées effectuées avec cette immatriculation. Utile pour une page d'avion. |
+| `since` | `?since=2026-10-01T00:00:00Z` | Uniquement les entrées enregistrées à cette heure ou après. |
+| `until` | `?until=2026-11-01T00:00:00Z` | Uniquement les entrées enregistrées avant cette heure. |
+| `order` | `?order=asc` | `desc` (par défaut) du plus récent au plus ancien ; `asc` du plus ancien au plus récent. |
+| `cursor` | `?cursor=MjAyNi0x…` | Continue après la page qui a renvoyé ce `nextCursor`. |
+
+Un horodatage, une immatriculation ou un curseur invalide est ignoré au lieu d'être rejeté.
+
+### Pagination et synchronisation des vols
+
+`offset` s'arrête à 10 000 et chaque page à offset compte l'ensemble du carnet de vol. Pour tout ce qui dépasse une page d'accueil, utilisez le curseur :
+
+1. Demandez `GET /flights?limit=100`. La réponse contient `pagination.nextCursor` lorsque `hasMore` vaut `true`.
+2. Demandez `GET /flights?limit=100&cursor=<nextCursor>` jusqu'à ce que `hasMore` vaille `false`.
+
+Les pages par curseur ne calculent pas le total exact : `total` vaut `null` sur celles-ci. Un curseur est opaque : stockez-le sous forme de chaîne et ne le construisez ni ne le modifiez.
+
+Pour garder une copie locale du carnet à jour, synchronisez du plus ancien au plus récent :
+
+1. Lancez la première synchronisation avec `order=asc&limit=100`, en suivant `nextCursor` jusqu'à ce que `hasMore` vaille `false`.
+2. Conservez le dernier `nextCursor`. Avec `order=asc`, il est renvoyé sur chaque page, même vide.
+3. À chaque actualisation, demandez `order=asc&limit=100&cursor=<saved>` et conservez le nouveau `nextCursor`. Vous ne recevez que les entrées enregistrées depuis la dernière actualisation.
+
+Les entrées du carnet sont en ajout seul, donc cette synchronisation voit chaque nouvelle entrée exactement une fois. Dans de rares cas, un administrateur FlyHub corrige une entrée existante ; relancez une synchronisation complète une fois par jour si votre site doit refléter ces corrections.
+
+Le registre public n'expose pas les identifiants privés des réservations, résultats, pilotes ou avions, ni les adresses e-mail ou identifiants réseau des pilotes. `avatarUrl` est toujours une URL publique non signée.
+
+## `GET /api/v1/va/flights/live`
+
+Renvoie les vols en cours en ce moment : ce qu'affiche un tableau « en vol maintenant » sur la page d'accueil d'une compagnie. Il utilise la portée `flights:read` et le même périmètre de groupe que `flights`. La liste est triée du plus récent au plus ancien, limitée à 100 et non paginée.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/flights/live"
+```
+
+Chaque élément contient :
+
+| Champ | Signification |
+| --- | --- |
+| `airlineIcao` | Code OACI de la compagnie d'exploitation. |
+| `flightNumber` | Numéro de vol de la compagnie. |
+| `originIcao` / `destinationIcao` | Aéroports de la route. |
+| `origin` / `destination` | Détails de l'aéroport `{ icao, name, city, countryCode }`. |
+| `aircraftRegistration` / `aircraftTypeIcao` | Avion utilisé. |
+| `pilot` | `{ displayName, avatarUrl }`. |
+| `trackingMode` | `online` (suivi par le client de bureau en direct) ou `offline` (suivi hors ligne par points de contrôle). |
+| `network` | `vatsim` ou `ivao` lorsque le pilote est connecté en ce moment, `offline` pour les vols suivis hors ligne, sinon `null`. |
+| `phase` | Phase approximative : `preflight`, `pushback`, `taxi`, `takeoff`, `climb`, `cruise`, `descent`, `landing` ou `parked`. |
+| `offBlockAt` | Heure de retrait des cales, lorsqu'elle est connue. |
+| `progressPercent` | Avancement approximatif sur la route, de `0` à `100`, ou `null`. |
+| `etaAt` | Heure d'arrivée estimée : déduite de la vitesse sol en vol, sinon l'arrivée prévue. |
+| `updatedAt` | Heure de la dernière mise à jour du suivi. |
+
+La liste en direct n'inclut ni positions, ni altitudes, ni vitesses ; utilisez l'intégration de la carte en direct publique pour une carte. Un vol en ligne disparaît après dix minutes sans mise à jour du suivi. Un vol suivi hors ligne n'apparaît que lorsque le pilote le partage sur la carte en direct.
+
+Chaque requête coûte au maximum 5 lignes du budget horaire de lignes (moins lorsque moins de vols sont en cours). Les résultats sont mis en cache pendant environ 30 secondes : interroger plus vite renvoie les mêmes données ; une fois par minute suffit pour une page d'accueil.
+
+## `GET /api/v1/va/fleet`
+
+Renvoie les avions non retirés associés à la compagnie, classés par immatriculation. La clé d'une compagnie amirale inclut aussi les avions de toutes les compagnies d'exploitation non fermées de son propre groupe. La clé d'une compagnie d'exploitation ne renvoie que la flotte de cette compagnie ; la clé d'une compagnie indépendante ne renvoie que sa propre flotte. La pagination et son total s'appliquent à la flotte combinée.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/fleet?limit=100"
+```
+
+Le périmètre de groupe fonctionne comme pour le point de terminaison des vols : une clé amirale inclut les avions de ses compagnies d'exploitation non fermées, et `airlineIcao` désigne la compagnie à laquelle chaque avion est affecté.
+
+Chaque élément contient :
+
+| Champ | Signification |
+| --- | --- |
+| `airlineIcao` | Code OACI de la compagnie à laquelle l'avion est affecté. |
+| `registration` | Immatriculation de l'avion. |
+| `displayName` | Nom de la compagnie pour l'avion, lorsqu'il est défini. |
+| `aircraftTypeIcao` | Code du type d'avion. |
+| `ownershipType` | Catégorie de propriété, par exemple un actif loué ou possédé. |
+| `operationalStatus` | État opérationnel actuel. |
+| `currentIcao` | Dernier emplacement d'aéroport enregistré, lorsqu'il est disponible. |
+| `conditionPercent` | Pourcentage actuel de l'état de l'avion. |
+| `maintenanceState` | État de maintenance actuel. |
+| `airframeHours` | Temps de cellule, arrondi à une décimale. |
+| `airframeCycles` | Nombre de cycles de la cellule. |
+| `availableFrom` | Moment où l'avion peut redevenir disponible, lorsque c'est applicable. Vaut `null` lorsque l'avion est en maintenance ou cloué au sol ; utilisez alors `unavailableUntil`. |
+| `unavailableUntil` | Heure prévue de remise en service pendant que l'avion est hors service, par exemple la fin de la période de travaux en cours ou un blocage après un incident. `null` lorsque l'avion n'est pas hors service. Elle peut être passée lorsque les travaux sont terminés mais n'ont pas encore été validés. |
+| `maintenanceDueAt` | Horodatage de maintenance due, lorsqu'il est applicable. |
+| `acquiredAt` | Moment où la compagnie a acquis l'avion, lorsqu'il est disponible. |
+| `updatedAt` | Date de dernière mise à jour de l'enregistrement public. |
+
+Les avions retirés sont exclus. L'API publique ne propose aucune action de gestion de flotte.
+
+## `GET /api/v1/va/schedules`
+
+Renvoie les horaires dont le statut du modèle est `active` ou `suspended`, classés par numéro de vol. Les horaires archivés ou dans d'autres états non publics ne sont pas inclus.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/schedules?limit=100&offset=0"
+```
+
+Le périmètre de groupe fonctionne comme pour le point de terminaison des vols : une clé amirale inclut les horaires de ses compagnies d'exploitation non fermées, et `airlineIcao` désigne la compagnie d'exploitation.
+
+Chaque élément contient :
+
+| Champ | Signification |
+| --- | --- |
+| `airlineIcao` | Code OACI de la compagnie qui exploite l'horaire. |
+| `flightNumber` | Numéro de vol publié de la compagnie. |
+| `originIcao` | Origine de la route. |
+| `destinationIcao` | Destination de la route. |
+| `operationType` | Type d'opération de la route, par exemple passagers ou fret. |
+| `operatingDaysMask` | Masque de sept jours de l'horaire. |
+| `plannedBlockMinutes` | Temps de bloc prévu, en minutes. |
+| `eligibleAircraftTypes` | Codes de types d'avions acceptés par l'horaire. |
+| `status` | `active` ou `suspended`. |
+| `version` | Numéro de version de l'horaire. |
+| `validFrom` | Début de validité de l'horaire, lorsqu'il est défini. |
+| `validUntil` | Fin de validité de l'horaire, lorsqu'elle est définie. |
+| `updatedAt` | Date de dernière mise à jour. |
+
+### Lire `operatingDaysMask`
+
+Le masque utilise des bits commençant par le lundi :
+
+| Valeur du bit | Jour |
+| ---: | --- |
+| `1` | Lundi |
+| `2` | Mardi |
+| `4` | Mercredi |
+| `8` | Jeudi |
+| `16` | Vendredi |
+| `32` | Samedi |
+| `64` | Dimanche |
+
+Par exemple, `31` (`1 + 2 + 4 + 8 + 16`) signifie du lundi au vendredi. Les contrôles de jours d'exploitation des compagnies virtuelles utilisent l'UTC ; convertissez donc un horodatage en UTC avant de décider si un horaire est exploité.
+
+## `GET /api/v1/va/statistics`
+
+Renvoie un objet agrégé unique. Elle ne contient volontairement que des résumés et n'est pas paginée. La clé d'une compagnie amirale agrège les vols, les heures, la flotte, les horaires, la contribution et la fiabilité de toutes les compagnies d'exploitation non fermées de son groupe, en cohérence avec les points de terminaison des vols, de la flotte et des horaires. `activePilots` compte l'effectif partagé du groupe. La clé d'une compagnie d'exploitation ou d'une compagnie indépendante ne renvoie que ses propres totaux.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/statistics"
+```
+
+Champs actuels :
+
+| Champ | Signification |
+| --- | --- |
+| `completedFlights` | Nombre d'entrées du carnet de la compagnie incluses dans l'agrégat actuel. |
+| `completedHours` | Somme des minutes terminées des pilotes de la compagnie, exprimée en heures et arrondie à une décimale. |
+| `activePilots` | Nombre d'adhésions actives. |
+| `fleetSize` | Nombre d'avions non retirés. |
+| `activeSchedules` | Nombre de modèles d'horaires actifs. |
+| `contributionPoints` | Somme des points de contribution des pilotes de la compagnie. |
+| `averageReliabilityScore` | Fiabilité moyenne des pilotes, arrondie à deux décimales, ou `null` si aucune statistique n'existe. |
+
+Les statistiques sont des valeurs agrégées et ne remplacent pas les enregistrements paginés. Par exemple, utilisez `pilots` pour obtenir l'effectif et `fleet` pour obtenir les avions individuellement.
+
+## `GET /api/v1/va/insights`
+
+Renvoie en un seul objet tout ce qu'un site de compagnie calcule habituellement à partir du carnet complet (totaux, graphiques et classements). Elle utilise la portée `statistics:read`, le même périmètre de groupe que `flights`, et ne compte que les vols terminés et déroutés qui comptent pour les statistiques. Chaque requête coûte 20 lignes, quelle que soit la taille de la compagnie. Les résultats sont actualisés environ une fois par minute.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/insights?period=365d"
+```
+
+`period` vaut `all` (par défaut), `month` (le mois civil UTC en cours), `7d`, `30d`, `90d` ou `365d`.
+
+| Champ | Signification |
+| --- | --- |
+| `period` / `since` | La période demandée et son heure de début (`null` pour toute la durée). |
+| `totals` | `flights`, `pilots`, `airports`, `blockHours`, `distanceNm`, `passengers`, `cargoKg`, `averageScore` et `averageLandingRateFpm`. |
+| `flightsByMonth` | `{ month, flights, blockHours, distanceNm }` par mois UTC, du plus ancien au plus récent, pour jusqu'à 24 derniers mois. |
+| `topAirports` | Jusqu'à 10 `{ icao, departures, arrivals, movements }`, les plus fréquentés en premier. |
+| `topRoutes` | Jusqu'à 10 `{ originIcao, destinationIcao, flights }`. |
+| `topAircraftTypes` | Jusqu'à 10 `{ aircraftTypeIcao, flights, blockHours }`. |
+| `networks` | `{ network, flights }`, où `network` vaut `vatsim`, `ivao`, `offline` ou `null` lorsque inconnu. |
+| `simulators` | Jusqu'à 10 `{ simulator, flights }`. |
+| `landingRatings` | `{ rating, flights }` par note d'atterrissage FlyHub. |
+| `flightsByOperation` | Vols acceptés par type d'opération au fil du temps ; voir ci-dessous. |
+
+### Vols par type d'opération
+
+`flightsByOperation` contient les mêmes données que le graphique **Vols terminés au fil du temps** du tableau de bord de la compagnie : les vols acceptés regroupés par type d'opération.
+
+| Champ | Signification |
+| --- | --- |
+| `bucket` | `day` pour `month`, `7d`, `30d` et `90d` ; `month` pour `365d` et `all`. |
+| `totals` | `{ flights, byType }` sur toute la période. |
+| `series` | `{ period, flights, byType }` par tranche, du plus ancien au plus récent. `period` est le premier jour UTC de la tranche. Les tranches vides sont incluses avec la valeur zéro. |
+
+`byType` contient toujours les clés `schedule`, `charter`, `tour`, `free_flight` et `other`, en correspondance avec `operationType` des vols. Les vols sont placés selon leur jour UTC de mise aux cales. Ce graphique compte les vols acceptés ; ses totaux peuvent donc différer légèrement de `totals.flights`, qui compte les vols terminés et déroutés qui comptent pour les statistiques.
+
+```json
+"flightsByOperation": {
+  "bucket": "day",
+  "totals": { "flights": 79, "byType": { "schedule": 45, "charter": 14, "tour": 3, "free_flight": 17, "other": 0 } },
+  "series": [
+    { "period": "2026-11-04", "flights": 14, "byType": { "schedule": 10, "charter": 3, "tour": 0, "free_flight": 1, "other": 0 } }
+  ]
+}
+```
+
+## `GET /api/v1/va/leaderboard`
+
+Classe les pilotes sur une période. Elle utilise la portée `pilots:read` et le même périmètre de groupe que `flights`. Les résultats sont actualisés environ une fois par minute.
+
+```bash
+curl \
+  -H "Authorization: Bearer ${FHVA_API_KEY}" \
+  "https://flyhub.app/api/v1/va/leaderboard?metric=hours&period=month&limit=10"
+```
+
+| Paramètre | Valeur par défaut | Valeurs |
+| --- | --- | --- |
+| `metric` | `hours` | `hours`, `flights`, `distance`, `score` (moyenne) ou `landing` (taux moyen à l'impact, le plus proche de zéro en premier). |
+| `period` | `all` | `all`, `month`, `7d`, `30d`, `90d` ou `365d`. |
+| `limit` | `10` | `1`–`100`. |
+
+`score` et `landing` ne classent que les pilotes ayant au moins trois vols sur la période. Chaque élément contient `position`, `pilot` (`{ displayName, avatarUrl }`), `flights`, `blockHours`, `distanceNm`, `averageScore`, `averageLandingRateFpm`, `bestLandingRateFpm` et `lastFlightAt`. Les pilotes qui ont volé pour la compagnie et l'ont depuis quittée peuvent figurer dans un classement couvrant leurs vols.
+
+## `GET /api/v1/va/finance`
+
+Un rapport financier public, à la manière d'une lettre aux investisseurs : ce que la compagnie a gagné, ce qu'elle a dépensé et ce qu'elle a conservé. Utilisez-le pour montrer à votre communauté les performances de la compagnie. Il nécessite la portée facultative `finance:read`, utilise le même périmètre de groupe que `statistics` (une clé amirale couvre l'ensemble du groupe) et coûte 20 lignes. Les résultats sont actualisés environ une fois par minute.
+
+```bash
+curl   -H "Authorization: Bearer ${FHVA_API_KEY}"   "https://flyhub.app/api/v1/va/finance?period=30d"
+```
+
+`period` vaut `30d` (par défaut), `7d`, `90d`, `365d`, `month` (du mois civil UTC en cours à ce jour) ou `all`. Tous les montants sont en FH$.
+
+| Champ | Signification |
+| --- | --- |
+| `period` / `currency` | La période demandée, et `FH$`. |
+| `from` / `to` | Premier et dernier jour UTC inclus. |
+| `summary` | `revenue`, `costs`, `netResult` et `operatingMarginPercent` (résultat net en proportion des revenus, `null` sans revenus). |
+| `previous` | Les mêmes chiffres pour la période précédente, à des fins de comparaison. `month` compare aux mêmes jours du mois précédent. `null` pour `all`. |
+| `cashBalance` | Trésorerie actuelle de la compagnie, partagée à l'échelle d'un groupe. |
+| `revenueBreakdown` | `{ key, label, amount, sharePercent }` par source, de la plus importante à la moins importante : passagers, fret, annexes, contrats. Les sources sans montant sont omises. |
+| `costBreakdown` | Idem par groupe de coûts : flotte (coûts des avions, locations, maintenance, assurance), carburant, routes et horaires, aéroports, équipage/assistance/service, programmes d'exploitation, sanctions et incidents, autres. |
+| `bucket` / `series` | `{ period, revenue, costs, netResult }` par jour pour les périodes allant jusqu'à 92 jours, puis par mois. Les jours sans activité sont inclus avec la valeur zéro. |
+| `highlights` | `bestDay` et `worstDay` (`{ date, netResult }`), `profitableDays` sur `totalDays`, et `averageDailyResult`. |
+| `airlines` | Uniquement la clé amirale d'un groupe (sinon `null`) : un compte de résultat par compagnie, la compagnie amirale en premier. Chaque élément comporte `airlineIcao`, `name`, `role` (`flagship` ou `subsidiary`), `status`, `summary`, `previous`, `revenueBreakdown` et `costBreakdown`. Les résumés des compagnies s'additionnent pour donner le `summary` du groupe. Chaque compagnie possède ses propres vols, avions, aéroports et horaires ; les programmes de groupe sont comptabilisés sur la compagnie amirale. La trésorerie est partagée et n'est donc pas répartie. |
+
+Le rapport ne compte que les revenus et les coûts. Le capital de lancement, les transferts de capital de groupe et le soutien à la restructuration modifient la trésorerie mais ne sont pas des performances ; ils sont donc exclus de `summary` et n'apparaissent que dans `cashBalance`.
+
+## `GET /api/v1/va/routes`
+
+L'Audit du marché pour votre site : quelles routes sont sur la bonne voie, lesquelles ont besoin de vols, et leur taux de remplissage. Chaque élément est une route ouverte disposant d'un horaire actif. Elle nécessite `schedules:read` et coûte les lignes renvoyées. La clé d'une compagnie amirale couvre tout le groupe ; `airlineIcao` désigne l'opérateur.
+
+```bash
+curl -H "Authorization: Bearer ${FHVA_API_KEY}" "https://flyhub.app/api/v1/va/routes?limit=50"
+```
+
+| Paramètre | Valeur par défaut | Valeurs |
+| --- | --- | --- |
+| `limit` / `offset` | `25` / `0` | Pagination standard, `limit` jusqu'à `100`. |
+| `operationType` | toutes | `passenger`, `cargo` ou `vip`. |
+| `airport` | toutes | Un code OACI ; uniquement les routes à destination ou au départ de cet aéroport. |
+
+`data` contient `currentWeek` (semaine ISO, par exemple `2026-W50`), `loadTargetPercent` (65, le remplissage visé pour les routes) et `routes`. Chaque route comporte `airlineIcao`, `originIcao`, `destinationIcao`, `operationType`, `distanceNm`, `openedAt`, `weeksFlown`, `status`, `latestWeek` et `history` (du plus récent au plus ancien, jusqu'à cinq semaines).
+
+`status` est le même verdict que celui vu par les gestionnaires : `key`, `label`, `detail` et `nextStep`.
+
+| `status.key` | `label` | Signification |
+| --- | --- | --- |
+| `idle` | Aucun vol | Rien n'a été effectué sur la route pendant la dernière semaine. Une bonne liste de routes pour les pilotes. |
+| `no_data` | Pas encore volé | La route n'a aucune semaine enregistrée. |
+| `capacity_mismatch` | Avion trop grand | Sous l'objectif de remplissage pendant deux semaines de vol consécutives. |
+| `demand_headroom` | Marge de croissance | Presque plein, rentable, et la demande reste disponible dans le bassin. |
+| `margin_watch` / `persistent_losses` | Perte cette semaine / Perte d'argent | Uniquement avec `finance:read`. |
+| `needs_review` | À examiner | Sans `finance:read`, à la place des deux statuts de perte ci-dessus. |
+| `monitor` | Sur la bonne voie | Rien à faire. |
+
+Chaque semaine (`latestWeek` et `history`) comporte `week`, `weekStart` (son lundi, en UTC), `final` (`false` tant que la semaine est en cours), `flown`, `loadFactorPercent`, `carried`, `pool` (la demande hebdomadaire de l'aéroport de départ dans cette direction, partagée par toutes les compagnies), `poolSharePercent` (`carried` en proportion de `pool`) et `profit` (FH$ provenant des vols avant les frais quotidiens, `null` sans `finance:read`).
+
+## `GET /api/v1/va/reputation`
+
+Réputation de la compagnie pour votre site. Elle nécessite `airline:read` et coûte 5 lignes. `data` est une liste comportant un élément par compagnie : la compagnie de la clé en premier, puis, pour une clé amirale, le reste du groupe. Les résultats sont actualisés environ une fois par minute ; la réputation elle-même est mise à jour chaque lundi.
+
+| Champ | Signification |
+| --- | --- |
+| `airlineIcao` / `airlineName` | La compagnie. |
+| `reputation` / `outOf` | Score sur `10`. |
+| `tier` / `nextTier` | `{ key, label, from, to }` du palier actuel, et du suivant (`null` au sommet). |
+| `weeksToNextTier` | Estimation au rythme actuel ; `null` si hors d'atteinte ou inconnu. |
+| `changeSinceLastUpdate` | Variation lors de la dernière mise à jour hebdomadaire. |
+| `nextUpdateEstimate` | Niveau que la mise à jour du prochain lundi atteindrait si la semaine se terminait maintenant. |
+| `heldBackBy` | `{ key, label }` du pilier qui retient le score, ou `null`. |
+| `pillars` | `{ key, label, score }` sur 10 : qualité des vols, fiabilité, activité, antécédents et, avec `finance:read`, rentabilité. |
+| `updatedAt` / `history` | Dernière mise à jour, et jusqu'à 16 mises à jour, de la plus ancienne à la plus récente (`{ date, reputation }`). |
+
+## Limites de débit et nouvelles tentatives sûres
+
+Chaque clé dispose de deux quotas :
+
+- un **débit de requêtes** par clé et adresse IP, compté par minute ;
+- un **budget horaire de lignes**, compté en lignes.
+
+Une liste coûte les lignes qu'elle renvoie réellement : ainsi, `?limit=100` sur un effectif de 23 pilotes coûte 23 lignes. `airline` coûte 1 ligne, `reputation` 5, `statistics` 10, `insights` et `finance` 20, et `flights/live` au maximum 5. Toutes les clés d'une même compagnie partagent aussi un plafond horaire à l'échelle de la compagnie : créer davantage de clés ne multiplie donc pas le quota.
+
+| En-tête | Signification |
+| --- | --- |
+| `Cache-Control: private, no-store` | La réponse est privée et ne doit pas être conservée dans un cache partagé. |
+| `X-RateLimit-Limit` | Requêtes autorisées pour la fenêtre actuelle de la clé/IP de l'API publique. |
+| `X-RateLimit-Remaining` | Requêtes restantes dans cette fenêtre. |
+| `X-RateLimit-Reset` | Horodatage ISO de la réinitialisation de la fenêtre de requêtes. |
+| `X-RateLimit-Row-Limit` | Lignes que la clé peut lire par heure. |
+| `X-RateLimit-Row-Remaining` | Lignes restantes cette heure (la plus basse entre le quota de la clé et celui de la compagnie). |
+| `X-RateLimit-Row-Reset` | Horodatage ISO de la réinitialisation de la fenêtre de lignes. |
+| `X-RateLimit-Row-Cost` | Lignes consommées par cette réponse. |
+| `ETag` | Validateur du corps de cette réponse. |
+| `Retry-After` | Nombre de secondes à attendre sur une réponse `429`. |
+
+La limite exacte peut évoluer avec le service. Considérez les valeurs `X-RateLimit-*` comme faisant foi pour la réponse en cours, et bornez vos tentatives. Un `503` signifie que le service est temporairement indisponible ; réessayez plus tard avec un délai croissant.
+
+### Actualiser sans payer à nouveau
+
+Conservez l'`ETag` de chaque réponse avec son corps. À l'actualisation suivante, renvoyez-le :
+
+```http
+If-None-Match: W/"q8ZK2yE0p3l6tB0mXx1cWQ9dTnR4aSfh"
+```
+
+Si rien n'a changé, FlyHub répond `304 Not Modified` avec un corps vide et ne facture qu'une ligne. Continuez d'afficher votre copie stockée. La requête doit toujours disposer d'une clé valide et compte toujours dans le débit de requêtes.
+
+### Un modèle d'interrogation respectueux
+
+Pour un tableau de bord, ne récupérez que les ressources effectivement affichées, utilisez la plus petite valeur de `limit` utile, et actualisez à une échelle humaine plutôt que toutes les quelques secondes. Privilégiez `insights` et `leaderboard` plutôt que le téléchargement du carnet, utilisez les curseurs et `since` pour le carnet lui-même, et envoyez `If-None-Match` à chaque actualisation. Sur un `429`, attendez jusqu'à `Retry-After` ; sur un `503`, réessayez avec un délai exponentiel. N'exécutez pas plusieurs requêtes identiques en parallèle.
+
+## Exemple de client d'intégration
+
+L'exemple suivant conserve la clé côté serveur et gère les formes de réponse courantes :
+
+```ts
+type VaResponse<T> = {
+  data: T;
+  pagination?: { offset: number; limit: number; total: number | null; hasMore?: boolean; nextCursor?: string | null };
+  meta: { apiVersion: string };
+};
+
+export async function getVaResource<T>(resource: string, params: Record<string, string | number> = {}) {
+  const url = new URL(`https://flyhub.app/api/v1/va/${resource}`);
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
+
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${process.env.FHVA_API_KEY}` },
+    cache: 'no-store',
+  });
+  const body = await response.json().catch(() => null) as VaResponse<T> | { error?: { code?: string; message?: string } } | null;
+  if (!response.ok) {
+    const error = body && 'error' in body ? body.error : null;
+    throw new Error(`${response.status}: ${error?.code ?? 'request_failed'}`);
+  }
+  return body as VaResponse<T>;
+}
+```
+
+Pour une liste, continuez tant que `pagination.hasMore` vaut `true`, en passant `nextCursor` comme `cursor` pour les vols, et en augmentant `offset` pour les autres ressources. Arrêtez-vous sur une réponse répétée ou une erreur ; ne relancez jamais indéfiniment une page en échec.
+
+## Gestion des accès
+
+Les propriétaires de compagnies gèrent les connexions de sites depuis **Gestion de la compagnie → Propriété → Intégrations**. L'écran permet à un propriétaire de créer une clé en lecture seule, de choisir ses portées et son expiration, de copier le secret une seule fois, et de la révoquer plus tard.
+
+Conservez le secret sur votre serveur d'intégration. S'il est perdu, créez une clé de remplacement, mettez à jour et vérifiez votre intégration, puis révoquez l'ancienne clé. L'API publique ne comporte aucun point de terminaison de gestion des clés ; utilisez l'écran Propriété pour ces actions.
+
+## Ce que l'API publique ne fait pas
+
+L'API publique ne propose pas :
+
+- la réservation, l'annulation, le dispatch ou la clôture d'un vol ;
+- la modification des prix des billets ni des commandes de marché ou d'économie ;
+- les candidatures de pilotes, les changements de rôles, les suspensions ou les retraits ;
+- la location, les transferts, le positionnement, la configuration ou la maintenance d'avions ;
+- la modification des routes et des horaires ;
+- les transferts de FH$, les modifications de règlements ou les contrôles de facturation ;
+- les changements de propriété ou le retrait d'une compagnie ;
+- les webhooks personnalisés génériques, la relecture d'événements, l'historique des livraisons ou un point de terminaison de signature de webhook.
+
+Utilisez les écrans de FlyHub pour ces actions. La page suivante, [Webhooks des compagnies virtuelles](./webhooks), décrit l'intégration de notifications Discord prise en charge.
+
+## Liste de contrôle de l'intégration
+
+Avant de donner une intégration à vos pilotes :
+
+- conservez le secret de l'API côté serveur ;
+- ne demandez que les portées dont la page a besoin ;
+- gérez explicitement les réponses `401`, `403`, `404`, `429` et `503` ;
+- respectez `Retry-After` et les en-têtes de réinitialisation ;
+- paginez au lieu de demander de grandes pages répétées, et utilisez les curseurs pour le carnet de vol ;
+- envoyez `If-None-Match` lorsque vous actualisez des données déjà présentes ;
+- traitez les horodatages comme étant en UTC ;
+- ignorez les champs ajoutés dans une version ultérieure de l'API ;
+- ne supposez pas qu'un nom d'affichage, un numéro de vol ou une immatriculation est un identifiant permanent ;
+- faites tourner les identifiants selon le cycle créer → déployer → vérifier → révoquer ;
+- supprimez l'ancienne clé des journaux, du contrôle de version, des sorties CI et des captures d'écran.

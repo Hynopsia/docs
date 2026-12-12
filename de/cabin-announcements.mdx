@@ -1,0 +1,728 @@
+---
+title: "Kabinendurchsagen"
+description: "Richte automatische Kabinendurchsagen ein, erstelle eigene Soundpakete und steuere die Wiedergabe über die Seitenleiste von Aktiver Flug."
+---
+
+Kabinendurchsagen ist eine Desktop-Funktion, die während eines verfolgten Flugs Durchsagen im Stil einer Airline abspielt. FlyHub beobachtet deinen aktiven Flug, die Simulatortelemetrie, das gewählte Flugzeug, den Airline-Code, die Betriebsart, den GSX-Status (sofern verfügbar) und deine Durchsage-Einstellungen, um zu entscheiden, was als Nächstes läuft.
+
+Die Funktion arbeitet mit lokalen Audiopaketen. Du kannst das mitgelieferte Standardpaket nutzen, FlyHub auf einen eigenen Durchsagen-Ordner zeigen lassen oder Pakete für bestimmte Airlines, Frachtbetriebe, VIP-Betriebe, Flugzeugfamilien, Flughäfen und Tageszeiten erstellen.
+
+Das Paket-System von FlyHub ist vom Ordner- und Ereignisnamen-Stil inspiriert, den der [Fenix Cabin Announcements Guide](https://support.fenixsim.com/hc/en-us/articles/12374580682383-Cabin-Announcements-Guide) beschreibt. FlyHub hat aber eigene Regeln für die Paketauswahl, Betriebsordner, unterstützte Dateitypen, Tags und automatische Auslöser. Nutze den Fenix-Leitfaden als Referenz für die allgemeine Idee des Ordners `Announcements`, und folge dann den unten stehenden FlyHub-Regeln beim Erstellen oder Anpassen eines Pakets.
+
+## Voraussetzungen
+
+Kabinendurchsagen benötigt:
+
+- FlyHub Desktop.
+- Einen aktiven verfolgten Flug auf der Seite Aktiver Flug.
+- Kabinendurchsagen, aktiviert in der Seitenleiste von Aktiver Flug.
+- Einen lesbaren Durchsagen-Ordner mit unterstützten Audiodateien.
+- Simulatortelemetrie von MSFS über SimConnect oder von X-Plane über das FlyHub-Plugin.
+
+Unterstützte Audioformate:
+
+| Format | Hinweise |
+| --- | --- |
+| `.ogg` | Für Pakete empfohlen. Muss eine echte Ogg/Vorbis-Datei sein, keine umbenannte. |
+| `.wav` | Unterstützt. Größere Dateien brauchen mehr Speicherplatz. |
+| `.mp3` | Vom Desktop-Audioplayer unterstützt. |
+
+FlyHub ignoriert Dateien, die nicht unterstützt werden, zu groß sind, außerhalb des gewählten Ordners liegen oder nicht nach einem bekannten Durchsagenamen benannt sind. Jede Audiodatei darf höchstens 50 MB groß sein.
+
+## Durchsagen aktivieren
+
+Stelle zuerst sicher, dass Kabinendurchsagen in den App-Einstellungen aktiviert ist.
+
+<Frame>
+  ![Einstellungen Durchsagen](/images/settings-announcements.png)
+</Frame>
+
+1. Öffne FlyHub Desktop.
+2. Starte oder öffne einen aktiven Flug.
+3. Öffne die rechte Seitenleiste auf der Seite Aktiver Flug.
+4. Öffne das Panel Kabinendurchsagen.
+   <Frame>
+     ![Overlay 3](/images/overlay-3.png)
+   </Frame>
+5. Aktiviere Kabinendurchsagen.
+   <Frame>
+     ![Overlay 4](/images/overlay-4.png)
+   </Frame>
+6. Öffne den Tab Dateien und wähle deinen Hauptordner für Durchsagen, wenn du ein eigenes Paket nutzt.
+7. Öffne den Tab Audio und wähle Ausgabegerät und Lautstärke.
+
+Ist kein eigener Ordner gewählt, nutzt FlyHub den mitgelieferten Durchsagen-Ordner.
+
+## Overlay-Nutzung
+
+Kabinendurchsagen lassen sich während des Flugs über die Seitenleiste von Aktiver Flug verwalten. Das Simulator-Overlay bietet außerdem schnelle Steuerung im Simulator für Nächste abspielen, Überspringen, Pausieren/Fortsetzen, manuelle Auslöser, Stummschalten und Lautstärke. Nutze die Seitenleiste für Einrichtung, Auswahl der Soundpakete, Dateiscan, Gerätewahl und Detaileinstellungen.
+
+Empfohlener Ablauf:
+
+1. Starte den aktiven Flug in FlyHub Desktop.
+2. Öffne das Simulator-Overlay, wenn du es für die Statusanzeige im Simulator nutzt.
+3. Lass Kabinendurchsagen in der Seitenleiste von Aktiver Flug aktiviert.
+4. Nutze die Seitenleiste, um Pakete zu wechseln, Phasen zu erzwingen, Dateien vorab anzuhören oder die Wiedergabe zu stoppen.
+5. Nutze das Overlay zur reinen Beobachtung während des Flugs.
+
+Das Overlay ersetzt die Seitenleiste für Durchsagen nicht. In der Seitenleiste liegen das Scannen der Dateien, die Gerätewahl, die manuelle Wiedergabe, die Schalter je Durchsage, die Feinabstimmung und die GSX-Einstellungen.
+
+Die grundlegende Wiedergabe kannst du im Overlay steuern.
+
+<Frame>
+  ![Overlay 1](/images/overlay-1.png)
+</Frame>
+
+<Frame>
+  ![Overlay 2](/images/overlay-2.png)
+</Frame>
+
+## So funktioniert die Wiedergabe
+
+FlyHub führt für den aktuellen aktiven Flug eine Durchsagen-Sitzung. Während des Flugs prüft es:
+
+- Aktuelle Flugphase.
+- Ob das Flugzeug am Boden oder in der Luft ist.
+- Höhe über Grund (AGL).
+- Bodengeschwindigkeit sowie Erkennung von Start und Landung.
+- Triebwerk-, Parkbremse-, Blinkfeuer-, Landescheinwerfer-, Stroboskop-, Sitzgurt- und Kamera-/Ansichtsstatus, sofern verfügbar.
+- Details des SimBrief-Flugplans, einschließlich Airline, Flugnummer, ICAO-Typ des Flugzeugs, Abflug und Ziel.
+- Betriebsart: Passagier, Fracht oder VIP.
+- Status von Boarding und Deboarding über GSX, wenn die MSFS-Integration aktiviert ist.
+- Den aktivierten oder übersprungenen Status jeder Durchsage in deinen Einstellungen.
+
+Durchsagen laufen normalerweise in dieser Reihenfolge:
+
+| Phase | Typische Durchsagen |
+| --- | --- |
+| Boarding | `BoardingWelcome`, `BoardingWelcomePilot`, `BoardingMusic`, `DepartureDelayed`, `BoardingComplete` |
+| Türen und Sicherheit | `ArmDoors`, `PreSafetyBriefing`, `SafetyBriefing` |
+| Start | `CabinDimTakeoff`, `CrewSeatsTakeoff`, `CallCabinSecureTakeoff` |
+| Steigflug und Reiseflug | `AfterTakeoff`, `TopOfClimbPilot`, `FastenSeatbelt`, `CruiseElapsed` |
+| Sinkflug und Anflug | `TopOfDescentPilot`, `DescentSeatbelts`, `CrewSeatsLanding`, `CallCabinSecureLanding` |
+| Landung und Ankunft | `AfterLanding`, `AfterLandingMusic`, `DisarmDoors`, `DisembarkStarted` |
+
+Du kannst Phasen manuell abspielen, überspringen, stoppen, fortsetzen oder aus der Seitenleiste erzwingen. Manuelle Aktionen wirken nur auf die aktuelle Sitzung.
+
+## GSX-Verhalten
+
+GSX-Unterstützung gibt es für MSFS. Ist die GSX-Integration aktiviert:
+
+| GSX-Status | Verhalten von FlyHub |
+| --- | --- |
+| Boarding-Status `5` | Betrachtet das Boarding als begonnen oder laufend und kann `BoardingWelcome` auslösen. |
+| Boarding-Status `6` | Betrachtet das Boarding als abgeschlossen und kann `BoardingComplete` auslösen. |
+| Deboarding-Status `4` oder `5` | Kann den Ausstiegsablauf nach der Ankunft starten. |
+| Deboarding-Status `6` | Betrachtet das Deboarding als abgeschlossen und leert den Ankunftsstatus der Sitzung. |
+
+GSX ersetzt die normale Flug-Logik nicht. Es liefert FlyHub stärkere Signale für Boarding und Deboarding, wenn sie verfügbar sind.
+
+## X-Plane-Verhalten
+
+X-Plane hat kein GSX-Äquivalent.
+
+Manche Flugzeuge stellen keine verlässlichen Licht- oder kabinenspezifischen Datarefs bereit. Startet das automatische Boarding in X-Plane nicht, nutze die manuellen Steuerelemente in der Seitenleiste für Kabinendurchsagen.
+
+## Seitenleiste von Aktiver Flug
+
+Öffne die Seite Aktiver Flug und nutze das Panel Kabinendurchsagen in der rechten Seitenleiste.
+
+### Tab Status
+
+Nutze Status, um die aktuelle Durchsagen-Sitzung zu sehen und zu steuern.
+
+| Steuerelement | Was es tut |
+| --- | --- |
+| Kabinendurchsagen aktivieren | Schaltet die Funktion für die Desktop-Wiedergabe ein oder aus. |
+| Nächste abspielen | Spielt die nächste berechtigte Durchsage sofort ab. |
+| Überspringen | Überspringt die nächste berechtigte Durchsage für die aktuelle Sitzung. |
+| Stopp / Fortsetzen | Stoppt die aktuelle Wiedergabe oder setzt eine pausierte Wiedergabe fort. |
+| Manuelle Wiedergabe | Lässt dich eine bestimmte Durchsage wählen und bei Bedarf abspielen. |
+| Phasen-Buttons | Setzt die Durchsagen-Sitzung in eine Phase wie Boarding, Reiseflug, Sinkflug oder Postflight. |
+| Kennzahlen | Zeigt Verbindungsstatus, Phase, Wiedergabestatus, nächste Durchsage, Flugzeug, Airline, Betriebsart und gewähltes Soundpaket. |
+| Wartet auf | Zeigt, warum die nächste automatische Durchsage noch nicht ausgelöst wurde. |
+| Demnächst | Zeigt bevorstehende und übersprungene Durchsagen. |
+
+Nutze die manuellen Phasen-Steuerelemente, wenn Telemetrie oder flugzeugspezifische Daten unvollständig sind.
+
+### Tab Audio
+
+Nutze Audio, um festzulegen, wo Durchsagen abgespielt werden und wie laut sie sind.
+
+| Einstellung | Was sie tut |
+| --- | --- |
+| Audiogerät | Wählt Lautsprecher, Headset, virtuelles Kabel oder die Standardausgabe des Systems. |
+| Aktualisieren | Sucht die verfügbaren Ausgabegeräte erneut. |
+| Gerät hinzufügen | Öffnet die Geräteauswahl des Betriebssystems, sofern die Desktop-Laufzeit das unterstützt. |
+| Lautstärke der Durchsagen | Hauptlautstärke für gesprochene Durchsagen. |
+| Musiklautstärke | Eigene Lautstärke für Boarding- und Musik nach der Landung. |
+| Stummschalten | Schaltet die Durchsagen stumm, ohne die Funktion zu deaktivieren. |
+| Nur bei Fokus | Spielt Durchsagen nur ab, wenn FlyHub Desktop den Fokus hat. |
+| Kameralautstärke | Ändert die Wiedergabelautstärke je nach Cockpit-, Kabinen- oder Außenkamera, sofern der Simulator diese Daten bereitstellt. |
+| Lautstärke Innenansicht | Lautstärke für Cockpit- oder Innenansichten, wenn Kameralautstärke aktiv ist. |
+| Lautstärke Außenansicht | Lautstärke für Außenansichten, wenn Kameralautstärke aktiv ist. |
+| Musik fortsetzen | Setzt pausierte Boarding- oder Ankunftsmusik fort, sobald eine gesprochene Durchsage endet. |
+
+Die Audiogeräteeinstellungen werden zwischen den Sitzungen gespeichert.
+
+### Tab Dateien
+
+Nutze Dateien, um den Soundpaket-Ordner auszuwählen und zu prüfen.
+
+| Steuerelement | Was es tut |
+| --- | --- |
+| Hauptordner | Zeigt den Durchsagen-Ordner, den FlyHub scannt. |
+| Ordner auswählen | Öffnet einen Ordnerdialog für deinen eigenen Durchsagen-Hauptordner. |
+| Neu scannen | Scannt den gewählten Ordner erneut nach gültigen Audiodateien. |
+| Liste der Soundpakete | Zeigt erkannte Paketordner und das gewählte Paket. |
+| Dateiliste | Zeigt gültige Durchsagen-Dateien, die FlyHub gefunden hat. |
+| Vorschau | Spielt eine Datei direkt ab, damit du den Ton prüfen kannst. |
+
+Wähle den eigenen Paketordner, den FlyHub scannen soll. Dieser Ordner kann Paketordner wie `PAX`, `Cargo`, `VIP`, `AAL` oder `UAE_Cargo` enthalten, oder er kann direkt Durchsagen-Dateien enthalten.
+
+Wenn du ein Fenix-artiges heruntergeladenes Paket anpasst, ist meist der Ordner `Announcements` im Download der nützliche. Fenix-artige Pakete haben üblicherweise diese Form:
+
+```text
+Any folder name/
+  Announcements/
+    AIRLINE/
+      BoardingWelcome.ogg
+      SafetyBriefing.ogg
+```
+
+Für dieses Layout wählst du `Announcements`. Für eigene Pakete wählst du den Ordner, der die Pakete oder Dateien enthält, die FlyHub verwenden soll.
+
+### Tab Durchsagen
+
+Nutze Durchsagen, um festzulegen, welche Durchsagen-Ereignisse abgespielt werden dürfen.
+
+| Einstellung | Was sie tut |
+| --- | --- |
+| Soundpaket | Wählt manuell ein erkanntes Paket, statt die automatische Zuordnung nach Airline oder Betriebsart zu verwenden. |
+| Betriebsstandard verwenden, wenn Dateien im gewählten Paket fehlen | Erlaubt FlyHub, auf das passende Betriebsstandardpaket zurückzufallen, etwa `PAX`, `Cargo` oder `VIP`, wenn das gewählte Airline-Betriebs- oder manuelle Paket keine passende Datei enthält. Automatische Ausweichlösungen für Fracht und VIP bleiben innerhalb der Standardpakete für Fracht/VIP, damit Passagier-Kabinenaudio nicht versehentlich ausgeliehen wird. |
+| Durchsagen-Schalter | Aktiviert oder deaktiviert einzelne Ereignisse wie `SafetyBriefing`, `AfterLanding` oder `DisembarkStarted`. |
+
+Eine deaktivierte Durchsage bedeutet, dass FlyHub dieses Ereignis überspringt, auch wenn die Datei existiert.
+
+### Tab Feinabstimmung
+
+Nutze Feinabstimmung, wenn dein Simulator, dein Flugzeug oder dein Add-on Signale anders liefert.
+
+| Einstellung | Was sie ändert |
+| --- | --- |
+| Wiederholung beim Boarding | Wie oft die Logik für Boarding-Willkommen oder Boarding-Musik wiederholt werden kann, solange das Boarding noch läuft. |
+| Erkennung Start AGL | Höhe über Grund, mit der erkannt wird, dass der Start stattgefunden hat. |
+| Erkennung Sinkflug AGL | Höhe über Grund für Durchsagen zum Sinkflug. |
+| Crew-Plätze Landung AGL | Höhe über Grund für den Aufruf Crew-Plätze für die Landung. |
+| Verspätungsschwelle Abflug | Minuten nach der planmäßigen Abflugzeit, nach denen `DepartureDelayed` während des Boardings abgespielt werden kann. |
+| Verzögerung nach Landung | Verzögerung nach der Landung, bevor Ankunftsdurchsagen abgespielt werden können. |
+| Erstes BoardingWelcome überspringen | Überspringt den ersten Boarding-Willkommensaufruf der Sitzung. |
+| Türen automatisch scharf schalten | Spielt `ArmDoors` automatisch ab, nachdem das Boarding abgeschlossen ist, wenn normale Flugzeugbewegung oder Triebwerkssignale fehlen. |
+| Landescheinwerfer für den Start | Nutzt die Landescheinwerfer statt der Stroboskope für den Auslöser Crew-Plätze beim Start. |
+| Inkompatible Flugzeugbeleuchtung ignorieren | Erlaubt lichtbasierte Auslöser, auch wenn das aktuelle Flugzeug bekanntermaßen keine kompatiblen Lichtzustände liefert. |
+
+### Tab Integrationen
+
+Nutze Integrationen für Simulator-Add-ons.
+
+| Einstellung | Was sie tut |
+| --- | --- |
+| GSX-Integration | Aktiviert die GSX-Signale für Boarding und Deboarding in MSFS. |
+| Aktueller GSX-Status | Zeigt die aktuellen Boarding- und Deboarding-Status, wenn FlyHub sie lesen kann. |
+
+Der Tab Integrationen ist bei X-Plane ausgeblendet, weil GSX dort nicht verfügbar ist.
+
+## Speichern der Einstellungen
+
+FlyHub speichert die Einstellungen für Kabinendurchsagen im Datenordner der Desktop-App. Der gewählte Hauptordner für Durchsagen wird getrennt von den Audio-, Durchsagen-, Feinabstimmungs- und Integrationseinstellungen gespeichert.
+
+Gespeicherte Einstellungen umfassen:
+
+- Gewähltes Audiogerät.
+- Lautstärke- und Stummschalteinstellungen.
+- Verhalten der Kameralautstärke.
+- Verhalten bei Musik fortsetzen.
+- Aktivierte und deaktivierte Durchsagen.
+- Gewählter oder automatischer Soundpaket-Modus.
+- Ausweichlösung auf den Betriebsstandard.
+- Feinabstimmungswerte.
+- Status der GSX-Integration.
+- Eigener Hauptordner für Durchsagen.
+
+Diese Einstellungen bleiben zwischen den Desktop-Sitzungen erhalten.
+
+## Aufbau des Soundpaket-Ordners
+
+Ein Soundpaket-Hauptordner ist der Ordner, den FlyHub scannt. Wähle einen Ordner, der leicht zu verwalten ist, und lege dort einen oder mehrere Paketordner ab.
+
+Der Hauptordner kann jeden Namen haben. Dieses Wiki verwendet `Announcements` in den Beispielen, weil viele Community-Durchsagenpakete diesen Namen tragen. Wichtig ist, dass FlyHub auf den Ordner zeigt, der deine Paketordner oder Audiodateien enthält.
+
+### Was du auswählen solltest
+
+Wähle den Ordner, der die Pakete enthält, die FlyHub scannen soll.
+
+Gute Auswahlen:
+
+```text
+Announcements/
+  PAX/
+  AAL/
+  UAE_Cargo/
+```
+
+```text
+My FlyHub Cabin Packs/
+  PAX/
+  VIP/
+  DAL/
+```
+
+```text
+Simple Pack/
+  BoardingWelcome.ogg
+  SafetyBriefing.ogg
+```
+
+Wenn dein Download dem Fenix-artigen Muster `Beliebiger Ordnername/Announcements/AIRLINE` folgt, wähle den Ordner `Announcements`.
+
+Wähle keinen Ordner, der eine Ebene zu hoch liegt, es sei denn, FlyHub soll alles darunter scannen.
+
+### Empfohlenes Layout
+
+```text
+Announcements/
+  PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+    AfterLanding.ogg
+  AAL/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+  DAL/
+    BoardingWelcome.ogg
+  Cargo/
+    BoardingWelcome.ogg
+  VIP/
+    BoardingWelcome.ogg
+```
+
+Nutze Betriebsordner für allgemeine Ausweichpakete:
+
+| Ordner | Verwendung |
+| --- | --- |
+| `PAX` | Allgemeine Passagierflüge. |
+| `Cargo` | Allgemeine Frachtflüge. |
+| `VIP` | Allgemeine VIP- oder Privatflüge. |
+
+Nutze Airline-Ordner, wenn die Durchsagen zu einer bestimmten Airline passen sollen:
+
+```text
+Announcements/
+  AVA/
+    BoardingWelcome.ogg
+  AVA_PAX/
+    BoardingWelcome.ogg
+  AVA_Cargo/
+    BoardingWelcome.ogg
+  UAE_PAX/
+    BoardingWelcome.ogg
+  UAE_Cargo/
+    BoardingWelcome.ogg
+```
+
+Nutze Airline-plus-Betriebsordner, wenn dieselbe Airline unterschiedliche Durchsagen für Passagier-, Fracht- oder VIP-Flüge braucht:
+
+```text
+Announcements/
+  UAE_PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+  UAE_Cargo/
+    BoardingWelcome.ogg
+    ArmDoors.ogg
+```
+
+Empfohlene Ordnernamen:
+
+| Ordnername | Verwendung |
+| --- | --- |
+| ICAO-Code oder Code der Airline, etwa `AAL`, `DAL`, `UAE` | Airline-spezifisches Paket. |
+| `PAX` | Allgemeines Passagier-Betriebspaket. |
+| `Cargo` | Allgemeines Fracht-Betriebspaket. |
+| `VIP` | Allgemeines VIP-/Privat-Betriebspaket. |
+| `Default` | Optionales allgemeines Paket, das manuell gewählt oder verwendet werden kann, wenn der gewählte Hauptordner selbst ein direktes Paket ist. |
+| `<Airline>_PAX` | Airline-spezifisches Passagierpaket. |
+| `<Airline>_Cargo` | Airline-spezifisches Frachtpaket. |
+| `<Airline>_VIP` | Airline-spezifisches VIP-/Privatpaket. |
+
+Paketordnernamen werden ohne Beachtung der Groß-/Kleinschreibung zugeordnet.
+
+## Priorität bei der Paketauswahl
+
+Ist die automatische Paketauswahl aktiviert, prüft FlyHub den Flugkontext und sucht passende Audiodateien in dieser Reihenfolge:
+
+1. Manuelle Paketwahl aus der Seitenleiste, falls eine gewählt ist.
+2. Direkter Paketordner im gewählten Hauptordner, falls der Hauptordner selbst Durchsagen-Dateien enthält.
+3. Airline-plus-Betriebsordner, etwa `UAE_Cargo`.
+4. Airline-Ordner, etwa `UAE`, nur für Passagierflüge.
+5. Betriebsordner, etwa `PAX`, `Cargo` oder `VIP`, falls die Betriebs-Ausweichlösung aktiviert ist.
+
+Wird keine passende Datei gefunden, überspringt FlyHub diese Durchsage.
+
+Beispiel: Ein Passagierflug von Emirates mit installierten `UAE_PAX`, `UAE` und `PAX` nutzt zuerst `UAE_PAX`, dann `UAE`, dann `PAX`.
+
+Beispiel: Ein Frachtflug von Emirates mit installierten `UAE_Cargo`, `UAE`, `PAX` und `Cargo` nutzt zuerst `UAE_Cargo`, dann `Cargo`. Er nutzt nicht automatisch `UAE` oder `PAX`, weil angenommen wird, dass diese Pakete Passagier-Kabinensprache enthalten. Willst du diese Audios trotzdem für den Flug, wähle das Paket manuell.
+
+### Quellen des Flugkontexts
+
+FlyHub baut den Durchsagenkontext zuerst aus der aktiven Buchung auf und nutzt dann Simulatortelemetrie, wo Live-Daten nötig sind oder die Buchung nicht genug Details hat.
+
+| Kontext | Quellenpriorität |
+| --- | --- |
+| Airline-Ordner | Präfix des ICAO-Codes im Rufzeichen, falls es sich vom SimBrief-Airline-Code unterscheidet, dann SimBrief `general.icao_airline`, dann `airline_icao` aus dem Buchungsplan, dann ein dreistelliges Präfix der Flugzeugkennung, dann `Default`. |
+| Betriebsart | VIP-Buchung = `VIP`; Airline im Buchungsplan mit `type = cargo` bedeutet `Cargo`; Airline im Buchungsplan mit `type = pax/cargo` gilt als mehrdeutig und fällt auf `PAX` zurück, bis der Nutzer ein Passagier- oder Frachtpaket wählt; alle anderen geplanten Flüge nutzen `PAX`. |
+| Flugzeugtyp | Gewählter oder effektiver Flugzeugtyp der Buchung, dann Telemetrie `ATC TYPE`, Modell oder Analyse des Flugzeugtitels. |
+| Abflug/Ziel | Flughafen der SimBrief-Route, wenn verfügbar, dann Abflug und Ziel aus dem Buchungsplan. |
+| Tageszeit | Lokale Simulatorzeit, wenn verfügbar, dann lokale Zeit aus dem Durchsagenkontext, dann die Systemuhr. |
+| Reiseflughöhe | SimBrief `general.initial_altitude`, dann die Reiseflughöhe aus dem SimBrief-Navlog. |
+| Startwert für Flugnummer-Variante | Rufzeichen, Flug-Startwert oder Buchungs-ID. So sind nummerierte Varianten pro Flug festgelegt und nicht bei jedem Takt zufällig. |
+
+Also: Airline, Betriebsart, Route, geplante Zeiten und geplantes Flugzeug stammen aus Buchung und OFP. Live-Telemetrie ist trotzdem wichtig für den Ausweichwert beim aktuellen Flugzeugmodell, die Simulatorzeit, Höhe, Lichter, Gurtzeichen, Triebwerkszustand, GSX-Status und den Zustand am Boden.
+
+Bei Airlines mit zwei Betriebsarten wie Emirates (`UAE`), deren Airline-Eintrag `pax/cargo` ist, rät FlyHub nicht allein anhand der Airline auf Fracht. Der Automatikmodus beginnt mit dem Passagierbetrieb, zeigt bei Verfügbarkeit Passagier- und Frachtpaket zur Auswahl und wendet die Frachtregeln an, wenn du ein Airline-Frachtpaket oder ein Paket `Cargo` wählst. So klingt nicht jeder Emirates-Passagierflug nach SkyCargo, und eine Emirates-Frachtbuchung kann trotzdem `UAE_Cargo` oder `Cargo` nutzen.
+
+## Dateinamensregeln
+
+Jede Datei muss mit einem bekannten FlyHub-Durchsagenamen beginnen. Optionale Tags stehen nach dem Namen in eckigen Klammern. Dateien mit unbekanntem Basisnamen werden ignoriert.
+
+Einfache Dateien:
+
+```text
+BoardingWelcome.ogg
+SafetyBriefing.ogg
+AfterLanding.ogg
+```
+
+Dateien mit Tags:
+
+```text
+BoardingWelcome[A320].ogg
+BoardingWelcome[Morning].ogg
+AfterLanding[KJFK].ogg
+SafetyBriefing[737][1].ogg
+BoardingWelcome[mute].ogg
+```
+
+Dateien für den verstrichenen Reiseflug nutzen ein Prozent-Suffix:
+
+```text
+CruiseElapsed25Percent.ogg
+CruiseElapsed50Percent.ogg
+CruiseElapsed75Percent.ogg
+```
+
+In Dateinamen werden nur diese Zeichen empfohlen:
+
+```text
+Buchstaben, Zahlen, Leerzeichen, Bindestrich, Unterstrich, Klammern, eckige Klammern und Punkte
+```
+
+Vermeide Sonderzeichen der Shell, Emojis und versteckte Endungen wie `BoardingWelcome.ogg.mp3`.
+
+FlyHub akzeptiert `.ogg`, `.wav` und `.mp3`. Für die Übertragbarkeit der Pakete wird `.ogg` empfohlen.
+
+### Fenix-artige Pakete anpassen
+
+Fenix-artige Pakete sind ein guter Ausgangspunkt, weil sie Audios bereits nach einem Ordner `Announcements` und nach Ereignisnamen sortieren. FlyHub kann diese allgemeine Form nutzen, es gibt aber Unterschiede:
+
+| Thema | Verhalten von FlyHub |
+| --- | --- |
+| Ordnerauswahl | Wähle den Ordner, den FlyHub scannen soll. Bei Fenix-artigen Paketen ist das meist `Announcements`. |
+| Airline-Zuordnung | Nutze Airline-Ordner wie `AAL`, `DAL` oder `UAE`. |
+| Betriebszuordnung | FlyHub versteht außerdem `PAX`, `Cargo`, `VIP` und Airline-Betriebsordner wie `UAE_Cargo`. |
+| Audioformate | FlyHub unterstützt `.ogg`, `.wav` und `.mp3`. |
+| Pflichtdateien | Du kannst nur die Durchsagen-Dateien liefern, die du willst. Fehlende Dateien werden übersprungen oder über Ausweichpakete aufgelöst. |
+| Auslöser | FlyHub nutzt seinen eigenen Status des aktiven Flugs, die Telemetrie von SimConnect oder dem X-Plane-Plugin, den GSX-Status und die Einstellungen der Seitenleiste. |
+
+## Durchsagen-Dateien
+
+Verwende genau diese Basisnamen.
+
+| Basisname der Datei | Auslöser oder Verwendung |
+| --- | --- |
+| `BoardingWelcome` | Erster Willkommensaufruf in der Kabine, wenn das Boarding manuell oder über GSX beginnt. |
+| `BoardingWelcomePilot` | Willkommen des Piloten, nachdem das Boarding begonnen hat. |
+| `BoardingMusic` | Boarding-Musik als Schleife, während das Boarding läuft. |
+| `DepartureDelayed` | Verspätungsdurchsage, wenn das Boarding die eingestellte Schwelle überschreitet. |
+| `BoardingComplete` | Aufruf: Boarding abgeschlossen. |
+| `ArmDoors` | Aufruf zum Scharfschalten der Türen, nachdem das Boarding abgeschlossen ist oder vor dem Rollen. |
+| `PreSafetyBriefing` | Einleitung vor der Sicherheitseinweisung. |
+| `SafetyBriefing` | Sicherheitsvorführung oder Sicherheitseinweisung. |
+| `CabinDimTakeoff` | Aufruf zum Abdunkeln der Kabine oder zur Vorbereitung vor dem Start. |
+| `CrewSeatsTakeoff` | Crew nimmt für den Start Platz. |
+| `CallCabinSecureTakeoff` | Bestätigung, dass die Kabine rund um den Start gesichert ist. |
+| `AfterTakeoff` | Durchsage nach dem Start. |
+| `TopOfClimbPilot` | Durchsage des Piloten nahe Reiseflug. |
+| `FastenSeatbelt` | Gurtzeichen oder Durchsage wegen Turbulenzen nach dem Start. |
+| `CruiseElapsed` | Durchsage zum Fortschritt des Reisefluges. Nutze Prozent-Suffixe für Zeitvarianten. |
+| `TopOfDescentPilot` | Durchsage des Piloten am Sinkflugbeginn. |
+| `DescentSeatbelts` | Aufruf zu Gurten oder zur Kabinenvorbereitung im Sinkflug. |
+| `CrewSeatsLanding` | Crew nimmt für die Landung Platz. |
+| `CallCabinSecureLanding` | Bestätigung, dass die Kabine für die Landung gesichert ist. |
+| `AfterLanding` | Ankunftsdurchsage nach der Landung. |
+| `AfterLandingMusic` | Musik für Ankunft oder Rollen nach der Landung als Schleife. |
+| `DisarmDoors` | Aufruf zum Entschärfen der Türen nach der Ankunft. |
+| `DisembarkStarted` | Aussteige- oder Verabschiedungsdurchsage. |
+
+Du musst nicht jede Datei liefern. Ein Paket kann nur die Durchsagen enthalten, die du anpassen willst.
+
+### Betriebsstandards
+
+FlyHub nutzt dieselbe Ereignislogik für Passagier-, Fracht- und VIP-Flüge. Mitgelieferte Betriebspakete können aber Ereignisse stummschalten, die nicht zum Betrieb passen.
+
+| Betrieb | Standardverhalten des Pakets |
+| --- | --- |
+| `PAX` | Vollständiger Passagier-Kabinenablauf, einschließlich Boarding-Musik, Sicherheit, Steigflug/Reiseflug/Sinkflug, Landung, Ankunft und Aufrufe zum Aussteigen. |
+| `Cargo` | Frachtsichere Auswahl. Passagier-Kabinenmusik und die meisten Passagier-Kabinenaufrufe sind stummgeschaltet. `TopOfClimbPilot` und `TopOfDescentPilot` lösen bei Frachtbetrieb nicht aus. |
+| `VIP` | VIP-sichere Auswahl. Aufrufe des Piloten im Steigflug und Sinkflug können auslösen, wenn sie aktiviert sind, aber Musik und viele Aufrufe der Kabinencrew sind stummgeschaltet. |
+
+`TopOfClimbPilot` und `TopOfDescentPilot` sind standardmäßig deaktiviert. Sie können für Passagier- und VIP-Flüge aktiviert werden, Frachtflüge überspringen sie aber immer.
+
+## Tags
+
+Tags erlauben, dass ein Ordner mehrere Versionen derselben Durchsage enthält.
+
+### Flugzeug-Tags
+
+Nutze einen Tag für die Flugzeugfamilie oder den ICAO-Typ des Flugzeugs:
+
+```text
+SafetyBriefing[A320].ogg
+SafetyBriefing[A321].ogg
+SafetyBriefing[737].ogg
+SafetyBriefing[B738].ogg
+```
+
+Gängige Familien-Tags sind:
+
+```text
+737, 747, 757, 767, 777, 787, 320, 330, 340, 350, 380, A220,
+MD80, DC9, CRJ, ERJ, EJET, 146, ATR, DH8, F100, Citation
+```
+
+Flugzeug-Tags passen zum erkannten ICAO-Typ des Flugzeugs oder zu seiner FlyHub-Familie. Ein Flug mit `A35K` kann zum Beispiel `[A35K]` und `[350]` treffen; ein Flug mit `B738` trifft `[B738]` und `[737]`.
+
+### Zeit-Tags
+
+Nutze Varianten für die Tageszeit:
+
+```text
+BoardingWelcome[Morning].ogg
+BoardingWelcome[Afternoon].ogg
+BoardingWelcome[Evening].ogg
+BoardingWelcome[Night].ogg
+```
+
+Zeit-Tags nutzen die lokale Simulatorzeit, wenn verfügbar:
+
+| Tag | Zeitfenster |
+| --- | --- |
+| `[Morning]` | 06:00 bis 11:59 |
+| `[Afternoon]` | 12:00 bis 17:59 |
+| `[Evening]` | 18:00 bis 23:59 |
+| `[Night]` | 00:00 bis 05:59 |
+
+### Flughafen-Tags
+
+Nutze einen ICAO-Code des Flughafens, wenn eine Datei zu einem Start- oder Zielflughafen gehört:
+
+```text
+AfterLanding[KJFK].ogg
+AfterLanding[EGLL].ogg
+```
+
+Flughafen-Tags passen für Abflugphasen auf den Startflughafen und für Ankunftsphasen auf den Zielflughafen. Füge `[DEP]` oder `[ARR]` hinzu, wenn der Tag zwingend Abflug oder Ankunft bedeuten soll. Platzhalter werden mit `*` oder `#` unterstützt, zum Beispiel `KJ*`.
+
+### Varianten-Tags
+
+Nutze numerische Tags für mehrere Versionen:
+
+```text
+SafetyBriefing[1].ogg
+SafetyBriefing[2].ogg
+BoardingWelcome[A320][1].ogg
+```
+
+Numerische Varianten werden aus dem Flug-Startwert oder der Buchungs-ID festgelegt, sodass derselbe Flug immer dieselbe Variante behält.
+
+### Stummschalt-Tags
+
+Nutze `[mute]`, wenn ein Paket ein Ereignis bewusst stummschalten soll:
+
+```text
+BoardingWelcome[mute].ogg
+```
+
+Das ist nützlich, wenn ein Fracht- oder VIP-Paket ein Ausweichereignis unterdrücken soll, statt Passagier-Wortlaut abzuspielen. Die mitgelieferten Standards für Fracht und VIP von FlyHub nutzen dieses Muster für Ereignisse, die in diesen Betrieben unpassend oder unrealistisch wären.
+
+### So werden getaggte Dateien ausgewählt
+
+FlyHub wählt zuerst den besten Ordner nach den Prioritätsregeln für Pakete und dann die beste Datei darin.
+
+Alle nicht numerischen Tags einer Datei müssen zum aktuellen Flug passen. Unbekannte Tags machen die Datei ungeeignet. `[mute]`, `[arr]`, `[dep]` und numerische Tags sind Sondertags.
+
+Wenn im selben Ordner mehrere Dateien geeignet sind, bewertet FlyHub sie in dieser Reihenfolge:
+
+| Treffer | Priorität der Bewertung |
+| --- | --- |
+| `[Refueling]`, während das GSX-Betanken aktiv ist | Am höchsten |
+| Numerischer Tag, der zur Flugnummer passt | Sehr hoch |
+| Genauer Flugzeug-Tag, etwa `[A320]` oder `[B738]` | Hoch |
+| Flugzeugfamilien-Tag, etwa `[320]` oder `[737]` | Mittel-hoch |
+| Flughafen-Tag, etwa `[KJFK]` oder `[EGLL]` | Mittel |
+| Zeit-Tag, etwa `[Evening]` | Niedriger |
+| Beliebige numerische Variante | Gleichstand-Entscheider |
+| Nicht stummgeschaltete Datei | Gleichstand-Entscheider |
+
+Bleiben gleichwertige Dateien übrig, sortiert FlyHub nach Anzeigename und wählt mit einem festen Flug-Startwert eine davon aus.
+
+## Tabelle der Flugzustände
+
+Diese Tabelle beschreibt den automatischen Zustandsautomaten von FlyHub. Manuelle Auslöser im Overlay oder in der Seitenleiste können eine aktivierte Datei weiterhin direkt abspielen, der automatische Ablauf folgt aber diesen Schranken.
+
+| Datei zum Abspielen | Geprüft wird | Zeitlogik |
+| --- | --- | --- |
+| `BoardingWelcome` | MSFS mit aktiviertem GSX: am Boden, Blinkfeuer aus, GSX-Boarding-Status `5`. Sonst manueller Boarding-Start. | Wird einmal abgespielt, wenn das GSX-Boarding beginnt oder schon läuft. Kann bis zu `BoardingComplete` in dem eingestellten Wiederholungsintervall wiederholt werden. |
+| `BoardingWelcomePilot` | Aktiviert, `BoardingWelcome` abgeschlossen, noch beim Boarding vor `BoardingComplete`. | Wird einmal 20 Sekunden nach dem ersten `BoardingWelcome` abgespielt. |
+| `BoardingMusic` | `BoardingWelcome` abgeschlossen, optionales Pilotenwillkommen abgeschlossen oder deaktiviert, `BoardingComplete` nicht gespielt. | Läuft als Schleife bis `BoardingComplete` oder bis eine andere Durchsage sie unterbricht. |
+| `DepartureDelayed` | Planmäßige Pushback-/Abflugzeit vorhanden, Boarding begonnen, `BoardingComplete` nicht gespielt, Schwelle überschritten. | Wird einmal pro Boarding-Sitzung abgespielt. Kann die Boarding-Musik unterbrechen; die Musik läuft weiter, wenn Fortsetzen aktiv ist. |
+| `BoardingComplete` | Am Boden und Blinkfeuer an oder GSX-Boarding abgeschlossen. `BoardingWelcome` muss abgeschlossen sein, und keine nicht-schleifende Durchsage darf laufen. | Wird einmal abgespielt, wenn die Bedingung erfüllt ist. |
+| `ArmDoors` | Am Boden und Triebwerke laufen oder Bodengeschwindigkeit über 1 kt, oder die automatische Scharfschaltung der Türen in der Feinabstimmung ist nach `BoardingComplete` aktiv. | Die automatische Türscharfschaltung wartet 30 Sekunden nach `BoardingComplete`. |
+| `PreSafetyBriefing` | `ArmDoors` abgeschlossen und Triebwerke laufen. | Wird nach `ArmDoors` abgespielt. |
+| `SafetyBriefing` | `PreSafetyBriefing` abgeschlossen. | Wird nach `PreSafetyBriefing` abgespielt. |
+| `CabinDimTakeoff` | Aktiviert, abspielbare Datei vorhanden, `SafetyBriefing` abgeschlossen, Simulatorzeit ist dunkel. | Wartet 10 Sekunden nach `SafetyBriefing`. Tageslichtprüfungen werden 60 Sekunden zwischengespeichert und enden, nachdem das Startfenster vorbei ist. |
+| `CrewSeatsTakeoff` | Am Boden, Triebwerke laufen, Startlicht ist an. | Nutzt standardmäßig die Landescheinwerfer oder, falls konfiguriert, die Stroboskope. |
+| `CallCabinSecureTakeoff` | `CrewSeatsTakeoff` abgeschlossen und weiterhin am Boden. | Wartet 5 Sekunden nach `CrewSeatsTakeoff`. |
+| `AfterTakeoff` | Flugzeug in der Luft und über der konfigurierten AGL-Schwelle für den Start. | Wartet 2 Minuten nach Erkennung des Starts. Standardschwelle ist 3.000 ft AGL. |
+| `TopOfClimbPilot` | Aktiviert, abspielbar, keine Fracht, `AfterTakeoff` bereits gespielt, nahe Reiseflug. | Mit Reiseflughöhe: Höhe mindestens Reiseflughöhe minus 1.500 ft und Vertikalgeschwindigkeit innerhalb von \+/-1.500 fpm. Ohne Reiseflughöhe: mindestens 18.000 ft AGL und Vertikalgeschwindigkeit innerhalb von \+/-700 fpm. |
+| `FastenSeatbelt` | `AfterTakeoff` gespielt, Gurtzeichen wechselt von aus auf an. | Wiederholbar mit 2 Minuten Abklingzeit. Manuelle Wiedergabe ist in jeder Phase erlaubt und setzt den Zustandsautomaten nicht zurück. |
+| `CruiseElapsed` | Reiseflug erreicht, passende Datei `CruiseElapsedXXPercent` vorhanden, nicht am Boden oder in Landung/Postflight. | Prüft höchstens alle 30 Sekunden, spielt jede Prozent-Datei einmal ab und hört auf zu prüfen, wenn keine Dateien mehr übrig sind. |
+| `TopOfDescentPilot` | Aktiviert, keine Fracht, Reiseflug seit mehr als 2 Minuten erreicht, mehr als 50 Prozent Fortschritt, im Sinkflug unter Reiseflughöhe. | Erfordert Höhe unter Reiseflughöhe minus 500 ft und Vertikalgeschwindigkeit bei oder unter -500 fpm. |
+| `DescentSeatbelts` | Landescheinwerfer gerade eingeschaltet oder im Sinkflug unter der konfigurierten Sinkflug-AGL. | Die Prüfung für anhaltenden Sinkflug wartet 10 Sekunden; Abklingzeit 5 Minuten. |
+| `CrewSeatsLanding` | AGL unter der konfigurierten Schwelle für die Crew-Plätze zur Landung, Vertikalgeschwindigkeit unter -300 fpm, Landescheinwerfer an. | Standardschwelle ist 3.000 ft AGL. |
+| `CallCabinSecureLanding` | `CrewSeatsLanding` abgeschlossen und AGL unter der Crew-Schwelle plus 2.000 ft. | Wartet 10 Sekunden nach `CrewSeatsLanding`. |
+| `AfterLanding` | Am Boden, Flugzeug war in der Luft, Landefolge erreicht, Bodengeschwindigkeit unter 15 kt. | Die optionale Verzögerung nach der Landung wirkt vor der Wiedergabe. |
+| `AfterLandingMusic` | `AfterLanding` abgeschlossen und `DisembarkStarted` noch nicht gespielt. | Läuft nach der Ankunft als Schleife. Fehlende optionale Musik wird einmal als abgeschlossen markiert und blockiert den Postflight-Ablauf nicht. |
+| `DisarmDoors` | Triebwerke aus, Parkbremse gesetzt, `AfterLanding` abgeschlossen. | Kann die Ankunftsmusik unterbrechen und später fortsetzen. |
+| `DisembarkStarted` | `DisarmDoors` abgeschlossen und Blinkfeuer aus oder aktueller GSX-Deboarding-Status `4` oder `5`. | Wird einmal abgespielt. Der GSX-Deboarding-Status `6` setzt die Sitzung für den nächsten Flug zurück. |
+
+## Optionen der manuellen Phasen
+
+Die Auswahl einer manuellen Phase markiert frühere Durchsagen als abgeschlossen, damit der nächste automatische Auslöser an einem sinnvollen Punkt beginnt.
+
+| Manuelle Phase | Als abgespielt markierte Durchsagen | Nächste automatische Schranke |
+| --- | --- | --- |
+| `Preflight` | Keine | `BoardingWelcome` |
+| `Taxi` | `BoardingWelcome`, `BoardingMusic`, `BoardingComplete` | `ArmDoors` |
+| `Takeoff` | Vom Boarding bis `CabinDimTakeoff` | `CrewSeatsTakeoff` |
+| `Climb` | Vom Boarding bis `CallCabinSecureTakeoff` | `AfterTakeoff` |
+| `Cruise` | Vom Boarding bis `AfterTakeoff` | `FastenSeatbelt`, Schranken für Reiseflug und Sinkflug |
+| `Descent` | Vom Boarding bis `AfterTakeoff` | `DescentSeatbelts` |
+| `Approach` | Vom Boarding bis `DescentSeatbelts` | `CrewSeatsLanding` |
+| `Landing` | Vom Boarding bis `CallCabinSecureLanding` | `AfterLanding` |
+| `Postflight` | Vom Boarding bis `AfterLanding` | `DisarmDoors` |
+| `Done` | Alle Durchsagen | Keine weiteren Durchsagen |
+
+## Ein Paket erstellen
+
+1. Erstelle oder wähle einen Hauptordner. `Announcements` ist üblich, der Ordner kann aber jeden Namen haben.
+2. Lege darin einen Ordner für dein Paket an, etwa `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX` oder `UAE_Cargo`.
+3. Füge Dateien mit den exakten Durchsagenamen aus der Tabelle oben hinzu.
+4. Nutze `.ogg`, `.wav` oder `.mp3`.
+5. Halte jede Datei unter 50 MB.
+6. Öffne Aktiver Flug \> Kabinendurchsagen \> Dateien.
+7. Wähle den Hauptordner, der deine Paketordner enthält.
+8. Klicke auf Neu scannen.
+9. Nutze Vorschau, um Dateien zu testen.
+10. Wähle das Paket im Tab Durchsagen oder lass die automatische Auswahl aktiviert.
+
+Für ein einfaches persönliches Paket kannst du die Paketordner weglassen und die Dateien direkt in den gewählten Hauptordner legen:
+
+```text
+My Cabin Pack/
+  BoardingWelcome.ogg
+  SafetyBriefing.ogg
+  AfterLanding.ogg
+```
+
+Für wiederverwendbare Pakete sind Ordner besser, weil FlyHub sie automatisch zuordnen kann.
+
+Minimales sinnvolles Paket:
+
+```text
+Announcements/
+  PAX/
+    BoardingWelcome.ogg
+    SafetyBriefing.ogg
+    AfterLanding.ogg
+    DisembarkStarted.ogg
+```
+
+Passagier-Airline-Paket:
+
+```text
+Announcements/
+  AAL_PAX/
+    BoardingWelcome.ogg
+    BoardingWelcomePilot.ogg
+    BoardingMusic.ogg
+    BoardingComplete.ogg
+    ArmDoors.ogg
+    SafetyBriefing[A320].ogg
+    SafetyBriefing[737].ogg
+    AfterTakeoff.ogg
+    TopOfDescentPilot.ogg
+    AfterLanding[KDFW].ogg
+    DisarmDoors.ogg
+    DisembarkStarted.ogg
+```
+
+Frachtpaket:
+
+```text
+Announcements/
+  FDX_Cargo/
+    BoardingWelcome.ogg
+    ArmDoors.ogg
+    AfterTakeoff.ogg
+    TopOfDescentPilot.ogg
+    AfterLanding.ogg
+    DisarmDoors.ogg
+```
+
+## Fehlerbehebung
+
+| Problem | Was du prüfen solltest |
+| --- | --- |
+| Keine Audiogeräte erscheinen | Klicke auf Aktualisieren. Erscheint das Gerät weiterhin nicht, klicke auf Gerät hinzufügen, wähle es im Auswahldialog des Betriebssystems und dann in FlyHub aus. |
+| Audio läuft über das falsche Gerät | Wähle das Gerät im Tab Audio. Nutze Systemstandard, wenn Windows das Routing übernehmen soll. |
+| Neu scannen findet keine Dateien | Stelle sicher, dass der gewählte Ordner Paketordner oder Durchsagen-Audiodateien enthält. Bei Fenix-artigen Downloads ist das oft der Ordner `Announcements` im heruntergeladenen Paket. |
+| Eine Datei wird scheinbar ignoriert | Prüfe Dateiendung, Größe und Basisnamen. Die Datei muss mit einem bekannten Durchsagenamen beginnen. |
+| `MEDIA_ELEMENT_ERROR: Format error` | Die Browser-Audio-Engine konnte die Datei nicht dekodieren. Prüfe, ob es eine echte `.ogg`-, `.wav`- oder `.mp3`-Datei ist und kein umbenannter oder nicht unterstützter Codec. |
+| Boarding startet nicht automatisch | Nutze die manuelle Phase Boarding oder Nächste abspielen. Bei MSFS aktiviere die GSX-Integration, wenn du dich auf das GSX-Boarding verlässt. Bei X-Plane liefert dein Flugzeug unter Umständen kein verlässliches Boarding-Signal. |
+| Falsches Airline-Paket wird abgespielt | Prüfe den SimBrief-Airline-Code und die Prioritätsregeln bei der Paketauswahl. Nutze bei Bedarf eine manuelle Paketwahl. |
+| Ein Betriebsstandard-Audio spielt statt der Airline-Datei | Ergänze die fehlende Datei im Airline-Paket oder deaktiviere die Ausweichlösung auf den Betriebsstandard. |
+| Musik wird nicht fortgesetzt | Aktiviere Musik fortsetzen im Tab Audio. |
+| Externe Ansicht ist stumm | Prüfe Kameralautstärke und Lautstärke Außenansicht. |
+
+## Bewährte Praktiken
+
+- Behalte die Ordner `PAX`, `Cargo` und `VIP` für die Ausweichlösungen auf Betriebsebene.
+- Nutze `Default` nur, wenn du ein manuell wählbares allgemeines Paket oder ein direktes Paket im gewählten Hauptordner willst.
+- Nutze allgemeine Airline-Ordner für die Identität der Passagierkabine. Nutze Airline-Betriebsordner wie `DAL_Cargo` oder `DAL_VIP`, wenn Fracht- oder VIP-Flüge eigene Formulierungen brauchen.
+- Lege flugzeugspezifische Sicherheitseinweisungen in getaggte Dateien, nicht in eigene Ordner.
+- Nutze Flughafen-Tags nur für Durchsagen, die wirklich den Flughafen nennen.
+- Prüfe jede Datei per Vorschau, nachdem du neu gescannt hast.
+- Halte Dateinamen einfach und exakt.
+- Bevorzuge `.ogg`-Dateien, die als echtes Ogg/Vorbis-Audio kodiert sind.
+- Nutze `[mute]` bewusst, wenn ein Fracht- oder VIP-Paket ein Ereignis unterdrücken soll, das in diesem Betrieb unrealistisch klingen würde.

@@ -1,0 +1,294 @@
+---
+title: "Weather Scout"
+description: "Finde FlyHub-Routen nach aktuellem METAR-Wetter, VFR-Bedingungen, anspruchsvollen Anflügen, Szenerie, TAFs und wettergerankten Routenkarten."
+---
+
+Weather Scout hilft dir, eine FlyHub-Route anhand des aktuellen Flughafenwetters auszuwählen.
+
+Nutze es, wenn du nicht nur eine bestimmte Airline oder einen bestimmten Flughafen suchst, sondern einen Flug, der zu dem Wetter passt, auf das du Lust hast.
+
+Beispiele:
+
+- Ein sauberer VFR-Abflug mit einem anspruchsvolleren Anflug.
+- Eine kurze Route in IFR oder bei geringer Sicht.
+- Eine Route mit Böen, Seitenwind, Nebel, Schnee, Regen oder Gewitter.
+- Ein Sichtflug mit Szenerie, der Flughäfen aus deinem Szenerie-Scanner berührt.
+- Eine VIP-Manual-Bid-Route mit spannenderem Wetter.
+
+Weather Scout nutzt aktuelle METAR-Daten, FlyHub-Routen, deine Filter, optionale Szenerie-Daten und das gewählte Flugzeug, um passende Routen zu sortieren.
+
+## Wo du es findest
+
+Weather Scout erscheint in mehreren Bereichen von FlyHub:
+
+| Seite | Wo es erscheint | Routenquelle |
+| --- | --- | --- |
+| [Flugpläne](/de/schedules) | Routenmodi für den Freien Flug | Aktuelle offizielle FlyHub-Flugpläne |
+| [Historische Routen](/de/historical-routes) | Modi für historische Routen | Premium-Katalog historischer Routen |
+| [VIP Ops](/de/vip-ops) | Tab „Manueller VIP-Flug“ | VIP-Manual-Bid-Flugpläne |
+
+Das Erlebnis ist fast überall gleich. Der Unterschied liegt in der Art der Route, die gesucht wird.
+
+## Zugang
+
+Weather Scout folgt den Zugangsregeln der Seite, von der aus du es nutzt.
+
+| Ort | Zugang |
+| --- | --- |
+| Flugpläne | Kostenlose Nutzer können die verfügbaren Airlines im kostenlosen Rotationsbetrieb nutzen. Premium-Nutzer können alle berechtigten offiziellen Airlines nutzen. |
+| Historische Routen | Erfordert Captain. |
+| VIP Ops | Erfordert Captain. |
+
+Kostenlose Nutzer in den Flugplänen folgen weiterhin denselben Airline-Zugangsregeln wie Manual Bid und Scheduler. Airlines, die nur für Premium verfügbar sind, bleiben gesperrt.
+
+## So funktioniert Weather Scout
+
+Weather Scout startet bei FlyHub-Routen, die du tatsächlich buchen kannst, und sortiert die passenden Routen danach, wie das Wetter am Start- und am Zielflughafen ist.
+
+Ein Beispiel:
+
+1. Du wählst Filter wie Airline, Flugzeug, Start, Ziel, Distanz oder Blockzeit.
+2. FlyHub findet passende buchbare Routen.
+3. FlyHub prüft das aktuelle Wetter für Start- und Zielflughafen.
+4. FlyHub sortiert die Routen nach deinem Wetterprofil, dem Wetterziel, den Bedingungsregeln, der Szenerie-Präferenz und den Flugzeugfiltern.
+5. Weather Scout zeigt bis zu 10 sortierte Routenkarten an.
+
+So bleibt die Funktion bei Flügen, die du buchen kannst, und nicht bei zufälligen Flughäfen ohne FlyHub-Route.
+
+## Wetterprofile
+
+Das Wetterprofil bestimmt den grundsätzlichen Sortierstil.
+
+| Profil | Nutze es, wenn |
+| --- | --- |
+| Ausgewogen | Du eine normale Mischung für die Disposition willst. Es berücksichtigt VFR, IMC, Wind, Wolkenuntergrenze, Sicht und Abwechslung bei den Routen. |
+| Wetterjagd | Du schwierigeres Wetter willst. Es gewichtet IFR, LIFR, geringe Sicht, RVR, Böen, Wind, Gewitter und ähnliche Signale stärker. |
+| VFR-Fenster | Du sauberer fliegen willst. Es bevorzugt VFR, bessere Sicht, höhere Wolkenuntergrenzen, schwächeren Wind und weniger Gefahren. |
+| VFR raus / Herausforderung rein | Du einen sauberen Abflug in ein schwierigeres Ziel willst. |
+
+Profile sortieren die Ergebnisse. Sie sind keine harten Filter.
+
+Wählst du VFR-Fenster und verlangst zusätzlich Schnee, versucht FlyHub die saubersten Routen zu finden, die trotzdem Schnee bieten. Das kann zu keinen Ergebnissen führen, weil sich beide Ziele widersprechen.
+
+## Wetterziel
+
+Das Wetterziel legt fest, welche Seite der Route am wichtigsten ist.
+
+| Ziel | Bedeutung |
+| --- | --- |
+| Beide Enden | Wetter am Start und am Ziel ist gleich wichtig. |
+| Start | Das Wetter beim Abflug ist am wichtigsten. Das Wetter am Ziel wird weiterhin als Kontext angezeigt. |
+| Ziel | Das Wetter am Zielflughafen ist am wichtigsten. Das Wetter am Start wird weiterhin als Kontext angezeigt. |
+
+Nutze das, wenn dich eine bestimmte Art von Herausforderung interessiert.
+
+Beispiele:
+
+- Wähle Ziel, wenn du einen schwierigen Anflug willst.
+- Wähle Start, wenn du einen schwierigen Abflug willst.
+- Wähle Beide Enden, wenn dich interessantes Wetter auf der gesamten Route interessiert.
+
+## Harte Bedingungsfilter
+
+Harte Bedingungsfilter sind strenger als Profile.
+
+Jede Bedingung kann folgende Einstellung haben:
+
+| Einstellung | Bedeutung |
+| --- | --- |
+| `-` | Diese Bedingung ignorieren. |
+| `Ja` | Diese Bedingung verlangen. |
+| `Nein` | Routen mit dieser Bedingung ausschließen. |
+
+Verfügbare Bedingungsregeln können unter anderem sein:
+
+- Gewitter.
+- Starker Niederschlag.
+- Schnee.
+- Nebel.
+- IFR.
+- MVFR.
+- RVR.
+- Wind.
+- Böen.
+- Seitenwind.
+- VFR.
+
+Setze harte Filter mit Bedacht ein. Kombiniert mit einem Profil, das in die entgegengesetzte Richtung zeigt, können sie ganz leicht alle Routen entfernen.
+
+Beispiele:
+
+| Einstellung | Was passieren kann |
+| --- | --- |
+| VFR-Fenster + Schnee verlangen | FlyHub sucht die saubersten Routen, die trotzdem Schnee haben. Ergebnisse können selten sein. |
+| Wetterjagd + IFR, MVFR, Wind, Böen und RVR ausschließen | Wetterjagd hat weniger Wettersignale zum Sortieren, daher können die Ergebnisse mild oder leer sein. |
+| Gewitter verlangen + kurze Distanz + bestimmtes Flughafenpaar | Es gibt im Moment vielleicht einfach keine Route mit diesem Wetter. |
+
+## Filter für Manual Bid
+
+Weather Scout nutzt außerdem Routenfilter, die Manual Bid ähneln.
+
+Je nach Seite können dazu gehören:
+
+- Airline oder VIP-Betreiber.
+- Historische Airline-Version.
+- Flugzeug.
+- Abflughafen.
+- Zielflughafen.
+- Distanzbereich.
+- Blockzeitbereich.
+- Historisches Jahr.
+
+Bei den Flughafenfiltern kannst du vollständige ICAO-Codes oder Präfixe verwenden.
+
+Beispiele:
+
+- `KJFK` sucht einen bestimmten Flughafen.
+- `EG` sucht Flughäfen, deren ICAO-Code mit `EG` beginnt.
+
+## Szenerie-Präferenz
+
+Weather Scout kann Flughäfen aus deinem [Szenerie-Scanner](/de/scenery-scanner) verwenden.
+
+| Option | Bedeutung |
+| --- | --- |
+| Aus | Szenerie wird nicht als Routenfaktor genutzt. |
+| Bevorzugen | Routen bevorzugen, die gescannte oder manuell hinzugefügte Szenerie-Flughäfen berühren. |
+| Nur | Nur Routen behalten, die mindestens einen Flughafen aus deiner Szenerie-Liste berühren. |
+
+Wetterprofile berücksichtigen die Szenerie nicht. Gesteuert wird sie ausschließlich im Abschnitt Szenerie-Präferenz.
+
+Entfernt „Nur“ zu viele Routen, wechsle auf „Bevorzugen“.
+
+## Top-Wetterflughäfen
+
+Top-Wetterflughäfen zeigt Flughäfen mit auffälligem aktuellem Wetter.
+
+Es gibt zwei Hauptmodi:
+
+| Modus | Was er hervorhebt |
+| --- | --- |
+| Schlechtestes Wetter | Flughäfen mit stärkeren Wettersignalen wie IFR, LIFR, geringer Sicht, RVR, Böen, Wind, Gewitter, Nebel, Schnee oder mehreren Gefahren. |
+| Bestes Wetter | Flughäfen mit saubererem Flugwetter wie VFR, guter Sicht, hoher oder fehlender Wolkenuntergrenze, leichtem Wind, ohne Böen, ohne Nebel, ohne konvektives Wetter und mit frischen METARs. |
+
+Wenn du auf einen Flughafen klickst, kannst du ihn verwenden als:
+
+- Start.
+- Ziel.
+
+So wird ein Wetter-Flughafen schnell zu einem Routenfilter.
+
+## Aktualisierungs-Countdown
+
+Die Top-Wetterflughäfen haben einen Aktualisierungs-Countdown.
+
+Erreicht der Countdown das Aktualisierungsfenster, während du im Menü von Weather Scout bist, prüft FlyHub automatisch, ob es neuere Wetterdaten für die Rangliste gibt.
+
+## Routenkarten
+
+Weather Scout zeigt Routenkarten statt eines einfachen Rasters.
+
+Jede Routenkarte zeigt:
+
+- Rangnummer.
+- Flugnummer oder VIP-/Manual-Bid-Bezeichnung.
+- Logo der Airline oder des VIP-Betreibers.
+- Start und Ziel.
+- Briefing der Route in einfacher Sprache.
+- Distanz.
+- Blockzeit.
+- Status der Szenerie.
+- Zusammenfassung des Wetters am Start.
+- Zusammenfassung des Wetters am Ziel.
+- Vollständiges METAR des Startflughafens.
+- Vollständiges METAR des Zielflughafens.
+- Steuerelemente zum Laden der TAFs.
+- Auswahl des Flugzeugs.
+- Aktion zum Buchen.
+
+Die Zusammenfassungen für Start und Ziel zeigen dir, an welchem Flughafen das Wetter liegt, wegen dem die Route so weit oben steht.
+
+## METAR und TAF
+
+Weather Scout nutzt METARs für die Sortierung nach aktuellem Wetter.
+
+Die Routenkarten zeigen das vollständige METAR für beide Flughäfen sowie aufbereitete Informationen wie:
+
+- Flugkategorie.
+- Wind.
+- Sichtweite.
+- Wolkenuntergrenze.
+- RVR.
+- Beobachtungszeit.
+- Warnungen bei veralteten METARs.
+
+TAFs kannst du über die Routenkarten abrufen, wenn du den Vorhersagekontext brauchst.
+
+## Aktualität des Wetters
+
+Wetterdaten können veralten.
+
+Weather Scout zeigt Vertrauenssignale wie:
+
+- Aktualisierungszeit.
+- Beobachtungszeit.
+- Warnungen bei veralteten METARs.
+- Aktualisierungs-Countdown der Rangliste.
+
+Ist ein METAR veraltet, betrachte die Wettersortierung als Hinweis und nicht als Garantie.
+
+## Keine Ergebnisse und Blockademeldungen
+
+Liefert Weather Scout keine Routen, erklärt FlyHub, was die Suche blockiert hat.
+
+Beispiele:
+
+- Keine Route passt zu Schnee + VFR-Fenster.
+- Keine ausgewählten VIP-Betreiber passen zum gewählten Flugzeug.
+- Die Szenerie-Einstellung hat die meisten oder alle Routen entfernt.
+- Keine Route passt zu den gewählten Flughäfen, der Distanz, der Blockzeit, den Airlines oder dem Flugzeug.
+- Aktuelle harte Bedingungsregeln haben die verfügbaren Routen ausgeschlossen.
+- Manche passenden Flughäfen konnten nicht auf der Karte platziert werden.
+- Die Route existiert, aber das aktuelle Wetter passt nicht stark genug zum gewählten Profil.
+
+Nutze diese Meldungen als Anleitung für deinen nächsten Schritt.
+
+Typische Lösungen:
+
+- Eine harte Bedingungsregel entfernen.
+- Von VFR-Fenster auf Ausgewogen oder Wetterjagd wechseln.
+- Szenerie von „Nur“ auf „Bevorzugen“ stellen.
+- Einen Airline-/Betreiber- oder Flugzeugfilter entfernen.
+- Den Distanz- oder Blockzeitbereich erweitern.
+- Ein Flughafenpräfix entfernen.
+- Später erneut suchen, wenn sich die METARs ändern.
+
+## Buchen aus Weather Scout
+
+Weather Scout bucht über dasselbe Buchungssystem wie die Seite, von der aus du es geöffnet hast.
+
+| Ort | Ergebnis der Buchung |
+| --- | --- |
+| Flugpläne | Erstellt eine normale Buchung eines Flugplans im Freien Flug. |
+| Historische Routen | Erstellt eine historische Buchung. |
+| VIP Ops | Erstellt eine VIP-Manual-Bid-Buchung. |
+
+Nach der Buchung öffnest du [Meine Flüge](/de/my-flights), um den Flug zu starten.
+
+## Tipps
+
+- Nutze Wetterjagd + Ziel für anspruchsvolle Anflüge.
+- Nutze VFR-Fenster + Beide Enden für saubereres Sichtflugvergnügen.
+- Nutze VFR raus / Herausforderung rein, wenn du einen beherrschbaren Abflug und ein schwierigeres Ziel willst.
+- Schau dir zuerst die Top-Wetterflughäfen an, wenn du Inspiration suchst.
+- Nutze harte Bedingungsregeln erst, wenn das Grundprofil funktioniert.
+- Probiere Szenerie „Bevorzugen“, bevor du „Nur“ wählst.
+- Bekommst du keine Ergebnisse, lies die Blockademeldungen, bevor du zufällig Filter änderst.
+
+## Verwandte Anleitungen
+
+- [Flugpläne](/de/schedules)
+- [Historische Routen](/de/historical-routes)
+- [VIP Ops](/de/vip-ops)
+- [Szenerie-Scanner](/de/scenery-scanner)
+- [Meine Flüge](/de/my-flights)

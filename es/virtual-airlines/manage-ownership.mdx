@@ -1,0 +1,113 @@
+---
+title: "Gestionar aerolínea: Propiedad"
+description: Gestiona el plan de la aerolínea, las conexiones con sitios web, las notificaciones de Discord y el retiro permanente.
+---
+
+# Gestionar aerolínea: Propiedad
+
+**Propiedad** es el área de gestión del plan de la aerolínea, las conexiones con sitios web, las notificaciones de Discord y el retiro permanente. Los controles de plan y de retiro son solo para el dueño; los controles de conexiones y notificaciones están disponibles para los dueños y gerentes con el acceso de Integraciones necesario. No es una página para transferir la propiedad ni para gestionar pilotos.
+
+## Abrir Propiedad
+
+1. Abre una aerolínea activa desde **Aerolíneas**.
+2. Abre su perfil y selecciona **Gestionar aerolínea**.
+3. Selecciona **Propiedad**.
+
+Solo el dueño actual puede gestionar el plan o retirar la aerolínea. Los dueños y los gerentes con acceso a Integraciones pueden gestionar las conexiones con sitios web y las notificaciones de Discord. El fundador es la persona que creó originalmente la aerolínea; FlyHub no ofrece una transferencia de propiedad en autoservicio, un sistema de copropietarios ni una acción para recuperar la propiedad.
+
+En un grupo, el contexto normal de gestión es la aerolínea principal. El plan cubre la plantilla compartida del grupo. Revisa el nombre de la aerolínea o del grupo que aparece arriba antes de cambiar la facturación o retirar una aerolínea operadora.
+
+## Plan de aerolínea
+
+El plan admite una plantilla de pilotos activos más grande:
+
+- los primeros 20 pilotos activos están incluidos sin costo;
+- cuando la plantilla llega a 20, la aerolínea puede seguir operando, pero el piloto 21 requiere el plan;
+- con más de 20 pilotos activos y sin un plan activo, todas las aerolíneas del grupo quedan suspendidas: no hay vuelos nuevos ni admisiones hasta que se restablezca el plan o la plantilla vuelva a 20;
+- el precio actual del plan es **USD 15 al mes**, más los impuestos aplicables;
+- un plan cubre la plantilla compartida del grupo de aerolíneas, en lugar de cobrar por separado a cada aerolínea operadora.
+
+La página puede mostrar pilotos activos, pilotos incluidos, el estado de facturación actual, el fin del periodo actual, el precio del plan y cualquier acción necesaria. Un plan puede aparecer como activo, en prueba, con un pago que requiere atención, pausado, terminado, reembolsado, suspendido, exento o gestionado por FlyHub.
+
+Un pago vencido tiene un periodo de gracia de siete días; si termina sin pagarse, todas las aerolíneas del grupo quedan suspendidas. Un plan pausado, cancelado o reembolsado no da capacidad por encima de la plantilla incluida. Las aerolíneas del sistema y las que tienen una exención explícita pueden seguir otras reglas.
+
+### Iniciar o gestionar el plan
+
+Usa la acción de la página para iniciar el plan mensual. El pago abre el checkout de facturación externo; después, Propiedad verifica la confirmación antes de actualizar el estado de la aerolínea.
+
+El portal de facturación puede permitir actualizar el método de pago y otros controles de la cuenta. FlyHub podría no mostrar un botón de cancelación separado dentro de Propiedad. Si el plan pertenece a otro pagador, contacta al Soporte de FlyHub; es un problema de la cuenta de facturación, no una transferencia de propiedad.
+
+Si el estado del plan no se actualiza de inmediato, espera a que termine la confirmación y recarga Propiedad. No inicies otro checkout mientras haya uno pendiente.
+
+## Conexiones con sitios web
+
+Las conexiones con sitios web permiten que un sitio externo aprobado lea información seleccionada de la aerolínea. Puedes:
+
+- crear una clave de conexión;
+- darle un nombre descriptivo;
+- elegir alcances de solo lectura, como perfil, pilotos, vuelos, flota, horarios y estadísticas;
+- opcionalmente añadir el alcance **Informe financiero** (`finance:read`), que hace visibles los ingresos, costos, ganancias y efectivo de la aerolínea en cualquier lugar donde se use la clave. Está desactivado a menos que lo marques;
+- elegir una caducidad de 30 días, 90 días, un año o sin caducidad;
+- copiar el secreto una sola vez;
+- revocar una clave.
+
+Puedes tener hasta 10 claves activas. Cada clave puede leer 5,000 filas por hora, y todas las claves de una aerolínea comparten un límite de 15,000 filas por hora; por eso agregar claves no aumenta lo que la aerolínea puede leer. El secreto se muestra una sola vez, así que guárdalo antes de cerrar el diálogo. Guárdalo en el servidor de tu sitio web, nunca en el código del navegador, en código fuente público ni en Discord. Una clave revocada deja de funcionar de inmediato, no se puede restaurar desde Propiedad y no funciona para una aerolínea cerrada.
+
+Para el catálogo completo de endpoints, las estructuras de respuesta, los alcances, las reglas de paginación y el patrón seguro para rotar claves, consulta la [Referencia de la API de aerolíneas virtuales](/es/virtual-airlines/api-reference). Para los tipos de eventos de Discord, los payloads, los reintentos y la solución de problemas, consulta los [Webhooks de aerolíneas virtuales](/es/virtual-airlines/webhooks).
+
+## Notificaciones de Discord
+
+Agrega un destino de Discord para enviar eventos seleccionados de la aerolínea a un webhook HTTPS válido de Discord. Puedes elegir eventos como:
+
+- vuelos reservados, cancelados, completados, rechazados o liquidados;
+- solicitudes recibidas o resueltas;
+- pilotos que se unen, se van, son suspendidos, restaurados, eliminados o cambian de rol;
+- cambios en la flota o en los horarios;
+- anuncios publicados.
+
+La aerolínea puede tener hasta 10 destinos activos o pausados. Puedes probar un destino, pausarlo, reanudarlo o eliminarlo. Un destino con fallos de entrega repetidos puede desactivarse automáticamente. La página no ofrece una acción para editar en el lugar la URL del webhook; si la URL cambia, elimina el destino anterior y crea uno nuevo.
+
+Eliminar un destino detiene las entregas futuras y no se puede deshacer. Las integraciones se desactivan cuando la aerolínea se retira de forma permanente.
+
+## Retirar una aerolínea de forma permanente
+
+El retiro es irreversible desde FlyHub. Lee el resumen completo del impacto antes de continuar. Según si retiras una aerolínea independiente o una aerolínea operadora, el resumen puede incluir:
+
+- rutas y horarios que se cerrarán;
+- aeronaves arrendadas que se devolverán;
+- pagos de arrendamiento que se detendrán;
+- aeronaves propias que se darán de baja;
+- reservas pendientes que se cancelarán;
+- historial de vuelos completados que seguirá disponible;
+- miembros que perderán el acceso a una aerolínea independiente.
+
+La frase de confirmación debe coincidir exactamente:
+
+- Aerolínea independiente: `I want to delete my airline`
+- Aerolínea operadora: `I want to retire this operating airline`
+
+El retiro puede cancelar trabajo publicado o reservado, terminar arrendamientos, dar de baja aeronaves, cerrar rutas y horarios, y limpiar el contenido activo de la aerolínea. Los vuelos completados, los registros de bitácora, las liquidaciones y la atribución histórica siguen disponibles donde la página indica que se conservarán.
+
+El retiro de una aerolínea operadora no disuelve el empleador compartido, la plantilla, los aeropuertos, la tesorería, las admisiones ni la moderación del grupo. Solo termina la identidad, la flota, las rutas, los horarios y las operaciones actuales de esa aerolínea operadora. Una aerolínea principal no puede retirarse mientras existan aerolíneas operadoras activas, y una aerolínea con un vuelo en curso debe esperar a que esa operación termine.
+
+Propiedad no tiene restauración, deshacer, transferencia de propiedad, copropietarios ni reactivación en autoservicio. Las aerolíneas operadoras también pueden mostrar una acción de retiro compacta desde **Grupo**; revisa con el mismo cuidado el impacto.
+
+## Propiedad y otras páginas de gestión
+
+- **Grupo** gestiona la aerolínea principal, las aerolíneas operadoras, la plantilla compartida, los aeropuertos y la tesorería del grupo.
+- **Identidad y Perfil** gestiona el nombre, los códigos, el aeropuerto base, la marca y el perfil publicado.
+- **Personal** gestiona solicitudes, cambios en la plantilla, suspensiones y roles del personal.
+- **Finanzas** gestiona la vista en FH$ de la aerolínea: efectivo, liquidaciones, costos y compromisos.
+- **Propiedad** gestiona el plan externo de la aerolínea, las conexiones, las notificaciones y el retiro permanente.
+
+La tesorería en FH$ de la aerolínea es independiente del plan mensual de facturación.
+
+## Estados de carga, vacíos y recuperación
+
+Propiedad puede mostrar estados de carga, de falta de aerolínea, de facturación, de checkout en curso, de confirmación de pago, de integraciones, de secreto de un solo uso, de resultado de prueba y de confirmación de retiro.
+
+Si la facturación, una integración o el resumen de un retiro no cargan, usa **Reintentar** o recarga el espacio de trabajo antes de intentarlo de nuevo. Si el retiro está bloqueado, resuelve el vuelo activo u otro elemento que aparezca en el resumen del impacto. Una confirmación fallida no prueba que la aerolínea haya cambiado; vuelve a abrir Propiedad y verifica su estado actual.
+
+## Cancelación y registros conservados
+
+Los pagos vencidos tienen siete días de gracia. Una cancelación programada conserva la cobertura hasta su fin efectivo. Con 20 miembros activos o menos, el plan gratuito sigue disponible. Por encima de 20 sin cobertura, todas las aerolíneas del grupo quedan suspendidas y se bloquean las nuevas reservas y admisiones; los miembros existentes, las solicitudes pendientes, los saldos, la reputación, el historial y las reservas aceptadas siguen sus reglas normales. Consulta [la guía completa de facturación](/es/virtual-airlines/billing) antes de cambiar el plan.

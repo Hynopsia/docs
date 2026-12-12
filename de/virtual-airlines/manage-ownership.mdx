@@ -1,0 +1,113 @@
+---
+title: "Airline verwalten: Eigentum"
+description: Verwalte den Airline-Tarif, Website-Verbindungen, Discord-Benachrichtigungen und die endgültige Stilllegung.
+---
+
+# Airline verwalten: Eigentum
+
+**Eigentum** ist der Verwaltungsbereich für den Airline-Tarif, Website-Verbindungen, Discord-Benachrichtigungen und die endgültige Stilllegung. Tarif- und Stilllegungsfunktionen sind nur für den Inhaber vorgesehen. Verbindungen und Benachrichtigungen stehen Inhabern und Managern mit dem nötigen Integrationszugriff zur Verfügung. Diese Seite dient nicht zur Übertragung des Eigentums und nicht zur Verwaltung von Piloten.
+
+## Eigentum öffnen
+
+1. Öffne eine aktive Airline unter **Airlines**.
+2. Öffne ihr Profil und wähle **Airline verwalten**.
+3. Wähle **Eigentum**.
+
+Nur der aktuelle Inhaber kann den Tarif verwalten oder die Airline stilllegen. Inhaber und Manager mit Integrationszugriff können Website-Verbindungen und Discord-Benachrichtigungen verwalten. Der Gründer ist die Person, die die Airline ursprünglich angelegt hat. FlyHub bietet keine Selbstbedienung für die Übertragung des Eigentums, kein System mit Mit-Inhabern und keine Aktion zur Wiederherstellung des Eigentums.
+
+Bei einer Gruppe ist der normale Verwaltungskontext die Flaggschiff-Airline. Der Tarif umfasst das gemeinsame Gruppenkader. Prüfe den Namen der Airline oder Gruppe oben, bevor du Abrechnung änderst oder eine betreibende Airline stilllegst.
+
+## Airline-Tarif
+
+Der Tarif unterstützt ein größeres aktives Pilotenkader:
+
+- Die ersten 20 aktiven Piloten sind kostenlos enthalten.
+- Erreicht das Kader 20, kann die Airline weiterbetrieben werden, aber Pilot Nummer 21 erfordert den Tarif.
+- Bei mehr als 20 aktiven Piloten ohne aktiven Tarif wird jede Airline der Gruppe gesperrt: keine neuen Flüge und keine neuen Aufnahmen, bis der Tarif wiederhergestellt oder das Kader wieder auf 20 reduziert ist.
+- Der aktuelle Tarifpreis beträgt **15 $ USD pro Monat** zuzüglich anfallender Steuern.
+- Ein Tarif deckt das gemeinsame Kader der Airline-Gruppe ab, statt pro betreibender Airline separat zu berechnen.
+
+Die Seite kann aktive Piloten, enthaltene Piloten, den aktuellen Abrechnungsstatus, das aktuelle Periodenende, den Tarifpreis und jede nötige Aktion anzeigen. Ein Tarif kann als aktiv, in Testphase, mit Zahlungsproblem, pausiert, beendet, erstattet, gesperrt, befreit oder von FlyHub verwaltet angezeigt werden.
+
+Eine überfällige Zahlung hat eine Kulanzfrist von sieben Tagen. Bleibt sie unbezahlt, wird jede Airline der Gruppe gesperrt. Ein pausierter, gekündigter oder erstatteter Tarif bietet keine Kapazität über das enthaltene Kader hinaus. Systemairlines und ausdrücklich befreite Airlines können anderen Regeln folgen.
+
+### Tarif starten oder verwalten
+
+Nutze die Aktion auf der Seite, um den monatlichen Tarif zu starten. Die Zahlung öffnet den externen Bezahlvorgang. Danach prüft Eigentum die Bestätigung und aktualisiert den Status der Airline.
+
+Das Abrechnungsportal kann eine Aktualisierung der Zahlungsmethode und weitere Kontoeinstellungen bieten. Innerhalb von Eigentum gibt es unter Umständen keine eigene Schaltfläche zum Kündigen. Gehört der Tarif einem anderen Zahler, kontaktiere den FlyHub-Support. Das ist ein Problem des Abrechnungskontos und keine Übertragung des Eigentums.
+
+Wird der Tarifstatus nicht sofort aktualisiert, warte, bis die Bestätigung abgeschlossen ist, und lade Eigentum neu. Starte keinen weiteren Bezahlvorgang, solange schon einer läuft.
+
+## Website-Verbindungen
+
+Website-Verbindungen erlauben einer freigegebenen externen Seite, ausgewählte Informationen der Airline zu lesen. Du kannst:
+
+- einen Verbindungsschlüssel erstellen;
+- ihm einen aussagekräftigen Namen geben;
+- Lesebereiche wie Profil, Piloten, Flüge, Flotte, Flugpläne und Statistiken auswählen;
+- optional den Bereich **Finanzbericht** (`finance:read`) hinzufügen, der Umsatz, Kosten, Gewinn und Bargeld der Airline überall sichtbar macht, wo der Schlüssel verwendet wird. Er ist standardmäßig aus, bis du ihn ankreuzt;
+- ein Ablaufdatum wählen: 30 Tage, 90 Tage, ein Jahr oder kein Ablauf;
+- das Geheimnis einmalig kopieren;
+- einen Schlüssel widerrufen.
+
+Du kannst bis zu 10 aktive Schlüssel haben. Jeder Schlüssel kann 5.000 Zeilen pro Stunde lesen, und alle Schlüssel einer Airline teilen sich eine Obergrenze von 15.000 Zeilen pro Stunde. Mehr Schlüssel erhöhen die lesbare Menge also nicht. Das Geheimnis wird nur einmal angezeigt. Speichere es, bevor du den Dialog schließt. Bewahre es auf dem Server deiner Website auf, niemals im Browsercode, in öffentlichem Quellcode oder auf Discord. Ein widerrufener Schlüssel stoppt sofort, lässt sich unter Eigentum nicht wiederherstellen und funktioniert nicht für eine geschlossene Airline.
+
+Den vollständigen Endpunktkatalog, die Antwortstrukturen, Bereiche, Seitenregeln und das sichere Muster zum Austauschen von Schlüsseln findest du unter [Virtuelle Airlines API-Referenz](./api-reference). Details zu Discord-Ereignistypen, Nutzlasten, Wiederholungen und Fehlersuche stehen unter [Virtuelle Airlines Webhooks](./webhooks).
+
+## Discord-Benachrichtigungen
+
+Füge ein Discord-Ziel hinzu, um ausgewählte Ereignisse der Airline an eine gültige HTTPS-Discord-Webhook-Adresse zu senden. Du kannst Ereignisse wie diese auswählen:
+
+- Flüge gebucht, storniert, abgeschlossen, abgelehnt oder abgerechnet;
+- Bewerbungen eingegangen oder entschieden;
+- Piloten beigetreten, ausgetreten, gesperrt, reaktiviert, entfernt oder mit geändertem Rang;
+- Änderungen an Flotte oder Flugplänen;
+- veröffentlichte Ankündigungen.
+
+Die Airline kann bis zu 10 aktive oder pausierte Ziele haben. Du kannst ein Ziel testen, pausieren, fortsetzen oder entfernen. Ein Ziel mit wiederholten Zustellungsfehlern kann automatisch deaktiviert werden. Die Seite bietet keine Bearbeitungsfunktion für eine Webhook-Adresse. Ändert sich die Adresse, entferne das alte Ziel und lege ein neues an.
+
+Das Entfernen eines Ziels stoppt künftige Zustellungen und lässt sich nicht rückgängig machen. Integrationen werden deaktiviert, wenn die Airline endgültig stillgelegt wird.
+
+## Airline endgültig stilllegen
+
+Die Stilllegung ist in FlyHub nicht umkehrbar. Lies die vollständige Auswirkungsübersicht, bevor du fortfährst. Je nachdem, ob du eine unabhängige oder eine betreibende Airline stilllegst, kann die Übersicht Folgendes enthalten:
+
+- Routen und Flugpläne, die geschlossen werden;
+- geleaste Flugzeuge, die zurückgegeben werden;
+- Leasingzahlungen, die enden;
+- eigene Flugzeuge, die außer Dienst gestellt werden;
+- offene Buchungen, die storniert werden;
+- abgeschlossene Flughistorie, die erhalten bleibt;
+- Mitglieder, die den Zugriff auf eine unabhängige Airline verlieren.
+
+Die Bestätigungsphrase muss genau übereinstimmen:
+
+- Unabhängige Airline: `I want to delete my airline`
+- Betreibende Airline: `I want to retire this operating airline`
+
+Die Stilllegung kann veröffentlichte oder reservierte Aufträge stornieren, Leasingverträge beenden, Flugzeuge außer Dienst stellen, Routen und Flugpläne schließen und die aktiven Inhalte der Airline bereinigen. Abgeschlossene Flüge, Flugbucheinträge, Abrechnungen und historische Zuordnungen bleiben erhalten, soweit die Seite das ausweist.
+
+Die Stilllegung einer betreibenden Airline löst das gemeinsame Arbeitgeberkonto, das Kader, die Flughäfen, die Kasse, die Aufnahmen oder die Moderation der Gruppe nicht auf. Sie beendet nur die Identität, die Flotte, die Routen, die Flugpläne und den laufenden Betrieb dieser betreibenden Airline. Eine Flaggschiff-Airline kann nicht stillgelegt werden, solange noch aktive betreibende Airlines bestehen. Eine Airline mit einem laufenden Flug muss warten, bis dieser Einsatz beendet ist.
+
+Unter Eigentum gibt es keine Wiederherstellung, kein Rückgängigmachen, keine Eigentumsübertragung, keine Mit-Inhaber und keine Selbstreaktivierung. Betreibende Airlines können außerdem über **Gruppe** eine kompakte Stilllegungsaktion anbieten. Prüfe dieselbe Auswirkung sorgfältig.
+
+## Eigentum und andere Verwaltungsseiten
+
+- **Gruppe** verwaltet das Flaggschiff, die betreibenden Airlines, das gemeinsame Kader, Flughäfen und die Gruppenkasse.
+- **Identität und Profil** verwaltet Namen, Codes, Heimatflughafen, Branding und das veröffentlichte Profil.
+- **Personal** verwaltet Bewerbungen, Kaderänderungen, Sperren und Personalrollen.
+- **Finanzen** verwaltet die FH$-Sicht der Airline auf Bargeld, Abrechnungen, Kosten und Verpflichtungen.
+- **Eigentum** verwaltet den externen Airline-Tarif, Verbindungen, Benachrichtigungen und die endgültige Stilllegung.
+
+Die FH$-Kasse der Airline ist vom monatlichen Abrechnungstarif getrennt.
+
+## Lade-, Leer- und Wiederherstellungszustände
+
+Eigentum kann Lade-, Keine-Airline-, Abrechnungs-, Bezahlvorgang-läuft-, Bestätigungs-, Integrations-, Einmal-Geheimnis-, Testergebnis- und Bestätigungszustände für die Stilllegung anzeigen.
+
+Wenn Abrechnung, eine Integration oder eine Auswirkungsübersicht nicht geladen werden kann, nutze **Erneut versuchen** oder lade den Arbeitsbereich neu, bevor du es erneut versuchst. Ist die Stilllegung blockiert, kläre den aktiven Flug oder den anderen Punkt, der in der Auswirkungsübersicht steht. Eine fehlgeschlagene Bestätigung beweist nicht, dass sich die Airline verändert hat. Öffne Eigentum erneut und prüfe den aktuellen Zustand.
+
+## Kündigung und erhaltene Datensätze
+
+Überfällige Zahlungen haben sieben Tage Kulanz. Eine geplante Kündigung behält den Schutz bis zum wirksamen Ende. Bei 20 oder weniger aktiven Mitgliedern bleibt der kostenlose Tarif verfügbar. Über 20 ohne Deckung wird jede Airline der Gruppe gesperrt, und neue Buchungen und Aufnahmen sind blockiert. Bestehende Mitglieder, offene Bewerbungen, Guthaben, Ruf, Historie und angenommene Buchungen bleiben nach ihren normalen Regeln bestehen. Lies [die vollständige Abrechnungsanleitung](./billing), bevor du den Tarif änderst.

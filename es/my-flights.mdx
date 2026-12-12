@@ -1,0 +1,153 @@
+---
+title: "Mis vuelos"
+description: "Administra tu cola de Vuelo Libre, inicia vuelos, recupera vuelos interrumpidos, reordena despachos y cancela reservas."
+---
+
+Mis vuelos es tu cola de despachos de Vuelo Libre.
+
+Cada ruta que reservas desde Horarios, el programador, Rutas históricas, Tours, VIP Ops o Vuelos manuales aparece aquí antes de que la vueles.
+
+<Frame>
+  ![Screenshot 2026 05 02 203041](/images/Screenshot-2026-05-02-203041.png)
+</Frame>
+
+## Para qué sirve Mis vuelos
+
+Usa Mis vuelos para:
+
+- Revisar las reservas próximas.
+- Iniciar el siguiente vuelo.
+- Reanudar un vuelo activo.
+- Recuperar un vuelo interrumpido.
+- Cancelar un despacho.
+- Reordenar tu cola de Vuelo Libre si tienes acceso premium.
+- Borrar tu cola de Vuelo Libre cuando esté permitido.
+
+## Diseño de la página
+
+Mis vuelos tiene tres áreas principales:
+
+| Área | Qué muestra |
+| --- | --- |
+| Encabezado | Contador de despachos y controles Reordenar y Borrar todo. |
+| Mapa | La ruta activa, o la primera ruta en cola si no hay ningún vuelo activo. |
+| Tabla de despachos | Tus vuelos próximos y activos en el orden de la cola. |
+
+La tabla puede mostrar la ruta, el número de vuelo, la aerolínea, la aeronave, el estado y las acciones.
+
+## Orden de la cola
+
+FlyHub trata Mis vuelos como una cola ordenada.
+
+Solo se puede iniciar la primera reserva accionable.
+
+La reserva principal es:
+
+- El vuelo activo, si existe uno.
+- De lo contrario, el primer vuelo próximo.
+
+Las reservas posteriores esperan detrás de la actual y pueden mostrar Pendiente de anterior.
+
+## Estado vacío
+
+Si no hay reservas, Mis vuelos muestra un mensaje de horario vacío.
+
+Usa Buscar vuelos para abrir Horarios y reservar una ruta.
+
+## Iniciar un vuelo
+
+1. Abre Mis vuelos.
+2. Busca la primera reserva próxima.
+3. Expande la fila si es necesario.
+4. Haz clic en Iniciar vuelo.
+5. Elige En línea o Sin conexión si FlyHub lo pregunta.
+6. Opcionalmente, guarda la elección como tu método de seguimiento predeterminado.
+7. FlyHub activa la reserva y abre Vuelo activo.
+
+Si ya guardaste un método de seguimiento predeterminado, FlyHub puede usar ese modo directamente.
+
+Genera el OFP de SimBrief desde Vuelo activo después de abrir la reserva. Si la aeronave tiene perfiles personalizados de fuselaje de SimBrief guardados, FlyHub te pregunta si quieres usar Predeterminado o uno de tus perfiles guardados antes de generar el OFP. Consulta [Perfiles personalizados de SimBrief](/es/simbrief-custom-profiles).
+
+## Inicio en línea frente a sin conexión
+
+| Método de seguimiento | Úsalo cuando |
+| --- | --- |
+| En línea | Vuelas en PC con telemetría de MSFS o X-Plane. |
+| Sin conexión | Vuelas en consola o quieres completar el vuelo manualmente. |
+
+Consulta [Métodos de seguimiento](/es/tracking-methods) para ver la comparación completa.
+
+## Reanudar un vuelo
+
+Si una reserva ya está activa, Mis vuelos muestra Reanudar vuelo.
+
+Haz clic en Reanudar vuelo para volver a Vuelo activo.
+
+Úsalo si minimizaste FlyHub, saliste de la página o volviste a la aplicación durante un vuelo.
+
+## Acciones de recuperación
+
+Si un vuelo en línea activo tiene una instantánea de recuperación reciente, Mis vuelos puede mostrar:
+
+- Recuperar vuelo.
+- Reiniciar desde el principio.
+
+Recuperar vuelo abre el Asistente de recuperación e intenta continuar el vuelo interrumpido.
+
+Reiniciar desde el principio borra el estado de recuperación, devuelve la reserva a próximos y te permite empezar de nuevo desde el principio.
+
+Las instantáneas de recuperación vencen después de un tiempo limitado. Consulta [Asistente de recuperación](/es/recovery-wizard).
+
+## Reordenar vuelos
+
+Los usuarios premium pueden reordenar la cola de Vuelo Libre.
+
+1. Haz clic en Reordenar.
+2. Arrastra las reservas al orden que quieras.
+3. Haz clic en Guardar.
+
+Los usuarios gratuitos pueden ver un mensaje premium al intentar reordenar.
+
+Algunas reservas de cadenas VIP deben mantener su orden dentro de la cadena.
+
+## Borrar todo
+
+Borrar todo elimina tu cola visible de Vuelo Libre.
+
+No está disponible mientras el seguimiento activo está registrando.
+
+Úsalo solo cuando estés seguro de que quieres quitar los vuelos en cola.
+
+## Cancelar despacho
+
+Usa Cancelar despacho para quitar una sola reserva.
+
+1. Expande la reserva.
+2. Haz clic en Cancelar despacho.
+3. Confirma la cancelación.
+
+La reserva se quita de la cola visible.
+
+Las cadenas VIP pueden requerir cancelar la cadena completa en lugar de un solo tramo.
+
+## Insignias de reserva
+
+Mis vuelos puede mostrar insignias como:
+
+- Activo.
+- Siguiente.
+- Histórico.
+- Tour.
+- VIP.
+- Cadena.
+- Estado de aeronave con matrícula o privada.
+
+Las insignias explican de dónde viene la reserva y si tiene reglas especiales.
+
+## Errores comunes
+
+- Intentar iniciar un vuelo posterior antes de terminar el actual.
+- Cancelar una cadena VIP sin darte cuenta de que toda la cadena puede verse afectada.
+- Borrar la cola cuando solo querías cancelar un despacho.
+- Iniciar sin conexión cuando querías telemetría en línea.
+- Olvidar recuperar el vuelo antes de que venza la ventana de recuperación.

@@ -1,0 +1,149 @@
+---
+title: "Efectos del puntaje en Carrera"
+description: "Entiende cómo el puntaje de vuelo afecta al entrenamiento, la reputación, los chequeos de línea, los strikes, la fatiga y la progresión de Carrera."
+---
+
+El Modo Carrera usa la puntuación de vuelo de FlyHub como parte de la progresión.
+
+Para la guía completa de puntuación, lee [Puntaje y XP](/es/scoring-xp). Esta página explica qué afecta el puntaje específicamente en el Modo Carrera.
+
+## Qué puede afectar el puntaje de Carrera
+
+El puntaje de vuelo de Carrera puede afectar:
+
+- El progreso del entrenamiento.
+- Aprobar o reprobar una habilitación de tipo.
+- Las revisiones semanales de desempeño.
+- Los strikes.
+- Los resultados de los chequeos de línea.
+- La reputación.
+- La preparación para ascensos.
+- El atractivo para el Mercado laboral.
+- Las ofertas futuras.
+- El historial de la bitácora de Carrera.
+
+Para los umbrales exactos de reputación y las penalizaciones, consulta [Reputación en Carrera](/es/career-reputation).
+
+## Entrenamiento
+
+Los contratos de entrenamiento exigen un promedio mínimo de puntaje.
+
+Si tu promedio de entrenamiento está por debajo del requisito del contrato, puedes reprobar el programa de entrenamiento.
+
+Revisa siempre el contrato antes de empezar. La dificultad de inicio y el tipo de oferta pueden cambiar el promedio requerido.
+
+Consulta [Habilitaciones de tipo y entrenamiento en Carrera](/es/career-type-ratings-training).
+
+## Desempeño semanal
+
+El vuelo de Carrera de servicio activo se revisa cada semana.
+
+Si el promedio semanal está por debajo de 7.5/10, puedes recibir un strike. Dos strikes en un mismo mes pueden llevar a la terminación del contrato, salvo que aplique una protección.
+
+Consulta [Cumplimiento en Carrera](/es/career-compliance).
+
+## Chequeos de línea
+
+Los chequeos de línea son más estrictos que los vuelos normales.
+
+Un chequeo de línea debe obtener más de 9.0/10 para aprobar.
+
+Un comandante examinador vuela un tramo después de cada 20 vuelos de Carrera. Si ese vuelo queda por debajo, el comandante vuela de nuevo tu siguiente vuelo sin costo. Un segundo fallo te deja en tierra hasta que pagues una revisión en simulador. Consulta [Cumplimiento en Carrera](/es/career-compliance).
+
+## Penalizaciones por fatiga
+
+Si vuelas demasiados vuelos de Carrera en poco tiempo, FlyHub puede aplicar una penalización por fatiga.
+
+La fatiga de Carrera se basa en el tiempo de vuelo real registrado, la actividad reciente de Carrera, el descanso en el mundo real y el uso de velocidad de simulación. El uso alto de velocidad de simulación puede añadir presión, porque los servicios grandes de Carrera se comprimen en sesiones reales más cortas.
+
+Las penalizaciones por fatiga solo afectan el puntaje de Carrera y tienen un tope de 4 puntos. FlyHub no aplica una penalización aparte por cantidad de vuelos; los vuelos recientes importan a través del propio puntaje de fatiga.
+
+Esto puede dañar el entrenamiento, los chequeos de línea, el desempeño semanal y la reputación. Cuando un comandante examinador vuela tu siguiente vuelo, descansa primero.
+
+Para ejemplos y detalles de recuperación, consulta [Fatiga en Carrera](/es/career-fatigue).
+
+## Puntualidad en la salida
+
+El Modo Carrera también puede puntuar si saliste a tiempo.
+
+FlyHub compara la hora OUT planificada del OFP de SimBrief con la salida real detectada por FlyHub.
+
+Esta revisión usa la hora UTC real. No usa el reloj del simulador.
+
+Las salidas tienen una ventana de tolerancia de 15 minutos antes o después de la hora OUT del OFP.
+
+Si sales más de 15 minutos antes o después de la hora OUT del OFP, FlyHub puntúa solo los minutos completos que excedan esa tolerancia, a 0.05 puntos por minuto.
+
+La penalización por puntualidad en la salida tiene un tope de 2.50 puntos.
+
+Ejemplo:
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1944Z
+Deviation: 14 minutes
+Scored minutes: 0 minutes
+Penalty: 0.00 points
+```
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1946Z
+Late departure: 16 minutes
+Scored minutes: 1 minute
+Penalty: 0.05 points
+```
+
+```text
+Planned OUT: 1930Z
+Actual departure: 1914Z
+Early departure: 16 minutes
+Scored minutes: 1 minute
+Penalty: 0.05 points
+```
+
+Esto significa que debes generar o importar el OFP antes del vuelo, revisar la hora OUT planificada y empezar el vuelo cerca de esa hora.
+
+Para la explicación operativa completa del puntaje, incluidos el peso del OFP, el combustible, las reservas y las comprobaciones de rodaje, consulta [Puntaje y XP](/es/scoring-xp).
+
+## Seguimiento sin conexión
+
+Los vuelos de Carrera sin conexión aún necesitan los registros obligatorios y la información del informe posterior al vuelo.
+
+El puntaje sin conexión depende de la información que ingresas, los puntos de control obligatorios, la plausibilidad, la puntualidad y la confianza.
+
+Para la guía completa, consulta [Modo manual y sin conexión](/es/manual-mode).
+
+## Seguimiento en línea
+
+El seguimiento en línea entrega a FlyHub datos de telemetría de configuraciones de simulador compatibles.
+
+Esa telemetría puede puntuar el vuelo con más detalle, incluidas la configuración de flaps específica de la aeronave, la configuración de aterrizaje, el golpe de cola, el golpe de ala o góndola, el viento de cola, el viento cruzado, el manejo de la aeronave, el aterrizaje, la velocidad, la altitud, las luces, el altímetro, el comportamiento de la ruta y otros eventos del vuelo. Las mismas reglas de puntuación se comparten con el Modo Vuelo Libre; el Modo Carrera añade después sus propios efectos de progresión y cumplimiento.
+
+Para la configuración y el uso, consulta [Seguimiento en línea](/es/online-tracking).
+
+## Buenos hábitos para el puntaje de Carrera
+
+- Usa el modo de seguimiento correcto.
+- Haz los registros obligatorios si vuelas sin conexión.
+- Genera o importa el OFP cuando haga falta.
+- Sal cerca de la hora OUT planificada del OFP.
+- Empieza cerca del aeropuerto de origen.
+- Evita apurar la configuración.
+- Evita las penalizaciones por fatiga.
+- Trata los vuelos de entrenamiento y los chequeos de línea como evaluaciones serias.
+- Revisa la entrada del vuelo después de completarlo para ver qué afectó el puntaje.
+
+## Dónde revisar el puntaje de Carrera
+
+Abre la entrada del vuelo completado desde el Perfil de Carrera o la bitácora de Carrera.
+
+La entrada del vuelo puede mostrar:
+
+- Puntaje.
+- Desglose del puntaje.
+- Telemetría registrada.
+- Ruta y aeronave.
+- Datos de tiempo.
+- Eventos del vuelo.
+- Efectos en la Carrera.

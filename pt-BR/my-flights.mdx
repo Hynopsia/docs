@@ -1,0 +1,153 @@
+---
+title: "Meus voos"
+description: "Gerencie sua fila do Voo Livre, inicie voos, recupere voos interrompidos, reordene despachos e cancele reservas."
+---
+
+Meus voos é a sua fila de despacho do Voo Livre.
+
+Toda rota que você reservar em Horários, Agendador, Rotas históricas, Tours, VIP Ops ou Voos manuais aparece aqui antes de você voar.
+
+<Frame>
+  ![Screenshot 2026 05 02 203041](/images/Screenshot-2026-05-02-203041.png)
+</Frame>
+
+## Para que serve Meus voos
+
+Use Meus voos para:
+
+- Revisar as próximas reservas.
+- Iniciar o próximo voo.
+- Retomar um voo ativo.
+- Recuperar um voo interrompido.
+- Cancelar um despacho.
+- Reordenar sua fila do Voo Livre se tiver acesso premium.
+- Limpar sua fila do Voo Livre quando for permitido.
+
+## Layout da página
+
+Meus voos tem três áreas principais:
+
+| Área | O que mostra |
+| --- | --- |
+| Cabeçalho | Contagem de despachos e os controles Reordenar e Limpar tudo. |
+| Mapa | A rota ativa ou a primeira rota da fila, se nenhum voo estiver ativo. |
+| Tabela de despachos | Seus voos futuros e ativos na ordem da fila. |
+
+A tabela pode mostrar rota, número do voo, companhia aérea, aeronave, status e ações.
+
+## Ordem da fila
+
+A FlyHub trata Meus voos como uma fila ordenada.
+
+Apenas a primeira reserva executável pode ser iniciada.
+
+A reserva principal é:
+
+- O voo ativo, se existir.
+- Caso contrário, o primeiro voo futuro.
+
+As reservas seguintes aguardam atrás da atual e podem mostrar Aguardando anterior.
+
+## Estado vazio
+
+Se não houver reservas, Meus voos mostra uma mensagem de horário vazio.
+
+Use Buscar voos para abrir Horários e reservar uma rota.
+
+## Iniciando um voo
+
+1. Abra Meus voos.
+2. Encontre a primeira reserva futura.
+3. Expanda a linha se necessário.
+4. Clique em Iniciar voo.
+5. Escolha Online ou Offline se a FlyHub perguntar.
+6. Opcionalmente, salve a escolha como seu modo de rastreamento padrão.
+7. A FlyHub ativa a reserva e abre o Voo ativo.
+
+Se você já tiver salvo um modo de rastreamento padrão, a FlyHub pode usar esse modo diretamente.
+
+Gere o OFP do SimBrief a partir do Voo ativo depois que a reserva for aberta. Se a aeronave tiver perfis personalizados de célula salvos no SimBrief, a FlyHub pergunta se você quer usar o Padrão ou um dos seus perfis salvos antes de gerar o OFP. Veja [Perfis personalizados de aeronave no SimBrief](/pt-BR/simbrief-custom-profiles).
+
+## Início online ou offline
+
+| Modo de rastreamento | Use quando |
+| --- | --- |
+| Online | Você voa em PC com telemetria do MSFS ou do X-Plane. |
+| Offline | Você voa em console ou quer concluir o voo manualmente. |
+
+Veja [Métodos de rastreamento](/pt-BR/tracking-methods) para a comparação completa.
+
+## Retomando um voo
+
+Se uma reserva já estiver ativa, Meus voos mostra Retomar voo.
+
+Clique em Retomar voo para voltar ao Voo ativo.
+
+Use isso se você minimizou a FlyHub, saiu da página ou voltou ao app durante um voo.
+
+## Ações de recuperação
+
+Se um voo online ativo tiver um ponto de recuperação recente, Meus voos pode mostrar:
+
+- Recuperar voo.
+- Reiniciar do início.
+
+Recuperar voo abre o Assistente de recuperação e tenta continuar o voo interrompido.
+
+Reiniciar do início limpa o estado de recuperação, devolve a reserva para os próximos voos e permite começar de novo do início.
+
+Os pontos de recuperação expiram após um tempo limitado. Veja [Assistente de recuperação](/pt-BR/recovery-wizard).
+
+## Reordenando voos
+
+Usuários premium podem reordenar a fila do Voo Livre.
+
+1. Clique em Reordenar.
+2. Arraste as reservas para a ordem desejada.
+3. Clique em Salvar.
+
+Usuários gratuitos podem ver uma mensagem premium ao tentar reordenar.
+
+Algumas reservas de cadeias VIP precisam manter a ordem da cadeia.
+
+## Limpar tudo
+
+Limpar tudo remove sua fila visível do Voo Livre.
+
+Não fica disponível enquanto o rastreamento ativo está gravando.
+
+Use apenas quando tiver certeza de que quer remover os voos da fila.
+
+## Cancelar despacho
+
+Use Cancelar despacho para remover uma reserva.
+
+1. Expanda a reserva.
+2. Clique em Cancelar despacho.
+3. Confirme o cancelamento.
+
+A reserva é removida da fila visível.
+
+Cadeias VIP podem exigir o cancelamento da cadeia inteira, em vez de uma única etapa.
+
+## Selos de reserva
+
+Meus voos pode mostrar selos como:
+
+- Ativo.
+- Próximo.
+- Histórico.
+- Tour.
+- VIP.
+- Cadeia.
+- Status de aeronave com cauda ou privada.
+
+Os selos explicam de onde veio a reserva e se ela tem regras especiais.
+
+## Erros comuns
+
+- Tentar iniciar um voo posterior antes de terminar o atual.
+- Cancelar uma cadeia VIP sem perceber que a cadeia inteira pode ser afetada.
+- Limpar a fila quando queria cancelar apenas um despacho.
+- Iniciar offline quando queria telemetria online.
+- Esquecer de recuperar o voo antes que a janela de recuperação expire.
