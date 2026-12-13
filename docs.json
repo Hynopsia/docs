@@ -73,25 +73,6 @@
                 ]
               },
               {
-                "group": "Free Flight",
-                "icon": "plane-takeoff",
-                "pages": [
-                  "free-flight-mode",
-                  "dashboard",
-                  "schedules",
-                  "my-flights",
-                  "active-flight",
-                  "calendar",
-                  "manual-flights",
-                  "historical-routes",
-                  "vip-ops",
-                  "tours",
-                  "network-events",
-                  "weather-scout",
-                  "live-map"
-                ]
-              },
-              {
                 "group": "Scoring and progress",
                 "icon": "trophy",
                 "pages": [
@@ -147,6 +128,55 @@
                 "icon": "life-buoy",
                 "pages": [
                   "faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Free Flight",
+            "icon": "plane-takeoff",
+            "groups": [
+              {
+                "group": "Start here",
+                "icon": "flag",
+                "pages": [
+                  "free-flight-mode",
+                  "dashboard"
+                ]
+              },
+              {
+                "group": "Find a flight",
+                "icon": "search",
+                "pages": [
+                  "schedules",
+                  "historical-routes",
+                  "vip-ops",
+                  "manual-flights"
+                ]
+              },
+              {
+                "group": "Your flights",
+                "icon": "plane",
+                "pages": [
+                  "active-flight",
+                  "my-flights",
+                  "calendar"
+                ]
+              },
+              {
+                "group": "Tours and events",
+                "icon": "map",
+                "pages": [
+                  "tours",
+                  "network-events"
+                ]
+              },
+              {
+                "group": "Tools",
+                "icon": "wrench",
+                "pages": [
+                  "weather-scout",
+                  "live-map"
                 ]
               }
             ]
@@ -396,25 +426,6 @@
                 ]
               },
               {
-                "group": "Vuelo libre",
-                "icon": "plane-takeoff",
-                "pages": [
-                  "es/free-flight-mode",
-                  "es/dashboard",
-                  "es/schedules",
-                  "es/my-flights",
-                  "es/active-flight",
-                  "es/calendar",
-                  "es/manual-flights",
-                  "es/historical-routes",
-                  "es/vip-ops",
-                  "es/tours",
-                  "es/network-events",
-                  "es/weather-scout",
-                  "es/live-map"
-                ]
-              },
-              {
                 "group": "Puntuación y progreso",
                 "icon": "trophy",
                 "pages": [
@@ -470,6 +481,55 @@
                 "icon": "life-buoy",
                 "pages": [
                   "es/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Vuelo libre",
+            "icon": "plane-takeoff",
+            "groups": [
+              {
+                "group": "Empieza aquí",
+                "icon": "flag",
+                "pages": [
+                  "es/free-flight-mode",
+                  "es/dashboard"
+                ]
+              },
+              {
+                "group": "Encontrar un vuelo",
+                "icon": "search",
+                "pages": [
+                  "es/schedules",
+                  "es/historical-routes",
+                  "es/vip-ops",
+                  "es/manual-flights"
+                ]
+              },
+              {
+                "group": "Tus vuelos",
+                "icon": "plane",
+                "pages": [
+                  "es/active-flight",
+                  "es/my-flights",
+                  "es/calendar"
+                ]
+              },
+              {
+                "group": "Tours y eventos",
+                "icon": "map",
+                "pages": [
+                  "es/tours",
+                  "es/network-events"
+                ]
+              },
+              {
+                "group": "Herramientas",
+                "icon": "wrench",
+                "pages": [
+                  "es/weather-scout",
+                  "es/live-map"
                 ]
               }
             ]
@@ -719,25 +779,6 @@
                 ]
               },
               {
-                "group": "Freier Flug",
-                "icon": "plane-takeoff",
-                "pages": [
-                  "de/free-flight-mode",
-                  "de/dashboard",
-                  "de/schedules",
-                  "de/my-flights",
-                  "de/active-flight",
-                  "de/calendar",
-                  "de/manual-flights",
-                  "de/historical-routes",
-                  "de/vip-ops",
-                  "de/tours",
-                  "de/network-events",
-                  "de/weather-scout",
-                  "de/live-map"
-                ]
-              },
-              {
                 "group": "Wertung und Fortschritt",
                 "icon": "trophy",
                 "pages": [
@@ -793,6 +834,55 @@
                 "icon": "life-buoy",
                 "pages": [
                   "de/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Freier Flug",
+            "icon": "plane-takeoff",
+            "groups": [
+              {
+                "group": "Hier starten",
+                "icon": "flag",
+                "pages": [
+                  "de/free-flight-mode",
+                  "de/dashboard"
+                ]
+              },
+              {
+                "group": "Flug finden",
+                "icon": "search",
+                "pages": [
+                  "de/schedules",
+                  "de/historical-routes",
+                  "de/vip-ops",
+                  "de/manual-flights"
+                ]
+              },
+              {
+                "group": "Deine Flüge",
+                "icon": "plane",
+                "pages": [
+                  "de/active-flight",
+                  "de/my-flights",
+                  "de/calendar"
+                ]
+              },
+              {
+                "group": "Touren und Events",
+                "icon": "map",
+                "pages": [
+                  "de/tours",
+                  "de/network-events"
+                ]
+              },
+              {
+                "group": "Werkzeuge",
+                "icon": "wrench",
+                "pages": [
+                  "de/weather-scout",
+                  "de/live-map"
                 ]
               }
             ]
@@ -1042,25 +1132,6 @@
                 ]
               },
               {
-                "group": "Vol libre",
-                "icon": "plane-takeoff",
-                "pages": [
-                  "fr/free-flight-mode",
-                  "fr/dashboard",
-                  "fr/schedules",
-                  "fr/my-flights",
-                  "fr/active-flight",
-                  "fr/calendar",
-                  "fr/manual-flights",
-                  "fr/historical-routes",
-                  "fr/vip-ops",
-                  "fr/tours",
-                  "fr/network-events",
-                  "fr/weather-scout",
-                  "fr/live-map"
-                ]
-              },
-              {
                 "group": "Score et progression",
                 "icon": "trophy",
                 "pages": [
@@ -1116,6 +1187,55 @@
                 "icon": "life-buoy",
                 "pages": [
                   "fr/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Vol libre",
+            "icon": "plane-takeoff",
+            "groups": [
+              {
+                "group": "Commencer ici",
+                "icon": "flag",
+                "pages": [
+                  "fr/free-flight-mode",
+                  "fr/dashboard"
+                ]
+              },
+              {
+                "group": "Trouver un vol",
+                "icon": "search",
+                "pages": [
+                  "fr/schedules",
+                  "fr/historical-routes",
+                  "fr/vip-ops",
+                  "fr/manual-flights"
+                ]
+              },
+              {
+                "group": "Vos vols",
+                "icon": "plane",
+                "pages": [
+                  "fr/active-flight",
+                  "fr/my-flights",
+                  "fr/calendar"
+                ]
+              },
+              {
+                "group": "Tours et événements",
+                "icon": "map",
+                "pages": [
+                  "fr/tours",
+                  "fr/network-events"
+                ]
+              },
+              {
+                "group": "Outils",
+                "icon": "wrench",
+                "pages": [
+                  "fr/weather-scout",
+                  "fr/live-map"
                 ]
               }
             ]
@@ -1365,25 +1485,6 @@
                 ]
               },
               {
-                "group": "Voo livre",
-                "icon": "plane-takeoff",
-                "pages": [
-                  "pt-BR/free-flight-mode",
-                  "pt-BR/dashboard",
-                  "pt-BR/schedules",
-                  "pt-BR/my-flights",
-                  "pt-BR/active-flight",
-                  "pt-BR/calendar",
-                  "pt-BR/manual-flights",
-                  "pt-BR/historical-routes",
-                  "pt-BR/vip-ops",
-                  "pt-BR/tours",
-                  "pt-BR/network-events",
-                  "pt-BR/weather-scout",
-                  "pt-BR/live-map"
-                ]
-              },
-              {
                 "group": "Pontuação e progresso",
                 "icon": "trophy",
                 "pages": [
@@ -1439,6 +1540,55 @@
                 "icon": "life-buoy",
                 "pages": [
                   "pt-BR/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Voo livre",
+            "icon": "plane-takeoff",
+            "groups": [
+              {
+                "group": "Comece aqui",
+                "icon": "flag",
+                "pages": [
+                  "pt-BR/free-flight-mode",
+                  "pt-BR/dashboard"
+                ]
+              },
+              {
+                "group": "Encontrar um voo",
+                "icon": "search",
+                "pages": [
+                  "pt-BR/schedules",
+                  "pt-BR/historical-routes",
+                  "pt-BR/vip-ops",
+                  "pt-BR/manual-flights"
+                ]
+              },
+              {
+                "group": "Seus voos",
+                "icon": "plane",
+                "pages": [
+                  "pt-BR/active-flight",
+                  "pt-BR/my-flights",
+                  "pt-BR/calendar"
+                ]
+              },
+              {
+                "group": "Tours e eventos",
+                "icon": "map",
+                "pages": [
+                  "pt-BR/tours",
+                  "pt-BR/network-events"
+                ]
+              },
+              {
+                "group": "Ferramentas",
+                "icon": "wrench",
+                "pages": [
+                  "pt-BR/weather-scout",
+                  "pt-BR/live-map"
                 ]
               }
             ]
@@ -1688,25 +1838,6 @@
                 ]
               },
               {
-                "group": "自由飞行",
-                "icon": "plane-takeoff",
-                "pages": [
-                  "zh-CN/free-flight-mode",
-                  "zh-CN/dashboard",
-                  "zh-CN/schedules",
-                  "zh-CN/my-flights",
-                  "zh-CN/active-flight",
-                  "zh-CN/calendar",
-                  "zh-CN/manual-flights",
-                  "zh-CN/historical-routes",
-                  "zh-CN/vip-ops",
-                  "zh-CN/tours",
-                  "zh-CN/network-events",
-                  "zh-CN/weather-scout",
-                  "zh-CN/live-map"
-                ]
-              },
-              {
                 "group": "评分与进度",
                 "icon": "trophy",
                 "pages": [
@@ -1762,6 +1893,55 @@
                 "icon": "life-buoy",
                 "pages": [
                   "zh-CN/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "自由飞行",
+            "icon": "plane-takeoff",
+            "groups": [
+              {
+                "group": "从这里开始",
+                "icon": "flag",
+                "pages": [
+                  "zh-CN/free-flight-mode",
+                  "zh-CN/dashboard"
+                ]
+              },
+              {
+                "group": "查找航班",
+                "icon": "search",
+                "pages": [
+                  "zh-CN/schedules",
+                  "zh-CN/historical-routes",
+                  "zh-CN/vip-ops",
+                  "zh-CN/manual-flights"
+                ]
+              },
+              {
+                "group": "你的航班",
+                "icon": "plane",
+                "pages": [
+                  "zh-CN/active-flight",
+                  "zh-CN/my-flights",
+                  "zh-CN/calendar"
+                ]
+              },
+              {
+                "group": "巡回与活动",
+                "icon": "map",
+                "pages": [
+                  "zh-CN/tours",
+                  "zh-CN/network-events"
+                ]
+              },
+              {
+                "group": "工具",
+                "icon": "wrench",
+                "pages": [
+                  "zh-CN/weather-scout",
+                  "zh-CN/live-map"
                 ]
               }
             ]
