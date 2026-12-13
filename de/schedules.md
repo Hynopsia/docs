@@ -1,23 +1,25 @@
 ---
 title: "Flugpläne"
 description: "Aktuelle offizielle Strecken suchen, Flüge buchen, Reisepläne generieren und fehlende aktuelle Strecken vorschlagen."
+icon: "calendar-search"
+sidebarTitle: "Flugpläne"
 ---
 
 <iframe src="https://www.youtube.com/embed/2-IlgTrcdRw" title="YouTube-Videoplayer" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
 <iframe src="https://www.youtube.com/embed/JtnQWu_GHqM" title="YouTube-Videoplayer" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
-# Flugpläne
-
 Flugpläne ist die wichtigste Seite des Freien Flugs für aktuelle offizielle Airline-Strecken.
 
 Hier suchst du Strecken manuell, generierst einen Reiseplan und reichst fehlende aktuelle Strecken zur Prüfung ein.
 
-Diese Seite gilt für den Freien Flug. Der Karrieremodus hat seinen eigenen Dispatch-Ablauf.
+<Note>
+Diese Seite gilt für den Freien Flug. Der Karrieremodus hat seinen eigenen [Dispatch-Ablauf](/de/career-dispatch).
+</Note>
 
 ## Modi
 
-Flugpläne hat zwei Modi:
+Flugpläne hat drei Modi:
 
 | Modus | Verwende ihn, wenn |
 | --- | --- |
@@ -38,7 +40,9 @@ Kostenlose Nutzer können Strecken buchen von:
 
 Premium-Nutzer können bei allen aktiven offiziellen FlyHub-Airlines buchen.
 
+<Info>
 Flugpläne verwendet nur Airlines aus der offiziellen FlyHub-Airline-Liste. Wenn du eine Airline fliegen willst, die nicht in dieser Liste steht, nutze als Premium-Nutzer [Manuelle Flüge](/de/manual-flights).
+</Info>
 
 ## Überblick Manual Bid
 
@@ -117,15 +121,23 @@ Wenn Flugzeugfilter ausgewählt sind, prüft FlyHub außerdem flugzeugspezifisch
 
 ## Manual Bid Schritt für Schritt
 
-1. Öffne Flugpläne.
-2. Wähle Manual Bid.
-3. Wähle Filter für Airlines, Flugzeuge, Abflug, Ankunft, Distanz oder Flugzeit.
-4. Klicke auf Strecken suchen.
-5. Prüfe die Streckenergebnisse.
-6. Klicke bei der gewünschten Strecke auf Buchen.
-7. Hat die Strecke mehrere Flugzeugtypen, wähle das Flugzeug, das du fliegen willst.
-8. Bestätige die Buchung.
-9. Öffne Meine Flüge, wenn du loslegen willst.
+<Steps>
+  <Step title="Manual Bid öffnen">
+    Öffne Flugpläne und wähle **Manual Bid**.
+  </Step>
+  <Step title="Filter setzen">
+    Wähle Filter für Airlines, Flugzeuge, Abflug, Ankunft, Distanz oder Flugzeit.
+  </Step>
+  <Step title="Strecken suchen">
+    Klicke auf **Strecken suchen** und prüfe die Streckenergebnisse.
+  </Step>
+  <Step title="Strecke buchen">
+    Klicke bei der gewünschten Strecke auf **Buchen**. Hat die Strecke mehrere Flugzeugtypen, wähle das Flugzeug, das du fliegen willst, und bestätige dann die Buchung.
+  </Step>
+  <Step title="Über Meine Flüge fliegen">
+    Öffne [Meine Flüge](/de/my-flights), wenn du loslegen willst.
+  </Step>
+</Steps>
 
 ## Streckenergebnisse
 
@@ -178,7 +190,9 @@ Nutze das, wenn der Reiseplan an einem bestimmten Ort beginnen oder enden soll.
 
 Gib beim Routing-Typ Rundflug den Hub-Flughafen ein.
 
+<Warning>
 Rundflug-Reisepläne brauchen eine gerade Anzahl an Etappen, weil jede Hinflug-Etappe einen Rückflug braucht.
+</Warning>
 
 ### Rückflug-Dubletten vermeiden
 
@@ -234,20 +248,26 @@ Du kannst außerdem festlegen, welche Szenerie-Quellen zählen, etwa MSFS, X-Pla
 
 ## Scheduler Schritt für Schritt
 
-1. Öffne Flugpläne.
-2. Wähle Scheduler.
-3. Wähle die Anzahl der Etappen.
-4. Wähle Zufällig, Durchgehend oder Rundflug.
-5. Lege bei Bedarf Start-, Ziel- oder Hub-Flughafen fest.
-6. Wähle Airlines.
-7. Wähle Flugzeugtypen, wenn du die Flotte einschränken willst.
-8. Lege Distanz- und Flugzeitbereiche fest.
-9. Füge bei Bedarf Flughafenregeln hinzu.
-10. Wähle bei Bedarf Szenerie-Präferenzen.
-11. Klicke auf Reiseplan generieren.
-12. Prüfe die erzeugten Etappen auf Karte und Liste.
-13. Wähle für jede Etappe, die noch ein Flugzeug braucht, ein Flugzeug aus.
-14. Klicke auf In Meine Flüge speichern.
+<Steps>
+  <Step title="Scheduler öffnen">
+    Öffne Flugpläne und wähle **Scheduler**.
+  </Step>
+  <Step title="Reiseplan formen">
+    Wähle die Anzahl der Etappen und Zufällig, Durchgehend oder Rundflug. Lege bei Bedarf Start-, Ziel- oder Hub-Flughafen fest.
+  </Step>
+  <Step title="Airlines und Flugzeuge wählen">
+    Wähle Airlines. Wähle Flugzeugtypen, wenn du die Flotte einschränken willst.
+  </Step>
+  <Step title="Bereiche und Regeln festlegen">
+    Lege Distanz- und Flugzeitbereiche fest. Füge bei Bedarf Flughafenregeln hinzu und wähle Szenerie-Präferenzen.
+  </Step>
+  <Step title="Generieren und prüfen">
+    Klicke auf **Reiseplan generieren** und prüfe die erzeugten Etappen auf Karte und Liste.
+  </Step>
+  <Step title="In Meine Flüge speichern">
+    Wähle für jede Etappe, die noch ein Flugzeug braucht, ein Flugzeug aus und klicke dann auf **In Meine Flüge speichern**.
+  </Step>
+</Steps>
 
 ## Reiseplan speichern
 
@@ -269,29 +289,52 @@ Reiche einen Vorschlag für Flugpläne ein, wenn:
 - Die Airline bereits Teil der offiziellen FlyHub-Airline-Liste ist.
 - Die Strecke in der neuesten Datenaktualisierung fehlt.
 
-Reiche keine Vorschläge für ältere Strecken ein.
-
-Ältere Strecken gehören zu [Historische Strecken](/de/historical-routes).
+<Warning>
+Reiche keine Vorschläge für ältere Strecken ein. Ältere Strecken gehören zu [Historische Strecken](/de/historical-routes).
 
 Reiche keine Flugplan-Vorschläge für Airlines ein, die nicht Teil der offiziellen FlyHub-Airline-Liste sind. Premium-Nutzer, die eine Airline außerhalb der Liste fliegen wollen, sollten [Manuelle Flüge](/de/manual-flights) verwenden.
+</Warning>
 
 ## Strecke vorschlagen Schritt für Schritt
 
-1. Klicke auf Strecke vorschlagen.
-2. Gib den ICAO-Code der Airline ein.
-3. Gib die Flugnummer ein.
-4. Gib den ICAO-Code des Starts ein.
-5. Gib den ICAO-Code des Ziels ein.
-6. Gib den Flugzeugtyp oder die Typen ein.
-7. Füge einen Nachweis-Link hinzu, wenn du einen hast.
-8. Reiche den Vorschlag ein.
-
-Admins prüfen Vorschläge, bevor sie in FlyHub erscheinen.
+<Steps>
+  <Step title="Auf Strecke vorschlagen klicken">
+    Klicke auf **Strecke vorschlagen**.
+  </Step>
+  <Step title="Strecke eingeben">
+    Gib den ICAO-Code der Airline, die Flugnummer sowie die ICAO-Codes von Start und Ziel ein.
+  </Step>
+  <Step title="Flugzeug und Nachweis ergänzen">
+    Gib den Flugzeugtyp oder die Typen ein. Füge einen Nachweis-Link hinzu, wenn du einen hast.
+  </Step>
+  <Step title="Einreichen">
+    Reiche den Vorschlag ein. Admins prüfen Vorschläge, bevor sie in FlyHub erscheinen.
+  </Step>
+</Steps>
 
 ## Häufige Fehler
 
+<Warning>
 - Eine alte Strecke in Flugpläne statt in Historische Strecken vorschlagen.
 - Eine Strecke für eine Airline vorschlagen, die nicht in der offiziellen FlyHub-Airline-Liste steht.
 - Vergessen, vor dem Speichern eines erzeugten Reiseplans ein Flugzeug auszuwählen.
 - Rundflug mit einer ungeraden Anzahl an Etappen verwenden.
 - Denselben Flughafen ausschließen, den du als Start, Ziel oder Hub eingegeben hast.
+</Warning>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Weather Scout" icon="cloud-sun" href="/de/weather-scout">
+    Finde Strecken nach Live-Wetter.
+  </Card>
+  <Card title="Meine Flüge" icon="list-checks" href="/de/my-flights">
+    Starte die Flüge, die du gebucht hast.
+  </Card>
+  <Card title="Historische Routen" icon="history" href="/de/historical-routes">
+    Fliege Strecken, die es heute nicht mehr gibt.
+  </Card>
+  <Card title="Scenery Scanner" icon="scan-search" href="/de/scenery-scanner">
+    Bevorzuge Flughäfen, für die du Szenerie hast.
+  </Card>
+</CardGroup>

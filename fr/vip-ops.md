@@ -1,6 +1,8 @@
 ---
 title: "VIP Ops"
 description: "Utilisez VIP Ops de FlyHub pour les missions du tableau des charters, les charters liés à des événements réels, les chaînes multi-étapes, les clients fidèles, les réservations VIP manuelles, les avions privés et la progression VIP."
+icon: "gem"
+sidebarTitle: "VIP Ops"
 ---
 
 VIP Ops est une fonctionnalité premium du Vol libre dédiée aux opérations de charter privé.
@@ -9,9 +11,9 @@ Utilisez-la lorsque vous voulez des missions clients, une réputation de charter
 
 ## Accès
 
-VIP Ops nécessite le plan Captain.
-
-Les utilisateurs gratuits voient un écran verrouillé réservé à l'offre premium.
+<Info>
+VIP Ops nécessite le plan Captain. Les utilisateurs gratuits voient un écran verrouillé réservé à l'offre premium.
+</Info>
 
 Les utilisateurs premium voient deux onglets principaux :
 
@@ -87,15 +89,20 @@ Les détails dépliés peuvent afficher le briefing de mission, le contexte clie
 
 ## Accepter une mission VIP
 
-1. Ouvrez VIP Ops.
-2. Choisissez Tableau des charters.
-3. Examinez la carte et la liste des missions.
-4. Cliquez sur Accepter ou Prendre sur une mission.
-5. Examinez la boîte de dialogue Accepter le charter VIP.
-6. Choisissez un avion dans le catalogue d'avions de FlyHub.
-7. Cliquez sur Accepter le charter.
-8. FlyHub ajoute la mission à Mes vols.
-9. Démarrez le vol depuis Mes vols.
+<Steps>
+  <Step title="Ouvrez le Tableau des charters">
+    Ouvrez VIP Ops, choisissez **Tableau des charters** et examinez la carte et la liste des missions.
+  </Step>
+  <Step title="Choisissez une mission">
+    Cliquez sur **Accepter** ou **Prendre** sur une mission et examinez la boîte de dialogue Accepter le charter VIP.
+  </Step>
+  <Step title="Choisissez un avion">
+    Choisissez un avion dans le catalogue d'avions de FlyHub, puis cliquez sur **Accepter le charter**. FlyHub ajoute la mission à Mes vols.
+  </Step>
+  <Step title="Pilotez-la">
+    Démarrez le vol depuis [Mes vols](/fr/my-flights).
+  </Step>
+</Steps>
 
 ## Règles de verrouillage du tableau
 
@@ -103,7 +110,9 @@ Les missions du tableau VIP utilisent un verrou de réservation en direct.
 
 Si vous avez déjà une mission ou une chaîne active, le tableau peut afficher un état verrouillé et bloquer une autre mission du tableau.
 
+<Note>
 Les vols VIP manuels sont indépendants de ce verrou.
+</Note>
 
 ## Charters d'événements
 
@@ -123,15 +132,25 @@ FlyHub publie un nouveau lot d'événements tous les quelques jours. Chaque év�
 
 ### Réserver un charter d'événement
 
-1. Ouvrez VIP Ops.
-2. Choisissez Tableau des charters.
-3. Ouvrez l'onglet Événements, ou cliquez sur une route d'événement sur la carte.
-4. Cliquez sur Choisir un jet sur l'événement.
-5. Choisissez un exploitant de jets d'affaires de FlyHub et un avion. Vous pouvez filtrer la liste par exploitant.
-6. Vous pouvez changer l'avion que vous piloterez. Le sélecteur propose d'abord la flotte de l'exploitant choisi, et vous pouvez rechercher dans le catalogue complet des avions.
-7. Vous pouvez saisir un numéro de vol. Laissez le champ vide pour utiliser le numéro de programme de l'exploitant pour la route, lorsqu'il en a un.
-8. Confirmez avec Voler avec l'exploitant.
-9. FlyHub ajoute le charter à Mes vols.
+<Steps>
+  <Step title="Ouvrez l'onglet Événements">
+    Ouvrez VIP Ops, choisissez **Tableau des charters**, puis ouvrez l'onglet **Événements** ou cliquez sur une route d'événement sur la carte.
+  </Step>
+  <Step title="Cliquez sur Choisir un jet">
+    Cliquez sur **Choisir un jet** sur l'événement.
+  </Step>
+  <Step title="Choisissez un exploitant et un avion">
+    Choisissez un exploitant de jets d'affaires de FlyHub et un avion. Vous pouvez filtrer la liste par exploitant.
+
+    Vous pouvez changer l'avion que vous piloterez. Le sélecteur propose d'abord la flotte de l'exploitant choisi, et vous pouvez rechercher dans le catalogue complet des avions.
+  </Step>
+  <Step title="Saisissez un numéro de vol (facultatif)">
+    Vous pouvez saisir un numéro de vol. Laissez le champ vide pour utiliser le numéro de programme de l'exploitant pour la route, lorsqu'il en a un.
+  </Step>
+  <Step title="Confirmez">
+    Confirmez avec **Voler avec** l'exploitant. FlyHub ajoute le charter à Mes vols.
+  </Step>
+</Steps>
 
 ### Choisir le bon jet
 
@@ -174,16 +193,20 @@ Elles peuvent représenter des chaînes de routes ou des chaînes d'événements
 
 ## Accepter une chaîne
 
-1. Ouvrez VIP Ops.
-2. Choisissez Tableau des charters.
-3. Ouvrez Multi-étapes.
-4. Examinez la route de la chaîne et ses étapes.
-5. Sélectionnez la chaîne.
-6. Cliquez sur l'action d'acceptation de la chaîne.
-7. Examinez la boîte de dialogue Mettre toute la chaîne en file.
-8. Choisissez un type d'avion pour toute la chaîne.
-9. Confirmez la chaîne.
-10. FlyHub ajoute toutes les étapes de la chaîne à Mes vols, dans l'ordre.
+<Steps>
+  <Step title="Ouvrez Multi-étapes">
+    Ouvrez VIP Ops, choisissez **Tableau des charters** et ouvrez **Multi-étapes**.
+  </Step>
+  <Step title="Sélectionnez une chaîne">
+    Examinez la route de la chaîne et ses étapes, sélectionnez la chaîne et cliquez sur l'action d'acceptation de la chaîne.
+  </Step>
+  <Step title="Choisissez un type d'avion">
+    Examinez la boîte de dialogue Mettre toute la chaîne en file et choisissez un type d'avion pour toute la chaîne.
+  </Step>
+  <Step title="Confirmez la chaîne">
+    Confirmez la chaîne. FlyHub ajoute toutes les étapes de la chaîne à Mes vols, dans l'ordre.
+  </Step>
+</Steps>
 
 ## Règles des chaînes
 
@@ -210,19 +233,25 @@ Les missions de clients fidèles peuvent représenter :
 - des prolongements ;
 - des vols de recommandation.
 
+<Note>
 Les demandes peuvent expirer, et les demandes urgentes ont des délais plus courts.
+</Note>
 
 ## Terminer les vols VIP
 
 Les vols VIP se volent depuis Mes vols, comme les autres réservations du Vol libre.
 
-1. Acceptez ou créez une réservation VIP.
-2. Ouvrez Mes vols.
-3. Démarrez le vol.
-4. Volez en ligne ou hors ligne.
-5. Terminez le vol.
-6. FlyHub enregistre le résultat.
-7. La progression VIP est mise à jour, si cela s'applique.
+<Steps>
+  <Step title="Réservez">
+    Acceptez ou créez une réservation VIP.
+  </Step>
+  <Step title="Démarrez depuis Mes vols">
+    Ouvrez Mes vols et démarrez le vol.
+  </Step>
+  <Step title="Volez et terminez">
+    Volez en ligne ou hors ligne, puis terminez le vol. FlyHub enregistre le résultat et la progression VIP est mise à jour, si cela s'applique.
+  </Step>
+</Steps>
 
 La progression VIP peut influencer :
 
@@ -233,13 +262,15 @@ La progression VIP peut influencer :
 - les délais d'attente ;
 - les demandes de suivi.
 
+<Tip>
 Des vols fluides et fiables renforcent les relations VIP. Des vols médiocres, des accidents et des annulations peuvent réduire ces relations ou créer des délais d'attente.
+</Tip>
 
 ## Vol VIP manuel
 
 Le Vol VIP manuel permet aux utilisateurs premium de créer des opérations VIP en dehors du tableau des charters.
 
-Il comporte deux modes :
+Il comporte trois modes :
 
 - Réservation manuelle.
 - Weather Scout.
@@ -255,16 +286,20 @@ Il comporte deux modes :
 
 La réservation manuelle recherche les horaires réservables pour VIP.
 
-1. Ouvrez VIP Ops.
-2. Choisissez Vol VIP manuel.
-3. Choisissez Réservation manuelle.
-4. Définissez les filtres de route, de distance, d'exploitant, d'avion ou d'heure de vol.
-5. Cliquez sur Rechercher.
-6. Examinez les lignes d'horaires.
-7. Cliquez sur Réserver.
-8. Choisissez un avion suggéré ou un autre avion du catalogue.
-9. Confirmez la réservation.
-10. Ouvrez Mes vols.
+<Steps>
+  <Step title="Ouvrez la réservation manuelle">
+    Ouvrez VIP Ops, choisissez **Vol VIP manuel**, puis **Réservation manuelle**.
+  </Step>
+  <Step title="Recherchez">
+    Définissez les filtres de route, de distance, d'exploitant, d'avion ou d'heure de vol et cliquez sur **Rechercher**.
+  </Step>
+  <Step title="Réservez un horaire">
+    Examinez les lignes d'horaires et cliquez sur **Réserver**. Choisissez un avion suggéré ou un autre avion du catalogue, puis confirmez la réservation.
+  </Step>
+  <Step title="Ouvrez Mes vols">
+    Ouvrez Mes vols pour le piloter.
+  </Step>
+</Steps>
 
 La réservation manuelle VIP est utile lorsque vous voulez une opération VIP fondée sur un horaire, plutôt qu'une mission du tableau.
 
@@ -274,17 +309,23 @@ Weather Scout recherche les horaires de réservation manuelle VIP selon la mét�
 
 Utilisez-le lorsque vous voulez une route VIP avec un style météo précis, comme un départ VFR propre, une arrivée difficile, des rafales, une faible visibilité, du brouillard, de la neige, de la pluie, un orage ou une route touchant un décor scanné.
 
-1. Ouvrez VIP Ops.
-2. Choisissez Vol VIP manuel.
-3. Choisissez Weather Scout.
-4. Sélectionnez un profil météo, une cible météo et les éventuels filtres de conditions strictes.
-5. Définissez si besoin les exploitants VIP, les avions, les aéroports, la distance, le temps bloc ou la préférence de décor.
-6. Cliquez sur Rechercher les routes VIP.
-7. Examinez les cartes de routes classées.
-8. Vérifiez les résumés METAR de départ et d'arrivée.
-9. Chargez les TAF si vous voulez le contexte des prévisions.
-10. Choisissez un avion et cliquez sur Réserver.
-11. Ouvrez Mes vols.
+<Steps>
+  <Step title="Ouvrez Weather Scout">
+    Ouvrez VIP Ops, choisissez **Vol VIP manuel**, puis **Weather Scout**.
+  </Step>
+  <Step title="Définissez la météo voulue">
+    Sélectionnez un profil météo, une cible météo et les éventuels filtres de conditions strictes.
+  </Step>
+  <Step title="Affinez la recherche">
+    Définissez si besoin les exploitants VIP, les avions, les aéroports, la distance, le temps bloc ou la préférence de décor, puis cliquez sur **Rechercher les routes VIP**.
+  </Step>
+  <Step title="Examinez les résultats">
+    Examinez les cartes de routes classées et vérifiez les résumés METAR de départ et d'arrivée. Chargez les TAF si vous voulez le contexte des prévisions.
+  </Step>
+  <Step title="Réservez">
+    Choisissez un avion et cliquez sur **Réserver**, puis ouvrez Mes vols.
+  </Step>
+</Steps>
 
 Weather Scout VIP réserve via le même système de réservation manuelle VIP que la Réservation manuelle.
 
@@ -298,16 +339,20 @@ Pour le guide complet de la recherche par météo, voir [Weather Scout](/fr/weat
 
 Le Constructeur de vol crée un vol VIP à partir de zéro.
 
-1. Ouvrez VIP Ops.
-2. Choisissez Vol VIP manuel.
-3. Choisissez Constructeur de vol.
-4. Sélectionnez le mode Compagnie VIP ou Avion privé.
-5. Choisissez l'origine et la destination.
-6. Choisissez l'avion.
-7. Examinez les avertissements d'aperçu.
-8. Remplissez les champs propres au mode choisi.
-9. Créez le vol VIP.
-10. Ouvrez Mes vols.
+<Steps>
+  <Step title="Ouvrez le Constructeur de vol">
+    Ouvrez VIP Ops, choisissez **Vol VIP manuel**, puis **Constructeur de vol**.
+  </Step>
+  <Step title="Choisissez un mode">
+    Sélectionnez le mode Compagnie VIP ou Avion privé.
+  </Step>
+  <Step title="Définissez route et avion">
+    Choisissez l'origine et la destination, puis l'avion. Examinez les avertissements d'aperçu.
+  </Step>
+  <Step title="Créez le vol">
+    Remplissez les champs propres au mode choisi et créez le vol VIP, puis ouvrez Mes vols.
+  </Step>
+</Steps>
 
 ## Mode Compagnie VIP
 
@@ -372,3 +417,20 @@ Règles des immatriculations :
 - Annuler une chaîne VIP alors que vous vouliez seulement arrêter une étape.
 - Oublier que les vols VIP démarrent toujours depuis Mes vols.
 - Utiliser le Vol VIP manuel alors que vous vouliez un vol manuel classique.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Vols manuels" icon="pencil-line" href="/fr/manual-flights">
+    Routes premium personnalisées en dehors de VIP Ops.
+  </Card>
+  <Card title="Weather Scout" icon="cloud-sun" href="/fr/weather-scout">
+    Le guide complet de la recherche par météo.
+  </Card>
+  <Card title="Mes vols" icon="list-checks" href="/fr/my-flights">
+    L'endroit où démarre chaque réservation VIP.
+  </Card>
+  <Card title="Tarifs et offres" icon="credit-card" href="/fr/pricing-plans">
+    Ce qu'inclut Captain.
+  </Card>
+</CardGroup>

@@ -1,17 +1,25 @@
 ---
 title: Manage Airline People
 description: Review applications, manage the roster, and assign staff roles for a Virtual Airline.
+icon: "users-round"
+sidebarTitle: "People"
 ---
 
-# Manage Airline: People
-
-Use **People** to manage membership applications, the active roster, staff roles, and pilot activity. This is an administrative page; the public profile's [Pilots](./airline-pilots) tab is read-only.
+Use **People** to manage membership applications, the active roster, staff roles, and pilot activity. This is an administrative page; the public profile's [Pilots](/virtual-airlines/airline-pilots) tab is read-only.
 
 ## Open People
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **People**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open People">
+    Select **People**.
+  </Step>
+</Steps>
 
 People uses the **shared group roster**. Applications, pilots, and staff roles belong to the group when the airline is part of a group, even though each operating airline keeps its own aircraft, routes, schedules, and flight performance.
 
@@ -34,10 +42,20 @@ Applications contains pending membership requests. Select an applicant to review
 
 ### Accept an application
 
-1. Select a pending application.
-2. Review the applicant's profile and available flight history.
-3. Select **Accept application**.
-4. Confirm **Accept pilot**.
+<Steps>
+  <Step title="Select the application">
+    Select a pending application.
+  </Step>
+  <Step title="Review">
+    Review the applicant's profile and available flight history.
+  </Step>
+  <Step title="Accept">
+    Select **Accept application**.
+  </Step>
+  <Step title="Confirm">
+    Confirm **Accept pilot**.
+  </Step>
+</Steps>
 
 Acceptance activates the membership, records the current policy version, creates the pilot's VA statistics, grants the Pilot role, and sends the welcome notification through Inbox. Acceptance does not ask for a separate reason.
 
@@ -51,6 +69,12 @@ The roster includes active and suspended members. Search by name or rank and use
 
 **Airline XP** on a pilot record is the XP that pilot has earned on this airline's flights. Migrated flights and hours never add to it.
 
+- **Suspend** an active pilot with a reason.
+- **Restore** a suspended pilot; the interface asks for a reason.
+- **Remove** a suspended member with a reason.
+
+The page may require an active pilot to be suspended before it can be removed. Ending a membership revokes its active staff grants.
+
 ## Migrating flights and hours
 
 Moving your airline from Newsky, smartCARS, vAMSYS, phpVMS, VAM or another system? Open a pilot and choose **Migrate flights and hours**. Enter the flight count, the hours or both, pick the previous platform and say how you checked them, for example a logbook export.
@@ -59,29 +83,25 @@ Migrated flights and hours count toward rank and achievement requirements, so th
 
 Staff with the people-management permission can revoke a migration. Ranks the pilot already holds are kept; use the rank tools if one needs to change.
 
-- **Suspend** an active pilot with a reason.
-- **Restore** a suspended pilot; the interface asks for a reason.
-- **Remove** a suspended member with a reason.
-
-The page may require an active pilot to be suspended before it can be removed. Ending a membership revokes its active staff grants.
-
 ## Strikes and automatic moderation
 
 A pilot's record shows **Last VA flight N days ago** (completed or diverted VA flights anywhere in the group).
 
 When the airline turns on automatic moderation, the record also shows the rules that apply to that pilot:
 
-- **Strikes** appear as "N of M", where M is the next step (suspension or removal). A strike is an accepted flight scored under the airline's warning rating. Strikes reset each UTC month; the record names the month being counted (for example, October 2026).
+- **Strikes** appear as "N of M", where M is the next step (suspension or removal). A strike is an accepted flight scored under the airline's strike rating. Strikes reset each UTC month; the record names the month being counted (for example, October 2026).
 - **Inactivity** — the pilot is removed automatically after the set number of days without a completed VA flight.
 - **Monthly minimum** — the record shows how many VA flights the pilot has this month against the minimum; pilots below it are removed at month end.
 
-The Owner is never auto-moderated. With automatic moderation off, none of these rules run. Marking a low score as reviewed in [Operations](./manage-operations) does not remove a strike.
+<Note>
+The Owner is never auto-moderated. With automatic moderation off, none of these rules run. Marking a low score as reviewed in [Operations](/virtual-airlines/manage-operations) does not remove a strike.
+</Note>
 
 ## Ranks and staff roles
 
-**Ranks** is a read-only view showing pilot counts, flights, hours, and average score by rank. Rank requirements, promotions, honorary ranks, and rank locks are managed in [Rewards](./manage-rewards); use **Edit ranks in Rewards** if your role includes Rewards.
+**Ranks** is a read-only view showing pilot counts, flights, hours, and average score by rank. Rank requirements, promotions, honorary ranks, and rank locks are managed in [Rewards](/virtual-airlines/manage-rewards); use **Edit ranks in Rewards** if your role includes Rewards.
 
-**Staff roles** lists every active member who holds a staff role, with the same total shown on the tab, and the sections each role includes. Users with role-management access can **Grant** or **Revoke** an eligible role for an active member. The Owner role cannot be changed from People; ownership is managed in [Ownership](./manage-ownership).
+**Staff roles** lists every active member who holds a staff role, with the same total shown on the tab, and the sections each role includes. Users with role-management access can **Grant** or **Revoke** an eligible role for an active member. The Owner role cannot be changed from People; ownership is managed in [Ownership](/virtual-airlines/manage-ownership).
 
 ## Limits and safeguards
 
@@ -94,3 +114,17 @@ Actions that change membership or roles require confirmation. Revocations and de
 If no airline is selected, choose one from the management workspace. If your role does not include People, ask the Founder or Manager for access. Each list has its own empty message, such as **No applications waiting** or **No staff yet**, and a search with no results says so.
 
 If a list or history fails to load, refresh the relevant view or reload the page. A temporary loading problem should not be interpreted as a membership decision. Follow the recovery instruction shown by the page.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Rewards" icon="award" href="/virtual-airlines/manage-rewards">
+    Airline ranks, achievements, and aircraft access.
+  </Card>
+  <Card title="Identity and Profile" icon="id-card" href="/virtual-airlines/manage-identity-profile">
+    Identity, branding, and pilot-facing policies.
+  </Card>
+  <Card title="Plans and billing" icon="credit-card" href="/virtual-airlines/billing">
+    Free capacity, Growth, groups, and cancellation.
+  </Card>
+</CardGroup>

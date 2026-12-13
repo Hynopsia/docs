@@ -1,6 +1,8 @@
 ---
 title: "SimBrief Custom Airframe Profiles"
 description: "Create SimBrief custom airframes, save their Internal IDs in FlyHub, and choose the right profile when generating an OFP."
+icon: "sliders"
+sidebarTitle: "SimBrief airframes"
 ---
 
 SimBrief custom airframe profiles let FlyHub generate an OFP with the exact aircraft setup you use in the simulator.
@@ -15,19 +17,31 @@ Examples:
 | A320 | ToLiss A320 IAE | `90588_1780582170413` |
 | B38M | iFly 737 MAX 8 | `90588_1714947818386` |
 
+<Note>
 FlyHub still keeps the booked aircraft as the normal aircraft ICAO. The custom profile only changes what FlyHub sends to SimBrief for OFP generation.
+</Note>
 
 ## How this fits into the FlyHub flow
 
 The flow is the same in Free Flight and Career Mode:
 
-1. Book or receive a flight.
-2. Open My Flights.
-3. Start the flight to open Active Flight.
-4. In Active Flight, click Generate OFP.
-5. If you saved one or more profiles for that aircraft, FlyHub asks which profile to use.
-6. Choose Default or one of your saved profiles.
-7. FlyHub sends the selected aircraft value to SimBrief and saves the generated OFP to the flight.
+<Steps>
+  <Step title="Get a flight">
+    Book or receive a flight.
+  </Step>
+  <Step title="Start it">
+    Open My Flights and start the flight to open Active Flight.
+  </Step>
+  <Step title="Generate the OFP">
+    In Active Flight, click Generate OFP.
+  </Step>
+  <Step title="Pick a profile">
+    If you saved one or more profiles for that aircraft, FlyHub asks which profile to use. Choose Default or one of your saved profiles.
+  </Step>
+  <Step title="FlyHub sends it to SimBrief">
+    FlyHub sends the selected aircraft value to SimBrief and saves the generated OFP to the flight.
+  </Step>
+</Steps>
 
 The profile picker appears only when FlyHub finds saved profiles for the aircraft on the active flight.
 
@@ -46,13 +60,23 @@ If there are no saved profiles for the aircraft, FlyHub skips the picker and gen
 
 FlyHub does not create or read your private SimBrief airframes automatically. You create the airframe in SimBrief, then copy its Internal ID into FlyHub.
 
-1. Open [SimBrief Airframes](https://dispatch.simbrief.com/airframes).
-2. Sign in with your Navigraph/SimBrief account.
-3. Create a new airframe or edit an existing one.
-4. Set the aircraft details in SimBrief, such as base type, ICAO code, engine type, registration, layout, units, and comments.
-5. Click Save Airframe.
-6. Find the Internal ID near the top of the SimBrief airframe editor.
-7. Copy the Internal ID.
+<Steps>
+  <Step title="Open SimBrief Airframes">
+    Open [SimBrief Airframes](https://dispatch.simbrief.com/airframes) and sign in with your Navigraph/SimBrief account.
+  </Step>
+  <Step title="Create or edit an airframe">
+    Create a new airframe or edit an existing one.
+  </Step>
+  <Step title="Set the aircraft details">
+    Set the aircraft details in SimBrief, such as base type, ICAO code, engine type, registration, layout, units, and comments.
+  </Step>
+  <Step title="Save the airframe">
+    Click Save Airframe.
+  </Step>
+  <Step title="Copy the Internal ID">
+    Find the Internal ID near the top of the SimBrief airframe editor and copy it.
+  </Step>
+</Steps>
 
 The Internal ID looks like this:
 
@@ -60,19 +84,31 @@ The Internal ID looks like this:
 90588_1780596614666
 ```
 
+<Warning>
 Do not copy the aircraft ICAO, registration, or fin number into FlyHub's Internal ID field. FlyHub needs the SimBrief Internal ID.
+</Warning>
 
 ## Save the profile in FlyHub
 
 After you copy the Internal ID from SimBrief:
 
-1. Open FlyHub Desktop.
-2. Open Settings.
-3. Select SimBrief Profiles.
-4. Choose the aircraft ICAO, such as `A320`, `B738`, or `B38M`.
-5. Enter a profile name that helps you recognize the simulator aircraft.
-6. Paste the SimBrief Internal ID.
-7. Save the profile.
+<Steps>
+  <Step title="Open SimBrief Profiles">
+    Open FlyHub Desktop, open Settings and select SimBrief Profiles.
+  </Step>
+  <Step title="Choose the aircraft">
+    Choose the aircraft ICAO, such as `A320`, `B738`, or `B38M`.
+  </Step>
+  <Step title="Name the profile">
+    Enter a profile name that helps you recognize the simulator aircraft.
+  </Step>
+  <Step title="Paste the Internal ID">
+    Paste the SimBrief Internal ID.
+  </Step>
+  <Step title="Save">
+    Save the profile.
+  </Step>
+</Steps>
 
 Good profile names are short and specific:
 
@@ -82,7 +118,9 @@ Good profile names are short and specific:
 - PMDG 737-800 BW
 - iFly B38M MAX
 
+<Info>
 You can save up to 20 profiles per aircraft ICAO.
+</Info>
 
 ## Choose the profile during OFP generation
 
@@ -99,11 +137,15 @@ After you choose, continue the SimBrief flow as usual. FlyHub saves the generate
 
 Custom airframe profiles are exact aircraft matches.
 
+<Note>
 For example, an `A320` profile appears for an `A320` flight. It does not automatically appear for `A20N`, `A321`, or other related family aircraft.
+</Note>
 
 Changes you make later in SimBrief apply immediately. If you edit the airframe in SimBrief, future FlyHub OFP generations using that Internal ID will use the updated airframe.
 
+<Warning>
 If you delete the airframe in SimBrief, future OFP generation with that saved Internal ID may fail with an unknown aircraft error. Delete or update the matching FlyHub profile if that happens.
+</Warning>
 
 ## Troubleshooting
 
@@ -127,3 +169,14 @@ Open [SimBrief Airframes](https://dispatch.simbrief.com/airframes), confirm the 
 Generate or import a new OFP before starting tracking.
 
 Once the OFP is generated, the plan, fuel, route data, and aircraft-specific SimBrief output are tied to that choice.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Generate a SimBrief OFP" icon="file-text" href="/simbrief-ofp-generation">
+    The full OFP generation flow.
+  </Card>
+  <Card title="Settings" icon="settings" href="/settings">
+    Where SimBrief Profiles lives.
+  </Card>
+</CardGroup>

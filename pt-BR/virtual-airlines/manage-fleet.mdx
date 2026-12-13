@@ -1,9 +1,9 @@
 ---
 title: Frota da companhia
 description: Arrende, configure, posicione, mantenha e monitore a frota de uma companhia aérea virtual.
+icon: "warehouse"
+sidebarTitle: "Frota"
 ---
-
-# Gerenciar companhia: Frota
 
 Use **Frota** para controlar as aeronaves operadas por uma companhia. O espaço de trabalho combina o desempenho da frota com o controle das aeronaves, arrendamentos, configuração, posicionamento, manutenção e devoluções de arrendamento.
 
@@ -11,9 +11,17 @@ A página administrativa de Frota é diferente da aba **Frota**, somente leitura
 
 ## Abrir Frota
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil dela e selecione **Gerenciar companhia**.
-3. Selecione **Frota**.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra o perfil dela e selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra a Frota">
+    Selecione **Frota**.
+  </Step>
+</Steps>
 
 A companhia operadora selecionada determina quais aeronaves e resultados operacionais você está gerenciando. Em um grupo, as aeronaves pertencem à companhia operadora, mesmo quando a rede de aeroportos e o caixa são compartilhados. A sua função controla se você pode ver a frota, alterá-la ou gerenciar arrendamentos e custos.
 
@@ -68,20 +76,38 @@ Uma aeronave bloqueada sempre mostra o motivo: uma linha na lista e a lista comp
 | Manutenção agendada | Uma revisão está agendada. Voos que se sobrepõem à janela da revisão não podem ser reservados. | Ela começa sozinha; **Iniciar agora** quando chegar a hora. |
 | Apenas trechos de até N h | Um achado adiado limita a duração dos trechos. | Corrija-o na próxima revisão. |
 
+<Tip>
 Se um status não tiver uma causa registrada, a página informa isso. Entre em contato com o suporte do FlyHub com a matrícula.
+</Tip>
 
 ## Arrendar uma aeronave
 
 Selecione **Arrendar aeronave** para escolher no catálogo de arrendamento disponível do FlyHub.
 
-1. Pesquise ou filtre o catálogo por fabricante ou família.
-2. Revise a base, o tipo e as informações operacionais da aeronave.
-3. Escolha o perfil do SimBrief quando houver mais de um disponível.
-4. Configure a matrícula, o nome, a capacidade da cabine e de carga.
-5. Revise a diária e os termos.
-6. Confirme o arrendamento.
+<Steps>
+  <Step title="Encontre uma aeronave">
+    Pesquise ou filtre o catálogo por fabricante ou família.
+  </Step>
+  <Step title="Revise a aeronave">
+    Revise a base, o tipo e as informações operacionais da aeronave.
+  </Step>
+  <Step title="Escolha o perfil do SimBrief">
+    Escolha o perfil do SimBrief quando houver mais de um disponível.
+  </Step>
+  <Step title="Configure">
+    Configure a matrícula, o nome, a cabine e a capacidade de carga.
+  </Step>
+  <Step title="Confira o custo">
+    Revise o custo diário e as condições.
+  </Step>
+  <Step title="Confirme">
+    Confirme o leasing.
+  </Step>
+</Steps>
 
+<Warning>
 Os arrendamentos são contínuos. A diária é fixada quando você assina e continua correndo todos os dias até você devolver a aeronave; um arrendamento nunca termina sozinho. Os primeiros 30 dias são um prazo mínimo: devolver após essa data é gratuito, enquanto devolver antes custa 30 dias extras de aluguel, além do aluguel já pago. A Frota mostra a diária, a data em que a aeronave fica livre para devolução e a taxa de devolução antecipada.
+</Warning>
 
 Para assinar, a companhia precisa ter caixa suficiente para 30 dias do novo arrendamento, mais 7 dias dos custos operacionais atuais (arrendamentos, taxas de aeroportos e hubs, taxas de horários) e qualquer manutenção agendada. A tela de arrendamento mostra esse valor e desabilita a assinatura quando o saldo é insuficiente.
 
@@ -214,3 +240,17 @@ A Frota não oferece compra direta, aposentadoria individual de aeronaves nem co
 A Frota pode mostrar estados de carregamento separados para o acesso, a lista de frota, a aeronave selecionada, o catálogo de arrendamento, os perfis do SimBrief, as imagens e os comandos. Também pode mostrar nenhuma aeronave selecionada, nenhum resultado de pesquisa, nenhum voo concluído, nenhum custo ou nenhum histórico de manutenção.
 
 Se a Frota não carregar, use **Atualizar** ou recarregue a página. Se um comando falhar, não presuma que ele foi aplicado: reabra a aeronave e confirme a estação, a condição, o arrendamento e a disponibilidade dela. Siga a mensagem exibida pela página para o próximo passo.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Manutenção da companhia" icon="wrench" href="/pt-BR/virtual-airlines/manage-maintenance">
+    Opções de serviço, baias de hangar e o planejador.
+  </Card>
+  <Card title="Rede da companhia" icon="route" href="/pt-BR/virtual-airlines/manage-network">
+    Crie e gerencie os horários das rotas.
+  </Card>
+  <Card title="Despacho de companhias aéreas virtuais" icon="send" href="/pt-BR/virtual-airlines/dispatch">
+    Escolha uma operação da companhia, aeronave, rota e carga.
+  </Card>
+</CardGroup>

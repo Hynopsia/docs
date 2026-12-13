@@ -1,6 +1,8 @@
 ---
 title: Effets de la notation en Carrière
 description: Comprenez comment les notes de vol influencent la formation, la réputation, les contrôles en ligne, les avertissements, la fatigue et la progression de carrière.
+icon: "target"
+sidebarTitle: "Note et carrière"
 ---
 
 Le Mode Carrière utilise la notation des vols de FlyHub dans sa progression.
@@ -30,7 +32,9 @@ Les contrats de formation exigent une note moyenne minimale.
 
 Si votre moyenne de formation est inférieure à l'exigence du contrat, vous pouvez échouer au programme de formation.
 
+<Tip>
 Vérifiez toujours le contrat avant de commencer. La difficulté de départ et le type d'offre peuvent modifier la moyenne requise.
+</Tip>
 
 Voir [Qualifications de type et formation en Carrière](/fr/career-type-ratings-training).
 
@@ -46,7 +50,9 @@ Voir [Conformité en Carrière](/fr/career-compliance).
 
 Les contrôles en ligne sont plus stricts que les vols normaux.
 
+<Note>
 Un contrôle en ligne doit obtenir une note supérieure à 9,0/10 pour être réussi.
+</Note>
 
 Un commandant examinateur vole sur un vol après chaque tranche de 20 vols de carrière. Si ce vol d'évaluation est insuffisant, le commandant examinateur revole sur votre vol suivant, sans frais. Un second échec vous immobilise jusqu'à ce que vous payiez un contre-contrôle sur simulateur. Voir [Conformité en Carrière](/fr/career-compliance).
 
@@ -58,7 +64,9 @@ La fatigue de carrière repose sur la durée de vol réelle suivie, l'activité 
 
 Les pénalités de fatigue n'affectent que la notation de carrière et sont plafonnées à 4 points. FlyHub n'applique pas de pénalité séparée et stricte basée sur le nombre de vols ; les vols récents comptent à travers le score de fatigue lui-même.
 
+<Warning>
 Cela peut nuire à la formation, aux contrôles en ligne, à la performance hebdomadaire et à la réputation. Lorsqu'un commandant examinateur doit voler sur votre prochain vol, reposez-vous d'abord.
+</Warning>
 
 Pour des exemples et les détails de récupération, voir [Fatigue en Carrière](/fr/career-fatigue).
 
@@ -78,7 +86,8 @@ La pénalité de ponctualité au départ est plafonnée à 2,50 points.
 
 Exemple :
 
-```text
+<CodeGroup>
+```text À l'heure
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -86,7 +95,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text En retard
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -94,15 +103,18 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text En avance
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
+<Tip>
 Cela signifie que vous devez générer ou importer le dossier de vol avant le vol, vérifier l'heure OUT planifiée et lancer le vol proche de cette heure.
+</Tip>
 
 Pour l'explication complète de la notation opérationnelle, y compris le poids du dossier de vol, le carburant, les réserves et les contrôles de roulage, voir [Notation et XP](/fr/scoring-xp).
 
@@ -147,3 +159,20 @@ La fiche de vol peut afficher :
 - Les données de temps.
 - Les événements de vol.
 - Les effets de carrière.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Score et XP" icon="star" href="/fr/scoring-xp">
+    Le guide complet de la notation des vols.
+  </Card>
+  <Card title="Réputation en Carrière" icon="star" href="/fr/career-reputation">
+    Les seuils et pénalités exacts de réputation.
+  </Card>
+  <Card title="Conformité en Carrière" icon="shield-check" href="/fr/career-compliance">
+    Bilans hebdomadaires, avertissements et contrôles en ligne.
+  </Card>
+  <Card title="Fatigue en Carrière" icon="battery-low" href="/fr/career-fatigue">
+    Comment la fatigue fait baisser votre note de carrière.
+  </Card>
+</CardGroup>

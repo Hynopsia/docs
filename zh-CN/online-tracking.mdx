@@ -1,6 +1,8 @@
 ---
 title: 在线追踪
 description: 通过 MSFS 或 X-Plane 的实时模拟器遥测追踪 FlyHub 航班。
+icon: "wifi"
+sidebarTitle: "在线追踪"
 ---
 
 在线追踪是 FlyHub 完整的遥测追踪方式。
@@ -34,39 +36,63 @@ FlyHub 利用这些数据检测：
 | --- | --- |
 | Microsoft Flight Simulator 2020 | FlyHub Desktop 和 SimConnect。 |
 | Microsoft Flight Simulator 2024 | FlyHub Desktop 和 SimConnect。 |
+| Prepar3D | FlyHub Desktop 和 SimConnect。 |
 | X-Plane 12 | FlyHub Desktop 和 FlyHub X-Plane 插件。 |
 
+<Note>
 Microsoft Flight Simulator 不需要 FlyHub 模拟器插件，它通过 SimConnect 连接。
 
 X-Plane 需要 FlyHub X-Plane 插件。请参阅 [X-Plane 插件](/zh-CN/x-plane-plugin)。
+</Note>
 
 ## 开始之前
 
 在开始一个在线追踪的航班之前：
 
-1. 安装 FlyHub Desktop。
-2. 打开你的模拟器。
-3. 打开 FlyHub Desktop。
-4. 确保你已登录。
-5. 在 FlyHub 中预订或选择该航班。
-6. 出生在正确的起飞机场。
-7. 在起飞前于 FlyHub 中开始该航班。
-8. 如果 FlyHub 询问追踪方式，请选择在线。
+<Steps>
+  <Step title="安装 FlyHub Desktop">
+    安装 FlyHub Desktop。
+  </Step>
+  <Step title="打开模拟器和 FlyHub">
+    打开你的模拟器，然后打开 FlyHub Desktop，并确保你已登录。
+  </Step>
+  <Step title="选择航班">
+    在 FlyHub 中预订或选择该航班。
+  </Step>
+  <Step title="在起飞机场出生">
+    出生在正确的起飞机场。
+  </Step>
+  <Step title="开始航班">
+    在起飞前于 FlyHub 中开始该航班。如果 FlyHub 询问追踪方式，请选择在线。
+  </Step>
+</Steps>
 
+<Warning>
 不要等到巡航阶段才开始航班。FlyHub 需要从航班开始时就记录数据，才能完整理解整个运行过程。
+</Warning>
 
 ## 标准在线航班流程
 
-1. 启动模拟器。
-2. 打开 FlyHub Desktop。
-3. 打开你预订的航班。
-4. 点击 **开始飞行**。
-5. 选择 **在线**。
-6. 正常飞行。
-7. 在目的地着陆。
-8. 滑入。
-9. 出现提示时使用 **结束航班**。
-10. 在你的飞行日志中查看已保存的航班。
+<Steps>
+  <Step title="启动模拟器和 FlyHub">
+    启动模拟器，然后打开 FlyHub Desktop。
+  </Step>
+  <Step title="开始已预订的航班">
+    打开你预订的航班，点击 **开始飞行** 并选择 **在线**。
+  </Step>
+  <Step title="正常飞行">
+    正常飞行。
+  </Step>
+  <Step title="着陆并滑入">
+    在目的地着陆并滑入。
+  </Step>
+  <Step title="结束航班">
+    出现提示时使用 **结束航班**。
+  </Step>
+  <Step title="查看结果">
+    在你的飞行日志中查看已保存的航班。
+  </Step>
+</Steps>
 
 ## 在线追踪期间 FlyHub 的期望
 
@@ -120,7 +146,9 @@ FlyHub 可以评分或检测：
 
 在线航班通常会在扣分前获得完整 XP。
 
+<Note>
 XP 可能会因严重的评分问题、坠机、作弊或模拟速率扣分而减少。
+</Note>
 
 ## 结束航班
 
@@ -130,14 +158,27 @@ XP 可能会因严重的评分问题、坠机、作弊或模拟速率扣分而�
 
 推荐流程：
 
-1. 着陆。
-2. 驶离跑道。
-3. 滑行到停机位或登机口。
-4. 停止飞机。
-5. 在 FlyHub 中使用 **结束航班**。
-6. 确认结果。
+<Steps>
+  <Step title="着陆">
+    着陆。
+  </Step>
+  <Step title="驶离跑道">
+    驶离跑道。
+  </Step>
+  <Step title="滑行到停机位">
+    滑行到停机位或登机口，并停止飞机。
+  </Step>
+  <Step title="结束航班">
+    在 FlyHub 中使用 **结束航班**。
+  </Step>
+  <Step title="确认">
+    确认结果。
+  </Step>
+</Steps>
 
+<Warning>
 如果你先关闭模拟器，FlyHub 可能会丢失完成航班所需的最终遥测数据。
+</Warning>
 
 ## 恢复支持
 
@@ -145,7 +186,9 @@ XP 可能会因严重的评分问题、坠机、作弊或模拟速率扣分而�
 
 如果你的模拟器崩溃、电脑重启、FlyHub 关闭或断电，返回后 FlyHub 可能会提供恢复向导。
 
+<Note>
 只有当 FlyHub 收集到足够的在线遥测数据来保存恢复数据时，才能使用恢复功能。恢复快照会在一段有限的时间后过期。
+</Note>
 
 完整指南请参阅[恢复向导](/zh-CN/recovery-wizard)。
 
@@ -158,7 +201,9 @@ XP 可能会因严重的评分问题、坠机、作弊或模拟速率扣分而�
 - 网络徽章。
 - +10% XP 加成。
 
-保存的 VATSIM 或 IVAO ID 必须与你在线使用的账号一致。
+<Tip>
+保存的 VATSIM 或 IVAO ID 必须与你在线使用的账号一致。请参阅[集成](/zh-CN/settings-integrations)。
+</Tip>
 
 ## 常见在线追踪问题
 
@@ -178,3 +223,20 @@ XP 可能会因严重的评分问题、坠机、作弊或模拟速率扣分而�
 - 如果希望在模拟器内看到结束航班提示，请使用叠加层。
 - 保持 X-Plane 插件为最新版本。
 - 只有在没有遥测或不打算使用遥测时，才使用手动与离线模式。
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="追踪方式" icon="split" href="/zh-CN/tracking-methods">
+    比较在线追踪和离线追踪。
+  </Card>
+  <Card title="手动与离线模式" icon="clipboard-pen" href="/zh-CN/manual-mode">
+    在没有遥测的情况下记录航班。
+  </Card>
+  <Card title="恢复向导" icon="rotate-ccw" href="/zh-CN/recovery-wizard">
+    坠机后继续航班。
+  </Card>
+  <Card title="评分与 XP" icon="star" href="/zh-CN/scoring-xp">
+    航班的评分方式。
+  </Card>
+</CardGroup>

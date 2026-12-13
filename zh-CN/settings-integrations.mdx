@@ -1,6 +1,8 @@
 ---
 title: "集成"
 description: "将 VATSIM、IVAO 和 Navigraph 连接到 FlyHub。"
+icon: "plug"
+sidebarTitle: "集成"
 ---
 
 <Frame>
@@ -9,7 +11,9 @@ description: "将 VATSIM、IVAO 和 Navigraph 连接到 FlyHub。"
 
 “集成”标签页用于将 FlyHub 连接到飞行网络和导航数据提供商。
 
+<Note>
 修改 VATSIM 或 IVAO ID 后，请点击保存更改。
+</Note>
 
 ## VATSIM 集成
 
@@ -19,13 +23,21 @@ description: "将 VATSIM、IVAO 和 Navigraph 连接到 FlyHub。"
 
 ### 添加你的 VATSIM CID
 
-1. 打开设置。
-2. 选择集成。
-3. 找到 VATSIM CID。
-4. 输入你的 VATSIM 客户端 ID。
-5. 点击保存更改。
+<Steps>
+  <Step title="打开集成">
+    打开设置，然后选择集成。
+  </Step>
+  <Step title="输入你的 VATSIM 客户端 ID">
+    找到 VATSIM CID，然后输入你的 VATSIM 客户端 ID。
+  </Step>
+  <Step title="保存">
+    点击保存更改。
+  </Step>
+</Steps>
 
+<Warning>
 只需输入数字 ID，不要输入你的呼号。
+</Warning>
 
 ## IVAO 集成
 
@@ -35,13 +47,21 @@ description: "将 VATSIM、IVAO 和 Navigraph 连接到 FlyHub。"
 
 ### 添加你的 IVAO VID
 
-1. 打开设置。
-2. 选择集成。
-3. 找到 IVAO VID。
-4. 输入你的 IVAO 虚拟 ID。
-5. 点击保存更改。
+<Steps>
+  <Step title="打开集成">
+    打开设置，然后选择集成。
+  </Step>
+  <Step title="输入你的 IVAO 虚拟 ID">
+    找到 IVAO VID，然后输入你的 IVAO 虚拟 ID。
+  </Step>
+  <Step title="保存">
+    点击保存更改。
+  </Step>
+</Steps>
 
+<Warning>
 只需输入数字 ID，不要输入你的呼号。
+</Warning>
 
 ## 网络加成规则
 
@@ -57,28 +77,44 @@ FlyHub 需要将你保存的 VATSIM CID 或 IVAO VID 与该次飞行的在线网
 
 ## 关联 Navigraph
 
-1. 打开设置。
-2. 选择集成。
-3. 找到 Navigraph。
-4. 点击关联。
-5. 点击打开 Navigraph。
-6. 在 Navigraph 页面登录。
-7. 授权 FlyHub。
-8. 返回 FlyHub，并等待状态更新。
+<Steps>
+  <Step title="找到 Navigraph">
+    打开设置，选择集成，然后找到 Navigraph。
+  </Step>
+  <Step title="开始关联">
+    点击关联，然后点击打开 Navigraph。
+  </Step>
+  <Step title="登录并授权">
+    在 Navigraph 页面登录，并授权 FlyHub。
+  </Step>
+  <Step title="返回 FlyHub">
+    返回 FlyHub，并等待状态更新。
+  </Step>
+</Steps>
 
+<Tip>
 如果关联状态看起来不对，请点击 Navigraph 部分中的刷新按钮。
+</Tip>
 
 ## 登录提示
 
+<Tip>
 如果 Google、Apple、Microsoft 或其他 OAuth 登录在 FlyHub Desktop 内无法使用，请改用你的 Navigraph 邮箱和密码登录。
 
 这是 Navigraph 登录窗口的问题，而不是 FlyHub 账号的问题。邮箱和密码登录应当仍然可以正常使用。
+</Tip>
 
 ## 取消关联 Navigraph
 
-1. 打开设置。
-2. 选择集成。
-3. 找到 Navigraph。
-4. 点击取消关联。
+<Steps>
+  <Step title="找到 Navigraph">
+    打开设置，选择集成，然后找到 Navigraph。
+  </Step>
+  <Step title="取消关联">
+    点击取消关联。
+  </Step>
+</Steps>
 
+<Warning>
 取消关联后，仅限 Navigraph 的功能将停止工作，直到你重新关联为止。
+</Warning>

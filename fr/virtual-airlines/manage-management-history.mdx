@@ -1,17 +1,25 @@
 ---
 title: Gérer l'historique de gestion de la compagnie
 description: Consulter et filtrer l'historique administratif d'une compagnie virtuelle.
+icon: "clock"
+sidebarTitle: "Historique de gestion"
 ---
-
-# Gérer la compagnie : Historique de gestion
 
 **Historique de gestion** est un registre en lecture seule des modifications administratives et système affectant une compagnie. Utilisez-le pour comprendre ce qui a changé, quand, qui ou quoi en est à l'origine, et pourquoi une raison a été consignée.
 
 ## Ouvrir l'historique de gestion
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Historique de gestion** dans l'en-tête de gestion.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir l'historique">
+    Sélectionnez **Historique de gestion** dans l'en-tête de gestion.
+  </Step>
+</Steps>
 
 L'historique de gestion est disponible pour les membres actifs du groupe concerné disposant de l'accès à l'historique. Les propriétaires, les gestionnaires et les responsables des pilotes en disposent normalement. Les rôles personnalisés dépendent de l'accès qui leur est attribué. Ce n'est pas la même chose que l'étiquette **Audit** parfois utilisée dans Personnel, et ce n'est pas un historique de vols ni de finances.
 
@@ -49,7 +57,9 @@ Le graphique **Activité de gestion** résume les 30 derniers jours par Personne
 
 La liste de l'historique affiche 20 entrées par page. Utilisez **Précédent** et **Suivant** pour parcourir les enregistrements disponibles. Le texte de recherche et les filtres d'action ont une longueur maximale pratique, et le graphique d'activité est limité à sa fenêtre récente de 30 jours.
 
+<Note>
 La liste peut mettre un court instant à refléter une nouvelle modification. La page ne propose pas d'export en CSV, JSON ou PDF, et elle n'offre aucune action de modification, de suppression, de validation ou de restauration pour une entrée d'historique.
+</Note>
 
 ## Groupes et périmètre
 
@@ -60,3 +70,17 @@ Certaines données de gestion sont partagées au niveau du groupe, tandis que le
 Pendant le chargement initial, la page affiche des lignes de substitution. Si aucune entrée ne correspond aux filtres actuels, effacez-les ou élargissez-les. S'il n'existe encore aucun historique, le même état vide peut apparaître.
 
 Si la page ne peut pas se charger, revenez à Gérer la compagnie et rouvrez-la, ou rechargez la page. Il n'existe pas actuellement de bouton dédié pour réessayer l'historique. Suivez l'instruction de récupération affichée par la page.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Aperçu de la gestion" icon="layout-dashboard" href="/fr/virtual-airlines/manage-overview">
+    Surveiller les risques, les ressources et les prochaines actions.
+  </Card>
+  <Card title="Personnes" icon="users" href="/fr/virtual-airlines/manage-people">
+    Candidatures, effectif et rôles du personnel.
+  </Card>
+  <Card title="Opérations" icon="clipboard-check" href="/fr/virtual-airlines/manage-operations">
+    Suivre les vols et contrôler les résultats.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "Live-Karte"
 description: "Verfolge den Live-Verkehr von FlyHub, filtere Flüge und binde eine Airline-Karte auf deiner Website ein."
+icon: "radar"
+sidebarTitle: "Live-Karte"
 ---
 
 Die Live-Karte zeigt aktive FlyHub-Flüge auf einer Weltkarte.
@@ -81,7 +83,9 @@ Sie zeigen:
 - Flugbahn, wenn genug Punkte vorhanden sind.
 - OFP-Route und Wegpunktbeschriftungen, wenn verfügbar.
 
+<Note>
 Wird die Telemetrie veraltet, kann der Flug von der Karte verschwinden, bis er wieder aktualisiert wird.
+</Note>
 
 ## Offline-Flüge
 
@@ -97,7 +101,9 @@ Offline-Flüge können Folgendes zeigen:
 - Verbleibende Strecke.
 - Aktuelle Phase, wenn verfügbar.
 
+<Note>
 Offline-Marker bewegen sich anders als Marker mit Online-Telemetrie, weil ihre Position geschätzt wird.
+</Note>
 
 ## Kartenebenen
 
@@ -161,16 +167,30 @@ Lass eine Einstellung weg, um für diesen Filter alle Flüge einzubeziehen. Ohne
 
 Filter lassen sich kombinieren: `airline=FHW&airport=EGLL` zeigt nur FHW-Flüge, die an EGLL abfliegen oder dort landen. Die Airline-Filterung passt auf den ICAO-Code der Airline des Flugs, nicht auf ein Rufzeichen-Präfix. Tracking bezieht sich auf Online-Telemetrie oder Offline-Fortschritt, nicht auf VATSIM oder IVAO.
 
-Um den angezeigten Verkehr zu ändern, bearbeite die `src`-URL des iFrames. Diese Filter steuern nur die Anzeige des öffentlichen Verkehrs. Sie gewähren keinen Zugriff auf private Daten und brauchen keinen API-Schlüssel.
+Um den angezeigten Verkehr zu ändern, bearbeite die `src`-URL des iFrames.
+
+<Info>
+Diese Filter steuern nur die Anzeige des öffentlichen Verkehrs. Sie gewähren keinen Zugriff auf private Daten und brauchen keinen API-Schlüssel.
+</Info>
 
 Die Karte aktualisiert sich automatisch. Der Link **FlyHub** öffnet die vollständige Live-Karte der Website in einem neuen Tab.
 
 ### Leere Karte oder Embed lädt nicht
 
-- **Keine Live-Flüge passen zu diesen Filtern:** Möglicherweise gibt es keine aktiven Flüge für die gewählte Airline, oder andere Filter schließen sie aus. Entferne oder erweitere die Filterparameter in der iFrame-URL.
-- **Du erwartest das gesamte Routennetz:** Die Live-Karte zeigt Flüge, die gerade verfolgt werden. Sie zeigt nicht jede geplante Route, die gerade niemand fliegt.
-- **Leeres oder abgeschnittenes Embed:** Nutze die URL `/embed/live-map` und vergrößere die Höhe des HTML-Elements. Die normale Seite `/live-map` und andere FlyHub-Seiten können nicht eingebettet werden.
-- **Deine Website blockiert externe Embeds:** Prüfe, ob ihre Embed-Einstellungen Inhalte von `https://flyhub.app` erlauben.
+<AccordionGroup>
+  <Accordion title="Keine Live-Flüge passen zu diesen Filtern">
+    Möglicherweise gibt es keine aktiven Flüge für die gewählte Airline, oder andere Filter schließen sie aus. Entferne oder erweitere die Filterparameter in der iFrame-URL.
+  </Accordion>
+  <Accordion title="Du erwartest das gesamte Routennetz">
+    Die Live-Karte zeigt Flüge, die gerade verfolgt werden. Sie zeigt nicht jede geplante Route, die gerade niemand fliegt.
+  </Accordion>
+  <Accordion title="Leeres oder abgeschnittenes Embed">
+    Nutze die URL `/embed/live-map` und vergrößere die Höhe des HTML-Elements. Die normale Seite `/live-map` und andere FlyHub-Seiten können nicht eingebettet werden.
+  </Accordion>
+  <Accordion title="Deine Website blockiert externe Embeds">
+    Prüfe, ob ihre Embed-Einstellungen Inhalte von `https://flyhub.app` erlauben.
+  </Accordion>
+</AccordionGroup>
 
 ## Aktualisierungsverhalten
 
@@ -182,7 +202,26 @@ Wird ein ausgewählter Flug entfernt oder veraltet, hebt FlyHub die Auswahl auf.
 
 ## Häufige Fehler
 
+<Warning>
 - Erwarten, dass Offline-Flüge echte Telemetrie zeigen.
 - Suchen, während eine Flugkarte ausgewählt ist.
 - Annehmen, dass jeder aktive Flug öffentlich oder sichtbar ist.
 - Erwarten, dass ein veralteter Online-Flug für immer auf der Karte bleibt.
+</Warning>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Online-Tracking" icon="radio-tower" href="/de/online-tracking">
+    Wie Telemetrie deinen Flug auf die Karte bringt.
+  </Card>
+  <Card title="Manueller und Offline-Modus" icon="pencil" href="/de/manual-mode">
+    Wie Offline-Flüge ihren Fortschritt schätzen.
+  </Card>
+  <Card title="Aktiver Flug" icon="plane" href="/de/active-flight">
+    Verfolge und beende deinen aktuellen Flug.
+  </Card>
+  <Card title="Netzwerk-Events" icon="calendar-clock" href="/de/network-events">
+    VATSIM- und IVAO-Events und Netzwerkerkennung.
+  </Card>
+</CardGroup>

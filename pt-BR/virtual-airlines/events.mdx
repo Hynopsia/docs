@@ -1,9 +1,9 @@
 ---
 title: Eventos de companhias aéreas virtuais
 description: Encontre eventos de voo online e reserve uma operação compatível de companhia aérea virtual.
+icon: "party-popper"
+sidebarTitle: "Eventos"
 ---
-
-# Eventos
 
 A página de Eventos de VA lista os próximos eventos da VATSIM e da IVAO e ajuda você a transformar a rota de um evento em um voo de companhia aérea virtual.
 
@@ -13,13 +13,23 @@ Os eventos são mostrados para os próximos sete dias. Selecione um evento para 
 
 ## Reservar um voo de evento
 
-1. Abra os detalhes do evento.
-2. Escolha uma intenção de rota.
-3. Selecione **Continuar para o Despacho de VA**.
-4. Confirme o tipo de operação e a companhia aérea.
-5. Escolha uma aeronave e uma carga elegíveis.
-6. Revise a rota e o contexto do evento.
-7. Selecione **Reservar** e continue em Meus voos.
+<Steps>
+  <Step title="Abra o evento">
+    Abra os detalhes do evento e escolha uma intenção de rota.
+  </Step>
+  <Step title="Continue para o Despacho">
+    Selecione **Continuar para o Despacho de VA** e confirme o tipo de operação e a companhia aérea.
+  </Step>
+  <Step title="Escolha aeronave e carga">
+    Escolha uma aeronave e uma carga elegíveis.
+  </Step>
+  <Step title="Revise">
+    Revise a rota e o contexto do evento.
+  </Step>
+  <Step title="Reserve">
+    Selecione **Reservar** e continue em Meus voos.
+  </Step>
+</Steps>
 
 O evento fornece ou trava a rota, para que o voo resultante continue associado à atividade. Uma reserva de evento normalmente contém um trecho de voo livre.
 
@@ -27,7 +37,9 @@ O evento fornece ou trava a rota, para que o voo resultante continue associado �
 
 Você precisa de uma participação em companhia aérea virtual e de uma companhia e aeronave capazes de operar a rota escolhida. A janela de reserva abre uma hora antes do evento e fecha três horas depois do fim dele. Uma intenção de rota entre aeroportos pode incluir até 16 aeroportos.
 
+<Note>
 Se um evento já tiver sido finalizado ou se os dados do provedor estiverem indisponíveis, algumas intenções de rota podem não ser reserváveis. Leia o status atual do evento mostrado na página.
+</Note>
 
 ## Estados vazios e de erro
 
@@ -35,4 +47,13 @@ Pode não haver eventos nos próximos sete dias, ou um evento pode não ter nenh
 
 ## Economia e resultados do evento
 
-Um evento pode travar a rota, o horário, a aeronave ou a carga. Trate a cotação dele no Despacho como a oportunidade específica do evento, depois use [Do despacho à liquidação](./flight-lifecycle) para entender a validação e [Economia e preço das passagens em companhias aéreas virtuais](./economy-and-pricing) para entender qual carga realmente gera receita.
+Um evento pode travar a rota, o horário, a aeronave ou a carga. Trate a cotação dele no Despacho como a oportunidade específica do evento, depois use Do despacho à liquidação para entender a validação e Economia e preço das passagens em companhias aéreas virtuais para entender qual carga realmente gera receita.
+
+<CardGroup cols={2}>
+  <Card title="Do despacho à liquidação" icon="route" href="/pt-BR/virtual-airlines/flight-lifecycle">
+    Como funciona a validação.
+  </Card>
+  <Card title="Economia e preço das passagens em companhias aéreas virtuais" icon="coins" href="/pt-BR/virtual-airlines/economy-and-pricing">
+    Qual carga realmente gera receita.
+  </Card>
+</CardGroup>

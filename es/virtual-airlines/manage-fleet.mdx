@@ -1,9 +1,9 @@
 ---
 title: Flota de la aerolínea
 description: Arrienda, configura, posiciona, mantén y monitorea la flota de una aerolínea virtual.
+icon: "warehouse"
+sidebarTitle: "Flota"
 ---
-
-# Gestionar aerolínea: Flota
 
 Usa **Flota** para controlar las aeronaves que opera una aerolínea. El espacio de trabajo combina el rendimiento de la flota con el control de aeronaves, arrendamientos, configuración, posicionamiento, mantenimiento y devoluciones de arrendamientos.
 
@@ -11,9 +11,17 @@ La página administrativa de Flota es distinta de la pestaña **Flota** de solo 
 
 ## Abrir Flota
 
-1. Abre una aerolínea activa desde **Aerolíneas**.
-2. Abre su perfil y selecciona **Gestionar aerolínea**.
-3. Selecciona **Flota**.
+<Steps>
+  <Step title="Abre la aerolínea">
+    Abre una aerolínea activa desde **Aerolíneas**.
+  </Step>
+  <Step title="Entra en la gestión">
+    Abre su perfil y selecciona **Gestionar aerolínea**.
+  </Step>
+  <Step title="Abre Flota">
+    Selecciona **Flota**.
+  </Step>
+</Steps>
 
 La aerolínea operadora seleccionada determina qué aeronaves y resultados operativos estás gestionando. En un grupo, las aeronaves pertenecen a su aerolínea operadora aunque la red de aeropuertos y la tesorería sean compartidas. Tu rol controla si puedes ver la flota, cambiarla o gestionar arrendamientos y costos.
 
@@ -68,20 +76,38 @@ Una aeronave bloqueada siempre muestra su motivo: una línea en la lista, y la l
 | Mantenimiento reservado | Hay un servicio reservado. Los vuelos que se superponen con la ventana del servicio no pueden reservarse. | Comienza solo cuando llegue su hora; **Iniciar ahora** una vez llegue el momento. |
 | Solo tramos de menos de N h | Un hallazgo diferido limita la duración de los tramos. | Repáralo en el próximo servicio. |
 
+<Tip>
 Si un estado no tiene una causa registrada, la página lo indica. Contacta al soporte de FlyHub con la matrícula.
+</Tip>
 
 ## Arrendar una aeronave
 
 Selecciona **Arrendar aeronave** para elegir del catálogo de arrendamiento disponible de FlyHub.
 
-1. Busca o filtra el catálogo por fabricante o familia.
-2. Revisa la base de la aeronave, el tipo y la información operativa.
-3. Elige el perfil de SimBrief cuando haya más de uno disponible.
-4. Configura la matrícula, el nombre, la capacidad de cabina y de carga.
-5. Revisa el costo diario y las condiciones.
-6. Confirma el arrendamiento.
+<Steps>
+  <Step title="Busca una aeronave">
+    Busca o filtra el catálogo por fabricante o familia.
+  </Step>
+  <Step title="Revísalo">
+    Revisa la base de la aeronave, el tipo y la información operativa.
+  </Step>
+  <Step title="Elige el perfil de SimBrief">
+    Elige el perfil de SimBrief cuando haya más de uno disponible.
+  </Step>
+  <Step title="Configura">
+    Configura la matrícula, el nombre, la capacidad de cabina y de carga.
+  </Step>
+  <Step title="Revisa el costo">
+    Revisa el costo diario y las condiciones.
+  </Step>
+  <Step title="Confirma">
+    Confirma el arrendamiento.
+  </Step>
+</Steps>
 
+<Warning>
 Los arrendamientos son continuos. La renta diaria se fija al firmar y sigue corriendo cada día hasta que devuelvas la aeronave; un arrendamiento nunca termina solo. Los primeros 30 días son un plazo mínimo: devolverla después de esa fecha es gratis, pero devolverla antes cuesta 30 días extra de renta además de la renta ya pagada. Flota muestra la renta diaria, la fecha en que la aeronave queda libre para devolverla y la tarifa por devolución anticipada.
+</Warning>
 
 Para firmar, la aerolínea necesita efectivo suficiente para 30 días del nuevo arrendamiento, más 7 días de sus costos operativos actuales (arrendamientos, cuotas de aeropuertos y hubs, cuotas de horarios) y cualquier mantenimiento reservado. La pantalla de arrendamiento muestra este monto y deshabilita la firma cuando el saldo es insuficiente.
 
@@ -214,3 +240,17 @@ Flota no ofrece compra directa, retiro individual de aeronaves ni controles de e
 Flota puede mostrar estados de carga separados para el acceso, la lista de flota, la aeronave seleccionada, el catálogo de arrendamiento, los perfiles de SimBrief, las imágenes y los comandos. También puede mostrar que no hay aeronave seleccionada, que no hay resultados de búsqueda, que no hay vuelos completados, que no hay costos o que no hay historial de mantenimiento.
 
 Si Flota no puede cargar, usa **Actualizar** o vuelve a cargar la página. Si un comando falla, no des por hecho que se aplicó: vuelve a abrir la aeronave y confirma su estación, condición, arrendamiento y disponibilidad. Sigue el mensaje que muestre la página para el siguiente paso.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Mantenimiento" icon="wrench" href="/es/virtual-airlines/manage-maintenance">
+    Opciones de servicio, bahías de hangar y el planificador.
+  </Card>
+  <Card title="Gestionar red" icon="route" href="/es/virtual-airlines/manage-network">
+    Crea y gestiona horarios de rutas.
+  </Card>
+  <Card title="Despacho" icon="send" href="/es/virtual-airlines/dispatch">
+    Elige una operación de la aerolínea, aeronave, ruta y carga de pago.
+  </Card>
+</CardGroup>

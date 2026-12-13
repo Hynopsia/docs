@@ -1,6 +1,8 @@
 ---
 title: Scoring and XP
 description: Learn how FlyHub scores flights, applies penalties, awards XP, and ranks pilots in online and offline tracking modes.
+icon: "star"
+sidebarTitle: "Scoring and XP"
 ---
 
 FlyHub uses scoring to measure how safely and realistically a flight was completed.
@@ -113,23 +115,26 @@ In the sim community, a "butter" landing (a touchdown so soft you barely feel it
 
 ### What goes wrong with a butter landing
 
-1. **You use up runway while floating**
-   A very soft touchdown usually means holding the flare and letting the aircraft float just above the runway. At typical airliner approach speeds you cover roughly 70 m (230 ft) every second. A few seconds of float can put the touchdown hundreds of meters past the touchdown zone. Published landing distances assume a normal flare and touchdown, so every meter you float comes out of your safety margin. Runway excursions and overruns are among the most common types of airliner accidents, and long, floated landings are a well-known cause.
-
-2. **The aircraft is slow to "know" it has landed**
-   Ground spoilers, autobrakes and reverse thrust depend on the aircraft detecting that it is on the ground (weight-on-wheels sensors and wheel spin-up). A barely-there touchdown can delay that detection. Until the spoilers deploy, the wings are still producing lift, so the wheels carry less weight, braking is weaker, and the aircraft is more likely to skip or bounce.
-
-3. **Less grip on wet or contaminated runways**
-   On a wet runway, a positive touchdown pushes the tires through the water film so they can grip the pavement. A gentle touchdown lets the tires ride on the water, which increases the risk of hydroplaning. Aircraft manufacturers' training manuals specifically recommend a firm touchdown on wet and contaminated runways.
-
-4. **Worse control in crosswinds and gusts**
-   Floating in a crosswind gives the wind more time to push the aircraft sideways or drift it off the centerline. Getting the wheels firmly on the ground lets the tires and nosewheel steering take over directional control.
-
-5. **Higher risk of tailstrikes and bounces**
-   Stretching the flare means pulling the nose higher while the airspeed bleeds away. That raises the risk of a tailstrike, and a late, soft touchdown with the wings still flying often turns into a bounce.
-
-6. **A firm landing is not a hard landing**
-   Airliners are built to take normal positive touchdowns on every flight. A firm landing is well inside the aircraft's design limits and does not damage it. Structural inspections only come into play at much higher impacts, which FlyHub scores in the Severe and Structural bands.
+<AccordionGroup>
+  <Accordion title="You use up runway while floating">
+    A very soft touchdown usually means holding the flare and letting the aircraft float just above the runway. At typical airliner approach speeds you cover roughly 70 m (230 ft) every second. A few seconds of float can put the touchdown hundreds of meters past the touchdown zone. Published landing distances assume a normal flare and touchdown, so every meter you float comes out of your safety margin. Runway excursions and overruns are among the most common types of airliner accidents, and long, floated landings are a well-known cause.
+  </Accordion>
+  <Accordion title='The aircraft is slow to "know" it has landed'>
+    Ground spoilers, autobrakes and reverse thrust depend on the aircraft detecting that it is on the ground (weight-on-wheels sensors and wheel spin-up). A barely-there touchdown can delay that detection. Until the spoilers deploy, the wings are still producing lift, so the wheels carry less weight, braking is weaker, and the aircraft is more likely to skip or bounce.
+  </Accordion>
+  <Accordion title="Less grip on wet or contaminated runways">
+    On a wet runway, a positive touchdown pushes the tires through the water film so they can grip the pavement. A gentle touchdown lets the tires ride on the water, which increases the risk of hydroplaning. Aircraft manufacturers' training manuals specifically recommend a firm touchdown on wet and contaminated runways.
+  </Accordion>
+  <Accordion title="Worse control in crosswinds and gusts">
+    Floating in a crosswind gives the wind more time to push the aircraft sideways or drift it off the centerline. Getting the wheels firmly on the ground lets the tires and nosewheel steering take over directional control.
+  </Accordion>
+  <Accordion title="Higher risk of tailstrikes and bounces">
+    Stretching the flare means pulling the nose higher while the airspeed bleeds away. That raises the risk of a tailstrike, and a late, soft touchdown with the wings still flying often turns into a bounce.
+  </Accordion>
+  <Accordion title="A firm landing is not a hard landing">
+    Airliners are built to take normal positive touchdowns on every flight. A firm landing is well inside the aircraft's design limits and does not damage it. Structural inspections only come into play at much higher impacts, which FlyHub scores in the Severe and Structural bands.
+  </Accordion>
+</AccordionGroup>
 
 Passengers do enjoy a smooth landing, and FlyHub doesn't punish soft-but-positive touchdowns: everything from 1.05 G to 1.40 G scores a full 10. What it doesn't reward is chasing the softest possible number at the cost of runway, braking and control.
 
@@ -143,10 +148,12 @@ Passengers do enjoy a smooth landing, and FlyHub doesn't punish soft-but-positiv
 
 ### How to land in the target range
 
+<Tip>
 - Fly a stable approach and aim for the touchdown zone markers, not for the softest touchdown.
 - Flare to stop the descent, not to stop the aircraft from touching down. Once the attitude is set, let the aircraft settle onto the runway.
 - Don't hold the aircraft off the runway to bleed the last few feet per minute.
 - On wet runways, short runways, or in gusty crosswinds, plan for a deliberately firm touchdown.
+</Tip>
 
 ## Runway scoring
 
@@ -187,7 +194,11 @@ These checks are meant to catch unsafe runway use, not punish normal small corre
 
 When FlyHub can match the simulator aircraft title to a published aircraft profile, it applies the limits for that aircraft. This makes the checks more realistic than using one generic limit for every airplane.
 
-The aircraft match uses the aircraft information reported by the simulator. If FlyHub cannot confidently match the aircraft, these additional aircraft-specific checks are skipped. Your flight is not penalized for a limit FlyHub cannot verify.
+The aircraft match uses the aircraft information reported by the simulator.
+
+<Note>
+If FlyHub cannot confidently match the aircraft, these additional aircraft-specific checks are skipped. Your flight is not penalized for a limit FlyHub cannot verify.
+</Note>
 
 ### Flap configuration
 
@@ -250,7 +261,9 @@ FlyHub can only apply OFP-based penalties when the needed SimBrief data is prese
 
 The OFP can be in kilograms or pounds. FlyHub converts the OFP values to match the simulator telemetry before comparing them.
 
+<Note>
 If FlyHub is missing a required OFP field, the OFP units are unclear, or the telemetry sample is not available, FlyHub skips that specific penalty instead of guessing.
+</Note>
 
 OFP-based checks include:
 
@@ -339,7 +352,9 @@ FlyHub looks for the OFP value in this order:
 2. Planned takeoff fuel.
 3. Planned ramp fuel minus taxi fuel.
 
+<Note>
 The penalty is for under-fueling. FlyHub does not penalize a pilot for taking more fuel than the minimum/planned takeoff fuel.
+</Note>
 
 The flight report can show:
 
@@ -374,7 +389,9 @@ Landing fuel: 700 kg
 Result: insufficient fuel reserves
 ```
 
+<Warning>
 Insufficient fuel reserves is treated as a major fuel-management issue. When it applies, it deducts 2.00 points from the flight score.
+</Warning>
 
 The flight report can show:
 
@@ -438,7 +455,8 @@ The departure punctuality penalty is capped at 2.50 points.
 
 Example:
 
-```text
+<CodeGroup>
+```text On time
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -446,7 +464,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text Late
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -454,13 +472,14 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text Early
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
 The flight report can show:
 
@@ -472,7 +491,9 @@ The flight report can show:
 - Penalty per minute.
 - Maximum departure punctuality penalty.
 
+<Info>
 This penalty is Career Mode only. It does not apply to regular Free Flight tracking.
+</Info>
 
 ### Operational event markers
 
@@ -556,7 +577,9 @@ Bounce penalties depend on how many bounces were detected and how severe the lan
 
 ## Crash detection
 
+<Warning>
 Crash detection forces the flight score and XP to 0.
+</Warning>
 
 FlyHub can treat a flight as a crash when the landing or flight data shows severe unsafe behavior, such as:
 
@@ -593,13 +616,15 @@ Some flights are harder than others. FlyHub records the conditions present at to
 - A wet, puddled, snowy, or icy runway reported by the simulator, when that simulator provides runway-surface telemetry.
 - An active windshear window.
 
-In normal conditions, the full-rating centerline allowance remains 4 meters. Under difficult conditions it increases to 8 meters. The landing-score bands also become slightly more forgiving: a landing remains in the great range up to 1.50g instead of 1.40g, and in the average range up to 1.80g instead of 1.70g. The measured touchdown G-force is not changed; only the scoring band is adjusted.
+In normal conditions, the full-rating centerline allowance remains 4 meters. Under difficult conditions it increases to 8 meters. The landing-score bands also become slightly more forgiving: a landing remains in the great range up to 1.50g instead of 1.40g, and in the good range up to 1.80g instead of 1.70g. The measured touchdown G-force is not changed; only the scoring band is adjusted.
 
 Centerline penalty is calculated only beyond the applicable allowance and is capped. An active windshear window suppresses the centerline precision penalty completely. Missing simulator data does not invent a difficult-condition trigger.
 
 In the flight report, a conditions banner names what made the landing harder in plain words, such as crosswind, windshear, or a slippery runway. When leniency applied, it says **Easier scoring** and shows the wider centerline allowance, the firmer touchdown allowed, and any points saved. If your landing was clean anyway, it says no help was needed. The raw wind, runway-surface, and trigger data is under **Technical data**.
 
+<Note>
 This does not erase unsafe flying. Runway excursions, overruns, aircraft strikes, crashes, and aircraft wind-limit violations are still assessed normally.
+</Note>
 
 ## Online tracking score review
 
@@ -663,7 +688,9 @@ This can include:
 - Operational issues.
 - Any supporting information requested by the flight flow.
 
+<Warning>
 The debrief should match what actually happened. Entering a perfect debrief for every flight will not automatically protect the score if timing, checkpoints, or route plausibility do not make sense.
+</Warning>
 
 ### Offline XP multiplier
 
@@ -750,4 +777,23 @@ These are the most common reasons a flight scores lower than expected:
 - Missing offline check-ins.
 - Entering offline debrief data that does not match the route or timing.
 
+<Tip>
 The best way to improve your score is to fly the full procedure cleanly: plan the flight, use the correct tracking mode, fly stable, manage the aircraft systems, land in the touchdown zone, stay on the runway, and review the flight report afterward.
+</Tip>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Your Profile and Logbook" icon="book-open" href="/profile-logbook">
+    Open a flight entry and review its report.
+  </Card>
+  <Card title="Manual and Offline Mode" icon="clipboard-check" href="/manual-mode">
+    Step-by-step offline tracking and check-ins.
+  </Card>
+  <Card title="Leaderboard" icon="trophy" href="/leaderboard">
+    See how your XP and scores rank.
+  </Card>
+  <Card title="SimBrief OFP" icon="file-text" href="/simbrief-ofp-generation">
+    Generate the OFP used for weight and fuel checks.
+  </Card>
+</CardGroup>

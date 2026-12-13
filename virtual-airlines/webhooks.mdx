@@ -1,9 +1,9 @@
 ---
 title: Virtual Airlines Webhooks
 description: Send airline activity notifications to Discord and understand every event, payload, and delivery rule.
+icon: "webhook"
+sidebarTitle: "Discord webhooks"
 ---
-
-# Virtual Airlines Webhooks
 
 Virtual Airlines webhooks send selected airline activity to a Discord channel. They are useful for an operations room, pilot community, management team, or live airline activity feed.
 
@@ -21,19 +21,37 @@ With a Discord destination, an airline can announce:
 - fleet changes and schedule changes;
 - published airline announcements.
 
-If you need a website, dashboard, or private service to read airline data, use the [Virtual Airlines API Reference](./api-reference). Webhooks are notifications, not a replacement for the API.
+<Tip>
+If you need a website, dashboard, or private service to read airline data, use the [Virtual Airlines API Reference](/virtual-airlines/api-reference). Webhooks are notifications, not a replacement for the API.
+</Tip>
 
 ## Set up a Discord destination
 
 From FlyHub:
 
-1. Open the airline in **Airlines**.
-2. Open **Manage airline**.
-3. Select **Ownership**.
-4. Open **Integrations** and choose the Discord webhook option.
-5. Give the destination a name that tells managers where it goes, such as `Operations room` or `Pilot announcements`.
-6. Paste a Discord webhook URL and choose one or more event types.
-7. Save it, then use **Test** before relying on it for operations.
+<Steps>
+  <Step title="Open the airline">
+    Open the airline in **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open **Manage airline**.
+  </Step>
+  <Step title="Open Ownership">
+    Select **Ownership**.
+  </Step>
+  <Step title="Open Integrations">
+    Open **Integrations** and choose the Discord webhook option.
+  </Step>
+  <Step title="Name the destination">
+    Give the destination a name that tells managers where it goes, such as `Operations room` or `Pilot announcements`.
+  </Step>
+  <Step title="Add the URL and events">
+    Paste a Discord webhook URL and choose one or more event types.
+  </Step>
+  <Step title="Save and test">
+    Save it, then use **Test** before relying on it for operations.
+  </Step>
+</Steps>
 
 Only an airline owner or manager with access to Integrations can create, list, edit, test, pause, resume, or remove destinations.
 
@@ -59,7 +77,9 @@ The exact rules are:
 
 FlyHub rejects look-alike domains, HTTP URLs, local addresses, redirects, and arbitrary external endpoints. This keeps notifications limited to the Discord destination you selected.
 
+<Warning>
 Treat a Discord webhook URL like a password. Anyone who obtains the complete URL can post to that Discord destination. FlyHub shows managers only a preview after creation, such as `discord.com/api/webhooks/…123456`.
+</Warning>
 
 An airline can have up to 10 active or paused destinations. A removed or automatically disabled destination does not count toward that active limit, but it cannot be restored; create a new destination from Integrations instead.
 
@@ -202,7 +222,9 @@ Repeated delivery failures can automatically disable a destination. A disabled d
 
 ### Duplicate tolerance
 
+<Note>
 Notifications are not a guaranteed exactly-once stream. Your Discord workflow should tolerate an occasional duplicate and should avoid treating the arrival of a message as proof that a flight or membership action succeeded; use the event details and the FlyHub API when you need to verify state.
+</Note>
 
 ## What counts as a successful post
 
@@ -250,7 +272,7 @@ Discord notifications do not provide:
 - complete private account records;
 - guaranteed exactly-once delivery.
 
-For structured, pull-based data, use the six read-only resources in the [Virtual Airlines API Reference](./api-reference). For live community notifications, use Discord as the supported webhook destination.
+For structured, pull-based data, use the read-only endpoints in the [Virtual Airlines API Reference](/virtual-airlines/api-reference). For live community notifications, use Discord as the supported webhook destination.
 
 ## Security checklist
 
@@ -261,3 +283,17 @@ For structured, pull-based data, use the six read-only resources in the [Virtual
 - Test in a private operations channel before using a public community channel.
 - Treat `disabled` as a configuration or delivery-health problem, not as a reason to bypass the safeguards.
 - Remember that notifications may contain pilot display names, route information, scores, aircraft details, and financial net results. Choose the Discord channel's audience accordingly.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="API Reference" icon="code" href="/virtual-airlines/api-reference">
+    Read airline data from your own tools.
+  </Card>
+  <Card title="Ownership" icon="key-round" href="/virtual-airlines/manage-ownership">
+    The airline plan, integrations, and retirement.
+  </Card>
+  <Card title="Pilot Pay and Competition" icon="trophy" href="/virtual-airlines/competition">
+    Pilot wallet, challenges, the Weekly Cup, and duels.
+  </Card>
+</CardGroup>

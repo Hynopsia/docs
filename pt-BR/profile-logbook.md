@@ -1,15 +1,19 @@
 ---
 title: "Perfil e diário de bordo"
 description: "Entenda o perfil do Voo Livre, XP, estatísticas de carreira, passaporte, habilitações de tipo, conquistas, selos fixados e registros de voo."
+icon: "book-open"
+sidebarTitle: "Perfil e diário de bordo"
 ---
 
 Seu perfil do Voo Livre é o seu histórico de piloto.
 
 Use-o para revisar seu XP, sua patente, estatísticas, selos, habilitações de tipo, conquistas, passaporte e cada registro concluído no diário de bordo do Voo Livre.
 
+<Note>
 O Modo Carreira tem um perfil e um diário de bordo separados para cada save de Carreira. Esta página explica o perfil normal do Voo Livre.
 
 Para a seleção de saves e a forma como os perfis, estatísticas, passaporte, habilitações e conquistas da Carreira ficam separados, veja [Saves da Carreira](/pt-BR/career-saves) e [Perfil da Carreira](/pt-BR/career-profile).
+</Note>
 
 <Frame>
   ![Screenshot 2026 05 02 205444](/images/Screenshot-2026-05-02-205444.png)
@@ -68,7 +72,9 @@ Para detalhes de pontuação, veja [Pontuação e XP](/pt-BR/scoring-xp).
 
 A aba Estatísticas de carreira é uma página de análise do Voo Livre.
 
+<Info>
 Ela não é a progressão do Modo Carreira. É uma visão detalhada das estatísticas do seu histórico no Voo Livre.
+</Info>
 
 As Estatísticas de carreira podem mostrar:
 
@@ -147,11 +153,11 @@ Os requisitos podem incluir:
 - Pontuação mínima nos últimos 10 voos.
 - Pontuação média nos últimos 30 voos.
 
-Se uma habilitação estiver marcada como em treinamento, você já começou o progresso, mas ainda não a conquistou.
-
-Se uma habilitação estiver marcada como atual, ela foi conquistada e ainda está válida.
-
-Se uma habilitação estiver marcada como expirada, ela já foi conquistada antes, mas você precisa de outro voo qualificado recente para restaurar a validade.
+| Status | Significado |
+| --- | --- |
+| Em treinamento | Você já começou o progresso, mas ainda não a conquistou. |
+| Atual | Ela foi conquistada e ainda está válida. |
+| Expirada | Ela já foi conquistada antes, mas você precisa de outro voo qualificado recente para restaurar a validade. |
 
 ## Fixando selos de habilitação de tipo
 
@@ -159,12 +165,21 @@ Você pode fixar no seu perfil as habilitações de tipo conquistadas.
 
 Para fixar uma habilitação de tipo:
 
-1. Abra o seu Perfil.
-2. Clique em **Habilitações de tipo**.
-3. Encontre uma habilitação de tipo conquistada.
-4. Clique em **Fixar**.
+<Steps>
+  <Step title="Abra Habilitações de tipo">
+    Abra o seu Perfil e clique em **Habilitações de tipo**.
+  </Step>
+  <Step title="Encontre uma habilitação conquistada">
+    Encontre uma habilitação de tipo conquistada.
+  </Step>
+  <Step title="Clique em Fixar">
+    Clique em **Fixar**.
+  </Step>
+</Steps>
 
+<Info>
 Você pode fixar até 8 habilitações de tipo.
+</Info>
 
 As habilitações fixadas aparecem na visão geral do perfil para que outros pilotos vejam rapidamente as aeronaves que você quer destacar.
 
@@ -199,10 +214,17 @@ Você pode fixar no seu perfil os selos de conquistas concluídas.
 
 Para fixar uma conquista:
 
-1. Abra o seu Perfil.
-2. Clique em **Conquistas**.
-3. Encontre um selo concluído.
-4. Clique em **Fixar**.
+<Steps>
+  <Step title="Abra Conquistas">
+    Abra o seu Perfil e clique em **Conquistas**.
+  </Step>
+  <Step title="Encontre um selo concluído">
+    Encontre um selo concluído.
+  </Step>
+  <Step title="Clique em Fixar">
+    Clique em **Fixar**.
+  </Step>
+</Steps>
 
 Os selos de conquistas fixados aparecem na visão geral do perfil.
 
@@ -245,11 +267,17 @@ Exemplos de selos incluem:
 
 Para inspecionar um voo concluído:
 
-1. Abra o seu Perfil.
-2. Role até Diário de bordo.
-3. Clique no registro de voo que quer revisar.
-
-A página de detalhes do voo abre.
+<Steps>
+  <Step title="Abra o seu Perfil">
+    Abra o seu Perfil.
+  </Step>
+  <Step title="Role até Diário de bordo">
+    Role até a seção Diário de bordo.
+  </Step>
+  <Step title="Clique em um registro de voo">
+    Clique no registro de voo que quer revisar. A página de detalhes do voo abre.
+  </Step>
+</Steps>
 
 ## Página de detalhes do voo
 
@@ -313,12 +341,15 @@ Para voos online, ela pode mostrar:
 - Gráfico de análise do pouso.
 - Contexto da telemetria registrada.
 
+<Note>
 Voos offline não têm telemetria completa, porque a FlyHub não recebeu dados ao vivo do simulador. Eles ainda podem mostrar a pontuação offline, o tempo baseado em check-ins e os dados do briefing final quando disponíveis.
+</Note>
 
 ## Excluindo registros do diário de bordo
 
 Você pode excluir seus próprios registros de voo do Voo Livre.
 
+<Warning>
 Regras importantes:
 
 - Você pode excluir até 5 registros por mês.
@@ -327,6 +358,7 @@ Regras importantes:
 - A exclusão não pode ser desfeita pelo usuário.
 
 Use a exclusão com cuidado.
+</Warning>
 
 ## Perguntas frequentes
 
@@ -349,3 +381,20 @@ Uma habilitação de tipo pode expirar quando você não voa aquela habilitaçã
 ### Por que meus selos não aparecem no perfil principal?
 
 Abra Conquistas ou Habilitações de tipo e fixe os selos que quer exibir.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Pontuação e XP" icon="star" href="/pt-BR/scoring-xp">
+    Como a nota e o XP de cada voo são calculados.
+  </Card>
+  <Card title="Ranking" icon="trophy" href="/pt-BR/leaderboard">
+    Compare suas estatísticas do Voo Livre com outros pilotos.
+  </Card>
+  <Card title="Tours" icon="map" href="/pt-BR/tours">
+    Ganhe selos de tour para as Conquistas.
+  </Card>
+  <Card title="Perfil da Carreira" icon="id-card" href="/pt-BR/career-profile">
+    O seu registro separado do Modo Carreira.
+  </Card>
+</CardGroup>

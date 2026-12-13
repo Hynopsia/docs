@@ -1,9 +1,9 @@
 ---
 title: Del despacho a la liquidación
 description: Sigue un vuelo de Virtual Airlines desde la cotización y la reserva hasta la validación, la recuperación, la puntuación y las finanzas.
+icon: "refresh-cw"
+sidebarTitle: "Ciclo de vida del vuelo"
 ---
-
-# Del despacho a la liquidación
 
 Un vuelo de Virtual Airlines tiene un ciclo de vida. El número que ves en el Despacho es un pronóstico para una oportunidad concreta; el número en Finanzas es el resultado registrado después de validar el vuelo. Conocer las etapas te ayuda a entender por qué un vuelo reservado puede cambiar, fallar o liquidarse de forma distinta a su primera vista previa.
 
@@ -22,7 +22,7 @@ Un vuelo de Virtual Airlines tiene un ciclo de vida. El número que ves en el De
 
 ## 1. Cotización y retención del mercado
 
-Cuando abres el [Despacho](./dispatch), FlyHub combina:
+Cuando abres el [Despacho](/es/virtual-airlines/dispatch), FlyHub combina:
 
 - la aerolínea y tu membresía;
 - la ruta o la fuente de actividad;
@@ -35,7 +35,9 @@ Cuando abres el [Despacho](./dispatch), FlyHub combina:
 
 El resultado es una cotización: una instantánea de lo que la operación puede soportar ahora. Puede incluir el número de pasajeros, el peso de carga, el combustible, el peso sin combustible, el peso al despegue y la información financiera esperada.
 
+<Note>
 La retención del mercado es temporal. Si otra operación compromete demanda, si la aeronave cambia de estado, si el mercado semanal se renueva o si la retención expira, una cotización actualizada puede ser distinta.
+</Note>
 
 ## 2. La reserva congela las decisiones importantes
 
@@ -47,7 +49,7 @@ Los límites de reserva son deliberadamente más estrictos que algunas vistas pr
 
 ## 3. Preparar e iniciar
 
-En [Mis vuelos](./my-flights), revisa la operación antes de iniciarla:
+En [Mis vuelos](/es/virtual-airlines/my-flights), revisa la operación antes de iniciarla:
 
 - aerolínea y aerolínea operadora;
 - ruta y aeronave;
@@ -65,7 +67,9 @@ El vuelo se evalúa frente a la reserva. Mantén la ruta y la aeronave coherente
 
 La aceleración de tiempo es una decisión de política, no una forma de eliminar costos. Cuando está permitida, los costos siguen existiendo y las ganancias positivas y el XP se reducen. Cuando está prohibida, un resultado puede tratarse como inválido, sin liquidación normal ni XP, y la aeronave queda en su posición original.
 
+<Info>
 Las horas de operación y varias ventanas de tiempo usan UTC. Por eso, un cruce de medianoche local puede pertenecer a un día operativo distinto al que muestra tu computadora.
+</Info>
 
 ## 5. Finalización y carga reconocida
 
@@ -101,7 +105,7 @@ Otros resultados pueden incluir:
 | Cerrado | La operación ya no está abierta. Puede incluir un resultado completado, rechazado, cancelado, abandonado o vencido. |
 | MAYDAY | Un cierre de emergencia irreversible. No otorga puntuación normal, XP, progresión ni liquidación. |
 
-Cerrado no siempre significa exitoso. Los gestores deben usar [Operaciones](./manage-operations) y el resultado del vuelo para entender qué pasó realmente.
+Cerrado no siempre significa exitoso. Los gestores deben usar [Operaciones](/es/virtual-airlines/manage-operations) y el resultado del vuelo para entender qué pasó realmente.
 
 ## 7. Liquidación
 
@@ -125,7 +129,7 @@ Una operación interrumpida retiene su aeronave hasta que el piloto la reanude o
 Un vuelo rechazado también afecta a la aeronave:
 
 - **Accidente**: cargo de FH$1,000,000, 10 puntos de desgaste en cada sistema y 24 horas en tierra.
-- **Trampa**: sin pago, XP ni desgaste; la aeronave permanece donde estaba antes del vuelo.
+- **Incumplimiento de regla** (por ejemplo, desplazamientos bruscos, teletransportación o aceleración del tiempo que la aerolínea no permite): sin pago, XP ni desgaste; la aeronave permanece donde estaba antes del vuelo.
 - **Otros rechazos**: sin pago ni XP; la aeronave se registra donde aterrizó realmente, cuando se conoce.
 
 Los vuelos programados y normales generalmente mueven la aeronave al destino de la operación después de una finalización válida. Los vuelos libres también lo hacen, salvo que la aerolínea permita que empiecen en cualquier lugar sin mover la aeronave; en ese caso queda estacionada donde estaba. Algunos flujos de eventos y charters mantienen la posición almacenada según sus reglas de actividad. La posición que muestra FlyHub después de la liquidación es la definitiva; no asumas manualmente que cada operación especial se comporta como una ruta programada.
@@ -141,14 +145,18 @@ Revisa en este orden:
 5. El desglose de liquidación en Finanzas o en el registro económico.
 6. Si el mercado o un cargo recurrente cambiaron después de la primera cotización.
 
+<Warning>
 No reserves un duplicado mientras Mis vuelos o Finanzas siguen actualizándose. Recarga la página y usa primero su acción de recuperación.
+</Warning>
 
 ## Lectura siguiente
 
-- [Cómo funcionan las Virtual Airlines](./how-virtual-airlines-works)
-- [Economía y precios de Virtual Airlines](./economy-and-pricing)
-- [Despacho](./dispatch)
-- [Mis vuelos](./my-flights)
-- [Calendario](./calendar)
-- [Gestionar aerolínea: Finanzas](./manage-finance)
-- [Gestionar aerolínea: Operaciones](./manage-operations)
+<CardGroup cols={2}>
+  <Card title="Cómo funcionan las Virtual Airlines" icon="book-open" href="/es/virtual-airlines/how-virtual-airlines-works" />
+  <Card title="Economía y precios de Virtual Airlines" icon="coins" href="/es/virtual-airlines/economy-and-pricing" />
+  <Card title="Despacho" icon="send" href="/es/virtual-airlines/dispatch" />
+  <Card title="Mis vuelos" icon="plane-takeoff" href="/es/virtual-airlines/my-flights" />
+  <Card title="Calendario" icon="calendar" href="/es/virtual-airlines/calendar" />
+  <Card title="Gestionar aerolínea: Finanzas" icon="wallet" href="/es/virtual-airlines/manage-finance" />
+  <Card title="Gestionar aerolínea: Operaciones" icon="clipboard-check" href="/es/virtual-airlines/manage-operations" />
+</CardGroup>

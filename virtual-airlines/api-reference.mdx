@@ -1,9 +1,9 @@
 ---
 title: Virtual Airlines API Reference
 description: Connect an airline website, dashboard, or private tool to the read-only Virtual Airlines API.
+icon: "plug"
+sidebarTitle: "API reference"
 ---
-
-# Virtual Airlines API Reference
 
 This page is for airline owners, managers, and people building an airline website, dashboard, roster page, or private tool.
 
@@ -11,15 +11,31 @@ The Virtual Airlines API lets an approved integration read selected information 
 
 The API is designed to be understandable and safe to integrate. Every API key belongs to exactly one airline, every key has explicit read-only scopes, list results are paginated, and responses contain only the identifiers needed by an integration.
 
-The endpoint links below open interactive request examples and response-field references. Use a key with only the scopes your integration needs, and never paste credentials into a public page.
+The endpoint links below open interactive request examples and response-field references.
+
+<Warning>
+Use a key with only the scopes your integration needs, and never paste credentials into a public page.
+</Warning>
 
 ## Start here
 
-1. The airline owner opens **Manage airline → Ownership → Integrations**.
-2. Create an API key with a descriptive name, the smallest set of scopes the integration needs, and an optional expiry.
-3. Copy the secret immediately. FlyHub displays it only once.
-4. Store it on your website or service server. Never put it in browser JavaScript, a public repository, an embed, or a Discord message.
-5. Call the public endpoint with the key in the `Authorization` header.
+<Steps>
+  <Step title="Open Integrations">
+    The airline owner opens **Manage airline → Ownership → Integrations**.
+  </Step>
+  <Step title="Create a key">
+    Create an API key with a descriptive name, the smallest set of scopes the integration needs, and an optional expiry.
+  </Step>
+  <Step title="Copy the secret">
+    Copy the secret immediately. FlyHub displays it only once.
+  </Step>
+  <Step title="Store it server-side">
+    Store it on your website or service server. Never put it in browser JavaScript, a public repository, an embed, or a Discord message.
+  </Step>
+  <Step title="Call the API">
+    Call the public endpoint with the key in the `Authorization` header.
+  </Step>
+</Steps>
 
 The public API base is:
 
@@ -41,7 +57,9 @@ curl --fail-with-body \
   "https://flyhub.app/api/v1/va/airline"
 ```
 
+<Warning>
 The `${FHVA_API_KEY}` variable should exist only in the server environment of your integration. A browser-facing page should call your server, and your server should call FlyHub.
+</Warning>
 
 ## Read-only by design
 
@@ -55,9 +73,11 @@ Send the key as a bearer credential:
 Authorization: Bearer fhva_live_<public-part>_<secret-part>
 ```
 
+<Warning>
 FlyHub API keys start with `fhva_live_`. Treat the complete value as a secret.
 
 The secret is returned only in the successful response that creates the key. If it is lost, create a replacement key and revoke the old one.
+</Warning>
 
 The airline is derived from the key. There is no `airlineId` query parameter, and a caller cannot use a key issued to one airline to read another airline.
 
@@ -87,7 +107,11 @@ Give a key only the scopes it needs. Scopes cannot write to the airline.
 | `statistics:read` | `statistics`, `insights` | Aggregate airline, pilot, fleet, schedule, contribution, and reliability totals; monthly activity, top airports, routes and aircraft, and network, simulator, and landing breakdowns. |
 | `finance:read` | `finance`, plus `economics` on `flights`, `profit` on `routes`, and the profitability pillar on `reputation` | Revenue, costs, net result, margin, revenue and cost breakdowns, daily or monthly results, current cash, and one income statement per airline in a group; with `flights:read` too, each flight's revenue, costs, net result and line-by-line breakdown. Opt-in: grant it only if you want your finances public. |
 
-The available scope names are shown in the Ownership integration screen. A key may contain one or more scopes, up to all seven. No key gets `finance:read` unless an owner ticks it when creating the key.
+The available scope names are shown in the Ownership integration screen. A key may contain one or more scopes, up to all seven.
+
+<Note>
+No key gets `finance:read` unless an owner ticks it when creating the key.
+</Note>
 
 ## Common request parameters
 
@@ -731,7 +755,11 @@ The public API does not provide:
 - ownership changes or airline retirement;
 - generic custom webhooks, event replay, delivery history, or a webhook signature endpoint.
 
-Use FlyHub's own screens for those actions. The next page, [Virtual Airlines Webhooks](./webhooks), documents the supported Discord notification integration.
+Use FlyHub's own screens for those actions. The next page, Virtual Airlines Webhooks, documents the supported Discord notification integration.
+
+<Card title="Virtual Airlines Webhooks" icon="webhook" href="/virtual-airlines/webhooks" horizontal>
+  The supported Discord notification integration.
+</Card>
 
 ## Integration checklist
 

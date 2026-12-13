@@ -1,6 +1,8 @@
 ---
 title: "巡游"
 description: "浏览巡游、报名参加、预订巡游航段、追踪进度，并完成主题航线合集。"
+icon: "map"
+sidebarTitle: "巡游"
 ---
 
 巡游是围绕某个主题、地区、机型、航空公司或特别活动精心策划的一组航班。
@@ -60,7 +62,9 @@ description: "浏览巡游、报名参加、预订巡游航段、追踪进度，
 
 除非该巡游类型禁用了收藏，否则你可以收藏巡游。
 
+<Note>
 每月巡游无法收藏。
+</Note>
 
 ## 巡游详情页
 
@@ -76,11 +80,21 @@ description: "浏览巡游、报名参加、预订巡游航段、追踪进度，
 
 ## 报名
 
-1. 打开一个进行中的巡游。
-2. 点击报名开始。
-3. FlyHub 会开始追踪你在该巡游中的进度。
+<Steps>
+  <Step title="打开一个进行中的巡游">
+    打开一个进行中的巡游。
+  </Step>
+  <Step title="报名">
+    点击报名开始。
+  </Step>
+  <Step title="开始追踪进度">
+    FlyHub 会开始追踪你在该巡游中的进度。
+  </Step>
+</Steps>
 
+<Note>
 即将开始和已结束的巡游无法开始。
+</Note>
 
 你可以在巡游详情页退出已报名的巡游。退出后，进度追踪会停止，直到你重新报名。
 
@@ -97,15 +111,35 @@ description: "浏览巡游、报名参加、预订巡游航段、追踪进度，
 
 ## 预订巡游航段
 
-1. 打开一个巡游。
-2. 如果你还未报名，请先报名。
-3. 选择你想飞的航段。
-4. 查看该航段的可用航班时刻。
-5. 点击你想要的航班时刻上的预订。
-6. 如果 FlyHub 要求，选择机型。
-7. 确认预订。
-8. 打开我的飞行。
-9. 开始并完成飞行。
+<Steps>
+  <Step title="打开一个巡游">
+    打开一个巡游。
+  </Step>
+  <Step title="报名">
+    如果你还未报名，请先报名。
+  </Step>
+  <Step title="选择航段">
+    选择你想飞的航段。
+  </Step>
+  <Step title="查看航班时刻">
+    查看该航段的可用航班时刻。
+  </Step>
+  <Step title="预订航班时刻">
+    点击你想要的航班时刻上的预订。
+  </Step>
+  <Step title="选择机型">
+    如果 FlyHub 要求，选择机型。
+  </Step>
+  <Step title="确认预订">
+    确认预订。
+  </Step>
+  <Step title="打开我的飞行">
+    打开[我的飞行](/zh-CN/my-flights)。
+  </Step>
+  <Step title="飞完该航段">
+    开始并完成飞行。
+  </Step>
+</Steps>
 
 预订成功后，会进入我的飞行。
 
@@ -113,8 +147,8 @@ description: "浏览巡游、报名参加、预订巡游航段、追踪进度，
 
 部分巡游采用特殊的预订方式：
 
-- 历史巡游会创建历史预订。
-- VIP 巡游会创建 VIP 巡游预订。
+- 历史巡游会创建[历史预订](/zh-CN/historical-routes)。
+- VIP 巡游会创建 [VIP 巡游预订](/zh-CN/vip-ops)。
 - 普通巡游会创建与巡游航段关联的普通自由飞行预订。
 
 ## 追踪进度
@@ -131,7 +165,28 @@ description: "浏览巡游、报名参加、预订巡游航段、追踪进度，
 
 ## 常见错误
 
+<Warning>
+
 - 报名之前就尝试预订航段。
 - 尝试预订即将开始或已结束的巡游。
 - 尝试跳过按顺序锁定的巡游中的航段。
 - 忘记预订仍然需要在我的飞行中完成飞行。
+
+</Warning>
+
+## 相关内容
+
+<CardGroup cols={2}>
+  <Card title="我的航班" icon="list-checks" href="/zh-CN/my-flights">
+    开始并完成你已预订的巡游航段。
+  </Card>
+  <Card title="航班时刻" icon="list-filter" href="/zh-CN/schedules">
+    浏览每个航段背后的航班时刻。
+  </Card>
+  <Card title="历史航线" icon="history" href="/zh-CN/historical-routes">
+    历史预订如何运作。
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/zh-CN/vip-ops">
+    高级包机任务板和 VIP 运营。
+  </Card>
+</CardGroup>

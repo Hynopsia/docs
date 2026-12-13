@@ -1,9 +1,9 @@
 ---
 title: Webhooks des compagnies virtuelles
 description: Envoyez les notifications d’activité de votre compagnie vers Discord et comprenez chaque événement, son contenu et les règles de livraison.
+icon: "webhook"
+sidebarTitle: "Webhooks Discord"
 ---
-
-# Webhooks des compagnies virtuelles
 
 Les webhooks des compagnies virtuelles envoient une sélection d’activités de la compagnie vers un salon Discord. Ils sont utiles pour un centre des opérations, une communauté de pilotes, une équipe de direction ou un flux d’activité en direct de la compagnie.
 
@@ -21,19 +21,37 @@ Avec une destination Discord, une compagnie peut annoncer :
 - les changements de flotte et de programme de vols ;
 - les annonces publiées par la compagnie.
 
-Si vous avez besoin d’un site, d’un tableau de bord ou d’un service privé pour lire les données de la compagnie, utilisez la [Référence de l’API des compagnies virtuelles](./api-reference). Les webhooks sont des notifications, et non un remplacement de l’API.
+<Tip>
+Si vous avez besoin d’un site, d’un tableau de bord ou d’un service privé pour lire les données de la compagnie, utilisez la [Référence de l’API des compagnies virtuelles](/fr/virtual-airlines/api-reference). Les webhooks sont des notifications, et non un remplacement de l’API.
+</Tip>
 
 ## Configurer une destination Discord
 
 Depuis FlyHub :
 
-1. Ouvrez la compagnie dans **Compagnies**.
-2. Ouvrez **Gérer la compagnie**.
-3. Sélectionnez **Propriété**.
-4. Ouvrez **Intégrations** et choisissez l’option webhook Discord.
-5. Donnez à la destination un nom qui indique aux responsables où elle mène, comme `Centre des opérations` ou `Annonces pilotes`.
-6. Collez une URL de webhook Discord et choisissez un ou plusieurs types d’événements.
-7. Enregistrez, puis utilisez **Tester** avant de vous y fier pour les opérations.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez la compagnie dans **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Propriété">
+    Sélectionnez **Propriété**.
+  </Step>
+  <Step title="Ouvrir Intégrations">
+    Ouvrez **Intégrations** et choisissez l’option webhook Discord.
+  </Step>
+  <Step title="Nommer la destination">
+    Donnez à la destination un nom qui indique aux responsables où elle mène, comme `Centre des opérations` ou `Annonces pilotes`.
+  </Step>
+  <Step title="Ajouter l'URL et les événements">
+    Collez une URL de webhook Discord et choisissez un ou plusieurs types d’événements.
+  </Step>
+  <Step title="Enregistrer et tester">
+    Enregistrez, puis utilisez **Tester** avant de vous y fier pour les opérations.
+  </Step>
+</Steps>
 
 Seul un propriétaire ou un responsable de la compagnie ayant accès aux Intégrations peut créer, lister, modifier, tester, mettre en pause, reprendre ou supprimer des destinations.
 
@@ -59,7 +77,9 @@ Les règles exactes sont :
 
 FlyHub rejette les domaines qui imitent ceux de Discord, les URL HTTP, les adresses locales, les redirections et les points de terminaison externes quelconques. Cela limite les notifications à la seule destination Discord que vous avez choisie.
 
+<Warning>
 Traitez une URL de webhook Discord comme un mot de passe. Quiconque obtient l’URL complète peut publier sur cette destination Discord. Après la création, FlyHub n’affiche aux responsables qu’un aperçu, par exemple `discord.com/api/webhooks/…123456`.
+</Warning>
 
 Une compagnie peut avoir jusqu’à 10 destinations actives ou en pause. Une destination supprimée ou désactivée automatiquement ne compte pas dans cette limite active, mais elle ne peut pas être restaurée ; créez plutôt une nouvelle destination depuis Intégrations.
 
@@ -202,7 +222,9 @@ Des échecs de livraison répétés peuvent désactiver automatiquement une dest
 
 ### Tolérance aux doublons
 
+<Note>
 Les notifications ne forment pas un flux garanti à exactement une livraison. Votre flux Discord doit tolérer un doublon occasionnel et ne doit pas considérer l’arrivée d’un message comme la preuve qu’une action sur un vol ou une adhésion a réussi ; utilisez les détails de l’événement et l’API FlyHub lorsque vous devez vérifier un état.
+</Note>
 
 ## Ce qui compte comme un envoi réussi
 
@@ -250,7 +272,7 @@ Les notifications Discord ne proposent pas :
 - de dossiers de compte privés complets ;
 - de livraison garantie à exactement une fois.
 
-Pour des données structurées et consultables, utilisez les six ressources en lecture seule de la [Référence de l’API des compagnies virtuelles](./api-reference). Pour les notifications communautaires en direct, utilisez Discord comme destination de webhook prise en charge.
+Pour des données structurées et consultables, utilisez les points de terminaison en lecture seule de la [Référence de l’API des compagnies virtuelles](/fr/virtual-airlines/api-reference). Pour les notifications communautaires en direct, utilisez Discord comme destination de webhook prise en charge.
 
 ## Liste de contrôle de sécurité
 
@@ -261,3 +283,17 @@ Pour des données structurées et consultables, utilisez les six ressources en l
 - Testez dans un salon d’opérations privé avant d’utiliser un salon communautaire public.
 - Considérez `disabled` comme un problème de configuration ou de santé de la livraison, et non comme une raison de contourner les protections.
 - Gardez à l’esprit que les notifications peuvent contenir des noms affichés de pilotes, des informations de route, des scores, des détails d’avions et des résultats financiers nets. Choisissez le public du salon Discord en conséquence.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Référence API" icon="code" href="/fr/virtual-airlines/api-reference">
+    Lire les données de la compagnie depuis vos propres outils.
+  </Card>
+  <Card title="Propriété" icon="key-round" href="/fr/virtual-airlines/manage-ownership">
+    Le forfait de la compagnie, les intégrations et le retrait.
+  </Card>
+  <Card title="Salaire pilote et compétition" icon="trophy" href="/fr/virtual-airlines/competition">
+    Portefeuille pilote, défis, Coupe hebdomadaire et duels.
+  </Card>
+</CardGroup>

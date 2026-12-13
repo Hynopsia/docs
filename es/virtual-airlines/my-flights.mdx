@@ -1,9 +1,9 @@
 ---
 title: "Aerolíneas virtuales: Mis vuelos"
 description: Inicia, sigue, recupera y termina tus vuelos de aerolíneas virtuales.
+icon: "list-checks"
+sidebarTitle: "Mis vuelos"
 ---
-
-# Mis vuelos
 
 **Mis vuelos** es la cola operativa de tus vuelos de aerolíneas virtuales. La vista VA usa el mismo espacio de vuelo que el resto de FlyHub, pero mantiene el contexto de la aerolínea, la ruta, la aeronave y la actividad asociado a cada operación.
 
@@ -20,11 +20,23 @@ La cola también puede mostrar el clima y el contexto de la aerolínea de la ope
 
 ## Iniciar o reanudar un vuelo
 
-1. Abre el vuelo desde la cola.
-2. Revisa la ruta, la aeronave, la carga de pago y el día operativo.
-3. Genera, importa o introduce el plan operacional de vuelo.
-4. Elige **Seguimiento en línea** o **Informe sin conexión**.
-5. Selecciona **Iniciar** o **Reanudar** y sigue el flujo del vuelo.
+<Steps>
+  <Step title="Abre el vuelo">
+    Abre el vuelo desde la cola.
+  </Step>
+  <Step title="Revisa">
+    Revisa la ruta, la aeronave, la carga de pago y el día operativo.
+  </Step>
+  <Step title="Prepara el plan de vuelo">
+    Genera, importa o introduce el plan operacional de vuelo.
+  </Step>
+  <Step title="Elige el seguimiento">
+    Elige **Seguimiento en línea** o **Informe sin conexión**.
+  </Step>
+  <Step title="Empieza">
+    Selecciona **Iniciar** o **Reanudar** y sigue el flujo del vuelo.
+  </Step>
+</Steps>
 
 El seguimiento en línea conecta la operación con el flujo de telemetría compatible. El informe sin conexión te permite introducir el resultado después del vuelo. Los controles disponibles dependen del estado del vuelo y del método de seguimiento.
 
@@ -42,7 +54,9 @@ Un plan operacional de vuelo para la siguiente reserva caduca a las dos horas si
 
 Cierra el vuelo solo cuando esté completo y se haya registrado la información necesaria. Si abortas o cierras una operación, revisa el resultado que muestra FlyHub antes de iniciar otra.
 
+<Warning>
 **MAYDAY** es una acción de emergencia. Es irreversible y no otorga puntuación de vuelo, XP, progresión ni liquidación para esa operación. Úsala solo cuando el vuelo realmente no pueda continuar.
+</Warning>
 
 ## Límites y solución de problemas
 
@@ -57,4 +71,11 @@ Si una acción falla, mantén el vuelo abierto y revisa su estado actual antes d
 
 Finalizar un vuelo inicia la validación; no garantiza al instante una liquidación exitosa. FlyHub revisa la ruta, la aeronave, los tiempos, la carga de pago, la puntuación operativa y el cumplimiento de las políticas. Un resultado aceptado se liquida una sola vez en el libro de la aerolínea, mientras que un resultado inválido o de emergencia puede cerrarse sin la puntuación, el XP ni la liquidación normales de la aerolínea.
 
-Consulta [Del despacho a la liquidación](/es/virtual-airlines/flight-lifecycle) para ver el ciclo de vida completo y [Economía y precios de los tickets de las aerolíneas virtuales](/es/virtual-airlines/economy-and-pricing) para entender la diferencia entre la carga de pago reconocida, los ingresos, los costos y el flujo de efectivo de la aerolínea.
+<CardGroup cols={2}>
+  <Card title="Del despacho a la liquidación" icon="route" href="/es/virtual-airlines/flight-lifecycle">
+    El ciclo de vida completo del vuelo.
+  </Card>
+  <Card title="Economía y precios de los billetes" icon="coins" href="/es/virtual-airlines/economy-and-pricing">
+    Carga de pago reconocida, ingresos, costos y flujo de caja de la aerolínea.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "Installing the Desktop App"
 description: "Install FlyHub Desktop for simulator telemetry, overlay support, and flight recovery."
+icon: "monitor-down"
+sidebarTitle: "Install the desktop app"
 ---
 
 FlyHub Desktop is the recommended companion app for PC pilots. It runs beside your simulator and handles telemetry, active-flight tracking, overlay prompts, and recovery snapshots.
@@ -10,22 +12,34 @@ FlyHub Desktop is the recommended companion app for PC pilots. It runs beside yo
 Install FlyHub Desktop if you use:
 
 - Microsoft Flight Simulator 2020 or 2024 on PC.
+- Prepar3D on PC.
 - X-Plane 12 on PC.
 - The in-sim overlay.
 - Automatic flight tracking.
 - Crash recovery for active flights.
 
+<Info>
 Console pilots can use FlyHub without desktop telemetry by completing flights manually.
+</Info>
 
 ## Where to download it
 
 Download FlyHub Desktop from your FlyHub account.
 
-1. Go to [flyhub.app](https://flyhub.app).
-2. Log in to your FlyHub account.
-3. Open the Dashboard.
-4. Download FlyHub Desktop from the Dashboard.
-5. Install it on the same PC where you run your simulator.
+<Steps>
+  <Step title="Go to flyhub.app">
+    Open [flyhub.app](https://flyhub.app).
+  </Step>
+  <Step title="Log in">
+    Log in to your FlyHub account.
+  </Step>
+  <Step title="Open the Dashboard">
+    Open the Dashboard and download FlyHub Desktop from there.
+  </Step>
+  <Step title="Install it">
+    Install it on the same PC where you run your simulator.
+  </Step>
+</Steps>
 
 You can also download FlyHub from Flightsim.to:
 
@@ -45,22 +59,42 @@ When an update is available, the app downloads and applies it for you. Keep the 
 
 Microsoft Flight Simulator connects through SimConnect. No separate simulator plugin is required.
 
-1. Start Microsoft Flight Simulator.
-2. Open FlyHub Desktop.
-3. Book and start a flight in FlyHub.
-4. Spawn at the departure airport.
-5. Keep FlyHub open while flying.
+<Steps>
+  <Step title="Start the simulator">
+    Start Microsoft Flight Simulator.
+  </Step>
+  <Step title="Open FlyHub Desktop">
+    Open FlyHub Desktop.
+  </Step>
+  <Step title="Book and start a flight">
+    Book and start a flight in FlyHub.
+  </Step>
+  <Step title="Spawn at the departure airport">
+    Spawn at the departure airport.
+  </Step>
+  <Step title="Keep FlyHub open">
+    Keep FlyHub open while flying.
+  </Step>
+</Steps>
 
 ## X-Plane
 
 X-Plane requires the FlyHub plugin.
 
-1. Open FlyHub Desktop.
-2. Go to Settings.
-3. Find the X-Plane Plugin section.
-4. Select your X-Plane folder.
-5. Install or update the plugin.
-6. Restart X-Plane.
+<Steps>
+  <Step title="Open Settings">
+    Open FlyHub Desktop and go to Settings.
+  </Step>
+  <Step title="Find the X-Plane Plugin section">
+    Find the X-Plane Plugin section and select your X-Plane folder.
+  </Step>
+  <Step title="Install the plugin">
+    Install or update the plugin.
+  </Step>
+  <Step title="Restart X-Plane">
+    Restart X-Plane.
+  </Step>
+</Steps>
 
 See [X-Plane Plugin](/x-plane-plugin) for the full setup and troubleshooting guide.
 
@@ -70,4 +104,25 @@ The desktop app can show an overlay while you fly. The overlay can display landi
 
 ## Recovery snapshots
 
+<Warning>
 If your simulator crashes during an online flight, FlyHub may offer recovery for a limited time. Reopen FlyHub quickly and look for Recover Flight on the Dashboard or My Flights.
+</Warning>
+
+See [Recovery Wizard](/recovery-wizard) for the full recovery flow.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tracking Methods" icon="radio-tower" href="/tracking-methods">
+    Choose between online telemetry and manual tracking.
+  </Card>
+  <Card title="MSFS setup" icon="monitor" href="/msfs-setup">
+    Connect FlyHub Desktop to Microsoft Flight Simulator.
+  </Card>
+  <Card title="X-Plane Plugin" icon="plug" href="/x-plane-plugin">
+    Install and troubleshoot the X-Plane plugin.
+  </Card>
+  <Card title="Your first flight" icon="rocket" href="/getting-started">
+    Book and fly your first FlyHub flight.
+  </Card>
+</CardGroup>

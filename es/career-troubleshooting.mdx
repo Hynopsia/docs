@@ -1,6 +1,8 @@
 ---
 title: Solución de problemas de carrera
 description: Soluciona problemas comunes del Modo Carrera con Despacho, contratos, entrenamiento, ofertas, finanzas, suspensiones y vuelos.
+icon: "wrench"
+sidebarTitle: "Solución de problemas"
 ---
 
 Usa esta página cuando el Modo Carrera bloquee una acción o algo parezca faltar.
@@ -18,7 +20,9 @@ Revisa lo siguiente:
 - Hay un problema con tu ubicación actual.
 - Tienes una renuncia o un traslado sin resolver.
 
+<Tip>
 Primero lee el mensaje de bloqueo en la app. Por lo general, nombra el impedimento.
+</Tip>
 
 ## No puedo generar un vuelo que no termine en mi base
 
@@ -46,13 +50,27 @@ Las asignaciones de carrera normalmente no pasan directamente del Despacho a Mis
 
 Revisa este flujo:
 
-1. El Despacho generó o aceptó el trabajo.
-2. El Calendario recibió la asignación.
-3. El Calendario la programó.
-4. El Calendario bloqueó la programación.
-5. Mis vuelos recibió el vuelo bloqueado.
+<Steps>
+  <Step title="Despacho">
+    El Despacho generó o aceptó el trabajo.
+  </Step>
+  <Step title="El Calendario la recibe">
+    El Calendario recibió la asignación.
+  </Step>
+  <Step title="El Calendario la programa">
+    El Calendario la programó.
+  </Step>
+  <Step title="Programación bloqueada">
+    El Calendario bloqueó la programación.
+  </Step>
+  <Step title="Mis vuelos">
+    Mis vuelos recibió el vuelo bloqueado.
+  </Step>
+</Steps>
 
+<Tip>
 Si falta un paso, vuelve a esa página.
+</Tip>
 
 ## No puedo postularme a una aerolínea
 
@@ -71,7 +89,9 @@ Consulta [Solicitudes y ofertas de carrera](/es/career-applications-offers).
 
 Las ofertas pueden vencer.
 
+<Warning>
 Algunos temporizadores empiezan cuando abres o confirmas la oferta. Si la oferta requería una entrevista, un pago de entrenamiento o una firma, y el temporizador venció, la oportunidad puede cerrarse.
+</Warning>
 
 ## No puedo empezar el entrenamiento
 
@@ -93,7 +113,9 @@ La suspensión puede venir de:
 - Una acción de cumplimiento.
 - Un rechequeo de simulador pendiente.
 
+<Tip>
 Abre la notificación o la página de Carrera que muestra el motivo de la suspensión. Debería explicar la solución requerida.
+</Tip>
 
 ## Mi saldo cambió inesperadamente
 
@@ -125,13 +147,17 @@ Revisa:
 - La familia de aeronave de la ruta.
 - El contrato que firmaste.
 
+<Note>
 El acceso a aeronaves de carrera está controlado por las habilitaciones de tipo y la flota de la empresa, no solo por lo que tienes o lo que te gusta volar.
+</Note>
 
 ## El puntaje de un vuelo sin conexión parece incorrecto
 
 El modo sin conexión depende de los registros de control, los detalles del informe posterior al vuelo, los tiempos, la verosimilitud y la confianza.
 
+<Tip>
 Asegúrate de haber completado los registros de control requeridos y de haber usado horas UTC.
+</Tip>
 
 Consulta [Modo manual y sin conexión](/es/manual-mode).
 
@@ -152,7 +178,9 @@ Consulta [Seguimiento en línea](/es/online-tracking).
 
 Puede ser lo esperado.
 
+<Note>
 Cambiar de empleador, renunciar o ser despedido puede borrar los vuelos de empresa pendientes, porque ya no trabajas para esa aerolínea.
+</Note>
 
 ## No veo ascensos
 
@@ -169,3 +197,20 @@ Revisa:
 - Estado de cumplimiento.
 
 Consulta [Rangos y ascensos de carrera](/es/career-ranks-promotions).
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Despacho de Carrera" icon="radio-tower" href="/es/career-dispatch">
+    Genera trabajo y lee los mensajes de bloqueo.
+  </Card>
+  <Card title="Calendario de Carrera" icon="calendar-days" href="/es/career-calendar">
+    Programa y bloquea tu programación.
+  </Card>
+  <Card title="Cumplimiento en Carrera" icon="shield-check" href="/es/career-compliance">
+    Chequeos en línea, médicos, strikes y suspensión.
+  </Card>
+  <Card title="Preguntas frecuentes y soluciones" icon="circle-help" href="/es/faq">
+    Respuestas sobre seguimiento, recuperación y puntuación.
+  </Card>
+</CardGroup>

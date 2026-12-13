@@ -1,9 +1,9 @@
 ---
 title: "Gestionar aerolínea: Tours"
 description: Crea, publica y mantiene tours estructurados de varios tramos para una aerolínea virtual.
+icon: "map"
+sidebarTitle: "Tours"
 ---
-
-# Gestionar aerolínea: Tours
 
 Usa **Tours** dentro de Gestionar aerolínea para crear recorridos estructurados para tus pilotos. Un tour es una colección de tramos de vuelo con un orden definido, una aerolínea operadora, una ventana de disponibilidad y aeronaves elegibles.
 
@@ -11,9 +11,17 @@ La gestión de tours es independiente del tablero de [Tours](/es/virtual-airline
 
 ## Abrir la gestión de tours
 
-1. Abre una aerolínea activa desde **Aerolíneas**.
-2. Abre su perfil y selecciona **Gestionar aerolínea**.
-3. Selecciona **Tours**.
+<Steps>
+  <Step title="Abre la aerolínea">
+    Abre una aerolínea activa desde **Aerolíneas**.
+  </Step>
+  <Step title="Entra en la gestión">
+    Abre su perfil y selecciona **Gestionar aerolínea**.
+  </Step>
+  <Step title="Abre Tours">
+    Selecciona **Tours**.
+  </Step>
+</Steps>
 
 En un grupo, los tours se gestionan desde la aerolínea principal. Cada tour se asigna a una sola aerolínea operadora activa del grupo. La aerolínea operadora determina la identidad y la flota que se usan para el tour. Una vez que el tour se guarda por primera vez, no se puede cambiar su aerolínea operadora.
 
@@ -37,17 +45,39 @@ Una tarjeta de tour puede mostrar su banner, insignia, código de la aerolínea 
 
 Selecciona **Crear tour** para abrir el **Editor de tours**. Para cambiar un tour existente, selecciona **Editar tour** en su tarjeta. Completa las secciones obligatorias antes de guardar:
 
-1. Elige la aerolínea operadora activa.
-2. Escribe el título y la descripción del tour.
-3. Agrega las ilustraciones de insignia y de banner.
-4. Agrega y ordena los tramos de vuelo.
-5. Elige la regla de finalización.
-6. Define las fechas de inicio y de caducidad opcionales.
-7. Selecciona los tipos de aeronave permitidos para el tour.
-8. Revisa el mapa y el resumen de publicación.
-9. Selecciona **Guardar borrador**.
+<Steps>
+  <Step title="Elige la aerolínea operadora">
+    Elige la aerolínea operadora activa.
+  </Step>
+  <Step title="Ponle nombre">
+    Escribe el título y la descripción del tour.
+  </Step>
+  <Step title="Agrega una imagen">
+    Agrega las ilustraciones de insignia y de banner.
+  </Step>
+  <Step title="Crea los tramos">
+    Agrega y ordena los tramos de vuelo.
+  </Step>
+  <Step title="Elige la regla para completarlo">
+    Elige la regla de finalización.
+  </Step>
+  <Step title="Define las fechas">
+    Define las fechas de inicio y de caducidad opcionales.
+  </Step>
+  <Step title="Elige las aeronaves">
+    Selecciona los tipos de aeronave permitidos para el tour.
+  </Step>
+  <Step title="Revisa">
+    Revisa el mapa y el resumen de publicación.
+  </Step>
+  <Step title="Guarda">
+    Selecciona **Guardar borrador**.
+  </Step>
+</Steps>
 
+<Note>
 Aunque la acción se llame **Guardar borrador**, el formulario actual no guarda un tour incompleto. Exige un título válido, las ilustraciones, la aerolínea operadora, al menos un tipo de aeronave, tramos completos y fechas válidas cuando se usa una ventana de fechas.
+</Note>
 
 ## Construir la ruta
 
@@ -95,7 +125,9 @@ El formulario proporciona el texto alternativo estándar para las ilustraciones 
 
 La fecha de inicio es opcional. Sin ella, el tour queda disponible al publicarse. La fecha de caducidad también es opcional, pero cuando se usa debe ser posterior a la fecha de inicio. Un tour sin caducidad sigue abierto hasta que se archive o llegue a otro estado final.
 
+<Warning>
 Cuando un tour publicado supera su fecha de caducidad, la biblioteca lo muestra como **Finalizado**. Los pilotos ya no pueden unirse ni volar sus tramos. Elige la fecha de caducidad con cuidado: un tour publicado no se puede editar.
+</Warning>
 
 Elige una regla de finalización:
 
@@ -133,7 +165,11 @@ Archiva un tour activo cuando ya no deba aceptar nuevo progreso. Archivarlo impi
 
 ### Eliminar un borrador
 
-Solo se pueden eliminar borradores desde el espacio de gestión. Revisa la confirmación con cuidado: la eliminación no se puede deshacer en la página. Los tours publicados, archivados o completados usan sus controles de ciclo de vida en lugar de la eliminación de borradores.
+<Warning>
+Solo los borradores se pueden borrar desde el espacio de gestión. Revisa la confirmación con cuidado: el borrado no se puede deshacer en la página.
+</Warning>
+
+Los tours publicados, archivados o completados usan sus propios controles de ciclo de vida en lugar del borrado de borradores.
 
 Si una aerolínea operadora se cierra, sus tours pueden archivarse automáticamente. La aerolínea principal y el grupo se mantienen separados del ciclo de vida de los tours de esa aerolínea operadora.
 
@@ -157,3 +193,17 @@ Si una lista, la búsqueda de aeropuertos, la subida de una imagen, el guardado,
 - **Perfil público → Tours y premios** muestra los tours publicados y los logros activos de la aerolínea.
 
 La gestión de tours define el recorrido y sus reglas. No reemplaza al Despacho, no muestra la plantilla de pilotos ni un informe de progreso, y no otorga recompensas de forma manual.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Tours" icon="map" href="/es/virtual-airlines/tours">
+    Series ordenadas de rutas entre aerolíneas.
+  </Card>
+  <Card title="Recompensas" icon="award" href="/es/virtual-airlines/manage-rewards">
+    Rangos de la aerolínea, logros y acceso a aeronaves.
+  </Card>
+  <Card title="Pestaña Tours y premios" icon="map" href="/es/virtual-airlines/airline-tours">
+    Tours publicados por la aerolínea y tu progreso.
+  </Card>
+</CardGroup>

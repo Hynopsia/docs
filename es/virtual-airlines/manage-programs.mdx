@@ -1,9 +1,9 @@
 ---
 title: "Gestionar aerolínea: Programas"
 description: Contrata programas operativos que hacen que cada vuelo genere más o cueste menos, sube el techo de reputación y lee la sostenibilidad de la aerolínea de un vistazo.
+icon: "sparkles"
+sidebarTitle: "Programas"
 ---
-
-# Gestionar aerolínea: Programas
 
 Los **Programas** son contratos operativos que la aerolínea paga cada día. A cambio, cada vuelo liquidado mientras un contrato está vigente gana más o cuesta menos. Además, los programas son la única forma de subir el techo de reputación de la aerolínea por encima de 7.
 
@@ -11,9 +11,17 @@ La página también muestra qué limita hoy a la aerolínea, cuánto dura el efe
 
 ## Abrir Programas
 
-1. Abre una aerolínea activa desde **Aerolíneas**.
-2. Abre su perfil y selecciona **Gestionar aerolínea**.
-3. Selecciona **Programas**.
+<Steps>
+  <Step title="Abre la aerolínea">
+    Abre una aerolínea activa desde **Aerolíneas**.
+  </Step>
+  <Step title="Entra en la gestión">
+    Abre su perfil y selecciona **Gestionar aerolínea**.
+  </Step>
+  <Step title="Abre Programas">
+    Selecciona **Programas**.
+  </Step>
+</Steps>
 
 Programas sigue el acceso a Finanzas. Los Dueños, Gerentes y el personal de finanzas normalmente lo ven. Necesitas permiso financiero para contratar o terminar un programa.
 
@@ -133,15 +141,29 @@ Cada nivel de catering, tripulación, mantenimiento y operaciones en tierra tamb
 
 ## Contratar un programa
 
-1. Selecciona un nivel disponible en la hoja de ruta.
-2. Revisa **Qué hace** y **Requisitos**.
-3. Elige una duración de contrato de 30, 60 o 90 días. Los contratos largos tienen descuento: 4% para 60 días y 8% para 90 días.
-4. Revisa el precio por día, la tarifa de activación, el total del periodo y el valor estimado por mes.
-5. Selecciona **Contratar y pagar**.
+<Steps>
+  <Step title="Elige un nivel">
+    Selecciona un nivel disponible en la hoja de ruta.
+  </Step>
+  <Step title="Revísalo">
+    Revisa **Qué hace** y **Requisitos**.
+  </Step>
+  <Step title="Elige una duración">
+    Elige una duración de contrato de 30, 60 o 90 días. Los contratos largos tienen descuento: 4% para 60 días y 8% para 90 días.
+  </Step>
+  <Step title="Revisa el costo">
+    Revisa el precio por día, la tarifa de activación, el total del periodo y el valor estimado por mes.
+  </Step>
+  <Step title="Paga">
+    Selecciona **Contratar y pagar**.
+  </Step>
+</Steps>
 
 Para contratar, la aerolínea necesita la tarifa de activación más 7 días de la tarifa diaria en efectivo. Si le falta efectivo, el botón se desactiva y el diálogo indica cuánto falta.
 
+<Warning>
 La tarifa de activación se paga al firmar. La tarifa diaria se cobra cada noche a las 00:10 UTC junto con los demás costos fijos de la aerolínea, incluso si el efectivo baja de cero. Un contrato comienza tras un breve plazo de uno a cuatro días, que aparece en el diálogo.
+</Warning>
 
 El diálogo estima si el programa se paga solo con los vuelos actuales de la aerolínea. Si la tarifa supera el rendimiento directo, lo indica. Los programas que suben el techo de reputación pueden seguir valiendo la pena a largo plazo.
 
@@ -181,7 +203,9 @@ La reputación va de 0 a 10, y cada aerolínea empieza en 1.0. Cada lunes se mue
 
 Solo sube en las semanas en que la aerolínea vuela, hasta +0.30 por semana mientras esté por debajo de 3, y más lento en cada nivel superior. Puede bajar hasta 0.40 por semana. Consulta [Qué mueve la reputación general](/es/virtual-airlines/reputation-and-progress). Una reputación más alta significa más pasajeros y mejores tarifas.
 
+<Tip>
 En resumen: vuela vuelos limpios y bien puntuados cada semana para subir la reputación, y mantén programas de catering, tripulación, mantenimiento u operaciones en tierra para subir el techo.
+</Tip>
 
 La reputación de la aerolínea solo puede subir hasta su techo (el límite). El techo base es **7 de 10**.
 
@@ -218,7 +242,9 @@ Las tarifas de programas aparecen en [Finanzas](/es/virtual-airlines/manage-fina
 
 ## Lectura siguiente
 
-- [Economía y precios de los tickets de las aerolíneas virtuales](/es/virtual-airlines/economy-and-pricing)
-- [Reputación y progresión de la aerolínea](/es/virtual-airlines/reputation-and-progress)
-- [Gestionar aerolínea: Finanzas](/es/virtual-airlines/manage-finance)
-- [Gestionar aerolínea: Resumen](/es/virtual-airlines/manage-overview)
+<CardGroup cols={2}>
+  <Card title="Economía y precios de Virtual Airlines" icon="coins" href="/es/virtual-airlines/economy-and-pricing" />
+  <Card title="Reputación y progresión de la aerolínea" icon="trending-up" href="/es/virtual-airlines/reputation-and-progress" />
+  <Card title="Gestionar aerolínea: Finanzas" icon="wallet" href="/es/virtual-airlines/manage-finance" />
+  <Card title="Gestionar aerolínea: Resumen" icon="layout-dashboard" href="/es/virtual-airlines/manage-overview" />
+</CardGroup>

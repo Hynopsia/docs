@@ -1,6 +1,8 @@
 ---
 title: Recovery Wizard
 description: Recover an interrupted FlyHub flight after a simulator crash, app crash, power outage, or PC restart.
+icon: "rotate-ccw"
+sidebarTitle: "Recovery Wizard"
 ---
 
 The Recovery Wizard helps you continue a FlyHub flight after something interrupts it.
@@ -37,13 +39,17 @@ The button usually appears after FlyHub detects that the simulator or flight ses
 
 ## Recovery time limit
 
+<Warning>
 Recovery points expire after about 6 hours.
 
 If more than 6 hours have passed since the last saved recovery point, FlyHub treats the flight as abandoned. In that case, start the flight again from the beginning.
+</Warning>
 
 ### Virtual Airlines flights
 
+<Info>
 An interrupted VA flight keeps its airline aircraft held: nobody else can book it until you resume or the flight is closed. When a recovery deadline applies, your airline's Fleet screen shows a countdown; after it the attempt is discarded and the aircraft released.
+</Info>
 
 ## Important limits
 
@@ -57,21 +63,32 @@ Recovery usually requires:
 - The booking is still active.
 - The recovery point is less than 6 hours old.
 
+<Note>
 If the flight never started, never connected, or never saved a recovery point, the wizard cannot restore it.
+</Note>
 
 ## After a crash or outage
 
 Do this first:
 
-1. Restart your PC if needed.
-2. Open FlyHub Desktop.
-3. Sign in to the same FlyHub account.
-4. Start your simulator.
-5. Load the same aircraft or a close equivalent.
-6. Open Dashboard, My Flights, or Active Flight.
-7. Click Recover Flight if it appears.
+<Steps>
+  <Step title="Restart if needed">
+    Restart your PC if needed.
+  </Step>
+  <Step title="Open FlyHub">
+    Open FlyHub Desktop and sign in to the same FlyHub account.
+  </Step>
+  <Step title="Start your simulator">
+    Start your simulator and load the same aircraft or a close equivalent.
+  </Step>
+  <Step title="Find Recover Flight">
+    Open Dashboard, My Flights, or Active Flight. Click Recover Flight if it appears.
+  </Step>
+</Steps>
 
+<Warning>
 Do not cancel the booking unless you want to abandon the flight.
+</Warning>
 
 ## Step 1: Simulator sync
 
@@ -84,13 +101,24 @@ You will see a comparison between:
 
 Before clicking Next:
 
-1. Make sure the simulator is open.
-2. Make sure FlyHub is connected to the simulator.
-3. Spawn near the last known area if possible.
-4. Wait until Current sim shows valid coordinates.
-5. Click Next.
+<Steps>
+  <Step title="Check the connection">
+    Make sure the simulator is open and FlyHub is connected to it.
+  </Step>
+  <Step title="Spawn nearby">
+    Spawn near the last known area if possible.
+  </Step>
+  <Step title="Wait for coordinates">
+    Wait until Current sim shows valid coordinates.
+  </Step>
+  <Step title="Continue">
+    Click Next.
+  </Step>
+</Steps>
 
+<Tip>
 If the wizard says there are no valid coordinates, reconnect the simulator first.
+</Tip>
 
 ## Step 2: Fuel and weight check
 
@@ -103,7 +131,9 @@ The wizard checks:
 - ZFW: zero fuel weight.
 - Fuel: current fuel weight.
 
+<Tip>
 Set your aircraft fuel and payload in the simulator or aircraft EFB until the values are green.
+</Tip>
 
 ## What ZFW means
 
@@ -125,7 +155,9 @@ If the saved recovery point was in the air, FlyHub allows extra fuel.
 
 This is because you may need to take off, climb, and stabilize before FlyHub restores you to the saved position. That short setup flight burns fuel, so the wizard allows and recommends a recovery fuel buffer.
 
+<Warning>
 Follow the fuel recommendation shown in the wizard. Do not load far more fuel than the allowed range.
+</Warning>
 
 ## Step 3: Restore state
 
@@ -137,10 +169,20 @@ What you do depends on where the interrupted flight was saved.
 
 If the last recovery point was on the ground:
 
-1. Load the aircraft at a nearby airport or parking position.
-2. Make sure the simulator is connected.
-3. Complete the fuel and ZFW check.
-4. Click Restore state.
+<Steps>
+  <Step title="Load nearby">
+    Load the aircraft at a nearby airport or parking position.
+  </Step>
+  <Step title="Check the connection">
+    Make sure the simulator is connected.
+  </Step>
+  <Step title="Match fuel and ZFW">
+    Complete the fuel and ZFW check.
+  </Step>
+  <Step title="Restore">
+    Click Restore state.
+  </Step>
+</Steps>
 
 FlyHub restores the saved position and state.
 
@@ -157,14 +199,27 @@ You may see values like:
 
 Before restoring:
 
-1. Take off normally.
-2. Retract gear and flaps when appropriate.
-3. Climb above 1,500 ft AGL.
-4. Stabilize the aircraft.
-5. Dial the shown IAS, heading, altitude, and vertical speed if your aircraft supports it.
-6. Click Restore state.
+<Steps>
+  <Step title="Take off">
+    Take off normally.
+  </Step>
+  <Step title="Clean up">
+    Retract gear and flaps when appropriate.
+  </Step>
+  <Step title="Climb and stabilize">
+    Climb above 1,500 ft AGL and stabilize the aircraft.
+  </Step>
+  <Step title="Preset the autopilot">
+    Dial the shown IAS, heading, altitude, and vertical speed if your aircraft supports it.
+  </Step>
+  <Step title="Restore">
+    Click Restore state.
+  </Step>
+</Steps>
 
+<Warning>
 FlyHub requires in-air recovery to be airborne above 1,500 ft AGL, gear and flaps up, before restore. This avoids restoring from an unsafe low-altitude setup.
+</Warning>
 
 ### Restoring an approach
 
@@ -183,7 +238,9 @@ Right after the restore, scoring pauses so you can get the aircraft under contro
 
 When the pause ends, normal scoring rules apply again.
 
+<Tip>
 If you fly without autothrottle, set cruise thrust right after the move so the aircraft keeps its speed.
+</Tip>
 
 Continue flying normally and close the flight in FlyHub after landing.
 
@@ -211,7 +268,9 @@ Make sure:
 - X-Plane is not paused.
 - FlyHub Desktop is connected to X-Plane.
 
+<Tip>
 If restore does not work in X-Plane, update the FlyHub X-Plane plugin from Settings > Simulator and restart X-Plane.
+</Tip>
 
 ## If Recover Flight does not appear
 
@@ -236,26 +295,53 @@ Start the flight again from the beginning. The old recovery point cannot be used
 
 Try this:
 
-1. Check that you loaded the same aircraft or a close equivalent.
-2. Set payload and passengers first.
-3. Set fuel second.
-4. Check whether the aircraft EFB uses kilograms or pounds.
-5. Wait a few seconds for telemetry to update in FlyHub.
+<Steps>
+  <Step title="Check the aircraft">
+    Check that you loaded the same aircraft or a close equivalent.
+  </Step>
+  <Step title="Set payload first">
+    Set payload and passengers first.
+  </Step>
+  <Step title="Set fuel second">
+    Set fuel second.
+  </Step>
+  <Step title="Check units">
+    Check whether the aircraft EFB uses kilograms or pounds.
+  </Step>
+  <Step title="Wait for telemetry">
+    Wait a few seconds for telemetry to update in FlyHub.
+  </Step>
+</Steps>
 
+<Note>
 If the aircraft model is very different, matching ZFW may be difficult.
+</Note>
 
 ## If restore fails
 
 Try this:
 
-1. Keep the wizard open.
-2. Confirm the simulator is still connected.
-3. Confirm the aircraft is loaded and not paused.
-4. For in-air recovery, confirm you are above 1,500 ft AGL with gear and flaps up.
-5. For X-Plane, confirm the plugin is installed and up to date.
-6. Click Restore state again.
+<Steps>
+  <Step title="Keep the wizard open">
+    Keep the wizard open.
+  </Step>
+  <Step title="Check the simulator">
+    Confirm the simulator is still connected and the aircraft is loaded and not paused.
+  </Step>
+  <Step title="Check in-air requirements">
+    For in-air recovery, confirm you are above 1,500 ft AGL with gear and flaps up.
+  </Step>
+  <Step title="Check the X-Plane plugin">
+    For X-Plane, confirm the plugin is installed and up to date.
+  </Step>
+  <Step title="Retry">
+    Click Restore state again.
+  </Step>
+</Steps>
 
+<Warning>
 If it still fails, close the wizard, reopen Recover Flight, and try again before the 6-hour window expires.
+</Warning>
 
 ## Best practices
 
@@ -266,3 +352,20 @@ If it still fails, close the wizard, reopen Recover Flight, and try again before
 - Use the same aircraft when recovering.
 - Match fuel and payload carefully.
 - After restore, fly normally and close the flight in FlyHub after arrival.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Online Tracking" icon="radio-tower" href="/online-tracking">
+    Recovery needs online telemetry snapshots.
+  </Card>
+  <Card title="Active Flight" icon="gauge" href="/active-flight">
+    Where your in-progress flight lives.
+  </Card>
+  <Card title="X-Plane Plugin" icon="puzzle" href="/x-plane-plugin">
+    Keep the plugin current for X-Plane recovery.
+  </Card>
+  <Card title="Networked Setup" icon="network" href="/networked-setup">
+    Recovery with X-Plane on another PC.
+  </Card>
+</CardGroup>

@@ -1,9 +1,9 @@
 ---
 title: Référence de l'API des compagnies virtuelles
 description: Connectez le site d'une compagnie, un tableau de bord ou un outil privé à l'API des compagnies virtuelles en lecture seule.
+icon: "plug"
+sidebarTitle: "Référence de l'API"
 ---
-
-# Référence de l'API des compagnies virtuelles
 
 Cette page s'adresse aux propriétaires et aux gestionnaires de compagnies, ainsi qu'aux personnes qui créent un site de compagnie, un tableau de bord, une page d'effectif ou un outil privé.
 
@@ -11,15 +11,31 @@ L'API des compagnies virtuelles permet à une intégration approuvée de lire ce
 
 L'API est conçue pour être simple à comprendre et sûre à intégrer. Chaque clé d'API appartient à une seule compagnie, chaque clé dispose de portées en lecture seule explicites, les résultats de liste sont paginés et les réponses ne contiennent que les identifiants nécessaires à une intégration.
 
-Les liens des points de terminaison ci-dessous ouvrent des exemples de requêtes interactifs et des références de champs de réponse. Utilisez une clé ne disposant que des portées dont votre intégration a besoin, et ne collez jamais vos identifiants sur une page publique.
+Les liens des points de terminaison ci-dessous ouvrent des exemples de requêtes interactifs et des références de champs de réponse.
+
+<Warning>
+Utilisez une clé ne disposant que des portées dont votre intégration a besoin, et ne collez jamais vos identifiants sur une page publique.
+</Warning>
 
 ## Pour commencer
 
-1. Le propriétaire de la compagnie ouvre **Gestion de la compagnie → Propriété → Intégrations**.
-2. Créez une clé d'API avec un nom explicite, le plus petit ensemble de portées dont l'intégration a besoin, et une expiration facultative.
-3. Copiez le secret immédiatement. FlyHub ne l'affiche qu'une seule fois.
-4. Stockez-le sur votre site ou sur le serveur de votre service. Ne le placez jamais dans le JavaScript du navigateur, un dépôt public, un embed ou un message Discord.
-5. Appelez le point de terminaison public avec la clé dans l'en-tête `Authorization`.
+<Steps>
+  <Step title="Ouvrir Intégrations">
+    Le propriétaire de la compagnie ouvre **Gestion de la compagnie → Propriété → Intégrations**.
+  </Step>
+  <Step title="Créer une clé">
+    Créez une clé d'API avec un nom explicite, le plus petit ensemble de portées dont l'intégration a besoin, et une expiration facultative.
+  </Step>
+  <Step title="Copier le secret">
+    Copiez le secret immédiatement. FlyHub ne l'affiche qu'une seule fois.
+  </Step>
+  <Step title="Le stocker côté serveur">
+    Stockez-le sur votre site ou sur le serveur de votre service. Ne le placez jamais dans le JavaScript du navigateur, un dépôt public, un embed ou un message Discord.
+  </Step>
+  <Step title="Appeler l'API">
+    Appelez le point de terminaison public avec la clé dans l'en-tête `Authorization`.
+  </Step>
+</Steps>
 
 La base de l'API publique est :
 
@@ -41,7 +57,9 @@ curl --fail-with-body \
   "https://flyhub.app/api/v1/va/airline"
 ```
 
+<Warning>
 La variable `${FHVA_API_KEY}` ne doit exister que dans l'environnement serveur de votre intégration. Une page destinée au navigateur doit appeler votre serveur, et votre serveur doit appeler FlyHub.
+</Warning>
 
 ## Lecture seule par conception
 
@@ -55,9 +73,11 @@ Envoyez la clé comme identifiant de type Bearer :
 Authorization: Bearer fhva_live_<public-part>_<secret-part>
 ```
 
+<Warning>
 Les clés d'API FlyHub commencent par `fhva_live_`. Traitez la valeur complète comme un secret.
 
 Le secret n'est renvoyé que dans la réponse réussie qui crée la clé. S'il est perdu, créez une clé de remplacement et révoquez l'ancienne.
+</Warning>
 
 La compagnie est déduite de la clé. Il n'existe pas de paramètre de requête `airlineId`, et un appelant ne peut pas utiliser une clé émise pour une compagnie afin de lire une autre compagnie.
 
@@ -87,7 +107,11 @@ Ne donnez à une clé que les portées dont elle a besoin. Les portées ne perme
 | `statistics:read` | `statistics`, `insights` | Totaux agrégés de la compagnie, des pilotes, de la flotte, des horaires, de la contribution et de la fiabilité ; activité mensuelle, principaux aéroports, routes et avions, et répartitions par réseau, simulateur et atterrissage. |
 | `finance:read` | `finance`, plus `economics` sur `flights`, `profit` sur `routes`, et le pilier de rentabilité sur `reputation` | Revenus, coûts, résultat net, marge, répartition des revenus et des coûts, résultats quotidiens ou mensuels, trésorerie actuelle, et un compte de résultat par compagnie dans un groupe ; avec `flights:read` également, revenus, coûts, résultat net et détail ligne par ligne de chaque vol. Facultatif : accordez-la uniquement si vous souhaitez rendre vos finances publiques. |
 
-Les noms de portées disponibles sont affichés dans l'écran d'intégration de la Propriété. Une clé peut contenir une ou plusieurs portées, jusqu'à sept au total. Aucune clé n'obtient `finance:read` sauf si un propriétaire la coche lors de la création de la clé.
+Les noms de portées disponibles sont affichés dans l'écran d'intégration de la Propriété. Une clé peut contenir une ou plusieurs portées, jusqu'à sept au total.
+
+<Note>
+Aucune clé n'obtient `finance:read` sauf si un propriétaire la coche lors de la création de la clé.
+</Note>
 
 ## Paramètres de requête communs
 
@@ -731,7 +755,11 @@ L'API publique ne propose pas :
 - les changements de propriété ou le retrait d'une compagnie ;
 - les webhooks personnalisés génériques, la relecture d'événements, l'historique des livraisons ou un point de terminaison de signature de webhook.
 
-Utilisez les écrans de FlyHub pour ces actions. La page suivante, [Webhooks des compagnies virtuelles](./webhooks), décrit l'intégration de notifications Discord prise en charge.
+Utilisez les écrans de FlyHub pour ces actions. La page suivante, Webhooks des compagnies virtuelles, décrit l'intégration de notifications Discord prise en charge.
+
+<Card title="Webhooks des compagnies virtuelles" icon="webhook" href="/fr/virtual-airlines/webhooks" horizontal>
+  L'intégration de notifications Discord prise en charge.
+</Card>
 
 ## Liste de contrôle de l'intégration
 

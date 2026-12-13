@@ -1,11 +1,11 @@
 ---
 title: Karriere-Kalender
 description: Plane Karriere-Einsätze, sperre deinen Dienstplan, verstehe Pünktlichkeitsboni und verschiebe angenommene Flüge in Karriere-Meine-Flüge.
+icon: "calendar-days"
+sidebarTitle: "Kalender"
 ---
 
-Der Karriere-Kalender ist die Seite zur Dienstplanung.
-
-Nachdem Dispatch Einsätze eingereicht hat, legst du sie hier auf Termine und sperrst den Dienstplan.
+Der Karriere-Kalender ist die Seite zur Dienstplanung. Nachdem Dispatch Einsätze eingereicht hat, legst du sie hier auf Termine und sperrst den Dienstplan.
 
 ## Wofür der Kalender da ist
 
@@ -20,22 +20,34 @@ Nutze den Kalender, um:
 
 ## Typischer Ablauf
 
-1. Reiche Einsätze über Dispatch ein.
-2. Öffne den Kalender.
-3. Ziehe ausstehende Flüge auf heute oder einen künftigen Termin.
-4. Nutze Automatisch zuweisen, wenn FlyHub bearbeitbare Flüge verteilen soll.
-5. Stelle sicher, dass jeder benötigte Flug ein Datum hat.
-6. Klicke auf Dienstplan abschließen.
-7. Öffne Meine Flüge.
-8. Starte die Karriereflüge unter Meine Flüge.
+<Steps>
+  <Step title="Einsätze einreichen">
+    Reiche Einsätze über Dispatch ein.
+  </Step>
+  <Step title="Kalender öffnen">
+    Öffne den Kalender.
+  </Step>
+  <Step title="Flüge auf Termine legen">
+    Ziehe ausstehende Flüge auf heute oder einen künftigen Termin. Nutze **Automatisch zuweisen**, wenn FlyHub bearbeitbare Flüge verteilen soll.
+  </Step>
+  <Step title="Jeden Termin prüfen">
+    Stelle sicher, dass jeder benötigte Flug ein Datum hat.
+  </Step>
+  <Step title="Dienstplan sperren">
+    Klicke auf **Dienstplan abschließen**.
+  </Step>
+  <Step title="Über Meine Flüge fliegen">
+    Öffne Meine Flüge und starte die Karriereflüge von dort.
+  </Step>
+</Steps>
 
 ## Dienstplan sperren
 
-Den Dienstplan abzuschließen sperrt den Plan.
+Den Dienstplan abzuschließen sperrt den Plan. Gesperrte Flüge können in Karriere-Meine-Flüge wechseln und werden fliegbar.
 
-Gesperrte Flüge können in Karriere-Meine-Flüge wechseln und werden fliegbar.
-
+<Warning>
 Nachdem ein Dienstplan gesperrt ist, lassen sich Einsätze nicht immer neu anordnen. Prüfe die Termine, bevor du bestätigst.
+</Warning>
 
 ## Datumsregeln
 
@@ -48,9 +60,9 @@ Nachdem ein Dienstplan gesperrt ist, lassen sich Einsätze nicht immer neu anord
 
 Der Karriere-Kalender kann eine Regel für den Pünktlichkeitsbonus anzeigen.
 
-Um die Barprämie zu erhalten, fliege den Einsatz am geplanten Termin.
-
-Ein Flug außerhalb des Plans kann trotzdem abgeschlossen werden, kann aber den Pünktlichkeitsbonus kosten.
+<Tip>
+Um die Barprämie zu erhalten, fliege den Einsatz am geplanten Termin. Ein Flug außerhalb des Plans kann trotzdem abgeschlossen werden, kann aber den Pünktlichkeitsbonus kosten.
+</Tip>
 
 ## Häufige Fehler
 
@@ -60,3 +72,20 @@ Ein Flug außerhalb des Plans kann trotzdem abgeschlossen werden, kann aber den 
 - Erwarten, dass nicht gesperrte Kalendereinsätze in Meine Flüge erscheinen.
 - Am falschen Tag fliegen und den Pünktlichkeitsbonus verlieren.
 - Versuchen, Flüge nach dem Sperren neu anzuordnen.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Dispatch" icon="route" href="/de/career-dispatch">
+    Einsätze erzeugen und einreichen.
+  </Card>
+  <Card title="Karriere-Meine-Flüge" icon="plane" href="/de/career-my-flights">
+    Starte deine gesperrten Karriereflüge.
+  </Card>
+  <Card title="Bid-Board" icon="gavel" href="/de/career-bid-board">
+    Monatliche Linienrouten reihen.
+  </Card>
+  <Card title="Dienstlinien" icon="list-ordered" href="/de/career-duty-lines">
+    Für dich geplante Arbeit mit mehreren Etappen.
+  </Card>
+</CardGroup>

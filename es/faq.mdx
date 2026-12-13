@@ -1,0 +1,139 @@
+---
+title: "Preguntas frecuentes y solución de problemas"
+sidebarTitle: "Preguntas y soluciones"
+description: "Respuestas rápidas a las preguntas más comunes sobre FlyHub: seguimiento, recuperación, aerolíneas bloqueadas, límites de reservas, X-Plane, puntuación y soporte."
+icon: "circle-help"
+---
+
+Respuestas rápidas a lo que más preguntan los pilotos. Haz clic en una pregunta para abrirla.
+
+## Seguimiento y vuelos
+
+<AccordionGroup>
+  <Accordion title="FlyHub no siguió mi vuelo" icon="radio-tower">
+    Revisa esto en orden:
+
+    1. **¿Iniciaste el vuelo?** Tienes que hacer clic en **Iniciar vuelo** en Mis vuelos antes de volar.
+    2. **¿Está conectado tu simulador?** MSFS se conecta automáticamente mediante SimConnect. X-Plane necesita el plugin de FlyHub instalado y que reinicies X-Plane.
+    3. **¿Estás en el aeropuerto de salida?** Aparece en la puerta de salida antes de empezar.
+    4. **¿Elegiste En línea?** Si elegiste Sin conexión, FlyHub no lee la telemetría y terminas el vuelo a mano.
+
+    Si X-Plane no se conecta, reinstala el plugin desde Ajustes y reinicia X-Plane. Si MSFS no se conecta, asegúrate de que MSFS esté abierto antes de iniciar el vuelo en FlyHub.
+
+    Más detalles: [Seguimiento en línea](/es/online-tracking).
+  </Accordion>
+
+  <Accordion title="Se cerró mi simulador. ¿Cómo recupero el vuelo?" icon="rotate-ccw">
+    1. Vuelve a abrir FlyHub lo antes posible.
+    2. Ve al **Panel** o a **Mis vuelos**.
+    3. Si la recuperación está disponible, verás **Recuperar vuelo** (botón ámbar).
+    4. Haz clic y sigue los pasos: restaura tu última posición, iguala el combustible (ZFW) y la carga de pago en el simulador, aparece en la posición restaurada y luego continúa y termina el vuelo normalmente.
+
+    <Warning>
+    Los puntos de recuperación caducan después de unas 6 horas. Pasado ese tiempo, tienes que empezar el vuelo de nuevo.
+    </Warning>
+
+    Guía completa: [Asistente de recuperación](/es/recovery-wizard).
+  </Accordion>
+
+  <Accordion title="En línea o sin conexión: ¿cuál es la diferencia?" icon="split">
+    | Modo | Cómo funciona | XP |
+    | --- | --- | --- |
+    | **En línea** | FlyHub lee la telemetría de MSFS o X-Plane | XP completa |
+    | **Sin conexión** | Tú introduces el tiempo de vuelo, la calidad del aterrizaje y otros detalles | XP reducida, según la confianza y la verosimilitud |
+
+    Usa **En línea** en PC con MSFS o X-Plane. Usa **Sin conexión** en consola, o cuando no puedas o no quieras usar telemetría.
+
+    Comparación completa: [Métodos de seguimiento](/es/tracking-methods).
+  </Accordion>
+
+  <Accordion title="Una aeronave registra valores incorrectos" icon="circle-slash">
+    Algunas aeronaves add-on no informan sus datos de la forma estándar. Revisa [Aeronaves incompatibles](/es/incompatible-aircraft). Si la tuya no aparece, repórtala en el Discord indicando tu simulador y la aeronave.
+  </Accordion>
+</AccordionGroup>
+
+## Puntuación
+
+<AccordionGroup>
+  <Accordion title="¿Por qué mi puntuación es baja?" icon="star">
+    Causas comunes:
+
+    - **Toma de contacto**: la fuerza G del aterrizaje define tu puntuación de aterrizaje. Los aterrizajes duros restan puntos.
+    - **Luces**: luces beacon, strobe o de navegación apagadas cuando deberían estar encendidas.
+    - **Tren**: retraído demasiado tarde después del despegue, o un aterrizaje con el tren arriba.
+    - **Aproximación inestable**: problemas de velocidad, velocidad vertical o senda de planeo en final.
+    - **Pista**: salida de pista, sobrepasar el final de pista o una mala zona de toma de contacto.
+    - **Accidente o slew**: condiciones de accidente o detección de teletransporte/slew.
+
+    Abre el vuelo en tu bitácora. Cada punto perdido aparece en su propia tarjeta con lo que pasó y un consejo para la próxima vez.
+
+    Todas las reglas y umbrales: [Puntuación y XP](/es/scoring-xp).
+  </Accordion>
+
+  <Accordion title="¿Por qué mi aterrizaje butter perdió puntos?" icon="feather">
+    Una toma de contacto demasiado suave (por debajo de 1.05 G) recibe una pequeña deducción, porque los aterrizajes reales de aerolínea buscan una toma firme y controlada. Consulta [Por qué se penalizan los aterrizajes Butter](/es/scoring-xp#por-qué-se-penalizan-los-aterrizajes-butter).
+  </Accordion>
+</AccordionGroup>
+
+## Planes, aerolíneas y reservas
+
+<AccordionGroup>
+  <Accordion title="No puedo reservar una aerolínea (está bloqueada)" icon="lock">
+    Con el plan gratuito Cadet tienes:
+
+    - **5 aerolíneas rotativas semanales**, que cambian cada lunes a las 00:00 UTC.
+    - **1 aerolínea mensual** que eliges tú.
+    - Todas las demás aerolíneas están bloqueadas (se ven atenuadas con un icono de candado).
+
+    Usa una de tus aerolíneas rotativas, elige tu aerolínea mensual desde el Panel o pasa a **Captain** para desbloquear todas las aerolíneas. Consulta [Precios y planes](/es/pricing-plans).
+  </Accordion>
+
+  <Accordion title="Llegué al límite de reservas" icon="calendar-x">
+    Los pilotos Cadet pueden tener hasta **6 reservas** a la vez (próximas más activas). Completa o cancela un vuelo para liberar un espacio, o pasa a **Captain** para usar el programador sin restricciones.
+  </Accordion>
+</AccordionGroup>
+
+## App de escritorio y simuladores
+
+<AccordionGroup>
+  <Accordion title="X-Plane no se conecta" icon="puzzle">
+    1. Ve a **Ajustes → Plugin de X-Plane**.
+    2. Haz clic en **Seleccionar carpeta de X-Plane** y elige tu carpeta de X-Plane 12.
+    3. Haz clic en **Instalar plugin** (o **Actualizar plugin** si ya está instalado).
+    4. **Reinicia X-Plane.** Es necesario después de cada instalación o actualización.
+    5. Inicia un vuelo en FlyHub y confirma que estás en el aeropuerto de salida.
+
+    ¿Sigue sin funcionar? Confirma que usas X-Plane 12, reinstala el plugin y vuelve a reiniciar X-Plane. Más información: [Plugin de X-Plane](/es/x-plane-plugin).
+  </Accordion>
+
+  <Accordion title="FlyHub no se abre, o dice que ya está en ejecución" icon="app-window">
+    Si **Cerrar a la bandeja** está activado (**Ajustes → App**), al hacer clic en la X FlyHub se oculta en la bandeja del sistema de Windows, junto al reloj, en lugar de cerrarse.
+
+    - **Para volver a abrirlo:** haz clic en el icono de FlyHub en la bandeja del sistema.
+    - **Para cerrarlo por completo:** haz clic derecho en el icono de la bandeja y elige **Salir**.
+  </Accordion>
+</AccordionGroup>
+
+## Modo Carrera y Virtual Airlines
+
+<CardGroup cols={2}>
+  <Card title="Solución de problemas de Carrera" icon="briefcase" href="/es/career-troubleshooting">
+    Despacho bloqueado, vuelos que faltan, solicitudes, suspensiones y cambios de saldo.
+  </Card>
+  <Card title="Solución de problemas de Virtual Airlines" icon="users" href="/es/virtual-airlines/troubleshooting">
+    Aeronaves ocupadas, demanda, vuelos rechazados, sanciones y pagos pendientes.
+  </Card>
+</CardGroup>
+
+## Consejos rápidos
+
+- Mantén FlyHub y tu simulador abiertos juntos durante todo el vuelo.
+- Reinicia X-Plane después de instalar o actualizar el plugin.
+- Usa el [overlay del simulador](/es/simulator-overlay) para terminar vuelos sin salir del simulador.
+- Revisa la página de detalle de la bitácora para ver el desglose de cada penalización.
+
+## ¿Todavía necesitas ayuda?
+
+<Card title="Pregunta en el Discord de FlyHub" icon="message-circle" href="https://discord.com/invite/87FYbV7EjZ">
+  Soporte del equipo y de la comunidad. Incluye tu simulador, el modo de seguimiento (en línea o sin conexión), tu ruta, qué pasó y qué esperabas. Las capturas ayudan.
+</Card>

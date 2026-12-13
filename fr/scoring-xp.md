@@ -1,6 +1,8 @@
 ---
 title: Score et XP
 description: Découvrez comment FlyHub note les vols, applique les pénalités, attribue l'XP et classe les pilotes en suivi en ligne et en mode hors ligne.
+icon: "star"
+sidebarTitle: "Score et XP"
 ---
 
 FlyHub utilise le score pour mesurer le degré de sécurité et de réalisme avec lequel un vol a été effectué.
@@ -113,23 +115,26 @@ Dans la communauté de la simulation, un atterrissage « butter » (un toucher s
 
 ### Ce qui pose problème dans un atterrissage butter
 
-1. **Vous consommez de la piste en flottant**
-   Un toucher très doux signifie généralement qu'on maintient l'arrondi et que l'avion flotte juste au-dessus de la piste. Aux vitesses d'approche typiques d'un avion de ligne, on parcourt environ 70 m (230 ft) chaque seconde. Quelques secondes de flottement peuvent placer le toucher à des centaines de mètres au-delà de la zone de toucher. Les distances d'atterrissage publiées supposent un arrondi et un toucher normaux, si bien que chaque mètre de flottement est retiré de votre marge de sécurité. Les sorties de piste et les dépassements de piste font partie des accidents d'avion de ligne les plus courants, et les atterrissages longs et flottants en sont une cause bien connue.
-
-2. **L'avion met du temps à « comprendre » qu'il a atterri**
-   Les spoilers sol, le freinage automatique et l'inversion de poussée dépendent de la détection par l'avion qu'il est au sol (capteurs de poids sur les roues et mise en rotation des roues). Un toucher à peine perceptible peut retarder cette détection. Tant que les spoilers ne sont pas sortis, les ailes produisent encore de la portance, les roues supportent moins de poids, le freinage est plus faible et l'avion risque davantage de déraper ou de rebondir.
-
-3. **Moins d'adhérence sur une piste mouillée ou contaminée**
-   Sur une piste mouillée, un toucher positif fait traverser le film d'eau aux pneus afin qu'ils accrochent le revêtement. Un toucher délicat laisse les pneus glisser sur l'eau, ce qui augmente le risque d'aquaplanage. Les manuels de formation des constructeurs recommandent précisément un toucher ferme sur les pistes mouillées et contaminées.
-
-4. **Contrôle moins bon par vent de travers et rafales**
-   Flotter par vent de travers laisse plus de temps au vent pour pousser l'avion latéralement ou le faire dériver hors de l'axe. Poser les roues fermement permet aux pneus et à la direction de la roulette de nez de reprendre le contrôle directionnel.
-
-5. **Risque plus élevé de talonnage et de rebonds**
-   Prolonger l'arrondi signifie tirer le nez plus haut pendant que la vitesse diminue. Cela augmente le risque de talonnage, et un toucher tardif et doux, alors que les ailes portent encore, se transforme souvent en rebond.
-
-6. **Un atterrissage ferme n'est pas un atterrissage dur**
-   Les avions de ligne sont conçus pour absorber des touchers positifs normaux à chaque vol. Un atterrissage ferme reste largement dans les limites de conception de l'avion et ne l'endommage pas. Les inspections structurelles ne deviennent nécessaires qu'à des impacts beaucoup plus forts, que FlyHub note dans les plages Sévère et Structurel.
+<AccordionGroup>
+  <Accordion title="Vous consommez de la piste en flottant">
+    Un toucher très doux signifie généralement qu'on maintient l'arrondi et que l'avion flotte juste au-dessus de la piste. Aux vitesses d'approche typiques d'un avion de ligne, on parcourt environ 70 m (230 ft) chaque seconde. Quelques secondes de flottement peuvent placer le toucher à des centaines de mètres au-delà de la zone de toucher. Les distances d'atterrissage publiées supposent un arrondi et un toucher normaux, si bien que chaque mètre de flottement est retiré de votre marge de sécurité. Les sorties de piste et les dépassements de piste font partie des accidents d'avion de ligne les plus courants, et les atterrissages longs et flottants en sont une cause bien connue.
+  </Accordion>
+  <Accordion title="L'avion met du temps à « comprendre » qu'il a atterri">
+    Les spoilers sol, le freinage automatique et l'inversion de poussée dépendent de la détection par l'avion qu'il est au sol (capteurs de poids sur les roues et mise en rotation des roues). Un toucher à peine perceptible peut retarder cette détection. Tant que les spoilers ne sont pas sortis, les ailes produisent encore de la portance, les roues supportent moins de poids, le freinage est plus faible et l'avion risque davantage de déraper ou de rebondir.
+  </Accordion>
+  <Accordion title="Moins d'adhérence sur une piste mouillée ou contaminée">
+    Sur une piste mouillée, un toucher positif fait traverser le film d'eau aux pneus afin qu'ils accrochent le revêtement. Un toucher délicat laisse les pneus glisser sur l'eau, ce qui augmente le risque d'aquaplanage. Les manuels de formation des constructeurs recommandent précisément un toucher ferme sur les pistes mouillées et contaminées.
+  </Accordion>
+  <Accordion title="Contrôle moins bon par vent de travers et rafales">
+    Flotter par vent de travers laisse plus de temps au vent pour pousser l'avion latéralement ou le faire dériver hors de l'axe. Poser les roues fermement permet aux pneus et à la direction de la roulette de nez de reprendre le contrôle directionnel.
+  </Accordion>
+  <Accordion title="Risque plus élevé de talonnage et de rebonds">
+    Prolonger l'arrondi signifie tirer le nez plus haut pendant que la vitesse diminue. Cela augmente le risque de talonnage, et un toucher tardif et doux, alors que les ailes portent encore, se transforme souvent en rebond.
+  </Accordion>
+  <Accordion title="Un atterrissage ferme n'est pas un atterrissage dur">
+    Les avions de ligne sont conçus pour absorber des touchers positifs normaux à chaque vol. Un atterrissage ferme reste largement dans les limites de conception de l'avion et ne l'endommage pas. Les inspections structurelles ne deviennent nécessaires qu'à des impacts beaucoup plus forts, que FlyHub note dans les plages Sévère et Structurel.
+  </Accordion>
+</AccordionGroup>
 
 Les passagers apprécient un atterrissage en douceur, et FlyHub ne pénalise pas les touchers doux mais positifs : tout ce qui se situe entre 1,05 G et 1,40 G obtient un 10 complet. Ce qu'il ne récompense pas, c'est la poursuite du chiffre le plus doux possible au détriment de la piste, du freinage et du contrôle.
 
@@ -143,10 +148,12 @@ Les passagers apprécient un atterrissage en douceur, et FlyHub ne pénalise pas
 
 ### Comment atterrir dans la plage cible
 
+<Tip>
 - Effectuez une approche stable et visez les repères de la zone de toucher, et non le toucher le plus doux possible.
 - Arrondissez pour arrêter la descente, et non pour empêcher l'avion de toucher la piste. Une fois l'attitude fixée, laissez l'avion se poser sur la piste.
 - Ne maintenez pas l'avion au-dessus de la piste pour réduire les derniers pieds par minute.
 - Sur les pistes mouillées, les pistes courtes ou par rafales de vent de travers, prévoyez un toucher volontairement ferme.
+</Tip>
 
 ## Notation de la piste
 
@@ -187,7 +194,11 @@ Ces contrôles visent à repérer une utilisation dangereuse de la piste, et non
 
 Lorsque FlyHub peut faire correspondre le titre de l'avion du simulateur à un profil d'avion publié, il applique les limites de cet avion. Les contrôles sont ainsi plus réalistes qu'avec une seule limite générique pour tous les avions.
 
-La correspondance de l'avion repose sur les informations d'avion transmises par le simulateur. Si FlyHub ne peut pas faire la correspondance avec certitude, ces contrôles propres à l'avion sont ignorés. Votre vol n'est pas pénalisé pour une limite que FlyHub ne peut pas vérifier.
+La correspondance de l'avion repose sur les informations d'avion transmises par le simulateur.
+
+<Note>
+Si FlyHub ne peut pas faire la correspondance avec certitude, ces contrôles propres à l'avion sont ignorés. Votre vol n'est pas pénalisé pour une limite que FlyHub ne peut pas vérifier.
+</Note>
 
 ### Configuration des volets
 
@@ -250,7 +261,9 @@ FlyHub ne peut appliquer des pénalités fondées sur l'OFP que lorsque les donn
 
 L'OFP peut être en kilogrammes ou en livres. FlyHub convertit les valeurs de l'OFP pour les faire correspondre à la télémétrie du simulateur avant de les comparer.
 
+<Note>
 Si FlyHub ne dispose pas d'un champ requis de l'OFP, si les unités de l'OFP sont peu claires ou si l'échantillon de télémétrie n'est pas disponible, FlyHub ignore cette pénalité précise au lieu de deviner.
+</Note>
 
 Les contrôles fondés sur l'OFP comprennent :
 
@@ -339,7 +352,9 @@ FlyHub cherche la valeur de l'OFP dans cet ordre :
 2. Carburant prévu au décollage.
 3. Carburant prévu au ramp moins le carburant de roulage.
 
+<Note>
 La pénalité ne concerne que le sous-approvisionnement. FlyHub ne pénalise pas un pilote qui prend plus de carburant que le minimum ou le carburant prévu au décollage.
+</Note>
 
 Le rapport de vol peut afficher :
 
@@ -374,7 +389,9 @@ Landing fuel: 700 kg
 Result: insufficient fuel reserves
 ```
 
+<Warning>
 Les réserves de carburant insuffisantes sont considérées comme un problème majeur de gestion du carburant. Lorsque ce contrôle s'applique, il retire 2,00 points du score de vol.
+</Warning>
 
 Le rapport de vol peut afficher :
 
@@ -438,7 +455,8 @@ La pénalité de ponctualité au départ est plafonnée à 2,50 points.
 
 Exemple :
 
-```text
+<CodeGroup>
+```text À l'heure
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -446,7 +464,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text En retard
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -454,13 +472,14 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text En avance
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
 Le rapport de vol peut afficher :
 
@@ -472,7 +491,9 @@ Le rapport de vol peut afficher :
 - La pénalité par minute.
 - La pénalité maximale de ponctualité au départ.
 
+<Info>
 Cette pénalité concerne uniquement le Mode Carrière. Elle ne s'applique pas au suivi du Vol libre standard.
+</Info>
 
 ### Marqueurs d'événements opérationnels
 
@@ -556,7 +577,9 @@ Les pénalités de rebond dépendent du nombre de rebonds détectés et de la gr
 
 ## Détection de crash
 
+<Warning>
 La détection de crash ramène le score de vol et l'XP à 0.
+</Warning>
 
 FlyHub peut considérer un vol comme un crash lorsque l'atterrissage ou les données de vol montrent un comportement dangereux grave, comme :
 
@@ -599,7 +622,9 @@ La pénalité d'axe n'est calculée qu'au-delà de la tolérance applicable et e
 
 Dans le rapport de vol, une bannière des conditions nomme simplement ce qui a rendu l'atterrissage plus difficile, comme un vent de travers, un cisaillement de vent ou une piste glissante. Lorsque l'indulgence a été appliquée, elle affiche **Notation plus facile** ainsi que la tolérance d'axe élargie, le toucher plus ferme autorisé et les points économisés. Si votre atterrissage était propre de toute façon, elle indique qu'aucune aide n'était nécessaire. Les données brutes de vent, de surface de piste et de déclenchement se trouvent sous **Données techniques**.
 
+<Note>
 Cela n'efface pas les manœuvres dangereuses. Les sorties de piste, les dépassements, les impacts sur l'avion, les crashs et les dépassements des limites de vent de l'avion sont toujours évalués normalement.
+</Note>
 
 ## Revue du score du suivi en ligne
 
@@ -663,7 +688,9 @@ Cela peut inclure :
 - Les problèmes opérationnels.
 - Toute information complémentaire demandée par le déroulement du vol.
 
+<Warning>
 Le debriefing doit correspondre à ce qui s'est réellement passé. Saisir un debriefing parfait pour chaque vol ne protégera pas automatiquement le score si le timing, les points de contrôle ou la vraisemblance de la route ne sont pas cohérents.
+</Warning>
 
 ### Multiplicateur d'XP hors ligne
 
@@ -750,4 +777,24 @@ Voici les raisons les plus fréquentes pour lesquelles un vol obtient un score i
 - Oublier des points de contrôle hors ligne.
 - Saisir des données de debriefing hors ligne qui ne correspondent pas à la route ou au timing.
 
+<Tip>
 La meilleure façon d'améliorer votre score est de voler la procédure complète proprement : planifiez le vol, utilisez le bon mode de suivi, volez stable, gérez les systèmes de l'avion, atterrissez dans la zone de toucher, restez sur la piste et examinez le rapport de vol après coup.
+
+</Tip>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Profil et carnet de vol" icon="book-open" href="/fr/profile-logbook">
+    Ouvrez une entrée de vol et consultez son rapport.
+  </Card>
+  <Card title="Mode manuel et hors ligne" icon="clipboard-check" href="/fr/manual-mode">
+    Le suivi hors ligne et les points de contrôle, étape par étape.
+  </Card>
+  <Card title="Classement" icon="trophy" href="/fr/leaderboard">
+    Voyez comment se classent votre XP et vos scores.
+  </Card>
+  <Card title="OFP SimBrief" icon="file-text" href="/fr/simbrief-ofp-generation">
+    Générez l'OFP utilisé pour les contrôles de masse et de carburant.
+  </Card>
+</CardGroup>

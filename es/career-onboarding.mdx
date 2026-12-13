@@ -1,6 +1,8 @@
 ---
 title: Incorporación a la Carrera
 description: Crea tu piloto de Carrera, elige la dificultad, escoge una aerolínea inicial, haz la entrevista, elige una base y firma tu primer contrato.
+icon: "user-plus"
+sidebarTitle: "Crea tu piloto"
 ---
 
 La incorporación a la Carrera crea el piloto de Carrera y las condiciones iniciales de la partida seleccionada.
@@ -13,14 +15,29 @@ Cada partida nueva empieza la incorporación desde cero. Para crear una, abre **
 
 Durante la incorporación:
 
-1. Creas tu piloto de Carrera.
-2. Eliges nacionalidad e identidad de piloto.
-3. Eliges una dificultad.
-4. Escoges una oferta de aerolínea inicial.
-5. Eliges una ruta de entrenamiento o una familia de aviones.
-6. Completas la entrevista.
-7. Eliges una base válida.
-8. Firmas el primer contrato.
+<Steps>
+  <Step title="Crea tu piloto de Carrera">
+    Crea tu piloto de Carrera y elige nacionalidad e identidad del piloto.
+  </Step>
+  <Step title="Elige una dificultad">
+    Consulta [Dificultad](#dificultad).
+  </Step>
+  <Step title="Elige una aerolínea inicial">
+    Elige una oferta de aerolínea inicial. Consulta [Aerolínea inicial](#aerolínea-inicial).
+  </Step>
+  <Step title="Elige una ruta de entrenamiento">
+    Elige una ruta de entrenamiento o una familia de aeronaves. Consulta [Ruta de entrenamiento](#ruta-de-entrenamiento).
+  </Step>
+  <Step title="Haz la entrevista">
+    Consulta [Entrevista](#entrevista).
+  </Step>
+  <Step title="Elige una base">
+    Elige una base válida. Consulta [Selección de base](#selección-de-base).
+  </Step>
+  <Step title="Firma tu primer contrato">
+    Consulta [Primer contrato](#primer-contrato).
+  </Step>
+</Steps>
 
 Al terminar la incorporación, la partida seleccionada tiene un empleador, una base, un contrato y un primer camino hacia el despacho. Su bitácora de Carrera, estadísticas, Pasaporte, finanzas, habilitaciones, logros, calendario y progresión son independientes de tus otras partidas.
 
@@ -40,7 +57,9 @@ La dificultad también afecta la calidad de las aerolíneas iniciales disponible
 - Normal es más equilibrada.
 - Difícil empieza con menos opciones y una progresión más exigente.
 
+<Tip>
 Elige la dificultad según la presión que quieras. Difícil está pensada para que el dinero, la reputación y las decisiones de entrenamiento pesen más.
+</Tip>
 
 ## Aerolínea inicial
 
@@ -69,7 +88,9 @@ Esto determina la familia de aviones en la que se basa tu entrenamiento inicial.
 
 La entrevista forma parte del proceso de contratación.
 
+<Warning>
 Las entrevistas usan 10 preguntas y tienen una ventana de 48 horas una vez abiertas.
+</Warning>
 
 En la incorporación inicial, la entrevista normalmente no te impide empezar el Modo Carrera, pero la puntuación puede afectar el nivel salarial de la oferta.
 
@@ -91,9 +112,10 @@ Tu base determina dónde empieza tu carrera y puede influir en el despacho, los 
 
 El primer contrato depende del estado de tu habilitación de tipo.
 
-Si ya tienes la habilitación de tipo de Carrera seleccionada, puedes entrar como Primer oficial.
-
-Si no tienes la habilitación de tipo, puedes empezar como Aprendiz de primer oficial.
+| Tu habilitación de tipo | Dónde puedes empezar |
+| --- | --- |
+| Ya tienes la habilitación de tipo de Carrera seleccionada | Primer oficial |
+| No tienes la habilitación de tipo | Primer oficial en entrenamiento |
 
 Los contratos de entrenamiento normalmente pagan menos que un empleo normal. Pueden incluir apoyo patrocinado, como ayuda para vivienda, según la oferta.
 
@@ -115,3 +137,20 @@ Una vez firmado el primer contrato:
 - Abrir una entrevista y dejar que expire la ventana.
 - Elegir una base sin pensar desde dónde quieres volar.
 - Esperar el despacho completo antes de cumplir los requisitos de entrenamiento o de contrato.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Partidas de Carrera" icon="save" href="/es/career-saves">
+    Cómo funcionan las ranuras de partida y el cambio entre ellas.
+  </Card>
+  <Card title="Panel de Carrera" icon="layout-dashboard" href="/es/career-dashboard">
+    Tu centro de mando después de firmar.
+  </Card>
+  <Card title="Habilitaciones de tipo y entrenamiento" icon="graduation-cap" href="/es/career-type-ratings-training">
+    Cómo funciona tu primer contrato de entrenamiento.
+  </Card>
+  <Card title="Base y ubicación" icon="map-pin" href="/es/career-base-location">
+    Por qué importa la base que elijas.
+  </Card>
+</CardGroup>

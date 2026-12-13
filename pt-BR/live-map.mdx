@@ -1,6 +1,8 @@
 ---
 title: "Mapa ao vivo"
 description: "Acompanhe o tráfego ao vivo da FlyHub, filtre voos e incorpore um mapa da companhia aérea no seu site."
+icon: "radar"
+sidebarTitle: "Mapa ao vivo"
 ---
 
 O Mapa ao vivo mostra o tráfego ativo da FlyHub em um mapa-múndi.
@@ -81,7 +83,9 @@ Eles mostram:
 - Trajetória quando há pontos suficientes.
 - Rótulos da rota e dos waypoints do OFP quando disponíveis.
 
+<Note>
 Se a telemetria ficar desatualizada, o voo pode sumir do mapa até ser atualizado novamente.
+</Note>
 
 ## Voos offline
 
@@ -97,7 +101,9 @@ Voos offline podem mostrar:
 - Distância restante.
 - Fase atual quando disponível.
 
+<Note>
 Os marcadores offline se movem de forma diferente dos marcadores com telemetria online, porque a posição é estimada.
+</Note>
 
 ## Camadas do mapa
 
@@ -161,16 +167,30 @@ Deixe um filtro de fora para incluir todos os voos desse filtro. Sem a configura
 
 Os filtros se combinam: `airline=FHW&airport=EGLL` mostra apenas voos FHW que partem de ou chegam a EGLL. O filtro de companhia aérea compara o ICAO da companhia do voo, não um prefixo de indicativo. Rastreamento se refere à telemetria online ou ao progresso offline, não ao VATSIM ou IVAO.
 
-Para mudar o tráfego exibido, edite a URL `src` do iframe. Esses filtros controlam apenas a exibição do tráfego público; não concedem acesso a dados privados nem exigem chave de API.
+Para mudar o tráfego exibido, edite a URL `src` do iframe.
+
+<Info>
+Esses filtros controlam apenas a exibição do tráfego público; não concedem acesso a dados privados nem exigem chave de API.
+</Info>
 
 O mapa se atualiza automaticamente. O link **FlyHub** abre o Mapa ao vivo completo do site em uma nova aba.
 
 ### Mapa vazio ou incorporação que não carrega
 
-- **Nenhum voo ao vivo corresponde a esses filtros:** pode não haver voos ativos para a companhia aérea selecionada, ou os outros filtros podem estar excluindo esses voos. Remova ou amplie os parâmetros de filtro na URL do iframe.
-- **Esperando a rede de rotas inteira:** o Mapa ao vivo mostra os voos que estão sendo rastreados no momento. Ele não mostra todas as rotas programadas quando ninguém está voando nelas.
-- **Incorporação em branco ou cortada:** use a URL `/embed/live-map` e aumente a altura do elemento HTML. A página normal `/live-map` e outras páginas da FlyHub não podem ser incorporadas.
-- **Seu site bloqueia incorporações externas:** verifique se as configurações de incorporação permitem conteúdo de `https://flyhub.app`.
+<AccordionGroup>
+  <Accordion title="Nenhum voo ao vivo corresponde a esses filtros">
+    Pode não haver voos ativos para a companhia aérea selecionada, ou os outros filtros podem estar excluindo esses voos. Remova ou amplie os parâmetros de filtro na URL do iframe.
+  </Accordion>
+  <Accordion title="Esperando a rede de rotas inteira">
+    O Mapa ao vivo mostra os voos que estão sendo rastreados no momento. Ele não mostra todas as rotas programadas quando ninguém está voando nelas.
+  </Accordion>
+  <Accordion title="Incorporação em branco ou cortada">
+    Use a URL `/embed/live-map` e aumente a altura do elemento HTML. A página normal `/live-map` e outras páginas da FlyHub não podem ser incorporadas.
+  </Accordion>
+  <Accordion title="Seu site bloqueia incorporações externas">
+    Verifique se as configurações de incorporação permitem conteúdo de `https://flyhub.app`.
+  </Accordion>
+</AccordionGroup>
 
 ## Comportamento de atualização
 
@@ -182,7 +202,26 @@ Se um voo selecionado desaparecer ou ficar desatualizado, a FlyHub limpa a sele�
 
 ## Erros comuns
 
+<Warning>
 - Esperar que voos offline mostrem telemetria real.
 - Pesquisar enquanto um cartão de voo está selecionado.
 - Supor que todo voo ativo é público ou visível.
 - Esperar que um voo online desatualizado continue no mapa para sempre.
+</Warning>
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Rastreamento online" icon="radio-tower" href="/pt-BR/online-tracking">
+    Como a telemetria coloca o seu voo no mapa.
+  </Card>
+  <Card title="Modo manual e offline" icon="pencil" href="/pt-BR/manual-mode">
+    Como os voos offline estimam o progresso.
+  </Card>
+  <Card title="Voo ativo" icon="plane" href="/pt-BR/active-flight">
+    Acompanhe e finalize o seu voo atual.
+  </Card>
+  <Card title="Eventos de rede" icon="calendar-clock" href="/pt-BR/network-events">
+    Eventos da VATSIM e da IVAO e detecção de rede.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "Network Events"
 description: "Find VATSIM and IVAO events in Free Flight, book matching FlyHub routes, and earn event credit and event-network XP bonuses."
+icon: "radio"
+sidebarTitle: "Network events"
 ---
 
 Network Events is a Free Flight page for pilots who want to join upcoming VATSIM and IVAO events through FlyHub.
@@ -48,7 +50,9 @@ You can show:
 - IVAO only.
 - Both VATSIM and IVAO.
 
+<Note>
 At least one network must stay selected.
+</Note>
 
 ## Official event page
 
@@ -62,7 +66,9 @@ This is useful for:
 - Briefings or scenery notes.
 - Discord/forum links when the event provider includes them.
 
+<Warning>
 FlyHub booking is separate from the official event page. If the network event requires signup, slot booking, or special instructions, follow the official event page too.
+</Warning>
 
 ## Event route scopes
 
@@ -157,7 +163,9 @@ You can filter by:
 - Flight time range.
 - Historical year when Historical is selected.
 
+<Tip>
 Use **Search** after changing filters. This prevents the route list from refreshing on every small filter change.
+</Tip>
 
 Use **Clear** to reset the route filters.
 
@@ -183,17 +191,41 @@ This means the year list changes based on the event, route scope, airline filter
 
 To book a flight from a network event:
 
-1. Open **Free Flight > Events**.
-2. Select **Network Events**.
-3. Choose VATSIM, IVAO, or both.
-4. Select an event.
-5. Open the official event page if you need the event rules or network signup.
-6. Choose the route scope you want to fly.
-7. Select Active, Historical, or VIP depending on your plan.
-8. Apply any airline, aircraft, distance, time, or year filters.
-9. Choose the aircraft if the route has more than one aircraft option.
-10. Click **Book**.
-11. Open **My Flights** and start the booking from there.
+<Steps>
+  <Step title="Open Events">
+    Open **Free Flight > Events**.
+  </Step>
+  <Step title="Select Network Events">
+    Select **Network Events**.
+  </Step>
+  <Step title="Choose the network">
+    Choose VATSIM, IVAO, or both.
+  </Step>
+  <Step title="Select an event">
+    Select an event.
+  </Step>
+  <Step title="Check the official event page">
+    Open the official event page if you need the event rules or network signup.
+  </Step>
+  <Step title="Choose the route scope">
+    Choose the route scope you want to fly.
+  </Step>
+  <Step title="Choose the route source">
+    Select Active, Historical, or VIP depending on your plan.
+  </Step>
+  <Step title="Apply filters">
+    Apply any airline, aircraft, distance, time, or year filters.
+  </Step>
+  <Step title="Choose the aircraft">
+    Choose the aircraft if the route has more than one aircraft option.
+  </Step>
+  <Step title="Book">
+    Click **Book**.
+  </Step>
+  <Step title="Start it from My Flights">
+    Open **My Flights** and start the booking from there.
+  </Step>
+</Steps>
 
 Event bookings appear in My Flights with an Event badge and event details.
 
@@ -211,7 +243,9 @@ This protects future event statistics and achievements from being inflated by ac
 
 An event flight can count for your event stats when it is booked through the Events page and started on time.
 
+<Info>
 The important time is when you start tracking the flight, not when you land.
+</Info>
 
 To count for event progression:
 
@@ -282,21 +316,41 @@ Examples:
 | IVAO event | IVAO | Eligible for the 100% event-network XP bonus if presence is verified. |
 | IVAO event | VATSIM | Not eligible for the event-network XP bonus. |
 
+<Note>
 If the event-network bonus applies, it replaces the normal 10% network bonus for that flight. The bonuses do not stack.
+</Note>
 
 ## How to make sure the XP bonus applies
 
 Before flying:
 
-1. Open **Settings**.
-2. Add your VATSIM CID or IVAO VID.
-3. Book the event flight from **Free Flight > Events**.
-4. Start the flight from **My Flights** within the event credit window.
-5. Connect to the same network as the event before or near the start of the flight.
-6. Stay connected for at least 80% of the flight.
-7. Complete the flight normally.
+<Steps>
+  <Step title="Open Settings">
+    Open **Settings**.
+  </Step>
+  <Step title="Add your network ID">
+    Add your VATSIM CID or IVAO VID.
+  </Step>
+  <Step title="Book from Events">
+    Book the event flight from **Free Flight > Events**.
+  </Step>
+  <Step title="Start within the credit window">
+    Start the flight from **My Flights** within the event credit window.
+  </Step>
+  <Step title="Connect to the event network">
+    Connect to the same network as the event before or near the start of the flight.
+  </Step>
+  <Step title="Stay connected">
+    Stay connected for at least 80% of the flight.
+  </Step>
+  <Step title="Complete the flight">
+    Complete the flight normally.
+  </Step>
+</Steps>
 
+<Warning>
 If you disconnect for too much of the flight, use the wrong network, use the wrong network account, or do not have your network ID saved, FlyHub may not award the event-network XP bonus.
+</Warning>
 
 ## Manual flights and events
 
@@ -321,10 +375,26 @@ If no events appear, check:
 
 ## Related guides
 
-- [Free Flight Mode](/free-flight-mode)
-- [Schedules](/schedules)
-- [Historical Routes](/historical-routes)
-- [VIP Ops](/vip-ops)
-- [My Flights](/my-flights)
-- [Scoring and XP](/scoring-xp)
-- [Online Tracking](/online-tracking)
+<CardGroup cols={2}>
+  <Card title="Free Flight Mode" icon="plane-takeoff" href="/free-flight-mode">
+    Overview of Free Flight pages and access.
+  </Card>
+  <Card title="Schedules" icon="list-filter" href="/schedules">
+    The Active route source.
+  </Card>
+  <Card title="Historical Routes" icon="history" href="/historical-routes">
+    The Historical route source.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/vip-ops">
+    The VIP route source.
+  </Card>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Start your event booking.
+  </Card>
+  <Card title="Scoring and XP" icon="star" href="/scoring-xp">
+    Network and event XP bonuses.
+  </Card>
+  <Card title="Online Tracking" icon="radio-tower" href="/online-tracking">
+    Telemetry and network detection.
+  </Card>
+</CardGroup>

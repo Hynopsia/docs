@@ -1,9 +1,9 @@
 ---
 title: Identidade e perfil da companhia
 description: Configure a identidade, a marca, o perfil público e as políticas para pilotos de uma companhia.
+icon: "palette"
+sidebarTitle: "Identidade e perfil"
 ---
-
-# Gerenciar companhia: Identidade e perfil
 
 Use **Identidade e perfil** para manter a identidade pública da companhia, a marca, o conteúdo de boas-vindas, os requisitos para pilotos e as políticas operacionais.
 
@@ -19,13 +19,17 @@ Você pode configurar:
 - resumo público: até 2.000 caracteres;
 - logotipo redondo e logotipo horizontal.
 
+<Note>
 O país exibido no perfil público é derivado do aeroporto base escolhido. Ele não é um campo separado editável.
+</Note>
 
 ## Marca e conteúdo público
 
 O perfil pode incluir um banner, um logotipo redondo, um logotipo horizontal, uma página inicial publicada, requisitos para pilotos e uma mensagem de boas-vindas. Use o Editor Básico para a formatação e a mídia compatíveis. O editor HTML e CSS está disponível para a página inicial e os requisitos quando você precisar de mais controle.
 
+<Info>
 Antes de publicar, o FlyHub higieniza o conteúdo e remove scripts, formulários, manipuladores e links não seguros. Links válidos precisam usar HTTPS ou mailto, e as imagens precisam vir de fontes aprovadas.
+</Info>
 
 ## Salvar e publicar
 
@@ -63,7 +67,9 @@ As regras de voo e as regras para pilotos são salvas em conjunto com **Publicar
 - **Mínimo de voos mensais**: pilotos abaixo desse número em um mês UTC encerrado são removidos automaticamente e perdem as funções. Novos membros pulam o primeiro mês. Defina 0 para desativar.
 - **Última atividade**: pilotos sem nenhum voo concluído na VA nesse número de dias são removidos automaticamente e perdem as funções. Pilotos que nunca voaram são contados a partir da data em que entraram. Defina 0 para desativar.
 
+<Note>
 Somente voos de VA concluídos contam para essas regras. O proprietário nunca é removido automaticamente.
+</Note>
 
 ## Permissões e grupos
 
@@ -83,3 +89,17 @@ Em um grupo, uma companhia operadora mantém a própria identidade, o código IC
 ## Se salvar ou carregar falhar
 
 Verifique o formato dos campos, a disponibilidade do ICAO, a elegibilidade da base, o saldo, os limites de conteúdo e os requisitos de moderação. Recarregue a seção se ela continuar em estado de carregamento e siga a ação exibida pela página.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Pessoas da companhia" icon="users" href="/pt-BR/virtual-airlines/manage-people">
+    Candidaturas, elenco e funções da equipe.
+  </Card>
+  <Card title="Gerenciar aeroportos da companhia" icon="map-pin" href="/pt-BR/virtual-airlines/manage-airports">
+    Monte a rede de aeroportos e os hubs da companhia.
+  </Card>
+  <Card title="Recompensas da companhia" icon="award" href="/pt-BR/virtual-airlines/manage-rewards">
+    Postos da companhia, conquistas e acesso a aeronaves.
+  </Card>
+</CardGroup>

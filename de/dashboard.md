@@ -1,6 +1,8 @@
 ---
 title: "Dashboard"
 description: "Verstehe das Dashboard für Freien Flug, die Karte für die nächste Mission, die Airline-Rotation, die monatliche Airline-Wahl, Statistiken und Schnellzugriffe."
+icon: "layout-dashboard"
+sidebarTitle: "Dashboard"
 ---
 
 Das Dashboard ist die zentrale Anlaufstelle für den Modus Freier Flug.
@@ -11,7 +13,9 @@ Das Dashboard ist die zentrale Anlaufstelle für den Modus Freier Flug.
 
 Nutze es, um zu sehen, was als Nächstes fliegen ansteht, deinen Zugang zu Airlines im kostenlosen Tarif zu prüfen, deine Pilotenstatistiken anzusehen und zu den wichtigsten Seiten des Freien Flugs zu springen.
 
-Der Karrieremodus hat sein eigenes Karriere-Dashboard und eigene Fortschrittsseiten.
+<Note>
+Der Karrieremodus hat sein eigenes [Karriere-Dashboard](/de/career-dashboard) und eigene Fortschrittsseiten.
+</Note>
 
 ## Was das Dashboard zeigt
 
@@ -41,7 +45,9 @@ Der Streifen Nächste Mission zeigt die wichtigste Aktion im Moment.
 | Aktiver Flug | Mission fortsetzen | Öffnet Aktiver Flug, damit du weiter verfolgen oder beenden kannst. |
 | Wiederherstellbarer Flug | Flug wiederherstellen | Öffnet den Wiederherstellungsassistenten für einen unterbrochenen Online-Flug. |
 
+<Info>
 FlyHub priorisiert aktive Flüge zuerst. Wenn du einen aktiven Flug und mehrere anstehende Flüge hast, wird der aktive Flug als nächste Mission angezeigt.
+</Info>
 
 ## Bordkarte
 
@@ -96,14 +102,21 @@ Cadet-Nutzer können für den aktuellen UTC-Monat eine zusätzliche Airline wäh
 
 Wenn du noch keine gewählt hast:
 
-1. Öffne das Dashboard.
-2. Finde den Bereich Monatliche persönliche Airline.
-3. Wähle die Airline, die du willst.
-4. Klicke auf Airline fixieren.
+<Steps>
+  <Step title="Dashboard öffnen">
+    Öffne das Dashboard und finde den Bereich Monatliche persönliche Airline.
+  </Step>
+  <Step title="Airline wählen">
+    Wähle die Airline, die du willst.
+  </Step>
+  <Step title="Auf Airline fixieren klicken">
+    Klicke auf **Airline fixieren**. Sie bleibt bis zum nächsten UTC-Monat verfügbar.
+  </Step>
+</Steps>
 
-Nachdem du die monatliche Airline fixiert hast, bleibt sie bis zum nächsten UTC-Monat verfügbar.
-
+<Warning>
 Du kannst die monatliche Airline im selben UTC-Monat nicht mehr ändern.
+</Warning>
 
 ## Premium-Hinweis
 
@@ -167,12 +180,33 @@ Du kannst:
 - Weiter verfolgen und im aktuellen Ablauf bleiben.
 - Zurücksetzen und verlassen. Dabei werden aktive Buchungen im Freien Flug nach Möglichkeit zurück in Meine Flüge verschoben.
 
+<Warning>
 Setze nicht zurück, wenn du nicht verstehst, dass der aktuelle aktive Status gelöscht werden kann.
+</Warning>
 
 ## Häufige Fehler
 
+<Warning>
 - Im Dashboard für Freien Flug nach Karriereaufgaben suchen.
 - Die wöchentliche Airline-Rotation als kostenloser Nutzer ignorieren.
 - Vergessen, dass die monatliche Airline für den UTC-Monat fixiert ist.
 - Erwarten, dass Flug wiederherstellen erscheint, obwohl kein aktueller Online-Wiederherstellungsstand existiert.
 - Den Freien Flug verlassen, während ein Flug aktiv ist, ohne die Bestätigung zu lesen.
+</Warning>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Flugpläne" icon="search" href="/de/schedules">
+    Finde und buche eine Strecke.
+  </Card>
+  <Card title="Meine Flüge" icon="list-checks" href="/de/my-flights">
+    Starte und verwalte deine Buchungen in der Warteschlange.
+  </Card>
+  <Card title="Preise und Tarife" icon="credit-card" href="/de/pricing-plans">
+    Was Captain freischaltet.
+  </Card>
+  <Card title="Bestenliste" icon="trophy" href="/de/leaderboard">
+    Die vollständige Rangliste im Freien Flug.
+  </Card>
+</CardGroup>

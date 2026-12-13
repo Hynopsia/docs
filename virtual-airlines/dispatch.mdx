@@ -1,11 +1,11 @@
 ---
 title: Virtual Airlines Dispatch
 description: Build and book a Virtual Airlines operation.
+icon: "clipboard-list"
+sidebarTitle: "Dispatch"
 ---
 
-# Dispatch
-
-Use VA Dispatch to turn an airline opportunity, event, charter, or tour leg into a bookable flight. Dispatch guides you through the operation type, airline, route, aircraft, and payload before placing the flight in [My Flights](./my-flights).
+Use VA Dispatch to turn an airline opportunity, event, charter, or tour leg into a bookable flight. Dispatch guides you through the operation type, airline, route, aircraft, and payload before placing the flight in [My Flights](/virtual-airlines/my-flights).
 
 Dispatch is also the commercial checkpoint before the flight. The quote combines finite market demand, the airline's price and reputation, service frequency, aircraft capacity, condition, and weight limits. It is not the same thing as the aircraft's maximum seats or cargo weight.
 
@@ -26,15 +26,35 @@ The source may lock some choices. For example, an event or tour leg can lock the
 
 ## Book a flight
 
-1. Open Dispatch from the VA navigation or from an event, charter, or tour leg.
-2. Choose the operation type.
-3. Select the airline, if more than one active membership is available.
-4. Choose an eligible route or confirm the route supplied by the activity.
-5. Select an aircraft that is available, serviceable, positioned correctly, and permitted for the operation.
-6. Review the passenger or cargo payload and the quoted figures.
-7. Choose a flight number suffix when required.
-8. Select **Book**.
-9. Open My Flights to review the new operation.
+<Steps>
+  <Step title="Open Dispatch">
+    Open Dispatch from the VA navigation or from an event, charter, or tour leg.
+  </Step>
+  <Step title="Choose the operation type">
+    Choose the operation type.
+  </Step>
+  <Step title="Select the airline">
+    Select the airline, if more than one active membership is available.
+  </Step>
+  <Step title="Choose the route">
+    Choose an eligible route or confirm the route supplied by the activity.
+  </Step>
+  <Step title="Select an aircraft">
+    Select an aircraft that is available, serviceable, positioned correctly, and permitted for the operation.
+  </Step>
+  <Step title="Review the payload">
+    Review the passenger or cargo payload and the quoted figures.
+  </Step>
+  <Step title="Set the flight number">
+    Choose a flight number suffix when required.
+  </Step>
+  <Step title="Book">
+    Select **Book**.
+  </Step>
+  <Step title="Check My Flights">
+    Open My Flights to review the new operation.
+  </Step>
+</Steps>
 
 The quote can include passengers, cargo, payload weights, fuel, zero-fuel weight, and takeoff weight. Review the final booking summary before leaving Dispatch.
 
@@ -53,13 +73,15 @@ For supported operations, the scheduler can create a pattern such as **Random**,
 - You can keep up to five presets.
 - A flight-number suffix is limited to one to four characters.
 
+<Note>
 The quote preview and the final reservation may use different safety limits. Treat the final booking result as authoritative.
+</Note>
 
 ## Why booking can be unavailable
 
 Booking requires an active airline membership and the necessary flight capability. It can also be blocked when there is no eligible aircraft, the aircraft is in maintenance or at the wrong airport, the route is outside the airline network, or another active booking conflicts with the operation.
 
-An unavailable aircraft shows the real reason, such as a crash hold, an interrupted flight, maintenance due, or a booking by another pilot, with the time it frees up when the hold ends on its own. An aircraft at the wrong airport shows **Parked at X; this flight departs Y**. See [Manage Fleet](./manage-fleet#why-an-aircraft-cant-fly) for every reason.
+An unavailable aircraft shows the real reason, such as a crash hold, an interrupted flight, maintenance due, or a booking by another pilot, with the time it frees up when the hold ends on its own. An aircraft at the wrong airport shows **Parked at X; this flight departs Y**. See [Manage Fleet](/virtual-airlines/manage-fleet#why-an-aircraft-cant-fly) for every reason.
 
 Some airlines limit how many free flights each pilot can fly a month. Dispatch then shows how many you have left, for example **3 of 5 passenger free flights left this month**. When none are left, schedules, tours, events, charters, the Weekly Cup and duels are still open, and the count resets on the 1st (UTC). Senior ranks may have no limit.
 
@@ -67,8 +89,17 @@ Managers can restrict airports. An airport can be **closed** for departures, arr
 
 When the airline lets Free Flights start anywhere without moving the aircraft, a Free Flight leaves the aircraft parked where it was. Scheduled flights can then only use it from that airport.
 
+<Tip>
 Use **Retry**, **Refresh manifest**, or **Clear filters** when those controls are offered. If a flight was booked successfully but does not appear immediately, open My Flights and reload before trying to book a duplicate.
+</Tip>
 
 ## How to read the quote
 
-Read [Virtual Airlines Economy and Ticket Pricing](./economy-and-pricing) to understand why a lower price can attract more demand but earn less per customer. Read [From Dispatch to Settlement](./flight-lifecycle) to see how this preview becomes a booked snapshot and then a validated financial result.
+<CardGroup cols={2}>
+  <Card title="Economy and Ticket Pricing" icon="coins" href="/virtual-airlines/economy-and-pricing">
+    Why a lower price can attract more demand but earn less per customer.
+  </Card>
+  <Card title="From Dispatch to Settlement" icon="route" href="/virtual-airlines/flight-lifecycle">
+    How this preview becomes a booked snapshot and then a validated financial result.
+  </Card>
+</CardGroup>

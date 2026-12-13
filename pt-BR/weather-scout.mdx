@@ -1,6 +1,8 @@
 ---
 title: "Weather Scout"
 description: "Encontre rotas do FlyHub pelo clima METAR atual, condições VFR, chegadas desafiadoras, cenários, TAFs e cards de rota ordenados pelo clima."
+icon: "cloud-sun"
+sidebarTitle: "Weather Scout"
 ---
 
 O Weather Scout ajuda você a escolher uma rota do FlyHub com base no clima atual dos aeroportos.
@@ -47,11 +49,23 @@ O Weather Scout começa pelas rotas do FlyHub que você realmente pode reservar 
 
 Por exemplo:
 
-1. Você escolhe filtros como companhia, aeronave, origem, destino, distância ou tempo de bloco.
-2. O FlyHub encontra as rotas correspondentes que podem ser reservadas.
-3. O FlyHub verifica o clima atual dos aeroportos de origem e destino.
-4. O FlyHub ordena essas rotas pelo seu Perfil de clima, pelo Alvo de clima, pelas regras de condição, pela preferência de cenários e pelos filtros de aeronave.
-5. O Weather Scout retorna até 10 cards de rota ordenados.
+<Steps>
+  <Step title="Você escolhe os filtros">
+    Você escolhe filtros como companhia, aeronave, origem, destino, distância ou tempo de bloco.
+  </Step>
+  <Step title="O FlyHub encontra rotas reserváveis">
+    O FlyHub encontra as rotas correspondentes que podem ser reservadas.
+  </Step>
+  <Step title="O FlyHub verifica o tempo">
+    O FlyHub verifica o clima atual dos aeroportos de origem e destino.
+  </Step>
+  <Step title="O FlyHub ordena as rotas">
+    O FlyHub ordena essas rotas pelo seu Perfil de clima, Alvo de clima, regras de condição, preferência de cenário e filtros de aeronave.
+  </Step>
+  <Step title="Você recebe cartões de rota ordenados">
+    O Weather Scout retorna até 10 cartões de rota ordenados.
+  </Step>
+</Steps>
 
 Assim, o recurso fica focado em voos que você pode reservar, e não em aeroportos aleatórios sem uma rota do FlyHub associada.
 
@@ -66,9 +80,11 @@ O Perfil de clima controla o estilo geral da ordenação.
 | Janela VFR | Você quer um voo mais limpo. Ele prefere VFR, melhor visibilidade, tetos mais altos, ventos mais leves e menos perigos. |
 | VFR na saída / Desafio na chegada | Você quer uma saída limpa para um destino mais difícil. |
 
+<Note>
 Os perfis ordenam os resultados. Eles não são o mesmo que filtros rígidos.
 
 Se você escolher Janela VFR e também exigir Neve, o FlyHub tentará encontrar as rotas mais limpas que ainda correspondam a Neve. Isso pode não retornar nenhum resultado, porque os dois objetivos entram em conflito.
+</Note>
 
 ## Alvo de clima
 
@@ -114,7 +130,9 @@ As regras de condição disponíveis podem incluir:
 - Vento de través.
 - VFR.
 
+<Warning>
 Use os filtros rígidos com cuidado. Eles podem facilmente remover todas as rotas se forem combinados com um perfil que aponta na direção oposta.
+</Warning>
 
 Exemplos:
 
@@ -158,7 +176,9 @@ O Weather Scout pode usar aeroportos do seu [Scenery Scanner](/pt-BR/scenery-sca
 
 Os perfis de clima não consideram cenários. Os cenários são controlados somente pela seção Preferência de cenários.
 
+<Tip>
 Se Somente remover rotas demais, mude para Preferir.
+</Tip>
 
 ## Principais aeroportos por clima
 
@@ -235,7 +255,9 @@ O Weather Scout mostra sinais de confiança, como:
 - Avisos de METAR desatualizado.
 - Contagem regressiva para atualizar o ranking.
 
+<Warning>
 Se um METAR estiver desatualizado, trate o ranking de clima como uma dica, não como uma garantia.
+</Warning>
 
 ## Sem resultados e mensagens de bloqueio
 
@@ -287,8 +309,20 @@ Depois de reservar, abra [Meus voos](/pt-BR/my-flights) para iniciar o voo.
 
 ## Guias relacionados
 
-- [Horários](/pt-BR/schedules)
-- [Rotas históricas](/pt-BR/historical-routes)
-- [VIP Ops](/pt-BR/vip-ops)
-- [Scenery Scanner](/pt-BR/scenery-scanner)
-- [Meus voos](/pt-BR/my-flights)
+<CardGroup cols={2}>
+  <Card title="Horários" icon="list-filter" href="/pt-BR/schedules">
+    Horários oficiais atuais do FlyHub.
+  </Card>
+  <Card title="Rotas históricas" icon="history" href="/pt-BR/historical-routes">
+    Catálogo premium de rotas históricas.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/pt-BR/vip-ops">
+    Horários de solicitação manual do VIP.
+  </Card>
+  <Card title="Scanner de cenários" icon="scan" href="/pt-BR/scenery-scanner">
+    Monte a sua lista de aeroportos com cenário.
+  </Card>
+  <Card title="Meus voos" icon="list-checks" href="/pt-BR/my-flights">
+    Inicie o seu voo reservado.
+  </Card>
+</CardGroup>

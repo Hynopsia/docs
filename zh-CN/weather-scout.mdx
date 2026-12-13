@@ -1,6 +1,8 @@
 ---
 title: "Weather Scout"
 description: "按当前 METAR 天气、VFR 条件、有挑战性的进场、场景、TAF 和按天气排序的航线卡片查找 FlyHub 航线。"
+icon: "cloud-sun"
+sidebarTitle: "Weather Scout"
 ---
 
 Weather Scout 可以根据当前机场天气，帮你选择一条 FlyHub 航线。
@@ -47,11 +49,23 @@ Weather Scout 从你真正可以预订的 FlyHub 航线开始，然后根据出�
 
 例如：
 
-1. 你选择筛选条件，例如航空公司、机型、出发地、目的地、距离或轮挡时间。
-2. FlyHub 找出匹配且可预订的航线。
-3. FlyHub 检查出发和到达机场的当前天气。
-4. FlyHub 根据你的天气配置、天气目标、条件规则、场景偏好和机型筛选条件对这些航线排序。
-5. Weather Scout 最多返回 10 张排序后的航线卡片。
+<Steps>
+  <Step title="你选择筛选条件">
+    你选择筛选条件，例如航空公司、机型、出发地、目的地、距离或轮挡时间。
+  </Step>
+  <Step title="FlyHub 找出可预订的航线">
+    FlyHub 找出匹配且可预订的航线。
+  </Step>
+  <Step title="FlyHub 检查天气">
+    FlyHub 检查出发和到达机场的当前天气。
+  </Step>
+  <Step title="FlyHub 为航线排序">
+    FlyHub 根据你的天气配置、天气目标、条件规则、场景偏好和机型筛选条件对这些航线排序。
+  </Step>
+  <Step title="你得到排序后的航线卡片">
+    Weather Scout 最多返回 10 张排序后的航线卡片。
+  </Step>
+</Steps>
 
 这样可以让功能专注于你能够预订的航班，而不是没有 FlyHub 航线的随机机场。
 
@@ -66,9 +80,11 @@ Weather Scout 从你真正可以预订的 FlyHub 航线开始，然后根据出�
 | VFR 窗口 | 你想要更干净的飞行。它更偏好 VFR、更好的能见度、更高的云底、更小的风和更少的危险因素。 |
 | VFR 出发 / 挑战进场 | 你想要干净地出发，然后飞往更困难的目的地。 |
 
+<Note>
 天气配置只用于排序，它们不是硬性筛选条件。
 
 如果你选择了 VFR 窗口，同时要求必须有雪，FlyHub 会尽量找到仍然符合降雪条件、同时最干净的航线。但这两个目标可能互相冲突，因此也可能没有结果。
+</Note>
 
 ## 天气目标
 
@@ -114,7 +130,9 @@ Weather Scout 从你真正可以预订的 FlyHub 航线开始，然后根据出�
 - 侧风。
 - VFR。
 
+<Warning>
 谨慎使用硬性过滤器。如果它与某个指向相反方向的天气配置组合，很容易删除所有航线。
+</Warning>
 
 示例：
 
@@ -158,7 +176,9 @@ Weather Scout 可以使用你的[场景扫描器](/zh-CN/scenery-scanner)中的�
 
 天气配置与场景无关。场景只由“场景偏好”部分控制。
 
+<Tip>
 如果“仅限”删除了太多航线，请切换为“优先”。
+</Tip>
 
 ## 天气热门机场
 
@@ -235,7 +255,9 @@ Weather Scout 会显示以下可信度信息：
 - METAR 过时警告。
 - 排行榜刷新倒计时。
 
+<Warning>
 如果某条 METAR 已过时，请把天气排序当作参考，而不是保证。
+</Warning>
 
 ## 无结果和阻止原因提示
 
@@ -287,8 +309,20 @@ Weather Scout 使用与你打开它的页面相同的预订系统。
 
 ## 相关指南
 
-- [航班时刻](/zh-CN/schedules)
-- [历史航线](/zh-CN/historical-routes)
-- [VIP Ops](/zh-CN/vip-ops)
-- [场景扫描器](/zh-CN/scenery-scanner)
-- [我的航班](/zh-CN/my-flights)
+<CardGroup cols={2}>
+  <Card title="航班时刻" icon="list-filter" href="/zh-CN/schedules">
+    当前的 FlyHub 官方航班时刻。
+  </Card>
+  <Card title="历史航线" icon="history" href="/zh-CN/historical-routes">
+    高级历史航线目录。
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/zh-CN/vip-ops">
+    VIP 手动竞标航班时刻。
+  </Card>
+  <Card title="场景扫描器" icon="scan" href="/zh-CN/scenery-scanner">
+    建立你的场景机场列表。
+  </Card>
+  <Card title="我的航班" icon="list-checks" href="/zh-CN/my-flights">
+    开始你已预订的航班。
+  </Card>
+</CardGroup>

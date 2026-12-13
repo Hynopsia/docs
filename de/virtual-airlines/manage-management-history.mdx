@@ -1,17 +1,25 @@
 ---
 title: "Airline verwalten: Verwaltungsverlauf"
 description: Prüfe und filtere den Verwaltungsverlauf einer Virtual Airline.
+icon: "clock"
+sidebarTitle: "Verwaltungsverlauf"
 ---
-
-# Airline verwalten: Verwaltungsverlauf
 
 Der **Verwaltungsverlauf** ist eine schreibgeschützte Aufzeichnung der Verwaltungs- und Systemänderungen an einer Airline. Nutze ihn, um zu verstehen, was sich geändert hat, wann, wer oder was die Änderung ausgelöst hat und warum ein Grund angegeben wurde.
 
 ## Verwaltungsverlauf öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Verwaltungsverlauf** in der Verwaltungsleiste.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Verlauf öffnen">
+    Wähle **Verwaltungsverlauf** in der Verwaltungsleiste.
+  </Step>
+</Steps>
 
 Der Verwaltungsverlauf ist für aktive Mitglieder der zuständigen Gruppe mit Verlaufszugriff verfügbar. Inhaber, Manager und Pilotenmanager haben ihn normalerweise. Eigene Rollen hängen von ihrem zugewiesenen Zugriff ab. Das ist nicht dasselbe wie das Label **Audit**, das manchmal unter Personal steht, und auch kein Flug- oder Finanzverlauf.
 
@@ -49,7 +57,9 @@ Das Diagramm **Verwaltungsaktivität** fasst die letzten 30 Tage nach Personen, 
 
 Die Verlaufsliste zeigt 20 Einträge pro Seite. Mit **Zurück** und **Weiter** blätterst du durch die verfügbaren Datensätze. Suchtext und Aktionsfilter haben eine praktische Längengrenze, und das Aktivitätsdiagramm ist auf sein jüngstes Fenster von 30 Tagen begrenzt.
 
+<Note>
 Die Liste braucht womöglich einen kurzen Moment, bis sie eine neue Änderung zeigt. Die Seite bietet keinen Export als CSV, JSON oder PDF, und für einen Verlaufseintrag gibt es keine Aktionen zum Bearbeiten, Löschen, Prüfen oder Wiederherstellen.
+</Note>
 
 ## Gruppen und Geltungsbereich
 
@@ -60,3 +70,17 @@ Einige Verwaltungsdaten werden auf Gruppenebene geteilt, während betreibende Ai
 Beim ersten Laden zeigt die Seite Platzhalterzeilen. Passt kein Eintrag zu den aktuellen Filtern, lösche oder erweitere die Filter. Gibt es noch keinen Verlauf, kann derselbe leere Zustand erscheinen.
 
 Kann die Seite nicht laden, kehre zu Airline verwalten zurück, öffne sie erneut oder lade die Seite neu. Eine eigene Wiederholungsschaltfläche für den Verlauf gibt es derzeit nicht. Folge dem Hinweis zur Wiederherstellung, den die Seite anzeigt.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Management-Übersicht" icon="layout-dashboard" href="/de/virtual-airlines/manage-overview">
+    Behalte Risiken, Ressourcen und nächste Schritte im Blick.
+  </Card>
+  <Card title="Personal" icon="users" href="/de/virtual-airlines/manage-people">
+    Bewerbungen, Kader und Teamrollen.
+  </Card>
+  <Card title="Betrieb" icon="clipboard-check" href="/de/virtual-airlines/manage-operations">
+    Flüge überwachen und Ergebnisse prüfen.
+  </Card>
+</CardGroup>

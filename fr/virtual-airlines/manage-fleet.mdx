@@ -1,9 +1,9 @@
 ---
 title: Gérer la flotte de la compagnie
 description: Louer, configurer, positionner, entretenir et suivre une flotte de compagnie virtuelle.
+icon: "warehouse"
+sidebarTitle: "Flotte"
 ---
-
-# Gérer la compagnie : Flotte
 
 Utilisez **Flotte** pour contrôler les avions exploités par une compagnie. L'espace de travail combine les performances de la flotte avec le contrôle des avions, la location, la configuration, le positionnement, la maintenance et les restitutions de location.
 
@@ -11,9 +11,17 @@ La page Flotte d'administration est différente de l'onglet **Flotte** en lectur
 
 ## Ouvrir Flotte
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Flotte**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Flotte">
+    Sélectionnez **Flotte**.
+  </Step>
+</Steps>
 
 La compagnie d'exploitation sélectionnée détermine les avions et les résultats d'exploitation que vous gérez. Dans un groupe, les avions appartiennent à leur compagnie d'exploitation, même lorsque le réseau d'aéroports et la trésorerie sont partagés. Votre rôle détermine si vous pouvez consulter la flotte, la modifier ou gérer les locations et les coûts.
 
@@ -68,20 +76,38 @@ Un avion bloqué affiche toujours sa raison : une ligne dans la liste, et la lis
 | Maintenance réservée | Un entretien est réservé. Les vols qui chevauchent la fenêtre d'entretien ne peuvent pas être réservés. | Il démarre automatiquement ; **Démarrer maintenant** une fois son heure arrivée. |
 | Tronçons de moins de N h uniquement | Une constatation différée limite la durée des tronçons. | Corrigez-la lors du prochain entretien. |
 
+<Tip>
 Si un statut n'a pas de cause enregistrée, la page l'indique. Contactez le support FlyHub avec l'immatriculation.
+</Tip>
 
 ## Louer un avion
 
 Sélectionnez **Louer un avion** pour choisir dans le catalogue de location disponible de FlyHub.
 
-1. Recherchez ou filtrez le catalogue par constructeur ou famille.
-2. Consultez la base de l'avion, le type et les informations d'exploitation.
-3. Choisissez le profil SimBrief lorsque plusieurs sont disponibles.
-4. Configurez l'immatriculation, le nom, la capacité de cabine et de fret.
-5. Vérifiez le coût quotidien et les conditions.
-6. Confirmez la location.
+<Steps>
+  <Step title="Trouver un avion">
+    Recherchez ou filtrez le catalogue par constructeur ou famille.
+  </Step>
+  <Step title="L'examiner">
+    Consultez la base de l'avion, le type et les informations d'exploitation.
+  </Step>
+  <Step title="Choisir le profil SimBrief">
+    Choisissez le profil SimBrief lorsque plusieurs sont disponibles.
+  </Step>
+  <Step title="Configurer">
+    Configurez l'immatriculation, le nom, la capacité de cabine et de fret.
+  </Step>
+  <Step title="Vérifier le coût">
+    Vérifiez le coût quotidien et les conditions.
+  </Step>
+  <Step title="Confirmer">
+    Confirmez la location.
+  </Step>
+</Steps>
 
+<Warning>
 Les locations sont renouvelables. Le loyer quotidien est fixé à la signature et court chaque jour jusqu'à ce que vous restituiez l'avion ; une location ne prend jamais fin d'elle-même. Les 30 premiers jours constituent une durée minimale : restituer l'avion après cette date est gratuit, tandis que le restituer avant coûte 30 jours de loyer supplémentaires en plus du loyer déjà payé. La Flotte affiche le loyer quotidien, la date à laquelle l'avion peut être restitué et les frais de restitution anticipée.
+</Warning>
 
 Pour signer, la compagnie doit disposer de suffisamment de trésorerie pour 30 jours de la nouvelle location, plus 7 jours de ses coûts d'exploitation actuels (locations, frais d'aéroport et de hub, frais d'horaires) et toute maintenance réservée. L'écran de location affiche ce montant et désactive la signature lorsque le solde est insuffisant.
 
@@ -162,7 +188,7 @@ Le carburant à bord est reporté d'un vol à l'autre. Seul le carburant ajouté
 
 ## Entretenir un avion
 
-La maintenance dispose de sa propre page : [Maintenance](./manage-maintenance). En bref :
+La maintenance dispose de sa propre page : [Maintenance](/fr/virtual-airlines/manage-maintenance). En bref :
 
 - Ouvrez l'onglet **Santé** d'un avion et sélectionnez **Planifier l'entretien** pour comparer un **Contrôle rapide** (6 h), une **Réparation ciblée** (un système), un **Entretien standard** (24 h) et une **Visite lourde** (72 h). Démarrez maintenant ou réservez un créneau dans n'importe quel hub.
 - Chaque hub dispose de baies de hangar. Lorsqu'elles sont toutes occupées, un entretien réservé attend et démarre automatiquement.
@@ -207,10 +233,24 @@ L'onglet Flotte du profil public est en lecture seule et peut afficher une flott
 
 Dispatch ne liste que les avions éligibles à l'opération sélectionnée. Il vérifie la fonction de l'avion, son type, sa station, sa disponibilité, son état, son statut de maintenance et les exigences de la route. Un convoyage de maintenance dans Dispatch est un vol spécial sans passagers ni fret ; ce n'est pas la même chose qu'un déplacement administratif depuis la Flotte.
 
-La Flotte ne propose ni achat direct, ni retrait individuel d'avion, ni contrôle de l'exécution des vols. Utilisez [Dispatch](./dispatch), [Mes vols](./my-flights) et [Opérations](./manage-operations) pour ces parties de l'expérience.
+La Flotte ne propose ni achat direct, ni retrait individuel d'avion, ni contrôle de l'exécution des vols. Utilisez [Dispatch](/fr/virtual-airlines/dispatch), [Mes vols](/fr/virtual-airlines/my-flights) et [Opérations](/fr/virtual-airlines/manage-operations) pour ces parties de l'expérience.
 
 ## États de chargement, vides et récupération
 
 La Flotte peut afficher des états de chargement distincts pour l'accès, la liste des avions, l'avion sélectionné, le catalogue de location, les profils SimBrief, les images et les commandes. Elle peut aussi afficher : aucun avion sélectionné, aucun résultat de recherche, aucun vol terminé, aucun coût ou aucun historique de maintenance.
 
 Si la Flotte ne se charge pas, utilisez **Actualiser** ou rechargez la page. Si une commande échoue, ne supposez pas qu'elle a été appliquée : rouvrez l'avion et vérifiez sa station, son état, sa location et sa disponibilité. Suivez le message affiché par la page pour l'étape suivante.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Maintenance" icon="wrench" href="/fr/virtual-airlines/manage-maintenance">
+    Options d'entretien, baies de hangar et planificateur.
+  </Card>
+  <Card title="Gérer le réseau" icon="route" href="/fr/virtual-airlines/manage-network">
+    Créer et gérer les horaires de vos routes.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/fr/virtual-airlines/dispatch">
+    Choisir une opération, un avion, une route et une charge utile.
+  </Card>
+</CardGroup>

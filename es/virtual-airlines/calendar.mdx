@@ -1,9 +1,9 @@
 ---
 title: Calendario de Virtual Airlines
 description: Planifica los vuelos de Virtual Airlines en tu calendario operativo.
+icon: "calendar-days"
+sidebarTitle: "Calendario"
 ---
-
-# Calendario
 
 El calendario de VA muestra tu propia plantilla de Virtual Airlines. Úsalo para colocar los vuelos reservados elegibles en días operativos, revisar vuelos anteriores y abrir la vista de mapa de tu red planificada.
 
@@ -22,10 +22,20 @@ Usa los controles de historial para mostrar los últimos 7 días, 30 días, 6 me
 
 ## Programar un vuelo
 
-1. Busca un vuelo en la lista de vuelos sin programar.
-2. Arrástralo a un día operativo o usa la acción de fecha disponible.
-3. Revisa la fecha en UTC y la ruta.
-4. Abre Mis vuelos cuando estés listo para operarlo.
+<Steps>
+  <Step title="Busca el vuelo">
+    Busca un vuelo en la lista de vuelos sin programar.
+  </Step>
+  <Step title="Colócalo">
+    Arrástralo a un día operativo o usa la acción de fecha disponible.
+  </Step>
+  <Step title="Revisa">
+    Revisa la fecha en UTC y la ruta.
+  </Step>
+  <Step title="Vuélala">
+    Abre Mis vuelos cuando estés listo para operarlo.
+  </Step>
+</Steps>
 
 Puedes arrastrar un vuelo de vuelta a **Sin programar** para quitar su fecha planificada. Los cambios se aplican de inmediato en el calendario; si el guardado falla, se restaura la posición anterior.
 
@@ -43,3 +53,17 @@ Puedes arrastrar un vuelo de vuelta a **Sin programar** para quitar su fecha pla
 El calendario puede estar vacío si no tienes vuelos reservados o historial completado en el rango seleccionado. Una ruta también puede no aparecer si su información de aeropuerto no está disponible.
 
 Si un cambio de fecha falla, espera a que vuelva la posición original e inténtalo de nuevo. Si el mapa no está disponible, sigue usando la lista del calendario y vuelve a cargarlo más tarde. Sigue la instrucción de recuperación que muestra la página.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Mis vuelos" icon="plane-takeoff" href="/es/virtual-airlines/my-flights">
+    Inicia, sigue, recupera y termina tus vuelos de VA.
+  </Card>
+  <Card title="Despacho" icon="send" href="/es/virtual-airlines/dispatch">
+    Elige una operación de la aerolínea, aeronave, ruta y carga de pago.
+  </Card>
+  <Card title="Del despacho a la liquidación" icon="route" href="/es/virtual-airlines/flight-lifecycle">
+    Sigue un vuelo desde la cotización hasta el resultado validado.
+  </Card>
+</CardGroup>

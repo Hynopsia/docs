@@ -1,6 +1,8 @@
 ---
 title: Career Scoring Effects
 description: Understand how flight scores affect training, reputation, line checks, strikes, fatigue, and Career progression.
+icon: "target"
+sidebarTitle: "How scores affect your career"
 ---
 
 Career Mode uses FlyHub flight scoring as part of progression.
@@ -30,7 +32,9 @@ Training contracts require a minimum average score.
 
 If your training average is below the contract requirement, you can fail the training program.
 
+<Tip>
 Always check the contract before starting. Starter difficulty and offer type can change the required average.
+</Tip>
 
 See [Career Type Ratings and Training](/career-type-ratings-training).
 
@@ -46,7 +50,9 @@ See [Career Compliance](/career-compliance).
 
 Line checks are stricter than normal flights.
 
+<Note>
 A line check must score greater than 9.0/10 to pass.
+</Note>
 
 A check captain rides one flight after every 20 Career flights. If that ride falls short, the captain rides your next flight again at no charge. A second miss grounds you until you pay a simulator recheck. See [Career Compliance](/career-compliance#line-checks).
 
@@ -58,7 +64,9 @@ Career fatigue is based on real tracked flight time, recent Career activity, rea
 
 Fatigue penalties only affect Career scoring and are capped at 4 points. FlyHub does not apply a separate hard flight-count penalty; recent flights matter through the fatigue score itself.
 
+<Warning>
 This can damage training, line checks, weekly performance, and reputation. When a check captain is riding your next flight, rest first.
+</Warning>
 
 For examples and recovery details, see [Career Fatigue](/career-fatigue).
 
@@ -78,7 +86,8 @@ The departure punctuality penalty is capped at 2.50 points.
 
 Example:
 
-```text
+<CodeGroup>
+```text On time
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -86,7 +95,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text Late
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -94,15 +103,18 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text Early
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
+<Tip>
 This means you should generate or import the OFP before the flight, review the planned OUT time, and start the flight close to that time.
+</Tip>
 
 For the full operational scoring explanation, including OFP weight, fuel, reserves, and taxi checks, see [Scoring and XP](/scoring-xp#operational-compliance-scoring).
 
@@ -147,3 +159,20 @@ The flight entry can show:
 - Time data.
 - Flight events.
 - Career effects.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Scoring and XP" icon="star" href="/scoring-xp">
+    The full flight scoring guide.
+  </Card>
+  <Card title="Career Reputation" icon="star" href="/career-reputation">
+    Exact reputation thresholds and penalties.
+  </Card>
+  <Card title="Career Compliance" icon="shield-check" href="/career-compliance">
+    Weekly reviews, strikes and line checks.
+  </Card>
+  <Card title="Career Fatigue" icon="battery-low" href="/career-fatigue">
+    How fatigue lowers your Career score.
+  </Card>
+</CardGroup>

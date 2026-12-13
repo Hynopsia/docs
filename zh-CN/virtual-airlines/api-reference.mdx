@@ -1,9 +1,9 @@
 ---
 title: 虚拟航空公司 API 参考
 description: 将航空公司网站、仪表板或私人工具连接到只读的虚拟航空公司 API。
+icon: "plug"
+sidebarTitle: "API 参考"
 ---
-
-# 虚拟航空公司 API 参考
 
 本页面向航空公司所有者、管理者，以及正在开发航空公司网站、仪表板、名册页面或私人工具的人员。
 
@@ -11,15 +11,31 @@ description: 将航空公司网站、仪表板或私人工具连接到只读的�
 
 该 API 的设计目标是易于理解且安全可靠。每个 API 密钥只属于一家航空公司，每个密钥都有明确的只读权限范围，列表结果均分页，响应中只包含集成所需的标识符。
 
-下文的端点链接会打开交互式的请求示例和响应字段参考。请只为密钥分配集成所需的权限范围，切勿把凭据粘贴到公开页面上。
+下文的端点链接会打开交互式的请求示例和响应字段参考。
+
+<Warning>
+请只为密钥分配集成所需的权限范围，切勿把凭据粘贴到公开页面上。
+</Warning>
 
 ## 开始使用
 
-1. 航空公司所有者打开**管理航空公司 → 所有权 → 集成**。
-2. 创建一个 API 密钥，设置描述性名称、集成所需的最小权限范围，以及可选的过期时间。
-3. 立即复制密钥。FlyHub 只会显示一次。
-4. 将密钥保存在你的网站或服务的服务器上。切勿放入浏览器 JavaScript、公开代码仓库、嵌入内容或 Discord 消息中。
-5. 通过 `Authorization` 请求头携带密钥调用公开端点。
+<Steps>
+  <Step title="打开集成">
+    航空公司所有者打开**管理航空公司 → 所有权 → 集成**。
+  </Step>
+  <Step title="创建密钥">
+    创建一个 API 密钥，设置描述性名称、集成所需的最小权限范围，以及可选的过期时间。
+  </Step>
+  <Step title="复制密钥">
+    立即复制密钥。FlyHub 只会显示一次。
+  </Step>
+  <Step title="保存在服务器端">
+    将密钥保存在你的网站或服务的服务器上。切勿放入浏览器 JavaScript、公开代码仓库、嵌入内容或 Discord 消息中。
+  </Step>
+  <Step title="调用 API">
+    通过 `Authorization` 请求头携带密钥调用公开端点。
+  </Step>
+</Steps>
 
 公开 API 基础地址为：
 
@@ -41,7 +57,9 @@ curl --fail-with-body \
   "https://flyhub.app/api/v1/va/airline"
 ```
 
+<Warning>
 `${FHVA_API_KEY}` 变量应只存在于你集成的服务器环境中。面向浏览器的页面应调用你自己的服务器，再由你的服务器调用 FlyHub。
+</Warning>
 
 ## 设计上的只读性
 
@@ -55,9 +73,11 @@ curl --fail-with-body \
 Authorization: Bearer fhva_live_<public-part>_<secret-part>
 ```
 
+<Warning>
 FlyHub API 密钥以 `fhva_live_` 开头。请把完整的值视为机密。
 
 密钥只会在创建密钥的成功响应中返回。如果丢失，请创建新密钥并撤销旧密钥。
+</Warning>
 
 航空公司由密钥决定。没有 `airlineId` 查询参数，调用方也不能使用发给某家航空公司的密钥读取另一家航空公司的数据。
 
@@ -87,7 +107,11 @@ FlyHub API 密钥以 `fhva_live_` 开头。请把完整的值视为机密。
 | `statistics:read` | `statistics`、`insights` | 航空公司、飞行员、机队、时刻表、贡献和可靠性的汇总总计；月度活动、热门机场、航线和飞机，以及网络、模拟器和着陆的细分数据。 |
 | `finance:read` | `finance`，另包括 `flights` 上的 `economics`、`routes` 上的 `profit`，以及 `reputation` 上的盈利能力支柱 | 收入、成本、净结果、利润率、收入与成本明细、按日或按月的结果、当前现金，以及群组中每家航空公司的一份损益表；如同时拥有 `flights:read`，还包括每个航班的收入、成本、净结果和逐项明细。选择加入：只有你希望公开财务数据时才授予。 |
 
-所有可用的权限范围名称都显示在所有权页面的集成界面中。一个密钥可以包含一个或多个权限范围，最多全部七个。除非所有者在创建密钥时勾选，否则没有任何密钥会获得 `finance:read`。
+所有可用的权限范围名称都显示在所有权页面的集成界面中。一个密钥可以包含一个或多个权限范围，最多全部七个。
+
+<Note>
+除非所有者在创建密钥时勾选，否则没有任何密钥会获得 `finance:read`。
+</Note>
 
 ## 通用请求参数
 
@@ -731,7 +755,11 @@ export async function getVaResource<T>(resource: string, params: Record<string, 
 - 所有权变更或航空公司退役；
 - 通用自定义 Webhook、事件重放、投递历史或 Webhook 签名端点。
 
-这些操作请使用 FlyHub 自己的页面完成。下一页 [虚拟航空公司 Webhook](./webhooks) 记录了受支持的 Discord 通知集成。
+这些操作请使用 FlyHub 自己的页面完成。下一页“虚拟航空公司 Webhook”记录了受支持的 Discord 通知集成。
+
+<Card title="虚拟航空公司 Webhook" icon="webhook" href="/zh-CN/virtual-airlines/webhooks" horizontal>
+  受支持的 Discord 通知集成。
+</Card>
 
 ## 集成检查清单
 

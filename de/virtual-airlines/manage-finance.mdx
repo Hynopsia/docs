@@ -1,17 +1,25 @@
 ---
 title: "Airline verwalten: Finanzen"
 description: Prüfe die Kassenlage, Monatsergebnisse, bezahlte Flüge, Fixkosten, Break-even und den Transaktionsverlauf einer Virtual Airline.
+icon: "landmark"
+sidebarTitle: "Finanzen"
 ---
-
-# Airline verwalten: Finanzen
 
 **Finanzen** ist eine reine Leseansicht der Kassenlage deiner Airline, der Flugergebnisse, wiederkehrenden Verpflichtungen, Prognosen und des Transaktionsverlaufs. Es gibt hier keine Steuerung für manuelle Zahlungen, Korrekturen oder Änderungen an Abrechnungen.
 
 ## Finanzen öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Finanzen**.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Finanzen öffnen">
+    Wähle **Finanzen**.
+  </Step>
+</Steps>
 
 Finanzen ist für aktive Airline- oder Gruppenmitglieder mit Finanzzugang verfügbar. Inhaber, Manager und Finanzmitarbeiter haben das normalerweise. Betrieb, Flotte, Flugpläne, Piloten, Netzwerk, Dispatcher und reine Pilotenrollen bekommen standardmäßig keinen Finanzzugang.
 
@@ -19,7 +27,7 @@ Finanzen ist für aktive Airline- oder Gruppenmitglieder mit Finanzzugang verfü
 
 Der Kopfbereich zeigt **Verfügbare Mittel** sowie **Umsatz**, **Kosten** und **Netto** für den gewählten Monat, zum Beispiel **Umsatz · Oktober 2026**. Der aktuelle Monat ist mit **bisher** markiert. Wähle einen Monat oder **Gesamt** (bis zu 12 Monate). Alle Werte sind in FH$.
 
-Wenn etwas die Airline gerade einschränkt, zeigt eine Zeile **Was die Airline heute bremst** das Problem und einen Button zur Seite, die es behebt. Es ist dieselbe Zeile wie unter [Programme](./manage-programs) und in der [Übersicht](./manage-overview) der Verwaltung.
+Wenn etwas die Airline gerade einschränkt, zeigt eine Zeile **Was die Airline heute bremst** das Problem und einen Button zur Seite, die es behebt. Es ist dieselbe Zeile wie unter [Programme](/de/virtual-airlines/manage-programs#nachhaltigkeit) und in der [Übersicht](/de/virtual-airlines/manage-overview) der Verwaltung.
 
 Darunter zeigt **Mittelfluss** die letzten 30 Tage als Diagramm: Geld rein, Geld raus und Kassenstand je UTC-Tag, dazu wohin das Geld ging.
 
@@ -31,11 +39,13 @@ Die Übersicht zeigt außerdem:
 - **Kasse reicht bis**, **Fixkosten pro Tag**, **Break-even** und die **Mittelprognose** im Seitenpanel;
 - wofür die Airline zahlt: geleaste Flugzeuge, Flughafenstationen, Flugpläne, Programme und Leasingverträge.
 
+<Note>
 Prognosen gehen davon aus, dass die letzten 30 Tage Flugbetrieb und die heutigen Fixkosten gleich bleiben. Sie sind Planungsschätzungen, keine garantierten Einnahmen.
+</Note>
 
 ### Gemeinsame Zahlen mit Programmen
 
-Finanzen und [Programme](./manage-programs) verwenden dieselben Zahlen unter denselben Namen:
+Finanzen und [Programme](/de/virtual-airlines/manage-programs) verwenden dieselben Zahlen unter denselben Namen:
 
 | Name | Bedeutung |
 | --- | --- |
@@ -60,9 +70,11 @@ Unter **Break-even** sagt Finanzen dir, was als Nächstes zu tun ist: wie viele 
 
 Fixkosten sind Flugzeugleasing, Flughafenstationen und Drehkreuze, Flugplangebühren und Programmgebühren. Personalkosten gibt es nicht. Finanzen zeigt, was tatsächlich berechnet wird, nach Bereitschaftsrabatten. Ist etwas in Bereitschaft, zeigt die Seite außerdem, wie viel die Bereitschaft spart, und den vollen Preis.
 
+<Warning>
 Sie werden jede Nacht um **00:10 UTC** vom Airline-Guthaben abgebucht, auch wenn der Kontostand schon unter null liegt. Ein Flugplan wird nur an seinen UTC-Betriebstagen berechnet. Stehen Leasing- oder Flughafenstationsgebühren noch aus, zeigt die Seite eine Schätzung zum vollen Preis.
+</Warning>
 
-Alles, was 14 Tage oder länger ungenutzt steht, wird weniger berechnet, bis wieder geflogen wird: Flugpläne und Flughafenstationen zahlen 25% (nie der Heimatflughafen), geleaste Flugzeuge zahlen 40%. Flughafenstationen mit weniger als 3 Ein- oder Ausflügen in 30 Tagen zahlen 50%. Sie können trotzdem beflogen werden. Siehe [Bereitschaftspreise](./manage-programs).
+Alles, was 14 Tage oder länger ungenutzt steht, wird weniger berechnet, bis wieder geflogen wird: Flugpläne und Flughafenstationen zahlen 25% (nie der Heimatflughafen), geleaste Flugzeuge zahlen 40%. Flughafenstationen mit weniger als 3 Ein- oder Ausflügen in 30 Tagen zahlen 50%. Sie können trotzdem beflogen werden. Siehe [Bereitschaftspreise](/de/virtual-airlines/manage-programs#standby-preise).
 
 Gebuchte Wartung ist keine tägliche Kostenstelle. Sie wird einmal bezahlt, wenn sie ausgeführt wird. Finanzen listet sie unter den Fixkosten, damit du sie einplanen kannst.
 
@@ -101,4 +113,11 @@ Scheitert die Seite weiter, lade den Verwaltungsbereich neu und folge dem Hinwei
 
 Finanzen zeigt, wohin das Geld der Airline geflossen ist. Es entscheidet nicht, ob sich eine Route für dich lohnt. Vergleiche den Nettoertrag eines Flugs mit den Fixkosten pro Tag (Leasing, Flughafenstationen, Flugplangebühren, Programmgebühren), den Routeneröffnungen und der 30-Tage-Rücklage. Ein profitabler Flug kann trotzdem in einer Airline stecken, die insgesamt Kasse verliert, wenn ihre festen Verpflichtungen zu groß sind.
 
-Lies [Wirtschaft und Ticketpreise bei Virtual Airlines](./economy-and-pricing), bevor du eine Abrechnung interpretierst. [Vom Dispatch zur Abrechnung](./flight-lifecycle) erklärt, warum die endgültig anerkannte Nutzlast und Wertung von der ersten Dispatch-Angebotsrechnung abweichen können.
+<CardGroup cols={2}>
+  <Card title="Wirtschaft und Ticketpreise" icon="coins" href="/de/virtual-airlines/economy-and-pricing">
+    Lies das, bevor du eine Abrechnung interpretierst.
+  </Card>
+  <Card title="Vom Dispatch zur Abrechnung" icon="route" href="/de/virtual-airlines/flight-lifecycle">
+    Warum die endgültig anerkannte Nutzlast und Wertung von der ersten Dispatch-Angebotsrechnung abweichen können.
+  </Card>
+</CardGroup>

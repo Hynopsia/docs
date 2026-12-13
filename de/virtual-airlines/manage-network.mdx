@@ -1,17 +1,25 @@
 ---
 title: "Airline verwalten: Netzwerk"
 description: Erstelle und verwalte Routenpläne für eine Virtual Airline.
+icon: "route"
+sidebarTitle: "Netzwerk"
 ---
-
-# Airline verwalten: Netzwerk
 
 Nutze **Airline-Verwaltung → Netzwerk**, um Routenpläne zu erstellen und zu verwalten. Das unterscheidet sich von dem Tab **Netzwerk** auf dem öffentlichen Profil, der nur zum Ansehen da ist.
 
 ## Netzwerk öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Netzwerk**.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Netzwerk öffnen">
+    Wähle **Netzwerk**.
+  </Step>
+</Steps>
 
 In einer Gruppe wählst du eine **Betreibende Airline**, wenn die Auswahl verfügbar ist. Flugpläne und Flotte gehören zur gewählten betreibenden Airline. Flughäfen und Mittel können von der Gruppe geteilt werden.
 
@@ -49,13 +57,29 @@ Wechsle von **Flugpläne** zu **Karte**, um das Netzwerk auf einer Karte zu sehe
 
 ## Flugplan anlegen oder bearbeiten
 
-1. Wähle **Neuer Flugplan** oder wähle **Bearbeiten** bei einem bestehenden Flugplan.
-2. Wähle unterschiedliche Abflug- und Zielflughäfen, die im Netzwerk deiner Gruppe aktiv sind.
-3. Wähle Passagier oder Fracht.
-4. Lege das Flugnummern-Suffix und die Betriebstage fest. Die Tage sind UTC-Tage.
-5. Wähle Flugzeugtypen, Kategorien, Größen oder dynamische Ein- und Ausschlüsse.
-6. Prüfe die Dauer und die Kostenschätzung.
-7. Speichere den Flugplan.
+<Steps>
+  <Step title="Starten">
+    Wähle **Neuer Flugplan** oder wähle **Bearbeiten** bei einem bestehenden Flugplan.
+  </Step>
+  <Step title="Flughäfen wählen">
+    Wähle unterschiedliche Abflug- und Zielflughäfen, die im Netzwerk deiner Gruppe aktiv sind.
+  </Step>
+  <Step title="Einsatzart wählen">
+    Wähle Passagier oder Fracht.
+  </Step>
+  <Step title="Nummer und Tage festlegen">
+    Lege das Flugnummern-Suffix und die Betriebstage fest. Die Tage sind UTC-Tage.
+  </Step>
+  <Step title="Flugzeuge wählen">
+    Wähle Flugzeugtypen, Kategorien, Größen oder dynamische Ein- und Ausschlüsse.
+  </Step>
+  <Step title="Prüfen">
+    Prüfe die Dauer und die Kostenschätzung.
+  </Step>
+  <Step title="Speichern">
+    Speichere den Flugplan.
+  </Step>
+</Steps>
 
 Zwei Flugpläne können dieselbe Flugnummer teilen, wenn sie unterschiedliche Routen fliegen, zum Beispiel Hin- und Rückflug. Dieselbe Flugnummer auf derselben Route ist nur einmal erlaubt.
 
@@ -65,7 +89,7 @@ Vor dem Speichern prüft FlyHub Flughäfen, Tage, Flugzeugeignung, Status der Ai
 
 Passagierflugzeuge können Passagierflugpläne bedienen, Frachtflugzeuge Frachtflugpläne, und Combi-Flugzeuge können beides. Ein Typ mit der Markierung **Sonstige** ist erst nutzbar, wenn er eine gültige Einordnung hat.
 
-Du kannst genaue Flugzeugtypen wählen oder eine ganze Größe oder Kategorie. Bei einer Größe oder Kategorie treten Flugzeuge dieser Art, die du später least, dem Flugplan automatisch bei. Gibt es keine aktiven geeigneten Flugzeuge, lege vor dem Speichern in der [Flotte](./manage-fleet) ein geeignetes Flugzeug an oder konfiguriere eines.
+Du kannst genaue Flugzeugtypen wählen oder eine ganze Größe oder Kategorie. Bei einer Größe oder Kategorie treten Flugzeuge dieser Art, die du später least, dem Flugplan automatisch bei. Gibt es keine aktiven geeigneten Flugzeuge, lege vor dem Speichern in der [Flotte](/de/virtual-airlines/manage-fleet) ein geeignetes Flugzeug an oder konfiguriere eines.
 
 ## Routenkosten und Lebenszyklus
 
@@ -80,7 +104,9 @@ Flugpläne sind **Fliegend**, **Pausiert** oder **Stillgelegt**.
 - **Stilllegen** beendet den Flugplan endgültig und verschiebt ihn in die Liste der Stillgelegten, wo seine Flüge und Einnahmen erhalten bleiben. Das lässt sich nicht rückgängig machen.
 - **Löschen** entfernt den Flugplan und seine Summen dauerhaft von der Netzwerkseite. Die Logbücher der Piloten behalten die bereits geflogenen Flüge. Nutze das für versehentlich angelegte Flugpläne. Hat ein Flugplan bereits geflogen und du möchtest seinen Eintrag hier behalten, stilllege ihn.
 
+<Warning>
 **Stilllegen** und **Löschen** sind beide nicht verfügbar, solange ein Pilot einen gebuchten oder laufenden Flug auf dem Flugplan hat. Warte, bis diese Flüge beendet oder storniert sind. Kommende Flüge, die kein Pilot gebucht hat, werden durch beide Aktionen storniert. Löschst du den letzten Flugplan einer Route, wird die Route pausiert und berechnet keine Gebühr mehr.
+</Warning>
 
 ## Flughafenregeln
 
@@ -99,7 +125,9 @@ Regeln gelten für jede neue Buchung dieser Airline: Flugpläne, Freiflüge, Tou
 
 **Importieren** akzeptiert CSV-Dateien von FlyHub und Newsky. Die Seite prüft die gesamte Datei und zeigt eine Vorschau, bevor du bestätigst. Eine Flugnummer kann mehrere Routen fliegen. Identische, doppelte Zeilen werden übersprungen und in der Vorschau gezählt. Dieselbe Flugnummer und Route mit abweichenden Details wird gemeldet, damit du eine davon behalten kannst. Der Import ersetzt die aktuellen Flugpläne der gewählten betreibenden Airline, bewahrt bestehende Reservierungen und abgeschlossene Historie und entfernt künftige, nicht gebuchte Kapazitäten der ersetzten Flugpläne. Andere betreibende Airlines werden nicht verändert.
 
+<Warning>
 Der Importdialog prüft die Datei, bevor er sie anwendet. Beachte die Größen- und Flugplangrenzen, die der Dialog anzeigt, und prüfe die Vorschau, bevor du den Austausch bestätigst.
+</Warning>
 
 ## Grenzen und Wiederherstellung
 
@@ -108,3 +136,17 @@ Die Flugplanliste beginnt mit 25 Zeilen pro Seite und unterstützt größere Sei
 Ist das Netzwerk leer, nutze **Neuer Flugplan**, nachdem du Flughäfen und Flotte eingerichtet hast. Lässt sich ein Flugplan nicht speichern, prüfe Flughafenpaar, Betriebstage, Flugzeugeignung, Berechtigungen, verfügbares Guthaben und offene Flüge. Schlägt ein Laden oder eine Aktualisierung fehl, lade die Seite neu und öffne den Bereich erneut. Importe, Stilllegungen und Löschungen haben keine Rückgängig-Aktion.
 
 Die öffentliche Netzwerkkarte im Profil kann keine Flugpläne anlegen oder bearbeiten. Nutze für diese Aktionen diese Verwaltungsseite.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Flughäfen verwalten" icon="map-pin" href="/de/virtual-airlines/manage-airports">
+    Baue das Flughafennetz und die Drehkreuze der Airline auf.
+  </Card>
+  <Card title="Marktanalyse" icon="chart-line" href="/de/virtual-airlines/manage-market">
+    Wöchentliche Nachfrage, Routenzustand und Ruf.
+  </Card>
+  <Card title="Flotte verwalten" icon="plane" href="/de/virtual-airlines/manage-fleet">
+    Flugzeuge leasen, konfigurieren, positionieren und überwachen.
+  </Card>
+</CardGroup>

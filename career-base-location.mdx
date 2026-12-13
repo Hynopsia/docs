@@ -1,11 +1,20 @@
 ---
 title: Career Base and Current Location
 description: Understand base, current location, trips and the home bonus, base standing, relocation, commuting, and jumpseat in Career Mode.
+icon: "map-pin"
+sidebarTitle: "Base and location"
 ---
 
-Career Mode tracks both your base and your current location.
+Career Mode tracks both your base and your current location. They are not always the same thing.
 
-They are not always the same thing.
+<CardGroup cols={2}>
+  <Card title="Base" icon="house">
+    The airport your airline assigns you to. Trips start and end here.
+  </Card>
+  <Card title="Current location" icon="map-pin">
+    Where your pilot is right now. Dispatch plans from here.
+  </Card>
+</CardGroup>
 
 ## Base
 
@@ -39,12 +48,14 @@ Dispatch can care about current location because your pilot has to be physically
 
 You can be based at one airport and located at another.
 
-Example:
+<Info>
+**Example**
 
 - Your base is KATL.
 - You fly from KATL to KJFK.
 - Your current location is now KJFK, and you are on a trip.
 - You can keep flying from KJFK, or head home to KATL to finish the trip and collect your home bonus.
+</Info>
 
 This makes Career Mode behave like a real roster instead of a loose route picker.
 
@@ -102,13 +113,17 @@ A MAYDAY leg counts as a leg of your trip, but never as a clean leg, and its pay
 | You are due home and take the free ride home from Jumpseat. | Paid | Yes |
 | You buy your own jumpseat ticket to your base. | Not paid | No |
 
+<Warning>
 If you buy your own ticket home, the trip closes with no bonus and the Dashboard shows **Trip closed**. To keep the bonus, fly the last leg into base, or wait until you are due home for the free ride.
+</Warning>
 
 ### Trip length and due home
 
 A trip can run a set number of legs: **8** to start. Your [base standing](#base-standing) and the **Commuter** skill (+2 legs) make it longer.
 
+<Note>
 The limit counts **legs, not days**. Time offline does not use up your trip.
+</Note>
 
 When you have flown all the legs, you are **due home**:
 
@@ -162,7 +177,9 @@ A company base move is listed at **6 hours of pay**, rounded to $10: $870 at $10
 | Relocation Allowance | −25% at rank 1, −50% at rank 2 |
 | Global Mobility | Free |
 
+<Tip>
 Moving base also changes your housing and commute, so check the preview in Pilot Life. Do not move unless it helps your long-term plan.
+</Tip>
 
 ## Jumpseat
 
@@ -203,4 +220,21 @@ For finance details, see [Career Finance](/career-finance#away-from-base-expense
 - Looking for routes from base when your current location is somewhere else.
 - Ignoring relocation requirements on reserve or job offers.
 - Buying your own jumpseat ticket home during a trip. It closes the trip with no home bonus. Fly the last leg into base, or wait until you are due home for the free ride.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Jumpseat" icon="armchair" href="/career-jumpseat">
+    Reposition without flying the leg.
+  </Card>
+  <Card title="Dispatch" icon="route" href="/career-dispatch">
+    Plan flights from your current location.
+  </Card>
+  <Card title="Fatigue" icon="battery-low" href="/career-fatigue">
+    Rest at home for a fresher start.
+  </Card>
+  <Card title="Finance" icon="wallet" href="/career-finance">
+    Away-from-base expenses and progression prices.
+  </Card>
+</CardGroup>
 

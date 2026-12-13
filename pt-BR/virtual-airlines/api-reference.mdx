@@ -1,9 +1,9 @@
 ---
 title: Referência da API das Companhias aéreas virtuais
 description: Conecte o site, o painel ou uma ferramenta privada de uma companhia à API somente leitura das Companhias aéreas virtuais.
+icon: "plug"
+sidebarTitle: "Referência da API"
 ---
-
-# Referência da API das Companhias aéreas virtuais
 
 Esta página é para proprietários e gerentes de companhias, e para quem está criando o site, o painel, a página de lista de pilotos ou uma ferramenta privada de uma companhia.
 
@@ -11,15 +11,31 @@ A API das Companhias aéreas virtuais permite que uma integração aprovada leia
 
 A API foi pensada para ser fácil de entender e segura para integrar. Cada chave de API pertence a exatamente uma companhia, cada chave tem escopos explícitos somente leitura, os resultados de listas são paginados e as respostas contêm apenas os identificadores necessários para a integração.
 
-Os links de endpoints abaixo abrem exemplos de requisição interativos e referências dos campos de resposta. Use uma chave apenas com os escopos de que a sua integração precisa e nunca cole credenciais em uma página pública.
+Os links de endpoints abaixo abrem exemplos de requisição interativos e referências dos campos de resposta.
+
+<Warning>
+Use uma chave apenas com os escopos de que a sua integração precisa e nunca cole credenciais em uma página pública.
+</Warning>
 
 ## Comece aqui
 
-1. O proprietário da companhia abre **Gerenciar companhia → Propriedade → Integrações**.
-2. Crie uma chave de API com um nome descritivo, o menor conjunto de escopos que a integração precisa e uma validade opcional.
-3. Copie o segredo imediatamente. O FlyHub o exibe apenas uma vez.
-4. Guarde-o no servidor do seu site ou serviço. Nunca o coloque em JavaScript do navegador, em um repositório público, em um embed ou em uma mensagem do Discord.
-5. Chame o endpoint público com a chave no cabeçalho `Authorization`.
+<Steps>
+  <Step title="Abra Integrações">
+    O proprietário da companhia abre **Gerenciar companhia → Propriedade → Integrações**.
+  </Step>
+  <Step title="Crie uma chave">
+    Crie uma chave de API com um nome descritivo, o menor conjunto de escopos que a integração precisa e uma validade opcional.
+  </Step>
+  <Step title="Copie o segredo">
+    Copie o segredo imediatamente. O FlyHub o exibe apenas uma vez.
+  </Step>
+  <Step title="Guarde no servidor">
+    Guarde-o no servidor do seu site ou serviço. Nunca o coloque em JavaScript do navegador, em um repositório público, em um embed ou em uma mensagem do Discord.
+  </Step>
+  <Step title="Chame a API">
+    Chame o endpoint público com a chave no cabeçalho `Authorization`.
+  </Step>
+</Steps>
 
 A base pública da API é:
 
@@ -41,7 +57,9 @@ curl --fail-with-body \
   "https://flyhub.app/api/v1/va/airline"
 ```
 
+<Warning>
 A variável `${FHVA_API_KEY}` deve existir apenas no ambiente do servidor da sua integração. Uma página voltada ao navegador deve chamar o seu servidor, e o seu servidor deve chamar o FlyHub.
+</Warning>
 
 ## Somente leitura por design
 
@@ -55,9 +73,11 @@ Envie a chave como credencial bearer:
 Authorization: Bearer fhva_live_<public-part>_<secret-part>
 ```
 
+<Warning>
 As chaves de API do FlyHub começam com `fhva_live_`. Trate o valor completo como um segredo.
 
 O segredo é retornado somente na resposta de sucesso que cria a chave. Se ele for perdido, crie uma chave substituta e revogue a antiga.
+</Warning>
 
 A companhia é derivada da chave. Não existe parâmetro `airlineId` na consulta, e quem chama não pode usar uma chave emitida para uma companhia a fim de ler outra companhia.
 
@@ -87,7 +107,11 @@ Dê a uma chave apenas os escopos de que ela precisa. Os escopos não permitem e
 | `statistics:read` | `statistics`, `insights` | Totais agregados da companhia, dos pilotos, da frota, das programações, de contribuição e de confiabilidade; atividade mensal, principais aeroportos, rotas e aeronaves, e divisões por rede, simulador e pouso. |
 | `finance:read` | `finance`, além de `economics` em `flights`, `profit` em `routes` e o pilar de rentabilidade em `reputation` | Receita, custos, resultado líquido, margem, divisões de receita e custo, resultados diários ou mensais, caixa atual e uma demonstração de resultados por companhia em um grupo; com `flights:read` também, a receita, os custos, o resultado líquido e a divisão linha a linha de cada voo. Opcional: conceda apenas se quiser que as suas finanças sejam públicas. |
 
-Os nomes de escopo disponíveis aparecem na tela de integração de Propriedade. Uma chave pode conter um ou mais escopos, até os sete. Nenhuma chave recebe `finance:read` a menos que um proprietário o marque ao criar a chave.
+Os nomes de escopo disponíveis aparecem na tela de integração de Propriedade. Uma chave pode conter um ou mais escopos, até os sete.
+
+<Note>
+Nenhuma chave recebe `finance:read` a menos que um proprietário o marque ao criar a chave.
+</Note>
 
 ## Parâmetros comuns de requisição
 
@@ -731,7 +755,11 @@ A API pública não oferece:
 - alterações de propriedade ou aposentadoria de companhias;
 - webhooks personalizados genéricos, reprodução de eventos, histórico de entregas ou um endpoint de assinatura de webhook.
 
-Use as telas do próprio FlyHub para essas ações. A próxima página, [Webhooks das Companhias aéreas virtuais](/pt-BR/virtual-airlines/webhooks), documenta a integração de notificações do Discord compatível.
+Use as telas do próprio FlyHub para essas ações. A próxima página, Webhooks das Companhias aéreas virtuais, documenta a integração de notificações do Discord compatível.
+
+<Card title="Webhooks de companhias aéreas virtuais" icon="webhook" href="/pt-BR/virtual-airlines/webhooks" horizontal>
+  A integração de notificações do Discord compatível.
+</Card>
 
 ## Checklist de integração
 

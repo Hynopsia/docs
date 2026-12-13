@@ -1,17 +1,25 @@
 ---
 title: Gérer les aéroports de la compagnie
 description: Construire et maintenir le réseau d'aéroports partagé d'une compagnie virtuelle.
+icon: "map-pin"
+sidebarTitle: "Aéroports"
 ---
-
-# Gérer la compagnie : Aéroports
 
 Utilisez **Aéroports** pour construire le réseau d'aéroports que votre compagnie peut utiliser pour ses routes et ses horaires. Dans un groupe de compagnies, le réseau d'aéroports est partagé : ajouter une station la rend disponible pour les compagnies d'exploitation du groupe, tandis que chaque compagnie garde sa propre identité, sa flotte, ses routes et ses horaires.
 
 ## Ouvrir Aéroports
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Aéroports**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Aéroports">
+    Sélectionnez **Aéroports**.
+  </Step>
+</Steps>
 
 La gestion des aéroports nécessite les accès appropriés au réseau et aux finances. La page peut être en lecture seule pour les membres qui peuvent consulter le réseau sans pouvoir le modifier. Vous devez disposer d'un contexte de compagnie ou de groupe actif avant d'ajouter ou de modifier une station.
 
@@ -34,11 +42,23 @@ Filtrez par nom d'aéroport, code OACI, code IATA ou votre code, et choisissez l
 
 ## Ajouter une station d'aéroport
 
-1. Sélectionnez **Ajouter un aéroport**.
-2. Recherchez l'aéroport et sélectionnez-le. FlyHub remplit le prochain code libre ; vous pouvez le modifier.
-3. Vérifiez s'il sera l'aéroport d'attache ou un hub.
-4. Vérifiez la mise en place et le coût récurrent.
-5. Confirmez l'ajout.
+<Steps>
+  <Step title="Commencer">
+    Sélectionnez **Ajouter un aéroport**.
+  </Step>
+  <Step title="Choisir l'aéroport">
+    Recherchez l'aéroport et sélectionnez-le. FlyHub remplit le prochain code libre ; vous pouvez le modifier.
+  </Step>
+  <Step title="Choisir son rôle">
+    Vérifiez s'il sera l'aéroport d'attache ou un hub.
+  </Step>
+  <Step title="Vérifier le coût">
+    Vérifiez la mise en place et le coût récurrent.
+  </Step>
+  <Step title="Confirmer">
+    Confirmez l'ajout.
+  </Step>
+</Steps>
 
 Le code est une courte étiquette que vous choisissez : 2 à 4 lettres ou chiffres, unique au sein du groupe. Il apparaît dans la colonne Code et fonctionne dans le filtre. L'aéroport doit être valide pour le réseau actuel et respecter les contrôles d'éligibilité de la page. Ajouter une station coûte la mise en place au tarif actuel ; la définir comme hub ajoute le coût du hub.
 
@@ -58,7 +78,11 @@ Les coûts quotidiens de station et de hub sont prélevés sur la trésorerie de
 | Moins de 3 sur les 30 derniers jours | 50 % |
 | Aucun sur les 14 derniers jours (aéroport dans le réseau depuis plus de 14 jours) | 25 % |
 
-La colonne Frais par nuit et le montant Frais d'aéroport tiennent déjà compte de ces règles. En règle générale, un aéroport a besoin d'environ 3 vols par mois pour couvrir ses frais de nuit, et de beaucoup plus pour rentabiliser son coût de mise en place. Ouvrez donc les aéroports pour lesquels vous prévoyez déjà des horaires.
+La colonne Frais par nuit et le montant Frais d'aéroport tiennent déjà compte de ces règles.
+
+<Tip>
+En règle générale, un aéroport a besoin d'environ 3 vols par mois pour couvrir ses frais de nuit, et de beaucoup plus pour rentabiliser son coût de mise en place. Ouvrez donc les aéroports pour lesquels vous prévoyez déjà des horaires.
+</Tip>
 
 Si vous ne pouvez pas payer une modification ou si vous avez atteint la limite de hubs, le bouton de confirmation reste désactivé et la page indique la raison, y compris le montant de trésorerie manquant. Le formulaire fait foi si l'économie actuelle ou les règles du compte changent.
 
@@ -68,7 +92,9 @@ Ouvrez un aéroport et sélectionnez **Modifier** pour mettre à jour ses inform
 
 Sélectionnez **Retirer** uniquement lorsque l'aéroport n'est plus nécessaire. Vous ne pouvez le retirer que si aucun horaire en vol ou suspendu ne l'utilise ; arrêtez ou supprimez cet horaire dans Réseau au préalable. Les vols passés et les vols libres à destination ou au départ de l'aéroport ne bloquent pas le retrait. Retirer un aéroport arrête ses frais de nuit et conserve ses vols passés et ses statistiques.
 
+<Info>
 Si vous retirez un aéroport dans les 30 jours suivant son paiement pour l'ouvrir (ou pour en faire un hub) et qu'aucun vol terminé ne l'a utilisé depuis, la moitié de la somme payée est recréditée sur la trésorerie de la compagnie. La boîte de dialogue de retrait affiche le montant lorsque cette règle s'applique. Les aéroports importés ne sont pas remboursés.
+</Info>
 
 Pour rajouter un aéroport retiré, affichez **Aéroports retirés**, modifiez-le et payez à nouveau le coût unique au tarif actuel.
 
@@ -76,7 +102,7 @@ Pour rajouter un aéroport retiré, affichez **Aéroports retirés**, modifiez-l
 
 **Frais d'aéroport** désigne les redevances de traitement au décollage et les redevances d'atterrissage à l'arrivée. Un aéroport de votre réseau bénéficie d'une réduction de 12 % sur ces redevances. Un hub bénéficie d'une réduction de 25 % sur les redevances d'aéroport et de 15 % sur le coût du carburant au départ. Décoller d'un aéroport hors de votre réseau coûte 25 % de carburant en plus et n'ouvre droit à aucune réduction.
 
-Les aéroports et leur impact sur la trésorerie sont partagés par le groupe. Les routes et les horaires restent gérés pour chaque compagnie d'exploitation dans [Réseau](./manage-network). Utilisez [Identité et profil](./manage-identity-profile) pour changer l'aéroport d'attache d'une compagnie une fois que la station requise existe. Le nouvel aéroport d'attache devient un hub, et l'ancien reste un hub payant, sauf si vous avez déjà atteint 10 hubs.
+Les aéroports et leur impact sur la trésorerie sont partagés par le groupe. Les routes et les horaires restent gérés pour chaque compagnie d'exploitation dans [Réseau](/fr/virtual-airlines/manage-network). Utilisez [Identité et profil](/fr/virtual-airlines/manage-identity-profile) pour changer l'aéroport d'attache d'une compagnie une fois que la station requise existe. Le nouvel aéroport d'attache devient un hub, et l'ancien reste un hub payant, sauf si vous avez déjà atteint 10 hubs.
 
 Ajouter ou modifier une station peut nécessiter à la fois l'accès au réseau et l'accès financier, même si le formulaire visible semble principalement être une tâche réseau. Une modification de station ne crée pas automatiquement de routes ni d'affectations d'avions.
 
@@ -85,3 +111,17 @@ Ajouter ou modifier une station peut nécessiter à la fois l'accès au réseau 
 Si aucun aéroport n'est configuré, ajoutez une station valide avant de créer des routes ou une compagnie d'exploitation qui a besoin d'un aéroport d'attache partagé. Si la recherche ne renvoie aucun résultat, essayez le nom complet de l'aéroport ou son code et effacez tout filtre de statut.
 
 Si un aéroport ne peut pas être ajouté ou modifié, vérifiez le code, les fonds disponibles du groupe, les autorisations requises, l'état actif du groupe et si la station est déjà utilisée par un horaire en cours. Si une modification échoue, rechargez Aéroports et vérifiez le statut de la station avant de réessayer. Ne supposez pas qu'une confirmation échouée a modifié le réseau.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Gérer le réseau" icon="route" href="/fr/virtual-airlines/manage-network">
+    Créer et gérer les horaires de vos routes.
+  </Card>
+  <Card title="Identité et profil" icon="id-card" href="/fr/virtual-airlines/manage-identity-profile">
+    Identité, image de marque et règles destinées aux pilotes.
+  </Card>
+  <Card title="Économie et tarification" icon="coins" href="/fr/virtual-airlines/economy-and-pricing">
+    Comment fonctionnent les FH$, la demande, les tarifs, les coûts et les locations.
+  </Card>
+</CardGroup>

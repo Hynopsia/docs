@@ -1,6 +1,8 @@
 ---
 title: "手动飞行"
 description: "自定义航线、航空公司、机型和航班号，搭建高级自由飞行运行。"
+icon: "pencil-line"
+sidebarTitle: "手动飞行"
 ---
 
 手动飞行是 FlyHub 的高级自由飞行功能。
@@ -21,25 +23,47 @@ description: "自定义航线、航空公司、机型和航班号，搭建高级
 - 你想从完整机型库中选择机型。
 - 你不想等待某条航线被添加到航班时刻中。
 
+<Warning>
 不要通过航班时刻的建议功能提交非名单内的航空公司。高级用户应使用手动飞行来完成这些运行。
+</Warning>
 
 ## 访问权限
 
-手动飞行需要 Captain 套餐。
-
-免费用户会看到需要高级版的提示页面。
+<Info>
+手动飞行需要 Captain 套餐。免费用户会看到需要高级版的提示页面。请参见[价格与套餐](/zh-CN/pricing-plans)。
+</Info>
 
 ## 手动飞行分步指南
 
-1. 打开手动飞行。
-2. 选择承运人。
-3. 选择起飞机场。
-4. 选择目的机场。
-5. 选择机型。
-6. 设置航班号。
-7. 查看航线预览。
-8. 点击 **预订**。
-9. 打开 **我的航班** 开始预订。
+<Steps>
+  <Step title="打开手动飞行">
+    打开手动飞行。
+  </Step>
+  <Step title="选择承运人">
+    选择承运人。请参见[承运人选择](#承运人选择)。
+  </Step>
+  <Step title="选择起飞机场">
+    选择起飞机场。
+  </Step>
+  <Step title="选择目的机场">
+    选择目的机场。
+  </Step>
+  <Step title="选择机型">
+    选择机型。
+  </Step>
+  <Step title="设置航班号">
+    设置航班号。
+  </Step>
+  <Step title="查看航线预览">
+    查看航线预览。
+  </Step>
+  <Step title="预订">
+    点击 **预订**。
+  </Step>
+  <Step title="从我的航班开始">
+    打开[我的航班](/zh-CN/my-flights)开始预订。
+  </Step>
+</Steps>
 
 ## 承运人选择
 
@@ -93,7 +117,9 @@ FlyHub 会将前缀与编号组合成最终呼号。
 - 机型兼容性警告。
 - 机场或航线警告。
 
+<Tip>
 预订前请查看所有警告。
+</Tip>
 
 ## 预订结果
 
@@ -103,7 +129,9 @@ FlyHub 会将前缀与编号组合成最终呼号。
 - 该预订会出现在我的航班中。
 - 你可以像其他自由飞行预订一样开始和完成它。
 
+<Note>
 手动飞行与航班时刻是分开的。它们不会将航空公司或航线添加到官方航班时刻数据库中。
+</Note>
 
 ## 手动飞行与航线建议的区别
 
@@ -120,3 +148,20 @@ FlyHub 会将前缀与编号组合成最终呼号。
 - 忘记手动飞行需要高级访问权限。
 - 当航空公司有多个别名时选错呼号前缀。
 - 没有检查机型或机场警告就直接预订。
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="航班时刻" icon="list-filter" href="/zh-CN/schedules">
+    从官方航班时刻数据库中预订航线。
+  </Card>
+  <Card title="历史航线" icon="history" href="/zh-CN/historical-routes">
+    飞较早的和已退役的运行。
+  </Card>
+  <Card title="我的航班" icon="list-checks" href="/zh-CN/my-flights">
+    开始并管理你的预订。
+  </Card>
+  <Card title="价格与套餐" icon="credit-card" href="/zh-CN/pricing-plans">
+    查看 Captain 可以解锁的内容。
+  </Card>
+</CardGroup>

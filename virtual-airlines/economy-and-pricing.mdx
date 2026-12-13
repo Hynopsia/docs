@@ -1,9 +1,9 @@
 ---
 title: Virtual Airlines Economy and Ticket Pricing
 description: Understand FH$, demand, fares, cargo, costs, leases, airports, routes, and airline profitability.
+icon: "coins"
+sidebarTitle: "Economy and pricing"
 ---
-
-# Virtual Airlines Economy and Ticket Pricing
 
 The Virtual Airlines economy asks one practical question: can your airline offer a service customers want, operate it reliably, and keep more FH$ than it spends?
 
@@ -17,7 +17,7 @@ A standard new standalone airline currently receives FH$10,000,000 in opening ca
 
 Opening capital is runway, not free profit. It must fund launch leases, routes, airports, schedules, flight operations, and unexpected results until the airline's recurring income is dependable.
 
-Pilot progression is tracked separately through completed flights, hours, operational score, XP, rank, and admission history. The pilot reward appears as crew payroll in the airline settlement. That is the whole crew's cost; the flying pilot is paid a share of it (60% light, 40% regional and narrowbody, 25% widebody) into their FH$ wallet, where it can be used for the daily challenge, the Weekly Cup and duels. See [Pilot Pay and Competition](./competition).
+Pilot progression is tracked separately through completed flights, hours, operational score, XP, rank, and admission history. The pilot reward appears as crew payroll in the airline settlement. That is the whole crew's cost; the flying pilot is paid a share of it (60% light, 40% regional and narrowbody, 25% widebody) into their FH$ wallet, where it can be used for the daily challenge, the Weekly Cup and duels. See [Pilot Pay and Competition](/virtual-airlines/competition).
 
 ## Where flight income comes from
 
@@ -121,7 +121,7 @@ Ordinary passenger aircraft can have several cabin classes. Occupied premium eco
 
 These are revenue weights for occupied passengers, not extra seats. Premium cabins are also more sensitive to reputation, aircraft condition, and comfort. A full economy cabin can still outperform an empty first-class cabin.
 
-Premium seats also take more cabin space: premium economy uses 1.25 economy seats of space, business 2 and first 3 (see [cabin space](./manage-fleet#cabin-space)). A filled premium seat earns a little more per unit of space than economy, so premium cabins pay off when the airline's reputation fills them, and cost capacity when it doesn't.
+Premium seats also take more cabin space: premium economy uses 1.25 economy seats of space, business 2 and first 3 (see [cabin space](/virtual-airlines/manage-fleet#cabin-space)). A filled premium seat earns a little more per unit of space than economy, so premium cabins pay off when the airline's reputation fills them, and cost capacity when it doesn't.
 
 ## Cargo pricing and weight
 
@@ -131,7 +131,7 @@ Physical cargo weight remains the safety and handling authority. Dimensional wei
 
 Cargo pricing has the same trade-off as tickets: a lower multiplier can help the airline capture more of the available pool, while a higher multiplier earns more per recognized kilogram only if demand remains.
 
-On top of this, each flight's shipment (express, perishables, pharma and so on), the lane direction and the season change the rate, and freight claims can take part of it back. See [Cargo operations](./cargo-operations).
+On top of this, each flight's shipment (express, perishables, pharma and so on), the lane direction and the season change the rate, and freight claims can take part of it back. See [Cargo operations](/virtual-airlines/cargo-operations).
 
 ## VIP operations
 
@@ -195,7 +195,7 @@ Commitments idle for 14 days or more drop to a standby charge until the next fli
 
 ### Operating programs
 
-Programs are optional daily contracts for catering, crew training, maintenance, ground handling, marketing, and fuel supply. They raise revenue or lower costs on every settled flight, and some raise the reputation ceiling. See [Manage Airline: Programs](./manage-programs).
+Programs are optional daily contracts for catering, crew training, maintenance, ground handling, marketing, and fuel supply. They raise revenue or lower costs on every settled flight, and some raise the reputation ceiling. See [Manage Airline: Programs](/virtual-airlines/manage-programs).
 
 ## Flight result versus airline cash flow
 
@@ -205,9 +205,11 @@ Managers should separate three ideas:
 - **Flight net**: that operation's revenue minus its settlement costs.
 - **Airline cash flow**: flight results plus recurring charges, route openings, airport actions, leases, and other treasury movements in the selected period.
 
-An individual flight can be profitable while the airline loses money overall because several aircraft, airports, or schedules are being paid every day. Finance shows the cash after reserve, **If nobody flies** (days cash covers fixed costs with no flight income), break-even activity, and projections to make that difference visible. Overview, Finance and Programs show **Cash lasts**, which includes the last 30 days of flying. See [Two runway numbers](./manage-finance#two-runway-numbers).
+An individual flight can be profitable while the airline loses money overall because several aircraft, airports, or schedules are being paid every day. Finance shows the cash after reserve, **If nobody flies** (days cash covers fixed costs with no flight income), break-even activity, and projections to make that difference visible. Overview, Finance and Programs show **Cash lasts**, which includes the last 30 days of flying. See [Two runway numbers](/virtual-airlines/manage-finance#two-runway-numbers).
 
+<Note>
 Projections hold recent activity and current commitments roughly constant. Treat them as warnings and planning tools, not guaranteed future income.
+</Note>
 
 ## A simple worked example
 
@@ -221,11 +223,10 @@ For a new airline:
 
 1. Keep the fleet small enough that daily leases do not consume the runway.
 2. Start near the market reference or use a modest introductory discount while reputation is low.
-4. Keep aircraft in good condition; condition below 40% requires maintenance, and a healthy aircraft receives stronger demand. Book [services](./manage-maintenance) into quiet gaps and choose the cheapest option that solves the problem.
-4. Keep aircraft in good condition; condition below 40% requires maintenance, and a healthy aircraft receives stronger demand.
-5. Watch route contribution and load factor before adding frequency, airports, or hubs.
-6. Keep a reserve for recurring charges and a bad week.
-7. Raise prices only after the airline can show reliable demand and enough reputation to support them.
+3. Keep aircraft in good condition; condition below 40% requires maintenance, and a healthy aircraft receives stronger demand. Book [services](/virtual-airlines/manage-maintenance) into quiet gaps and choose the cheapest option that solves the problem.
+4. Watch route contribution and load factor before adding frequency, airports, or hubs.
+5. Keep a reserve for recurring charges and a bad week.
+6. Raise prices only after the airline can show reliable demand and enough reputation to support them.
 
 There is no single best price for every route. A short high-demand route, a thin long-haul route, a cargo corridor, and a VIP service should be evaluated separately.
 
@@ -235,11 +236,13 @@ When time acceleration is allowed, operating costs do not disappear. Positive ea
 
 ## Read next
 
-- [How Virtual Airlines Works](./how-virtual-airlines-works)
-- [From Dispatch to Settlement](./flight-lifecycle)
-- [Dispatch](./dispatch)
-- [Manage Airline: Finance](./manage-finance)
-- [Manage Airline: Market audit](./manage-market)
-- [Manage Airline: Network](./manage-network)
-- [Manage Airline: Airports](./manage-airports)
-- [Manage Airline: Fleet](./manage-fleet)
+<CardGroup cols={2}>
+  <Card title="How Virtual Airlines Works" icon="book-open" href="/virtual-airlines/how-virtual-airlines-works" />
+  <Card title="From Dispatch to Settlement" icon="route" href="/virtual-airlines/flight-lifecycle" />
+  <Card title="Dispatch" icon="send" href="/virtual-airlines/dispatch" />
+  <Card title="Manage Airline: Finance" icon="wallet" href="/virtual-airlines/manage-finance" />
+  <Card title="Manage Airline: Market audit" icon="chart-line" href="/virtual-airlines/manage-market" />
+  <Card title="Manage Airline: Network" icon="route" href="/virtual-airlines/manage-network" />
+  <Card title="Manage Airline: Airports" icon="map-pin" href="/virtual-airlines/manage-airports" />
+  <Card title="Manage Airline: Fleet" icon="plane" href="/virtual-airlines/manage-fleet" />
+</CardGroup>

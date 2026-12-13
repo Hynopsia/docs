@@ -1,6 +1,8 @@
 ---
 title: "Dashboard"
 description: "Understand the Free Flight Dashboard, next mission card, airline rotation, monthly airline choice, stats, and quick links."
+icon: "layout-dashboard"
+sidebarTitle: "Dashboard"
 ---
 
 The Dashboard is the main hub for Free Flight Mode.
@@ -11,7 +13,9 @@ The Dashboard is the main hub for Free Flight Mode.
 
 Use it to see what to fly next, check your free-tier airline access, review your pilot stats, and jump to the main Free Flight pages.
 
-Career Mode has its own Career Dashboard and progression pages.
+<Note>
+Career Mode has its own [Career Dashboard](/career-dashboard) and progression pages.
+</Note>
 
 ## What the Dashboard shows
 
@@ -41,7 +45,9 @@ The Next Mission strip shows the most important action right now.
 | Active flight | Resume Mission | Opens Active Flight so you can continue tracking or finish. |
 | Recoverable flight | Recover Flight | Opens the Recovery Wizard for an interrupted online flight. |
 
+<Info>
 FlyHub prioritizes active flights first. If you have an active flight and several upcoming flights, the active flight is shown as the next mission.
+</Info>
 
 ## Boarding Pass
 
@@ -96,14 +102,21 @@ Cadet users can choose one extra airline for the current UTC month.
 
 If you have not chosen one yet:
 
-1. Open Dashboard.
-2. Find the Monthly Personal Airline section.
-3. Select the airline you want.
-4. Click Lock Airline.
+<Steps>
+  <Step title="Open Dashboard">
+    Open the Dashboard and find the Monthly Personal Airline section.
+  </Step>
+  <Step title="Select an airline">
+    Select the airline you want.
+  </Step>
+  <Step title="Click Lock Airline">
+    Click **Lock Airline**. It stays available until the next UTC month.
+  </Step>
+</Steps>
 
-After you lock the monthly airline, it stays available until the next UTC month.
-
+<Warning>
 You cannot keep changing the monthly airline during the same UTC month.
+</Warning>
 
 ## Premium prompt
 
@@ -167,12 +180,33 @@ You can:
 - Keep tracking and stay in the current flow.
 - Reset and leave, which moves active Free Flight bookings back to My Flights when possible.
 
+<Warning>
 Do not reset unless you understand that the current active state may be cleared.
+</Warning>
 
 ## Common mistakes
 
+<Warning>
 - Looking for Career assignments on the Free Flight Dashboard.
 - Ignoring the weekly airline rotation as a free user.
 - Forgetting that the monthly airline is locked for the UTC month.
 - Expecting Recover Flight when no recent online recovery snapshot exists.
 - Leaving Free Flight while a flight is active without reading the confirmation.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Schedules" icon="search" href="/schedules">
+    Find and book a route.
+  </Card>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Start and manage your queued bookings.
+  </Card>
+  <Card title="Pricing and Plans" icon="credit-card" href="/pricing-plans">
+    What Captain unlocks.
+  </Card>
+  <Card title="Leaderboard" icon="trophy" href="/leaderboard">
+    Full Free Flight rankings.
+  </Card>
+</CardGroup>

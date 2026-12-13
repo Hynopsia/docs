@@ -1,6 +1,8 @@
 ---
 title: "Générer un OFP SimBrief"
 description: "Générez un OFP depuis Mes vols et laissez FlyHub enregistrer votre identifiant pilote SimBrief."
+icon: "file-text"
+sidebarTitle: "OFP SimBrief"
 ---
 
 FlyHub peut générer un OFP SimBrief depuis Mes vols.
@@ -17,28 +19,43 @@ Assurez-vous de disposer :
 
 ## Générer l'OFP
 
-1. Ouvrez FlyHub Desktop.
-2. Allez dans Mes vols.
-3. Ouvrez le vol que vous voulez préparer.
-4. Choisissez l'option SimBrief ou de génération d'OFP.
-   <Frame>
-     ![Ofp](/images/ofp.png)
-   </Frame>
-5. Connectez-vous à SimBrief lorsque la fenêtre SimBrief s'ouvre.
-   <Frame>
-     ![Capture d'écran 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
-   </Frame>
-   <Frame>
-     ![Capture d'écran 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
-   </Frame>
-   <Frame>
-     ![Capture d'écran 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
-   </Frame>
-6. Examinez le plan généré.
-   <Frame>
-     ![Capture d'écran 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
-   </Frame>
-7. Enregistrez ou revenez dans FlyHub lorsque le processus est terminé.
+<Steps>
+  <Step title="Ouvrez le vol">
+    Ouvrez FlyHub Desktop, allez dans Mes vols et ouvrez le vol que vous voulez préparer.
+  </Step>
+  <Step title="Lancez la génération de l'OFP">
+    Choisissez l'option SimBrief ou de génération d'OFP.
+
+    <Frame>
+      ![Ofp](/images/ofp.png)
+    </Frame>
+  </Step>
+  <Step title="Connectez-vous à SimBrief">
+    Connectez-vous à SimBrief lorsque la fenêtre SimBrief s'ouvre.
+
+    <Frame>
+      ![Capture d'écran 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
+    </Frame>
+
+    <Frame>
+      ![Capture d'écran 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
+    </Frame>
+
+    <Frame>
+      ![Capture d'écran 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
+    </Frame>
+  </Step>
+  <Step title="Examinez le plan">
+    Examinez le plan généré.
+
+    <Frame>
+      ![Capture d'écran 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
+    </Frame>
+  </Step>
+  <Step title="Terminez">
+    Enregistrez ou revenez dans FlyHub lorsque le processus est terminé.
+  </Step>
+</Steps>
 
 Une fois l'OFP généré, FlyHub enregistre les données de l'OFP sur la réservation.
 
@@ -57,7 +74,9 @@ Quelques codes d'avion n'ont pas de type propre dans SimBrief. Pour ceux-ci, Fly
 | `B74D` (747-400 domestique) | `B744` |
 | `C130` (C-130 Hercules) | `C30J` |
 
+<Note>
 Votre réservation conserve le code d'avion d'origine.
+</Note>
 
 Choisissez un profil enregistré pour utiliser à la place l'identifiant interne de l'airframe SimBrief correspondante. C'est utile pour les variantes d'avion comme Fenix A320 CFM, ToLiss A320 IAE, les variantes PMDG 737 ou d'autres configurations propres au simulateur.
 
@@ -73,27 +92,54 @@ Cela fonctionne parce que l'OFP généré contient l'identifiant utilisateur Sim
 
 Si SimBrief ou Navigraph ouvre une fenêtre de connexion dans FlyHub Desktop, utilisez votre connexion par e-mail et mot de passe.
 
+<Warning>
 Les méthodes de connexion Google, Apple, Microsoft ou d'autres OAuth peuvent échouer dans la fenêtre de connexion de l'application de bureau. La connexion par e-mail et mot de passe fonctionne généralement.
 
 Il s'agit d'un problème de la fenêtre de connexion Navigraph, et non d'un problème de FlyHub.
+</Warning>
 
 ## Si la génération de l'OFP n'est pas rattachée à votre compte
 
 Essayez ceci :
 
-1. Ouvrez les Paramètres.
-2. Allez dans Général.
-3. Vérifiez l'identifiant pilote SimBrief.
-4. S'il est vide, générez à nouveau l'OFP et assurez-vous de vous connecter pendant le processus SimBrief.
-5. Si besoin, saisissez manuellement votre identifiant pilote SimBrief numérique.
-6. Cliquez sur Enregistrer les modifications.
+<Steps>
+  <Step title="Vérifiez votre identifiant pilote">
+    Ouvrez les Paramètres, allez dans Général et vérifiez l'identifiant pilote SimBrief.
+  </Step>
+  <Step title="Régénérez s'il est vide">
+    S'il est vide, générez à nouveau l'OFP et assurez-vous de vous connecter pendant le processus SimBrief.
+  </Step>
+  <Step title="Saisissez-le manuellement si besoin">
+    Si besoin, saisissez manuellement votre identifiant pilote SimBrief numérique.
+  </Step>
+  <Step title="Enregistrez">
+    Cliquez sur Enregistrer les modifications.
+  </Step>
+</Steps>
 
 ## Unités utilisées pour la génération de l'OFP
 
-FlyHub utilise votre réglage d'unités SimBrief défini dans Paramètres \> Général.
+FlyHub utilise votre réglage d'unités SimBrief défini dans Paramètres > Général.
 
 Choisissez Kilogrammes (KGS) ou Livres (LBS) avant de générer un OFP si vous voulez que le plan utilise un système d'unités précis.
 
 <Frame>
   ![Capture d'écran 2026 05 02 201923](/images/Screenshot-2026-05-02-201923.png)
 </Frame>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Profils d'airframe personnalisés SimBrief" icon="sliders" href="/fr/simbrief-custom-profiles">
+    Utilisez votre airframe exacte du simulateur pour l'OFP.
+  </Card>
+  <Card title="Paramètres généraux" icon="sliders-horizontal" href="/fr/settings-general">
+    Unités SimBrief et identifiant pilote.
+  </Card>
+  <Card title="Mes vols" icon="list-checks" href="/fr/my-flights">
+    Retrouvez et démarrez vos vols réservés.
+  </Card>
+  <Card title="Vol actif" icon="gauge" href="/fr/active-flight">
+    Ce que vous voyez une fois le vol démarré.
+  </Card>
+</CardGroup>

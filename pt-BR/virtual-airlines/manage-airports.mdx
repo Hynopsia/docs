@@ -1,17 +1,25 @@
 ---
 title: Gerenciar aeroportos da companhia
 description: Monte e mantenha a rede de aeroportos compartilhada de uma companhia aérea virtual.
+icon: "map-pin"
+sidebarTitle: "Aeroportos"
 ---
-
-# Gerenciar companhia: Aeroportos
 
 Use **Aeroportos** para montar a rede de aeroportos que sua companhia pode usar em rotas e horários. Em um grupo de companhias, a rede de aeroportos é compartilhada: adicionar uma estação a deixa disponível para as companhias operadoras do grupo, enquanto cada companhia operadora continua com a própria identidade, frota, rotas e horários.
 
 ## Abrir Aeroportos
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil dela e selecione **Gerenciar companhia**.
-3. Selecione **Aeroportos**.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra o perfil dela e selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra Aeroportos">
+    Selecione **Aeroportos**.
+  </Step>
+</Steps>
 
 A gestão de aeroportos exige o acesso adequado à rede e às finanças. A página pode ficar somente leitura para a equipe que pode ver a rede, mas não pode alterá-la. Você precisa estar em um contexto de companhia ou grupo ativo para adicionar ou alterar uma estação.
 
@@ -34,11 +42,23 @@ Filtre por nome do aeroporto, ICAO, IATA ou pelo seu código, e escolha aeroport
 
 ## Adicionar uma estação de aeroporto
 
-1. Selecione **Adicionar aeroporto**.
-2. Pesquise o aeroporto e escolha-o. O FlyHub preenche o próximo código livre; você pode alterá-lo.
-3. Confira se ele será a base principal ou um hub.
-4. Revise a configuração e o custo recorrente.
-5. Confirme a adição.
+<Steps>
+  <Step title="Comece">
+    Selecione **Adicionar aeroporto**.
+  </Step>
+  <Step title="Escolha o aeroporto">
+    Pesquise o aeroporto e escolha-o. O FlyHub preenche o próximo código livre; você pode alterá-lo.
+  </Step>
+  <Step title="Escolha a função">
+    Confira se ele será a base principal ou um hub.
+  </Step>
+  <Step title="Confira o custo">
+    Revise o custo de configuração e o custo recorrente.
+  </Step>
+  <Step title="Confirme">
+    Confirme a adição.
+  </Step>
+</Steps>
 
 O código é um rótulo curto que você escolhe: de 2 a 4 letras ou números, único dentro do grupo. Ele aparece na coluna Código e funciona no filtro. O aeroporto precisa ser válido para a rede atual e atender às verificações de elegibilidade da página. Adicionar uma estação cobra o custo de configuração atual; definir como hub acrescenta o custo de hub.
 
@@ -58,7 +78,11 @@ Os custos diários de estação e de hub são debitados do caixa da companhia to
 | Menos de 3 nos últimos 30 dias | 50% |
 | Nenhum nos últimos 14 dias (aeroporto na rede há mais de 14 dias) | 25% |
 
-A coluna Taxa por noite e o valor de Taxas de aeroporto já levam isso em conta. Como regra prática, um aeroporto precisa de cerca de 3 voos por mês para cobrir a taxa noturna, e de muito mais para recuperar o custo de configuração. Por isso, abra aeroportos onde você já planeja horários.
+A coluna Taxa por noite e o valor de Taxas de aeroporto já levam isso em conta.
+
+<Tip>
+Como regra prática, um aeroporto precisa de cerca de 3 voos por mês para cobrir a taxa noturna, e de muito mais para recuperar o custo de configuração. Por isso, abra aeroportos onde você já planeja horários.
+</Tip>
 
 Se você não tiver caixa para a alteração ou tiver atingido o limite de hubs, o botão de confirmação continua desabilitado e a página explica o motivo, incluindo quanto de caixa falta. O formulário é a referência final caso a economia atual ou as regras da conta mudem.
 
@@ -68,7 +92,9 @@ Abra um aeroporto e selecione **Editar** para atualizar os dados de rede ou o st
 
 Selecione **Remover** apenas quando o aeroporto não for mais necessário. Você só pode removê-lo se nenhum horário em voo ou pausado usar o aeroporto; encerre ou exclua esse horário em Rede antes. Voos passados e voos livres de e para o aeroporto não impedem a remoção. Remover um aeroporto interrompe a taxa noturna dele e mantém os voos passados e as estatísticas.
 
+<Info>
 Se você remover um aeroporto em até 30 dias após pagar para abri-lo (ou para torná-lo um hub) e nenhum voo concluído o tiver usado desde então, metade do que foi pago volta para o caixa da companhia. A caixa de diálogo de remoção mostra o valor quando isso se aplica. Aeroportos importados não são reembolsados.
+</Info>
 
 Para adicionar de volta um aeroporto removido, mostre **Aeroportos removidos**, edite-o e pague novamente o custo único pelo preço atual.
 
@@ -85,3 +111,17 @@ Adicionar ou editar uma estação pode exigir acesso à rede e às finanças, me
 Se nenhum aeroporto estiver configurado, adicione uma estação válida antes de criar rotas ou uma companhia operadora que precise de um aeroporto base compartilhado. Se a pesquisa não retornar resultados, tente o nome completo do aeroporto ou o código e limpe qualquer filtro de status.
 
 Se não for possível adicionar ou editar um aeroporto, verifique o código, os fundos disponíveis do grupo, as permissões necessárias, o estado ativo do grupo e se a estação já está sendo usada por um horário atual. Se uma alteração falhar, recarregue Aeroportos e verifique o status da estação antes de tentar novamente. Não presuma que uma confirmação com falha não alterou a rede.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Rede da companhia" icon="route" href="/pt-BR/virtual-airlines/manage-network">
+    Crie e gerencie os horários das rotas.
+  </Card>
+  <Card title="Identidade e perfil da companhia" icon="id-card" href="/pt-BR/virtual-airlines/manage-identity-profile">
+    Identidade, marca e políticas voltadas aos pilotos.
+  </Card>
+  <Card title="Economia e preço das passagens em companhias aéreas virtuais" icon="coins" href="/pt-BR/virtual-airlines/economy-and-pricing">
+    Como funcionam FH$, demanda, tarifas, custos e leasings.
+  </Card>
+</CardGroup>

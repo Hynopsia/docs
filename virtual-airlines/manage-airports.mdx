@@ -1,17 +1,25 @@
 ---
 title: Manage Airline Airports
 description: Build and maintain the shared airport network for a Virtual Airline.
+icon: "map-pin"
+sidebarTitle: "Airports"
 ---
-
-# Manage Airline: Airports
 
 Use **Airports** to build the airport network that your airline can use for routes and schedules. In an airline group, the airport network is shared: adding a station makes it available to the group's operating airlines, while each operating airline still keeps its own identity, fleet, routes, and schedules.
 
 ## Open Airports
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Airports**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Airports">
+    Select **Airports**.
+  </Step>
+</Steps>
 
 Airport management requires the appropriate network and financial access. The page can be read-only for staff who can view the network but cannot change it. You need an active airline or group context before adding or changing a station.
 
@@ -34,11 +42,23 @@ Filter by airport name, ICAO, IATA, or your code, and choose active airports, hu
 
 ## Add an airport station
 
-1. Select **Add airport**.
-2. Search for the airport and pick it. FlyHub fills in the next free code; you can change it.
-3. Review whether it will be the home base or a hub.
-4. Review the setup and recurring cost.
-5. Confirm the addition.
+<Steps>
+  <Step title="Start">
+    Select **Add airport**.
+  </Step>
+  <Step title="Pick the airport">
+    Search for the airport and pick it. FlyHub fills in the next free code; you can change it.
+  </Step>
+  <Step title="Choose its role">
+    Review whether it will be the home base or a hub.
+  </Step>
+  <Step title="Check the cost">
+    Review the setup and recurring cost.
+  </Step>
+  <Step title="Confirm">
+    Confirm the addition.
+  </Step>
+</Steps>
 
 The code is a short label you choose: 2–4 letters or numbers, unique within the group. It appears in the Code column and works in the filter. The airport must be valid for the current network and must meet the page's eligibility checks. Adding a station charges the current setup cost; setting it as a hub adds the hub cost.
 
@@ -58,7 +78,11 @@ Daily station and hub costs are taken from airline cash every night at 00:10 UTC
 | Fewer than 3 in the last 30 days | 50% |
 | None in the last 14 days (airport in the network for more than 14 days) | 25% |
 
-The Fee per night column and the Airport fees figure already include this. As a rule of thumb, an airport needs about 3 flights a month to cover its nightly fee, and many more to earn back its setup cost, so open airports where you already plan schedules.
+The Fee per night column and the Airport fees figure already include this.
+
+<Tip>
+As a rule of thumb, an airport needs about 3 flights a month to cover its nightly fee, and many more to earn back its setup cost, so open airports where you already plan schedules.
+</Tip>
 
 If you cannot afford a change or have hit the hub limit, the confirm button stays disabled and the page says why, including how much cash is missing. The form is the final authority if the current economy or account rules change.
 
@@ -68,7 +92,9 @@ Open an airport and select **Edit** to update its network details or hub status.
 
 Select **Remove** only when the airport is no longer needed. You can only remove it if no flying or paused schedule uses it; retire or delete that schedule in Network first. Past flights and free flights to or from the airport don't block removal. Removing an airport stops its nightly fee and keeps its past flights and statistics.
 
+<Info>
 If you remove an airport within 30 days of paying to open it (or to make it a hub) and no completed flight has used it since, half of what you paid goes back to airline cash. The removal dialog shows the amount when this applies. Imported airports are not refunded.
+</Info>
 
 To add a removed airport back, show **Removed airports**, edit it, and pay the one-time cost again at the current price.
 
@@ -76,7 +102,7 @@ To add a removed airport back, show **Removed airports**, edit it, and pay the o
 
 **Airport charges** means the handling charge on departure and the landing charge on arrival. An airport in your network takes 12% off airport charges. A hub takes 25% off airport charges and 15% off departure fuel cost. Departing from an airport outside your network costs 25% more fuel and gets no discount.
 
-Airports and their treasury impact are shared by the group. Routes and schedules are still managed for an individual operating airline in [Network](./manage-network). Use [Identity and Profile](./manage-identity-profile) to change an airline's home base after the required station exists. The new home becomes a hub, and the old home stays a paying hub unless you are already at 10 hubs.
+Airports and their treasury impact are shared by the group. Routes and schedules are still managed for an individual operating airline in [Network](/virtual-airlines/manage-network). Use [Identity and Profile](/virtual-airlines/manage-identity-profile) to change an airline's home base after the required station exists. The new home becomes a hub, and the old home stays a paying hub unless you are already at 10 hubs.
 
 Adding or editing a station can require both network and financial access even when the visible form mainly looks like a network task. A station change does not automatically create routes or aircraft assignments.
 
@@ -85,3 +111,17 @@ Adding or editing a station can require both network and financial access even w
 If no airports are configured, add a valid station before creating routes or an operating airline that needs a shared home airport. If the search returns no results, try the full airport name or code and clear any status filter.
 
 If an airport cannot be added or edited, check the code, available group funds, required permissions, active group state, and whether the station is already used by a current schedule. If a change fails, reload Airports and verify the station's status before trying again. Do not assume a failed confirmation changed the network.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Manage Network" icon="route" href="/virtual-airlines/manage-network">
+    Create and manage route schedules.
+  </Card>
+  <Card title="Identity and Profile" icon="id-card" href="/virtual-airlines/manage-identity-profile">
+    Identity, branding, and pilot-facing policies.
+  </Card>
+  <Card title="Economy and Ticket Pricing" icon="coins" href="/virtual-airlines/economy-and-pricing">
+    How FH$, demand, fares, costs, and leases work.
+  </Card>
+</CardGroup>

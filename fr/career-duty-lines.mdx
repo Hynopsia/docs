@@ -1,6 +1,8 @@
 ---
 title: Lignes de service en Carrière
 description: Réservez 2 à 4 vols connectés, suivez votre prochaine étape et gagnez une prime en terminant la ligne.
+icon: "calendar-range"
+sidebarTitle: "Lignes de service"
 ---
 
 Une **Ligne de service** est un ensemble facultatif de **2 à 4 vols** dans le Dispatch Carrière. Choisissez une route qui vous plaît, réservez tous ses vols ensemble et pilotez-les dans l'ordre. Chaque vol terminé rapporte le salaire normal. Terminez la ligne complète pour gagner **une prime en argent supplémentaire**.
@@ -9,20 +11,38 @@ Les lignes courtes peuvent être pilotées d'une seule traite. Les lignes plus l
 
 ## Choisir une ligne
 
-1. Ouvrez **Carrière → Dispatch** et activez **Ligne de service**.
-2. Choisissez **2, 3 ou 4 vols** et **Continu** ou **Retour à la base**.
-3. Choisissez un appareil que vous pouvez piloter pour votre compagnie. Ajoutez des filtres d'aéroport ou de route si vous le souhaitez.
-4. Choisissez **Confortable** ou **Serré**. Vous pouvez définir une durée maximale de **4, 6 ou 8 heures**, ou choisir **Toute durée** pour les routes plus longues.
-5. Sélectionnez **Générer la ligne de service**. Si la route ne vous plaît pas, générez-en une autre. Rien ne démarre tant que vous n'avez pas réservé.
+<Steps>
+  <Step title="Activer Ligne de service">
+    Ouvrez **Carrière → Dispatch** et activez **Ligne de service**.
+  </Step>
+  <Step title="Choisir la forme">
+    Choisissez **2, 3 ou 4 vols** et **Continu** ou **Retour à la base**.
+  </Step>
+  <Step title="Choisir un appareil">
+    Choisissez un appareil que vous pouvez piloter pour votre compagnie. Ajoutez des filtres d'aéroport ou de route si vous le souhaitez.
+  </Step>
+  <Step title="Définir le rythme">
+    Choisissez **Confortable** ou **Serré**. Vous pouvez définir une durée maximale de **4, 6 ou 8 heures**, ou choisir **Toute durée** pour les routes plus longues.
+  </Step>
+  <Step title="Générer la ligne">
+    Sélectionnez **Générer la ligne de service**. Si la route ne vous plaît pas, générez-en une autre. Rien ne démarre tant que vous n'avez pas réservé.
+  </Step>
+</Steps>
 
-Le premier vol part de votre **aéroport Carrière actuel**. **Retour à la base** termine la ligne à votre base Carrière. Si vous êtes déjà à votre base, la ligne revient là. Si vous êtes en déplacement, elle se termine à votre base, ce qui termine aussi votre [trajet](/fr/career-base-location). Lorsque vous êtes dû à domicile, chaque ligne est planifiée pour se terminer à votre base. Une offre dure **10 minutes**. Vérifiez sa route, ses arrêts de repos, ses horaires et sa récompense avant de sélectionner **Réserver le service · démarrer le chrono**.
+Le premier vol part de votre **aéroport Carrière actuel**. **Retour à la base** termine la ligne à votre base Carrière. Si vous êtes déjà à votre base, la ligne revient là. Si vous êtes en déplacement, elle se termine à votre base, ce qui termine aussi votre [trajet](/fr/career-base-location). Lorsque vous êtes dû à domicile, chaque ligne est planifiée pour se terminer à votre base.
+
+<Note>
+Une offre dure **10 minutes**. Vérifiez sa route, ses arrêts de repos, ses horaires et sa récompense avant de sélectionner **Réserver le service · démarrer le chrono**.
+</Note>
 
 | Rythme | Argent supplémentaire | Temps au sol et marge d'arrivée |
 | --- | --- | --- |
 | **Confortable** | Jusqu'à **25%** du salaire de vol éligible | Rotations de **40 minutes** (**70** pour les appareils plus gros) et **20 minutes** à l'arrivée. |
 | **Serré** | Jusqu'à **30%** du salaire de vol éligible | Rotations de **30 minutes** (**55** pour les appareils plus gros) et **10 minutes** à l'arrivée. |
 
+<Tip>
 La limite de temps est un **maximum**, pas un objectif. Si rien ne correspond, essayez moins de vols, un autre appareil, des filtres plus larges ou **Toute durée**.
+</Tip>
 
 ## Quand le chrono démarre
 
@@ -36,7 +56,11 @@ L'écran de réservation affiche les dates et heures en UTC (Zulu). Un **~** sur
 
 Les durées de vol incluent une marge supplémentaire pour le roulage, le routage et les changements de vent habituels. Votre plan SimBrief peut tout de même différer : comparez son **temps de bloc OUT-à-IN** avec la Ligne de service avant de démarrer. La ligne enregistre vos heures réelles de pushback et de stationnement.
 
-La réservation envoie les vols directement dans **Mes vols**. Vous n'avez pas besoin de les déposer ou de les verrouiller dans le Calendrier. La réservation démarre aussi un vrai chrono : fermer FlyHub ou mettre le simulateur en pause ne l'arrête pas.
+La réservation envoie les vols directement dans **Mes vols**. Vous n'avez pas besoin de les déposer ou de les verrouiller dans le Calendrier.
+
+<Warning>
+La réservation démarre un vrai chrono : fermer FlyHub ou mettre le simulateur en pause ne l'arrête pas.
+</Warning>
 
 ## Entre les vols : rotation ou repos ?
 
@@ -71,7 +95,11 @@ Stationnez et terminez le dernier vol de la partie. Votre **fenêtre de retour d
 
 En général, reposez-vous au moins **12 heures réelles**. Vous devez aussi être **Apte au service** en Carrière. Si vous avez utilisé une vitesse de simulation plus rapide, le repos minimum affiché après l'atterrissage peut être plus court ; le délai de retour de 48 heures et la vérification Apte au service s'appliquent toujours. Suivez la valeur la **plus tardive** entre la fin du repos et l'heure Apte au service affichée dans **Que faire maintenant**.
 
-Revenez et démarrez le prochain vol avant **Démarrer le prochain vol avant**. FlyHub définit alors les heures de départ et d'arrivée de cette partie. Si vous manquez la fenêtre de 48 heures, la ligne se termine, les vols non pilotés sont retirés, la prime est perdue et la réputation baisse de **0.20**. Le paiement des vols déjà terminés reste acquis.
+Revenez et démarrez le prochain vol avant **Démarrer le prochain vol avant**. FlyHub définit alors les heures de départ et d'arrivée de cette partie.
+
+<Warning>
+Si vous manquez la fenêtre de 48 heures, la ligne se termine, les vols non pilotés sont retirés, la prime est perdue et la réputation baisse de **0.20**. Le paiement des vols déjà terminés reste acquis.
+</Warning>
 
 Les Lignes de service long-courrier doivent être réservées lorsque vous êtes **Apte au service**, car la réservation démarre le premier chrono. Si l'écran de réservation vous demande de vous reposer d'abord, vérifiez votre état Carrière et réservez une nouvelle offre lorsque vous êtes prêt.
 
@@ -116,12 +144,26 @@ Après la vérification, Mes vols affiche le résultat, les heures UTC enregistr
 
 ## Si vous ne pouvez pas continuer
 
+<Tip>
 Utilisez **Mettre fin au service** dans le panneau Ligne de service avant de manquer une fenêtre de départ. Cela libère les vols non pilotés. Vous conservez le salaire des vols terminés, avec **aucune prime de Ligne de service et aucune perte de réputation**. Terminez ou réinitialisez tout vol déjà actif avant de mettre fin à la ligne.
+</Tip>
 
 ## Guides associés
 
-- [Dispatch en Carrière](/fr/career-dispatch) — les autres moyens d'obtenir des vols Carrière.
-- [Mes vols et Vol actif en Carrière](/fr/career-my-flights) — démarrer, suivre et terminer les vols.
-- [Calendrier en Carrière](/fr/career-calendar) — voir votre planning Carrière.
-- [Fatigue en Carrière](/fr/career-fatigue) — comprendre l'état Apte au service et la récupération.
-- [Mode manuel et hors ligne](/fr/manual-mode) — voler avec des enregistrements hors ligne.
+<CardGroup cols={2}>
+  <Card title="Dispatch en Carrière" icon="clipboard-list" href="/fr/career-dispatch">
+    Les autres moyens d'obtenir des vols Carrière.
+  </Card>
+  <Card title="Mes vols et Vol actif en Carrière" icon="plane" href="/fr/career-my-flights">
+    Démarrer, suivre et terminer les vols.
+  </Card>
+  <Card title="Calendrier en Carrière" icon="calendar-days" href="/fr/career-calendar">
+    Voir votre planning Carrière.
+  </Card>
+  <Card title="Fatigue en Carrière" icon="battery-low" href="/fr/career-fatigue">
+    Comprendre l'état Apte au service et la récupération.
+  </Card>
+  <Card title="Mode manuel et hors ligne" icon="keyboard" href="/fr/manual-mode">
+    Voler avec des enregistrements hors ligne.
+  </Card>
+</CardGroup>

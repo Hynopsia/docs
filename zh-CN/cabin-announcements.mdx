@@ -1,6 +1,8 @@
 ---
 title: "客舱广播"
 description: "设置自动客舱广播，创建自定义音效包，并通过当前飞行侧边栏控制播放。"
+icon: "megaphone"
+sidebarTitle: "客舱广播"
 ---
 
 客舱广播是一项桌面端功能，可以在追踪中的航班期间播放航空公司风格的机上广播音频。FlyHub 会监控你的当前飞行、模拟器遥测、所选机型、航空公司代码、运营类型、可用时的 GSX 状态以及你的广播设置，从而决定接下来播放什么。
@@ -27,7 +29,9 @@ FlyHub 的自定义音效包系统参考了[Fenix 客舱广播指南](https://su
 | `.wav` | 支持。文件越大占用的磁盘空间越多。 |
 | `.mp3` | 桌面端音频播放器支持。 |
 
+<Note>
 FlyHub 会忽略不受支持、过大、位于所选文件夹之外或未按已知广播名称命名的文件。每个音频文件必须为 50 MB 或更小。
+</Note>
 
 ## 启用广播
 
@@ -37,21 +41,35 @@ FlyHub 会忽略不受支持、过大、位于所选文件夹之外或未按已�
   ![设置中的广播](/images/settings-announcements.png)
 </Frame>
 
-1. 打开 FlyHub 桌面端。
-2. 开始或打开一个活动航班。
-3. 打开当前飞行页面的右侧边栏。
-4. 打开“客舱广播”面板。
-   <Frame>
-     ![叠加层 3](/images/overlay-3.png)
-   </Frame>
-5. 启用客舱广播。
-   <Frame>
-     ![叠加层 4](/images/overlay-4.png)
-   </Frame>
-6. 如果使用自定义音效包，请打开“文件”标签页，选择你的广播根文件夹。
-7. 打开“音频”标签页，选择输出设备并调节音量。
+<Steps>
+  <Step title="打开当前飞行">
+    打开 FlyHub 桌面端，开始或打开一个活动航班。
+  </Step>
+  <Step title="打开客舱广播面板">
+    打开当前飞行页面的右侧边栏，然后打开“客舱广播”面板。
 
+    <Frame>
+      ![叠加层 3](/images/overlay-3.png)
+    </Frame>
+  </Step>
+  <Step title="启用客舱广播">
+    启用客舱广播。
+
+    <Frame>
+      ![叠加层 4](/images/overlay-4.png)
+    </Frame>
+  </Step>
+  <Step title="选择音效包文件夹">
+    如果使用自定义音效包，请打开“文件”标签页，选择你的广播根文件夹。
+  </Step>
+  <Step title="选择音频输出">
+    打开“音频”标签页，选择输出设备并调节音量。
+  </Step>
+</Steps>
+
+<Info>
 如果没有选择自定义文件夹，FlyHub 会使用内置的广播文件夹。
+</Info>
 
 ## 叠加层使用
 
@@ -59,13 +77,27 @@ FlyHub 会忽略不受支持、过大、位于所选文件夹之外或未按已�
 
 推荐的使用流程：
 
-1. 在 FlyHub 桌面端开始当前航班。
-2. 如果你使用模拟器内状态显示，请打开模拟器叠加层。
-3. 在当前飞行侧边栏中保持客舱广播处于启用状态。
-4. 使用侧边栏更换音效包、强制切换阶段、预览文件或停止播放。
-5. 飞行期间使用叠加层进行被动监控。
+<Steps>
+  <Step title="开始当前航班">
+    在 FlyHub 桌面端开始当前航班。
+  </Step>
+  <Step title="打开叠加层">
+    如果你使用模拟器内状态显示，请打开模拟器叠加层。
+  </Step>
+  <Step title="保持广播启用">
+    在当前飞行侧边栏中保持客舱广播处于启用状态。
+  </Step>
+  <Step title="在侧边栏中调整">
+    使用侧边栏更换音效包、强制切换阶段、预览文件或停止播放。
+  </Step>
+  <Step title="通过叠加层监控">
+    飞行期间使用叠加层进行被动监控。
+  </Step>
+</Steps>
 
+<Note>
 叠加层并不能替代广播侧边栏。文件扫描、设备选择、手动播放、单项广播开关、微调和 GSX 设置都位于侧边栏中。
+</Note>
 
 你可以在叠加层上控制基本播放。
 
@@ -121,7 +153,9 @@ GSX 并不会取代正常的飞行逻辑。当这些信号可用时，它只是�
 
 X-Plane 没有与 GSX 对应的功能。
 
+<Tip>
 部分机型不提供可靠的灯光或客舱相关 datarefs。如果 X-Plane 中的自动登机没有启动，请使用客舱广播侧边栏中的手动控制。
+</Tip>
 
 ## 当前飞行侧边栏
 
@@ -143,7 +177,9 @@ X-Plane 没有与 GSX 对应的功能。
 | 等待条件 | 显示下一条自动广播尚未触发的原因。 |
 | 即将播放 | 显示即将播放的广播以及已跳过的项目。 |
 
+<Tip>
 当遥测或机型相关数据不完整时，请使用手动阶段控制。
+</Tip>
 
 ### 音频标签页
 
@@ -263,29 +299,33 @@ FlyHub 会将客舱广播设置保存在桌面应用的数据文件夹中。所�
 
 合适的选择：
 
-```text
+<CodeGroup>
+```text Announcements
 Announcements/
   PAX/
   AAL/
   UAE_Cargo/
 ```
 
-```text
+```text My FlyHub Cabin Packs
 My FlyHub Cabin Packs/
   PAX/
   VIP/
   DAL/
 ```
 
-```text
+```text Simple Pack
 Simple Pack/
   BoardingWelcome.ogg
   SafetyBriefing.ogg
 ```
+</CodeGroup>
 
 如果你下载的音效包遵循 Fenix 风格的 `任意文件夹名/Announcements/AIRLINE` 结构，请选择 `Announcements` 文件夹。
 
+<Warning>
 除非你希望 FlyHub 扫描其下的所有内容，否则不要选择比目标高出一级的文件夹。
+</Warning>
 
 ### 推荐结构
 
@@ -371,7 +411,9 @@ Announcements/
 
 示例：一个客运的阿联酋航班，如果安装了 `UAE_PAX`、`UAE` 和 `PAX`，则依次使用 `UAE_PAX`，然后是 `UAE`，最后是 `PAX`。
 
+<Note>
 示例：一个货运的阿联酋航班，如果安装了 `UAE_Cargo`、`UAE`、`PAX` 和 `Cargo`，则依次使用 `UAE_Cargo`，然后是 `Cargo`。它不会自动使用 `UAE` 或 `PAX`，因为默认这些音效包包含的是客运客舱用语。如果你确实希望本次航班使用这些音频，请手动选择音效包。
+</Note>
 
 ### 航班上下文来源
 
@@ -635,16 +677,29 @@ FlyHub 首先根据音效包优先级规则选择最合适的文件夹，然后�
 
 ## 制作音效包
 
-1. 创建或选择一个根文件夹。`Announcements` 很常见，但该文件夹可以使用任何名称。
-2. 在其中为你的音效包创建一个文件夹，例如 `PAX`、`Cargo`、`VIP`、`AAL`、`UAE_PAX` 或 `UAE_Cargo`。
-3. 使用上表中的确切广播名称添加文件。
-4. 使用 `.ogg`、`.wav` 或 `.mp3`。
-5. 确保每个文件都小于 50 MB。
-6. 打开“当前飞行”\> “客舱广播”\> “文件”。
-7. 选择包含你的音效包文件夹的根文件夹。
-8. 点击“重新扫描”。
-9. 使用“预览”测试文件。
-10. 在“广播”标签页中选择音效包，或保持自动选择处于启用状态。
+<Steps>
+  <Step title="创建根文件夹">
+    创建或选择一个根文件夹。`Announcements` 很常见，但该文件夹可以使用任何名称。
+  </Step>
+  <Step title="创建音效包文件夹">
+    在其中为你的音效包创建一个文件夹，例如 `PAX`、`Cargo`、`VIP`、`AAL`、`UAE_PAX` 或 `UAE_Cargo`。
+  </Step>
+  <Step title="添加音频文件">
+    使用上表中的确切广播名称添加文件。使用 `.ogg`、`.wav` 或 `.mp3`，并确保每个文件都小于 50 MB。
+  </Step>
+  <Step title="打开文件标签页">
+    打开“当前飞行”\> “客舱广播”\> “文件”。
+  </Step>
+  <Step title="选择根文件夹并重新扫描">
+    选择包含你的音效包文件夹的根文件夹，然后点击“重新扫描”。
+  </Step>
+  <Step title="预览文件">
+    使用“预览”测试文件。
+  </Step>
+  <Step title="选择音效包">
+    在“广播”标签页中选择音效包，或保持自动选择处于启用状态。
+  </Step>
+</Steps>
 
 对于简单的个人音效包，你可以省略音效包文件夹，直接将文件放入所选根目录：
 
@@ -657,9 +712,8 @@ My Cabin Pack/
 
 对于可复用的音效包，使用文件夹会更好，因为 FlyHub 可以自动匹配它们。
 
-最小可用音效包：
-
-```text
+<CodeGroup>
+```text 最小可用音效包
 Announcements/
   PAX/
     BoardingWelcome.ogg
@@ -668,9 +722,7 @@ Announcements/
     DisembarkStarted.ogg
 ```
 
-客运航空公司音效包：
-
-```text
+```text 客运航空公司音效包
 Announcements/
   AAL_PAX/
     BoardingWelcome.ogg
@@ -687,9 +739,7 @@ Announcements/
     DisembarkStarted.ogg
 ```
 
-货运音效包：
-
-```text
+```text 货运音效包
 Announcements/
   FDX_Cargo/
     BoardingWelcome.ogg
@@ -699,6 +749,7 @@ Announcements/
     AfterLanding.ogg
     DisarmDoors.ogg
 ```
+</CodeGroup>
 
 ## 故障排除
 
@@ -726,3 +777,14 @@ Announcements/
 - 文件名保持简单、准确。
 - 优先使用真正的 Ogg/Vorbis 音频编码的 `.ogg` 文件。
 - 当货运或 VIP 音效包应当抑制在该运营中听起来不真实的事件时，有意使用 `[mute]`。
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="当前飞行" icon="plane-takeoff" href="/zh-CN/active-flight">
+    客舱广播侧边栏所在的页面。
+  </Card>
+  <Card title="模拟器叠加层" icon="layers" href="/zh-CN/simulator-overlay">
+    模拟器内的快捷播放控制。
+  </Card>
+</CardGroup>

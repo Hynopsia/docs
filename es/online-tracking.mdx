@@ -1,6 +1,8 @@
 ---
 title: "Seguimiento en línea"
 description: "Sigue tus vuelos de FlyHub con telemetría en vivo del simulador de MSFS o X-Plane."
+icon: "wifi"
+sidebarTitle: "Seguimiento en línea"
 ---
 
 El seguimiento en línea es el método de telemetría completo de FlyHub.
@@ -34,39 +36,63 @@ No necesitas ingresar el resultado manualmente. FlyHub arma el registro del vuel
 | --- | --- |
 | Microsoft Flight Simulator 2020 | FlyHub Desktop y SimConnect. |
 | Microsoft Flight Simulator 2024 | FlyHub Desktop y SimConnect. |
+| Prepar3D | FlyHub Desktop y SimConnect. |
 | X-Plane 12 | FlyHub Desktop y el plugin de FlyHub para X-Plane. |
 
+<Note>
 Microsoft Flight Simulator no necesita un plugin de simulador de FlyHub. Se conecta mediante SimConnect.
 
 X-Plane necesita el plugin de FlyHub para X-Plane. Consulta [Plugin de X-Plane](/es/x-plane-plugin).
+</Note>
 
 ## Antes de empezar
 
 Antes de iniciar un vuelo con seguimiento en línea:
 
-1. Instala FlyHub Desktop.
-2. Abre tu simulador.
-3. Abre FlyHub Desktop.
-4. Asegúrate de haber iniciado sesión.
-5. Reserva o selecciona el vuelo en FlyHub.
-6. Aparece en el aeropuerto de salida correcto.
-7. Inicia el vuelo en FlyHub antes de la salida.
-8. Elige En línea si FlyHub te pide un método de seguimiento.
+<Steps>
+  <Step title="Instala FlyHub Desktop">
+    Instala FlyHub Desktop.
+  </Step>
+  <Step title="Abre el simulador y FlyHub">
+    Abre tu simulador, luego abre FlyHub Desktop y asegúrate de haber iniciado sesión.
+  </Step>
+  <Step title="Elige tu vuelo">
+    Reserva o selecciona el vuelo en FlyHub.
+  </Step>
+  <Step title="Aparece en la salida">
+    Aparece en el aeropuerto de salida correcto.
+  </Step>
+  <Step title="Inicia el vuelo">
+    Inicia el vuelo en FlyHub antes de salir. Elige En línea si FlyHub te pide un método de seguimiento.
+  </Step>
+</Steps>
 
+<Warning>
 No esperes hasta el crucero para iniciar el vuelo. FlyHub necesita el inicio del vuelo para entender toda la operación.
+</Warning>
 
 ## Flujo normal de un vuelo en línea
 
-1. Inicia el simulador.
-2. Abre FlyHub Desktop.
-3. Abre tu vuelo reservado.
-4. Haz clic en Iniciar vuelo.
-5. Elige En línea.
-6. Vuela con normalidad.
-7. Aterriza en el destino.
-8. Rueda hasta la posición.
-9. Usa Cerrar vuelo cuando FlyHub te lo pida.
-10. Revisa el vuelo guardado en tu bitácora.
+<Steps>
+  <Step title="Inicia el simulador y FlyHub">
+    Inicia el simulador y luego abre FlyHub Desktop.
+  </Step>
+  <Step title="Inicia tu vuelo reservado">
+    Abre tu vuelo reservado, haz clic en Iniciar vuelo y elige En línea.
+  </Step>
+  <Step title="Vuela con normalidad">
+    Vuela con normalidad.
+  </Step>
+  <Step title="Aterriza y rueda a la posición">
+    Aterriza en el destino y rueda a la posición.
+  </Step>
+  <Step title="Cierra el vuelo">
+    Usa Cerrar vuelo cuando FlyHub te lo pida.
+  </Step>
+  <Step title="Revisa el resultado">
+    Revisa el vuelo guardado en tu bitácora.
+  </Step>
+</Steps>
 
 ## Lo que espera FlyHub durante el seguimiento en línea
 
@@ -120,7 +146,9 @@ FlyHub puede puntuar o detectar:
 
 Los vuelos en línea normalmente ganan el XP completo antes de las penalizaciones.
 
+<Note>
 El XP puede reducirse por problemas graves de puntuación, accidentes, trampas o penalizaciones por velocidad de simulación.
+</Note>
 
 ## Cerrar el vuelo
 
@@ -130,14 +158,27 @@ Cierra el vuelo después de llegar, no antes de aterrizar.
 
 Flujo recomendado:
 
-1. Aterriza.
-2. Sal de la pista.
-3. Rueda hasta el estacionamiento o la puerta.
-4. Detén la aeronave.
-5. Usa Cerrar vuelo en FlyHub.
-6. Confirma el resultado.
+<Steps>
+  <Step title="Aterriza">
+    Aterriza.
+  </Step>
+  <Step title="Sal de la pista">
+    Sal de la pista.
+  </Step>
+  <Step title="Rueda al estacionamiento">
+    Rueda al estacionamiento o a la puerta y detén la aeronave.
+  </Step>
+  <Step title="Cierra el vuelo">
+    Usa Cerrar vuelo en FlyHub.
+  </Step>
+  <Step title="Confirma">
+    Confirma el resultado.
+  </Step>
+</Steps>
 
+<Warning>
 Si cierras primero el simulador, FlyHub puede perder la telemetría final que necesita para terminar correctamente.
+</Warning>
 
 ## Soporte de recuperación
 
@@ -145,7 +186,9 @@ El seguimiento en línea admite instantáneas de recuperación.
 
 Si tu simulador se cae, tu PC se reinicia, FlyHub se cierra o se corta la energía, FlyHub puede ofrecer el Asistente de recuperación cuando vuelvas.
 
+<Note>
 La recuperación solo está disponible cuando FlyHub tuvo suficiente telemetría en línea para guardar datos de recuperación. Las instantáneas de recuperación vencen después de un tiempo limitado.
+</Note>
 
 Consulta [Asistente de recuperación](/es/recovery-wizard) para la guía completa.
 
@@ -158,7 +201,9 @@ Cuando FlyHub confirma tu presencia en la red, el vuelo puede recibir:
 - Una insignia de red.
 - Una bonificación de XP del +10%.
 
-El ID de VATSIM o IVAO guardado debe coincidir con la cuenta que usas en línea.
+<Tip>
+El ID de VATSIM o IVAO guardado debe coincidir con la cuenta que usas en línea. Consulta [Integraciones](/es/settings-integrations).
+</Tip>
 
 ## Problemas comunes del seguimiento en línea
 
@@ -178,3 +223,20 @@ El ID de VATSIM o IVAO guardado debe coincidir con la cuenta que usas en línea.
 - Usa el overlay si quieres los avisos para cerrar el vuelo dentro del simulador.
 - Mantén actualizado el plugin de X-Plane.
 - Usa el modo manual y sin conexión solo cuando no haya telemetría o cuando así lo prefieras.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Métodos de seguimiento" icon="split" href="/es/tracking-methods">
+    Compara el seguimiento en línea y sin conexión.
+  </Card>
+  <Card title="Modo manual y sin conexión" icon="clipboard-pen" href="/es/manual-mode">
+    Registra vuelos sin telemetría.
+  </Card>
+  <Card title="Asistente de recuperación" icon="rotate-ccw" href="/es/recovery-wizard">
+    Reanuda un vuelo después de un cierre inesperado.
+  </Card>
+  <Card title="Puntuación y XP" icon="star" href="/es/scoring-xp">
+    Cómo se puntúan los vuelos.
+  </Card>
+</CardGroup>

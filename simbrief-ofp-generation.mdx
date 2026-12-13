@@ -1,6 +1,8 @@
 ---
 title: "Generate a SimBrief OFP"
 description: "Generate an OFP from My Flights and let FlyHub save your SimBrief Pilot ID."
+icon: "file-text"
+sidebarTitle: "SimBrief OFP"
 ---
 
 FlyHub can generate a SimBrief OFP from My Flights.
@@ -17,28 +19,43 @@ Make sure you have:
 
 ## Generate the OFP
 
-1. Open FlyHub Desktop.
-2. Go to My Flights.
-3. Open the flight you want to plan.
-4. Choose the SimBrief or OFP generation option.
-   <Frame>
-     ![Ofp](/images/ofp.png)
-   </Frame>
-5. Sign in to SimBrief when the SimBrief window opens.
-   <Frame>
-     ![Screenshot 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
-   </Frame>
-   <Frame>
-     ![Screenshot 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
-   </Frame>
-   <Frame>
-     ![Screenshot 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
-   </Frame>
-6. Review the generated plan.
-   <Frame>
-     ![Screenshot 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
-   </Frame>
-7. Save or return to FlyHub when the flow is complete.
+<Steps>
+  <Step title="Open the flight">
+    Open FlyHub Desktop, go to My Flights and open the flight you want to plan.
+  </Step>
+  <Step title="Start OFP generation">
+    Choose the SimBrief or OFP generation option.
+
+    <Frame>
+      ![Ofp](/images/ofp.png)
+    </Frame>
+  </Step>
+  <Step title="Sign in to SimBrief">
+    Sign in to SimBrief when the SimBrief window opens.
+
+    <Frame>
+      ![Screenshot 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
+    </Frame>
+
+    <Frame>
+      ![Screenshot 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
+    </Frame>
+
+    <Frame>
+      ![Screenshot 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
+    </Frame>
+  </Step>
+  <Step title="Review the plan">
+    Review the generated plan.
+
+    <Frame>
+      ![Screenshot 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
+    </Frame>
+  </Step>
+  <Step title="Finish">
+    Save or return to FlyHub when the flow is complete.
+  </Step>
+</Steps>
 
 After the OFP is generated, FlyHub saves the OFP data to the booking.
 
@@ -57,7 +74,9 @@ A few aircraft codes have no SimBrief type of their own. For these, FlyHub sends
 | `B74D` (747-400 domestic) | `B744` |
 | `C130` (C-130 Hercules) | `C30J` |
 
+<Note>
 Your booking keeps the original aircraft code.
+</Note>
 
 Choose a saved profile to use that SimBrief airframe's Internal ID instead. This is useful for aircraft variants such as Fenix A320 CFM, ToLiss A320 IAE, PMDG 737 variants, or other simulator-specific setups.
 
@@ -73,27 +92,54 @@ This works because the generated OFP contains the SimBrief user ID. FlyHub reads
 
 If SimBrief or Navigraph opens a login window inside FlyHub Desktop, use your email and password login.
 
+<Warning>
 Google, Apple, Microsoft, or other OAuth sign-in methods may fail inside the desktop app login window. Email and password login usually works.
 
 This is a Navigraph login-window issue, not a FlyHub issue.
+</Warning>
 
 ## If OFP generation does not attach to your account
 
 Try this:
 
-1. Open Settings.
-2. Go to General.
-3. Check SimBrief Pilot ID.
-4. If it is empty, generate the OFP again and make sure you sign in during the SimBrief flow.
-5. If needed, manually enter your numeric SimBrief Pilot ID.
-6. Click Save Changes.
+<Steps>
+  <Step title="Check your Pilot ID">
+    Open Settings, go to General and check SimBrief Pilot ID.
+  </Step>
+  <Step title="Regenerate if empty">
+    If it is empty, generate the OFP again and make sure you sign in during the SimBrief flow.
+  </Step>
+  <Step title="Enter it manually if needed">
+    If needed, manually enter your numeric SimBrief Pilot ID.
+  </Step>
+  <Step title="Save">
+    Click Save Changes.
+  </Step>
+</Steps>
 
 ## Units used for OFP generation
 
-FlyHub uses your SimBrief Units setting from Settings \> General.
+FlyHub uses your SimBrief Units setting from Settings > General.
 
 Choose Kilograms (KGS) or Pounds (LBS) before generating an OFP if you want the plan to use a specific unit system.
 
 <Frame>
   ![Screenshot 2026 05 02 201923](/images/Screenshot-2026-05-02-201923.png)
 </Frame>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="SimBrief Custom Airframe Profiles" icon="sliders" href="/simbrief-custom-profiles">
+    Use your exact simulator airframe for the OFP.
+  </Card>
+  <Card title="General Settings" icon="sliders-horizontal" href="/settings-general">
+    SimBrief units and Pilot ID.
+  </Card>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Find and start your booked flights.
+  </Card>
+  <Card title="Active Flight" icon="gauge" href="/active-flight">
+    What you see once a flight is started.
+  </Card>
+</CardGroup>

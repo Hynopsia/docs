@@ -1,6 +1,8 @@
 ---
 title: "通用设置"
 description: "个人资料、计划管理、SimBrief 默认设置、追踪模式、关闭到托盘，以及 Discord Rich Presence。"
+icon: "sliders-horizontal"
+sidebarTitle: "通用设置"
 ---
 
 “通用”标签页用于控制你的公开个人资料、SimBrief 默认设置以及桌面应用的基本行为。
@@ -13,23 +15,40 @@ description: "个人资料、计划管理、SimBrief 默认设置、追踪模式
 
 你的头像会显示在 FlyHub 的各个位置。
 
-1. 打开设置。
-2. 进入通用。
-3. 点击你的头像或小相机按钮。
-4. 从电脑中选择一张图片。
-5. 等待上传完成。
+<Steps>
+  <Step title="打开通用设置">
+    打开设置，然后进入通用。
+  </Step>
+  <Step title="点击你的头像">
+    点击你的头像或小相机按钮。
+  </Step>
+  <Step title="选择图片">
+    从电脑中选择一张图片。
+  </Step>
+  <Step title="等待上传">
+    等待上传完成。
+  </Step>
+</Steps>
 
+<Note>
 支持的图片类型有 PNG、JPEG、WEBP 和 GIF。文件大小必须为 5 MB 或更小。
+</Note>
 
 ## 修改用户名
 
 你的用户名是你的公开显示名称。
 
-1. 打开设置。
-2. 进入通用。
-3. 找到用户名。
-4. 输入你想使用的名字。
-5. 点击保存更改。
+<Steps>
+  <Step title="打开通用设置">
+    打开设置，然后进入通用。
+  </Step>
+  <Step title="输入新用户名">
+    找到用户名，然后输入你想使用的名字。
+  </Step>
+  <Step title="保存">
+    点击保存更改。
+  </Step>
+</Steps>
 
 用户名必须是唯一的。如果其他飞行员已经在使用该名字，请选择其他名字。
 
@@ -41,7 +60,11 @@ description: "个人资料、计划管理、SimBrief 默认设置、追踪模式
 
 如果你拥有付费计划，设置顶部会出现“管理计划”按钮。
 
-点击“管理计划”会在浏览器中打开你的 FlyHub 账号页面。在那里你可以查看你的 Captain 许可证，或管理现有的旧版订阅。Captain 是一次性购买，因此没有需要取消的续费。请参阅[价格与计划](/zh-CN/pricing-plans)。
+点击“管理计划”会在浏览器中打开你的 FlyHub 账号页面。在那里你可以查看你的 Captain 许可证，或管理现有的旧版订阅。请参阅[价格与计划](/zh-CN/pricing-plans)。
+
+<Info>
+Captain 是一次性购买，因此没有需要取消的续费。
+</Info>
 
 ## SimBrief 单位
 
@@ -60,7 +83,9 @@ SimBrief 飞行员 ID 是你的数字 SimBrief 用户 ID。
 
 你可以在设置中手动输入，FlyHub 也可以自动填写。当你在“我的飞行”中生成 OFP，并通过 FlyHub 的集成成功登录 SimBrief 后，FlyHub 会从新生成的 OFP 中读取飞行员 ID，并保存到你的个人资料中。
 
+<Tip>
 如果该字段为空，你仍然可以生成 OFP。请确保在 SimBrief 流程中完成登录，这样计划才会关联到你的 SimBrief 账号。
+</Tip>
 
 完整的分步指南请参阅[生成 SimBrief OFP](/zh-CN/simbrief-ofp-generation)。
 
@@ -89,7 +114,9 @@ SimBrief 飞行员 ID 是你的数字 SimBrief 用户 ID。
 
 要完全退出 FlyHub，请右键点击托盘图标，然后选择退出。
 
+<Tip>
 如果 FlyHub 看起来无法打开，请先检查系统托盘。它可能已经在运行。
+</Tip>
 
 ## Discord Rich Presence
 
@@ -97,8 +124,15 @@ Discord Rich Presence 会在你的 Discord 个人资料上显示你在 FlyHub �
 
 它默认是开启的。要关闭或重新开启：
 
-1. 打开设置。
-2. 选择**应用**。
-3. 打开或关闭 **Discord Rich Presence**。
+<Steps>
+  <Step title="打开应用设置">
+    打开设置，然后选择**应用**。
+  </Step>
+  <Step title="切换开关">
+    打开或关闭 **Discord Rich Presence**。
+  </Step>
+</Steps>
 
+<Note>
 更改会立即生效，无需点击保存更改。
+</Note>

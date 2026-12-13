@@ -1,6 +1,8 @@
 ---
 title: Bewertung und XP
 description: Erfahre, wie FlyHub Flüge bewertet, Abzüge anwendet, XP vergibt und Piloten im Online- und Offline-Tracking einordnet.
+icon: "star"
+sidebarTitle: "Bewertung und XP"
 ---
 
 FlyHub nutzt Bewertungen, um zu messen, wie sicher und realistisch ein Flug durchgeführt wurde.
@@ -113,23 +115,26 @@ In der Simulator-Community gilt eine „Butter“-Landung (ein Aufsetzen so weic
 
 ### Was bei einer Butter-Landung schiefgeht
 
-1. **Du verbrauchst Piste beim Schweben**
-   Ein sehr weiches Aufsetzen bedeutet meist, dass du die Ausrundung hältst und das Flugzeug knapp über der Piste schwebt. Bei typischen Anfluggeschwindigkeiten legst du etwa 70 m (230 ft) pro Sekunde zurück. Ein paar Sekunden Schweben können das Aufsetzen hunderte Meter hinter die Aufsetzzone verschieben. Veröffentlichte Landestrecken setzen eine normale Ausrundung und ein normales Aufsetzen voraus, daher geht jeder geschwebte Meter von deiner Sicherheitsreserve ab. Pistenverlassen und Überrollen gehören zu den häufigsten Unfallarten bei Verkehrsflugzeugen, und lange, geschwebte Landungen sind eine bekannte Ursache.
-
-2. **Das Flugzeug „merkt“ spät, dass es gelandet ist**
-   Bodenspoiler, Autobremsen und Umkehrschub hängen davon ab, dass das Flugzeug erkennt, am Boden zu sein (Gewicht-auf-Rädern-Sensoren und Radrotation). Ein kaum spürbares Aufsetzen kann diese Erkennung verzögern. Bis die Spoiler ausfahren, erzeugen die Flügel noch Auftrieb, die Räder tragen weniger Gewicht, die Bremswirkung ist schwächer, und das Flugzeug neigt eher zum Rutschen oder Prellen.
-
-3. **Weniger Grip auf nassen oder verschmutzten Pisten**
-   Auf einer nassen Piste drückt ein positives Aufsetzen die Reifen durch den Wasserfilm, sodass sie auf dem Belag greifen. Ein sanftes Aufsetzen lässt die Reifen auf dem Wasser gleiten, was das Risiko von Aquaplaning erhöht. Handbücher der Flugzeughersteller empfehlen ausdrücklich ein festes Aufsetzen auf nassen und verschmutzten Pisten.
-
-4. **Schlechtere Kontrolle bei Seitenwind und Böen**
-   Schwebst du im Seitenwind, hat der Wind mehr Zeit, das Flugzeug seitlich zu drücken oder von der Mittellinie abzutreiben. Fest aufgesetzte Räder und die Bugradlenkung übernehmen die Richtungskontrolle besser.
-
-5. **Höheres Risiko für Heckaufschläge und Bounces**
-   Eine verlängerte Ausrundung bedeutet, die Nase höher zu ziehen, während die Geschwindigkeit abnimmt. Das erhöht das Risiko eines Heckaufschlags, und ein spätes, weiches Aufsetzen mit noch tragenden Flügeln endet oft in einem Bounce.
-
-6. **Eine feste Landung ist keine harte Landung**
-   Verkehrsflugzeuge sind dafür gebaut, bei jedem Flug normale positive Aufsetzer auszuhalten. Eine feste Landung liegt deutlich innerhalb der Auslegungsgrenzen des Flugzeugs und beschädigt es nicht. Strukturprüfungen werden erst bei viel höheren Aufschlägen relevant, die FlyHub in den Bereichen Schwer und Strukturell bewertet.
+<AccordionGroup>
+  <Accordion title="Du verbrauchst Piste beim Schweben">
+    Ein sehr weiches Aufsetzen bedeutet meist, dass du die Ausrundung hältst und das Flugzeug knapp über der Piste schwebt. Bei typischen Anfluggeschwindigkeiten legst du etwa 70 m (230 ft) pro Sekunde zurück. Ein paar Sekunden Schweben können das Aufsetzen hunderte Meter hinter die Aufsetzzone verschieben. Veröffentlichte Landestrecken setzen eine normale Ausrundung und ein normales Aufsetzen voraus, daher geht jeder geschwebte Meter von deiner Sicherheitsreserve ab. Pistenverlassen und Überrollen gehören zu den häufigsten Unfallarten bei Verkehrsflugzeugen, und lange, geschwebte Landungen sind eine bekannte Ursache.
+  </Accordion>
+  <Accordion title="Das Flugzeug „merkt“ spät, dass es gelandet ist">
+    Bodenspoiler, Autobremsen und Umkehrschub hängen davon ab, dass das Flugzeug erkennt, am Boden zu sein (Gewicht-auf-Rädern-Sensoren und Radrotation). Ein kaum spürbares Aufsetzen kann diese Erkennung verzögern. Bis die Spoiler ausfahren, erzeugen die Flügel noch Auftrieb, die Räder tragen weniger Gewicht, die Bremswirkung ist schwächer, und das Flugzeug neigt eher zum Rutschen oder Prellen.
+  </Accordion>
+  <Accordion title="Weniger Grip auf nassen oder verschmutzten Pisten">
+    Auf einer nassen Piste drückt ein positives Aufsetzen die Reifen durch den Wasserfilm, sodass sie auf dem Belag greifen. Ein sanftes Aufsetzen lässt die Reifen auf dem Wasser gleiten, was das Risiko von Aquaplaning erhöht. Handbücher der Flugzeughersteller empfehlen ausdrücklich ein festes Aufsetzen auf nassen und verschmutzten Pisten.
+  </Accordion>
+  <Accordion title="Schlechtere Kontrolle bei Seitenwind und Böen">
+    Schwebst du im Seitenwind, hat der Wind mehr Zeit, das Flugzeug seitlich zu drücken oder von der Mittellinie abzutreiben. Fest aufgesetzte Räder und die Bugradlenkung übernehmen die Richtungskontrolle besser.
+  </Accordion>
+  <Accordion title="Höheres Risiko für Heckaufschläge und Bounces">
+    Eine verlängerte Ausrundung bedeutet, die Nase höher zu ziehen, während die Geschwindigkeit abnimmt. Das erhöht das Risiko eines Heckaufschlags, und ein spätes, weiches Aufsetzen mit noch tragenden Flügeln endet oft in einem Bounce.
+  </Accordion>
+  <Accordion title="Eine feste Landung ist keine harte Landung">
+    Verkehrsflugzeuge sind dafür gebaut, bei jedem Flug normale positive Aufsetzer auszuhalten. Eine feste Landung liegt deutlich innerhalb der Auslegungsgrenzen des Flugzeugs und beschädigt es nicht. Strukturprüfungen werden erst bei viel höheren Aufschlägen relevant, die FlyHub in den Bereichen Schwer und Strukturell bewertet.
+  </Accordion>
+</AccordionGroup>
 
 Passagiere mögen eine sanfte Landung, und FlyHub bestraft weiche, aber positive Aufsetzer nicht: Alles von 1.05 G bis 1.40 G erhält eine volle 10. Nicht belohnt wird, wenn man den weichsten möglichen Wert auf Kosten von Piste, Bremsen und Kontrolle jagt.
 
@@ -143,10 +148,12 @@ Passagiere mögen eine sanfte Landung, und FlyHub bestraft weiche, aber positive
 
 ### So landest du im Zielbereich
 
+<Tip>
 - Fliege einen stabilen Anflug und ziele auf die Markierungen der Aufsetzzone, nicht auf das weichste Aufsetzen.
 - Runde aus, um den Sinkflug zu stoppen, nicht um das Aufsetzen zu verhindern. Sobald die Fluglage stimmt, lass das Flugzeug auf der Piste absetzen.
 - Halte das Flugzeug nicht über der Piste, um die letzten Fuß pro Minute abzubauen.
 - Auf nassen Pisten, kurzen Pisten oder bei böigem Seitenwind solltest du ein bewusst festes Aufsetzen einplanen.
+</Tip>
 
 ## Pistenbewertung
 
@@ -187,7 +194,11 @@ Diese Prüfungen sollen unsichere Pistennutzung erfassen, nicht normale kleine K
 
 Kann FlyHub den Flugzeugtitel des Simulators einem veröffentlichten Flugzeugprofil zuordnen, gelten die Grenzen für dieses Flugzeug. Die Prüfungen werden dadurch realistischer als mit einer allgemeinen Grenze für jedes Flugzeug.
 
-Die Flugzeugzuordnung nutzt die Flugzeuginformationen des Simulators. Kann FlyHub das Flugzeug nicht sicher zuordnen, werden diese zusätzlichen flugzeugspezifischen Prüfungen übersprungen. Dein Flug wird nicht für eine Grenze bestraft, die FlyHub nicht verifizieren kann.
+Die Flugzeugzuordnung nutzt die Flugzeuginformationen des Simulators.
+
+<Note>
+Kann FlyHub das Flugzeug nicht sicher zuordnen, werden diese zusätzlichen flugzeugspezifischen Prüfungen übersprungen. Dein Flug wird nicht für eine Grenze bestraft, die FlyHub nicht verifizieren kann.
+</Note>
 
 ### Klappenkonfiguration
 
@@ -250,7 +261,9 @@ FlyHub kann OFP-basierte Abzüge nur anwenden, wenn die nötigen SimBrief-Daten 
 
 Der OFP kann in Kilogramm oder Pfund vorliegen. FlyHub rechnet die OFP-Werte um, bevor es sie mit der Simulator-Telemetrie vergleicht.
 
+<Note>
 Fehlt FlyHub ein benötigtes OFP-Feld, sind die OFP-Einheiten unklar oder ist die Telemetrieprobe nicht verfügbar, überspringt FlyHub genau diesen Abzug, statt zu raten.
+</Note>
 
 OFP-basierte Prüfungen umfassen:
 
@@ -339,7 +352,9 @@ FlyHub sucht den OFP-Wert in dieser Reihenfolge:
 2. Geplanter Startkraftstoff.
 3. Geplanter Tankinhalt minus Rollkraftstoff.
 
+<Note>
 Der Abzug gilt nur für zu wenig Treibstoff. FlyHub bestraft nicht, wenn du mehr Treibstoff als den minimalen oder geplanten Startkraftstoff getankt hast.
+</Note>
 
 Der Flugbericht kann Folgendes zeigen:
 
@@ -374,7 +389,9 @@ Landing fuel: 700 kg
 Result: insufficient fuel reserves
 ```
 
+<Warning>
 Unzureichende Kraftstoffreserven gilt als schwerwiegendes Kraftstoffmanagement-Problem. Trifft es zu, werden 2.00 Punkte von der Flugwertung abgezogen.
+</Warning>
 
 Der Flugbericht kann Folgendes zeigen:
 
@@ -438,7 +455,8 @@ Der Abzug für Pünktlichkeit beim Abflug ist auf 2.50 Punkte begrenzt.
 
 Beispiel:
 
-```text
+<CodeGroup>
+```text Pünktlich
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -446,7 +464,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text Spät
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -454,13 +472,14 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text Früh
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
 Der Flugbericht kann Folgendes zeigen:
 
@@ -472,7 +491,9 @@ Der Flugbericht kann Folgendes zeigen:
 - Abzug pro Minute.
 - Maximaler Abzug für Pünktlichkeit beim Abflug.
 
+<Info>
 Dieser Abzug gilt nur im Karrieremodus. Er betrifft kein reguläres Tracking im Freien Flug.
+</Info>
 
 ### Betriebliche Ereignismarker
 
@@ -556,7 +577,9 @@ Bounce-Abzüge hängen davon ab, wie viele Bounces erkannt wurden und wie schwer
 
 ## Crash-Erkennung
 
+<Warning>
 Die Crash-Erkennung setzt Flugwertung und XP auf 0.
+</Warning>
 
 FlyHub kann einen Flug als Absturz werten, wenn die Landungs- oder Flugdaten schweres, unsicheres Verhalten zeigen, etwa:
 
@@ -599,7 +622,9 @@ Der Mittellinienabzug wird nur oberhalb der anwendbaren Toleranz berechnet und i
 
 Im Flugbericht nennt ein Bedingungsbanner in einfachen Worten, was die Landung erschwert hat, etwa Seitenwind, Windscherung oder eine rutschige Piste. Wurde Nachsicht angewendet, steht dort **Einfachere Bewertung** und die breitere Toleranz für die Mittellinie, die erlaubte festere Aufsetzgrenze und die gesparten Punkte. War deine Landung ohnehin sauber, steht dort, dass keine Hilfe nötig war. Die Rohdaten zu Wind, Pistenoberfläche und Auslösern stehen unter **Technische Daten**.
 
+<Note>
 Das entschuldigt kein unsicheres Fliegen. Pistenverlassen, Überrollen, Schäden am Flugzeug, Abstürze und Verletzungen der Windgrenzen des Flugzeugs werden weiterhin normal bewertet.
+</Note>
 
 ## Überprüfung der Online-Tracking-Wertung
 
@@ -663,7 +688,9 @@ Dazu kann Folgendes gehören:
 - Betriebliche Probleme.
 - Weitere Angaben, die der Flugablauf verlangt.
 
+<Warning>
 Das Debriefing sollte zu dem passen, was wirklich passiert ist. Ein perfektes Debriefing bei jedem Flug schützt die Wertung nicht automatisch, wenn Zeitablauf, Checkpoints oder Plausibilität der Strecke nicht stimmen.
+</Warning>
 
 ### Offline-XP-Multiplikator
 
@@ -750,4 +777,23 @@ Diese sind die häufigsten Gründe, warum ein Flug niedriger bewertet wird als e
 - Offline-Check-ins vergessen.
 - Offline-Debriefing-Daten eintragen, die nicht zu Strecke oder Zeitablauf passen.
 
+<Tip>
 Am besten verbesserst du deine Wertung, indem du das Verfahren sauber durchfliegst: den Flug planen, den richtigen Tracking-Modus nutzen, stabil fliegen, die Flugzeugsysteme steuern, in der Aufsetzzone landen, auf der Piste bleiben und den Flugbericht danach prüfen.
+</Tip>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Profil und Logbuch" icon="book-open" href="/de/profile-logbook">
+    Öffne einen Flugeintrag und prüfe seinen Bericht.
+  </Card>
+  <Card title="Manueller und Offline-Modus" icon="clipboard-check" href="/de/manual-mode">
+    Offline-Tracking und Check-ins Schritt für Schritt.
+  </Card>
+  <Card title="Bestenliste" icon="trophy" href="/de/leaderboard">
+    Sieh, wo deine XP und Wertungen stehen.
+  </Card>
+  <Card title="SimBrief-OFP" icon="file-text" href="/de/simbrief-ofp-generation">
+    Erstelle den OFP für die Gewichts- und Kraftstoffprüfungen.
+  </Card>
+</CardGroup>

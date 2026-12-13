@@ -1,6 +1,8 @@
 ---
 title: "Panel"
 description: "Conoce el Panel de Vuelo Libre, la tarjeta de la próxima misión, la rotación de aerolíneas, la elección mensual de aerolínea, las estadísticas y los accesos rápidos."
+icon: "layout-dashboard"
+sidebarTitle: "Panel"
 ---
 
 El Panel es el centro principal del Modo Vuelo Libre.
@@ -11,7 +13,9 @@ El Panel es el centro principal del Modo Vuelo Libre.
 
 Úsalo para ver qué volar después, revisar tu acceso a aerolíneas del nivel gratuito, revisar tus estadísticas de piloto y saltar a las páginas principales de Vuelo Libre.
 
-El Modo Carrera tiene su propio Panel de carrera y sus páginas de progresión.
+<Note>
+El Modo Carrera tiene su propio [Panel de Carrera](/es/career-dashboard) y sus páginas de progresión.
+</Note>
 
 ## Lo que muestra el Panel
 
@@ -41,7 +45,9 @@ La franja de Próxima misión muestra la acción más importante en este momento
 | Vuelo activo | Reanudar misión | Abre Vuelo activo para que sigas el seguimiento o lo termines. |
 | Vuelo recuperable | Recuperar vuelo | Abre el Asistente de recuperación para un vuelo en línea interrumpido. |
 
+<Info>
 FlyHub prioriza primero los vuelos activos. Si tienes un vuelo activo y varios vuelos próximos, el vuelo activo se muestra como la próxima misión.
+</Info>
 
 ## Pase de abordar
 
@@ -96,14 +102,21 @@ Los usuarios Cadet pueden elegir una aerolínea extra para el mes UTC actual.
 
 Si todavía no has elegido una:
 
-1. Abre el Panel.
-2. Busca la sección de Aerolínea personal mensual.
-3. Selecciona la aerolínea que quieras.
-4. Haz clic en Bloquear aerolínea.
+<Steps>
+  <Step title="Abre el Panel">
+    Abre el Panel y busca la sección Aerolínea personal mensual.
+  </Step>
+  <Step title="Selecciona una aerolínea">
+    Selecciona la aerolínea que quieras.
+  </Step>
+  <Step title="Haz clic en Bloquear aerolínea">
+    Haz clic en **Bloquear aerolínea**. Queda disponible hasta el siguiente mes UTC.
+  </Step>
+</Steps>
 
-Después de bloquear la aerolínea mensual, sigue disponible hasta el siguiente mes UTC.
-
+<Warning>
 No puedes seguir cambiando la aerolínea mensual dentro del mismo mes UTC.
+</Warning>
 
 ## Aviso de Premium
 
@@ -167,12 +180,33 @@ Puedes:
 - Seguir el vuelo y quedarte en el flujo actual.
 - Reiniciar y salir, lo que devuelve las reservas activas de Vuelo Libre a Mis vuelos cuando es posible.
 
+<Warning>
 No reinicies a menos que entiendas que el estado activo actual puede borrarse.
+</Warning>
 
 ## Errores comunes
 
+<Warning>
 - Buscar asignaciones de carrera en el Panel de Vuelo Libre.
 - Ignorar la rotación semanal de aerolíneas siendo usuario gratuito.
 - Olvidar que la aerolínea mensual queda bloqueada durante el mes UTC.
 - Esperar la opción Recuperar vuelo cuando no existe una instantánea de recuperación reciente en línea.
 - Salir de Vuelo Libre con un vuelo activo sin leer la confirmación.
+</Warning>
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Horarios" icon="search" href="/es/schedules">
+    Busca y reserva una ruta.
+  </Card>
+  <Card title="Mis vuelos" icon="list-checks" href="/es/my-flights">
+    Inicia y gestiona tus reservas en cola.
+  </Card>
+  <Card title="Precios y planes" icon="credit-card" href="/es/pricing-plans">
+    Lo que desbloquea Captain.
+  </Card>
+  <Card title="Clasificación" icon="trophy" href="/es/leaderboard">
+    La clasificación completa de Vuelo Libre.
+  </Card>
+</CardGroup>

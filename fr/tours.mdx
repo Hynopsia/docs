@@ -1,6 +1,8 @@
 ---
 title: "Tours"
 description: "Parcourez les tours, inscrivez-vous, réservez des étapes de tour, suivez votre progression et terminez des collections de routes thématiques."
+icon: "map"
+sidebarTitle: "Tours"
 ---
 
 Les tours sont des ensembles de vols sélectionnés autour d'un thème, d'une région, d'un avion, d'une compagnie ou d'un événement spécial.
@@ -60,7 +62,9 @@ Les cartes de tour peuvent afficher :
 
 Vous pouvez mettre un tour en favori, sauf si le type de tour désactive les favoris.
 
+<Note>
 Les tours mensuels ne peuvent pas être ajoutés en favoris.
+</Note>
 
 ## Page de détail d'un tour
 
@@ -76,11 +80,21 @@ Ouvrez un tour pour voir :
 
 ## S'inscrire
 
-1. Ouvrez un tour actif.
-2. Cliquez sur S'inscrire pour commencer.
-3. FlyHub commence à suivre votre progression pour ce tour.
+<Steps>
+  <Step title="Ouvrez un tour actif">
+    Ouvrez un tour actif.
+  </Step>
+  <Step title="Inscrivez-vous">
+    Cliquez sur S'inscrire pour commencer.
+  </Step>
+  <Step title="Le suivi commence">
+    FlyHub commence à suivre votre progression pour ce tour.
+  </Step>
+</Steps>
 
+<Note>
 Les tours à venir et terminés ne peuvent pas être démarrés.
+</Note>
 
 Vous pouvez quitter un tour auquel vous êtes inscrit depuis la page de détail du tour. Si vous quittez, le suivi de progression s'arrête jusqu'à ce que vous vous inscriviez à nouveau.
 
@@ -97,15 +111,35 @@ Les étapes terminées sont marquées comme complètes.
 
 ## Réserver une étape de tour
 
-1. Ouvrez un tour.
-2. Inscrivez-vous si vous ne l'êtes pas déjà.
-3. Sélectionnez l'étape que vous voulez piloter.
-4. Consultez les horaires disponibles pour cette étape.
-5. Cliquez sur Réserver pour l'horaire souhaité.
-6. Choisissez l'avion si FlyHub le demande.
-7. Confirmez la réservation.
-8. Ouvrez Mes vols.
-9. Démarrez et terminez le vol.
+<Steps>
+  <Step title="Ouvrez un tour">
+    Ouvrez un tour.
+  </Step>
+  <Step title="Inscrivez-vous">
+    Inscrivez-vous si vous ne l'êtes pas déjà.
+  </Step>
+  <Step title="Sélectionnez une étape">
+    Sélectionnez l'étape que vous voulez piloter.
+  </Step>
+  <Step title="Consultez les horaires">
+    Consultez les horaires disponibles pour cette étape.
+  </Step>
+  <Step title="Réservez un horaire">
+    Cliquez sur Réserver pour l'horaire souhaité.
+  </Step>
+  <Step title="Choisissez un avion">
+    Choisissez l'avion si FlyHub le demande.
+  </Step>
+  <Step title="Confirmez la réservation">
+    Confirmez la réservation.
+  </Step>
+  <Step title="Ouvrez Mes vols">
+    Ouvrez [Mes vols](/fr/my-flights).
+  </Step>
+  <Step title="Pilotez l'étape">
+    Démarrez et terminez le vol.
+  </Step>
+</Steps>
 
 Les réservations réussies apparaissent dans Mes vols.
 
@@ -113,8 +147,8 @@ Les réservations réussies apparaissent dans Mes vols.
 
 Certains tours ont un comportement de réservation particulier :
 
-- Les tours historiques créent des réservations historiques.
-- Les tours VIP créent des réservations de tour VIP.
+- Les tours historiques créent des [réservations historiques](/fr/historical-routes).
+- Les tours VIP créent des [réservations de tour VIP](/fr/vip-ops).
 - Les tours normaux créent des réservations Vol libre classiques liées à l'étape du tour.
 
 ## Suivi de la progression
@@ -131,7 +165,26 @@ La page de détail peut afficher :
 
 ## Erreurs courantes
 
+<Warning>
 - Essayer de réserver une étape avant de s'inscrire.
 - Essayer de réserver un tour à venir ou terminé.
 - Essayer de sauter en avant dans un tour verrouillé en séquence.
 - Oublier que la réservation doit encore être pilotée depuis Mes vols.
+</Warning>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Mes vols" icon="list-checks" href="/fr/my-flights">
+    Démarrez et terminez vos étapes de tour réservées.
+  </Card>
+  <Card title="Horaires des vols" icon="list-filter" href="/fr/schedules">
+    Parcourez les horaires derrière chaque étape.
+  </Card>
+  <Card title="Routes historiques" icon="history" href="/fr/historical-routes">
+    Le fonctionnement des réservations historiques.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/fr/vip-ops">
+    Missions premium du tableau des affrètements et opérations VIP.
+  </Card>
+</CardGroup>

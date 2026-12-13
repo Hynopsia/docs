@@ -1,6 +1,8 @@
 ---
 title: Mode manuel et hors ligne
 description: Terminez manuellement les vols FlyHub lorsque la télémétrie est indisponible ou lorsque vous volez sur console.
+icon: "wifi-off"
+sidebarTitle: "Mode manuel et hors ligne"
 ---
 
 Le mode manuel et hors ligne vous permet de terminer des vols FlyHub sans télémétrie en direct du simulateur.
@@ -18,7 +20,9 @@ Utilisez le mode manuel et hors ligne si :
 - Vous ne voulez pas de suivi automatique pour ce vol.
 - Vous volez dans une configuration où FlyHub Desktop n'est pas disponible.
 
+<Tip>
 Si vous volez sur Microsoft Flight Simulator ou X-Plane sur PC et que la télémétrie fonctionne, utilisez plutôt le [Suivi en ligne](/fr/online-tracking).
+</Tip>
 
 ## Ce que signifie le mode hors ligne
 
@@ -44,25 +48,38 @@ Vous devez :
 - Signaler honnêtement les problèmes majeurs.
 - Soumettre le vol après l'arrivée.
 
+<Note>
 Le mode hors ligne repose sur la confiance, mais FlyHub vérifie tout de même que la saisie semble réaliste.
+</Note>
 
 ## Déroulement normal d'un vol hors ligne
 
-1. Réservez ou sélectionnez un vol dans FlyHub.
-2. Cliquez sur Démarrer le vol.
-3. Choisissez Hors ligne si FlyHub vous demande une méthode de suivi.
-4. La page Vol actif ouvre le suivi de mission hors ligne.
-5. Cliquez sur Démarrer le vol et saisissez l'heure UTC réelle de préparation.
-6. Enregistrez le pushback lorsque vous reculez ou commencez le mouvement au sol.
-7. Enregistrez le décollage lorsque vous partez.
-8. Enregistrez les points de passage obligatoires pendant la route.
-9. Enregistrez l'atterrissage après le toucher des roues.
-10. Enregistrez Stationné lorsque vous arrivez à la porte, au poste, à l'aire ou à la place de stationnement.
-11. Ouvrez le bilan une fois le pointage Stationné enregistré.
-12. Saisissez les détails finaux demandés.
-13. Vérifiez le multiplicateur d'XP et l'avertissement de vraisemblance s'il apparaît.
-14. Soumettez le vol.
-15. Vérifiez le vol enregistré dans votre carnet de vol.
+<Steps>
+  <Step title="Démarrez le vol hors ligne">
+    Réservez ou sélectionnez un vol dans FlyHub et cliquez sur Démarrer le vol. Choisissez Hors ligne si FlyHub vous demande une méthode de suivi. La page Vol actif ouvre le suivi de mission hors ligne.
+  </Step>
+  <Step title="Enregistrez la préparation">
+    Cliquez sur Démarrer le vol et saisissez l'heure UTC réelle de préparation.
+  </Step>
+  <Step title="Enregistrez le pushback et le décollage">
+    Enregistrez le pushback lorsque vous reculez ou commencez le mouvement au sol. Enregistrez le décollage lorsque vous partez.
+  </Step>
+  <Step title="Enregistrez les points de passage">
+    Enregistrez les points de passage obligatoires pendant la route.
+  </Step>
+  <Step title="Enregistrez l'atterrissage et Stationné">
+    Enregistrez l'atterrissage après le toucher des roues. Enregistrez Stationné lorsque vous arrivez à la porte, au poste, à l'aire ou à la place de stationnement.
+  </Step>
+  <Step title="Remplissez le bilan">
+    Ouvrez le bilan une fois le pointage Stationné enregistré et saisissez les détails finaux demandés.
+  </Step>
+  <Step title="Vérifiez et soumettez">
+    Vérifiez le multiplicateur d'XP et l'avertissement de vraisemblance s'il apparaît, puis soumettez le vol.
+  </Step>
+  <Step title="Consultez votre carnet de vol">
+    Vérifiez le vol enregistré dans votre carnet de vol.
+  </Step>
+</Steps>
 
 ## Pointages de la mission hors ligne
 
@@ -81,7 +98,9 @@ Les pointages obligatoires peuvent inclure :
 
 FlyHub utilise ces pointages pour construire la chronologie du vol hors ligne, estimer la progression, afficher le vol sur la carte en direct lorsque c'est possible et calculer la ponctualité.
 
+<Warning>
 Les pointages doivent être enregistrés dans l'ordre. FlyHub n'accepte pas une heure de pointage antérieure à votre pointage précédent.
+</Warning>
 
 ## Points de passage obligatoires
 
@@ -91,7 +110,9 @@ Lorsque le plan de vol (OFP) contient des balises nommées exploitables, FlyHub 
 
 Enregistrez chaque point de passage obligatoire lorsque vous l'atteignez, ou au plus près de l'heure réelle de passage.
 
+<Note>
 Les points de passage obligatoires comptent, car ils font partie du calcul de la ponctualité hors ligne.
+</Note>
 
 ## Balises facultatives du plan de vol
 
@@ -107,7 +128,9 @@ Pendant la croisière, le suivi hors ligne peut vous proposer le mode croisière
 
 Le mode croisière AFK suspend les demandes de pointage et peut enregistrer automatiquement les balises du plan de vol par navigation à l'estime pendant qu'il est actif.
 
+<Tip>
 Utilisez-le si vous vous absentez pendant la croisière. Désactivez-le lorsque vous êtes prêt à reprendre l'enregistrement normal du vol.
+</Tip>
 
 ## Ce que vous saisissez à la fin
 
@@ -137,7 +160,9 @@ Les valeurs courantes de qualité d'atterrissage sont :
 | Dur | Atterrissage dur. |
 | Crash | Le vol s'est terminé par un crash. |
 
+<Warning>
 Ne choisissez pas Parfait pour chaque vol. FlyHub considère les scores manuels très élevés comme un signal d'alerte normal, car les atterrissages réels varient.
+</Warning>
 
 ## Problèmes signalés
 
@@ -189,7 +214,9 @@ La confiance évolue après les vols hors ligne.
 | Bon score d'atterrissage réaliste | La confiance peut légèrement s'améliorer. |
 | Signaler systématiquement des atterrissages parfaits | Ne renforce pas la confiance aussi bien. |
 
+<Tip>
 La meilleure façon de gagner la confiance est de soumettre régulièrement des heures, des routes, des avions et des résultats d'atterrissage réalistes.
+</Tip>
 
 ## Score de vraisemblance
 
@@ -218,6 +245,7 @@ FlyHub peut afficher une alerte de vraisemblance avant la soumission.
 
 Cela ne signifie pas toujours que vous avez fait une erreur. Cela signifie que la saisie mérite un second regard.
 
+<Check>
 Vérifiez :
 
 - Avez-vous saisi la bonne durée de vol ?
@@ -227,6 +255,7 @@ Vérifiez :
 - La qualité d'atterrissage a-t-elle été saisie honnêtement ?
 
 Si l'avertissement vient d'une erreur, corrigez la saisie avant de soumettre.
+</Check>
 
 ## Multiplicateurs d'XP hors ligne
 
@@ -242,9 +271,11 @@ Le multiplicateur peut varier selon la confiance et la vraisemblance.
 | Vraisemblance douteuse | Réduit en dessous du multiplicateur normal. |
 | Vraisemblance très suspecte | Peut être fortement réduit. |
 
+<Info>
 La ponctualité peut ajouter jusqu'à 20 % supplémentaires lorsque le type de vol permet un calcul de ponctualité.
 
 Le multiplicateur hors ligne final est plafonné afin que les vols hors ligne ne dépassent pas l'XP complète d'un vol en ligne.
+</Info>
 
 ## Pourquoi l'XP hors ligne est réduite
 
@@ -305,3 +336,20 @@ Si vous avez besoin de ces fonctionnalités, utilisez le Suivi en ligne.
 - Utilisez un avion réaliste pour la route.
 - Corrigez les avertissements de vraisemblance avant de soumettre.
 - Utilisez le Suivi en ligne lorsque la télémétrie est disponible.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Méthodes de suivi" icon="split" href="/fr/tracking-methods">
+    Comparez le suivi en ligne et hors ligne.
+  </Card>
+  <Card title="Suivi en ligne" icon="radio-tower" href="/fr/online-tracking">
+    Le suivi complet par télémétrie sur PC.
+  </Card>
+  <Card title="Score et XP" icon="star" href="/fr/scoring-xp">
+    Comment les vols sont notés.
+  </Card>
+  <Card title="Profil et carnet de vol" icon="book-open" href="/fr/profile-logbook">
+    Où apparaissent vos vols enregistrés.
+  </Card>
+</CardGroup>

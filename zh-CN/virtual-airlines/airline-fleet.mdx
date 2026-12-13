@@ -1,9 +1,9 @@
 ---
 title: 航空公司资料机队
 description: 浏览与虚拟航空公司关联的当前飞机。
+icon: "warehouse"
+sidebarTitle: "机队"
 ---
-
-# 航空公司资料：机队
 
 **机队**标签页是公开的只读视图，展示航空公司当前在役的飞机。它可以帮助飞行员了解航空公司运营哪些飞机，以及这些飞机目前位于何处。
 
@@ -24,10 +24,26 @@ description: 浏览与虚拟航空公司关联的当前飞机。
 
 打开某架飞机，可以看到其照片或备用图、注册号、名称、机型、运营方、飞行小时、循环次数、完成航班数、所在站点、用途、状况、状态、所有权，以及一份近期航班的简短列表。
 
+<Note>
 公开视图只包含未退役或未关闭的飞机。资料页不提供编辑、转让、退役、租赁或维护飞机的操作。
+</Note>
 
 ## 空状态与刷新
 
 任何人都可以浏览此公开视图，无需加入航空公司，也无需机队管理权限。如果没有飞机符合筛选条件，请清除筛选条件或尝试更宽泛的搜索。如果列表无法加载，请重新加载资料页。
 
 公开资料页是供浏览的摘要。如需完整的运营情况，并且你有相应权限，请使用航空公司管理中的机队页面。
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="管理机队" icon="plane" href="/zh-CN/virtual-airlines/manage-fleet">
+    租赁、配置、调配和监控飞机。
+  </Card>
+  <Card title="航空公司资料概览" icon="building-2" href="/zh-CN/virtual-airlines/airline-overview">
+    航空公司的公开主页。
+  </Card>
+  <Card title="签派" icon="send" href="/zh-CN/virtual-airlines/dispatch">
+    选择航空公司运营、飞机、航线和业载。
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: Microsoft Flight Simulator Setup
 description: Connect FlyHub Desktop to Microsoft Flight Simulator through SimConnect.
+icon: "monitor"
+sidebarTitle: "MSFS setup"
 ---
 
 FlyHub Desktop connects to Microsoft Flight Simulator 2020 and 2024 through SimConnect.
@@ -13,16 +15,29 @@ FlyHub Desktop connects to Microsoft Flight Simulator 2020 and 2024 through SimC
 
 ## Setup
 
-1. Launch Microsoft Flight Simulator.
-2. Load into the departure airport for your booked route.
-3. Open FlyHub Desktop.
-4. Start the booked flight from My Flights.
-5. Choose online telemetry if prompted.
+<Steps>
+  <Step title="Launch the simulator">
+    Launch Microsoft Flight Simulator.
+  </Step>
+  <Step title="Load into the departure airport">
+    Load into the departure airport for your booked route.
+  </Step>
+  <Step title="Open FlyHub Desktop">
+    Open FlyHub Desktop.
+  </Step>
+  <Step title="Start the booked flight">
+    Start the booked flight from My Flights.
+  </Step>
+  <Step title="Choose online telemetry">
+    Choose online telemetry if prompted.
+  </Step>
+</Steps>
 
 FlyHub should detect the simulator automatically.
 
 ## If telemetry does not appear
 
+<Check>
 Try these checks:
 
 - Confirm Microsoft Flight Simulator is running.
@@ -30,6 +45,7 @@ Try these checks:
 - Confirm you spawned at the booked departure airport.
 - Restart FlyHub Desktop after the simulator is fully loaded.
 - Avoid starting in offline/manual mode unless that is intended.
+</Check>
 
 ## During the flight
 
@@ -38,3 +54,20 @@ Keep FlyHub Desktop running while you fly. FlyHub tracks position, speed, altitu
 ## After arrival
 
 Land, taxi in, and close the flight in FlyHub when prompted. Closing the flight saves the logbook entry and awards XP.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Online Tracking" icon="radio-tower" href="/online-tracking">
+    How live telemetry tracking works.
+  </Card>
+  <Card title="Simulator Overlay" icon="layers" href="/simulator-overlay">
+    Landing messages and close-flight prompts inside the sim.
+  </Card>
+  <Card title="Networked Setup" icon="network" href="/networked-setup">
+    Run the simulator and FlyHub Desktop on different PCs.
+  </Card>
+  <Card title="Recovery Wizard" icon="rotate-ccw" href="/recovery-wizard">
+    Resume a flight after a simulator crash.
+  </Card>
+</CardGroup>

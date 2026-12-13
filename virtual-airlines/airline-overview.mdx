@@ -1,9 +1,9 @@
 ---
 title: Airline Profile Overview
 description: Read an airline's public Virtual Airlines profile and find its main information.
+icon: "eye"
+sidebarTitle: "Overview"
 ---
-
-# Airline Profile: Overview
 
 An airline profile is the public-facing home for a Virtual Airline. Open it from **Airlines**, from a Dashboard assignment, or from the Find Airlines directory.
 
@@ -17,7 +17,15 @@ The header can include:
 - your role, such as member or visitor;
 - the airline's published home page or summary.
 
-Use the profile tabs to explore [Flights](./airline-flights), [Fleet](./airline-fleet), [Pilots](./airline-pilots), [Network](./airline-network), and [Tours and Awards](./airline-tours).
+Use the profile tabs to explore:
+
+<CardGroup cols={3}>
+  <Card title="Flights" icon="plane" href="/virtual-airlines/airline-flights" />
+  <Card title="Fleet" icon="plane-takeoff" href="/virtual-airlines/airline-fleet" />
+  <Card title="Pilots" icon="users" href="/virtual-airlines/airline-pilots" />
+  <Card title="Network" icon="route" href="/virtual-airlines/airline-network" />
+  <Card title="Tours and Awards" icon="map" href="/virtual-airlines/airline-tours" />
+</CardGroup>
 
 ## Profile actions
 
@@ -34,4 +42,20 @@ An operating airline that belongs to a group may redirect to the group's flagshi
 
 ## If the profile is unavailable
 
+<Tip>
 The profile can fail as a whole if one of its supporting sections cannot load. Return to **My airlines** or reload the page. A missing secondary section does not necessarily mean that the airline closed or changed its membership rules.
+</Tip>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Find Airlines" icon="search" href="/virtual-airlines/find-airlines">
+    Search the directory and apply to join an airline.
+  </Card>
+  <Card title="Airlines" icon="building-2" href="/virtual-airlines/airlines">
+    Your memberships and airlines you manage.
+  </Card>
+  <Card title="How Virtual Airlines Works" icon="book-open" href="/virtual-airlines/how-virtual-airlines-works">
+    The complete pilot and manager game loop.
+  </Card>
+</CardGroup>

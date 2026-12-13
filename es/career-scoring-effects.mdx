@@ -1,6 +1,8 @@
 ---
 title: "Efectos del puntaje en Carrera"
 description: "Entiende cómo el puntaje de vuelo afecta al entrenamiento, la reputación, los chequeos de línea, los strikes, la fatiga y la progresión de Carrera."
+icon: "target"
+sidebarTitle: "Cómo afectan los puntajes"
 ---
 
 El Modo Carrera usa la puntuación de vuelo de FlyHub como parte de la progresión.
@@ -30,7 +32,9 @@ Los contratos de entrenamiento exigen un promedio mínimo de puntaje.
 
 Si tu promedio de entrenamiento está por debajo del requisito del contrato, puedes reprobar el programa de entrenamiento.
 
+<Tip>
 Revisa siempre el contrato antes de empezar. La dificultad de inicio y el tipo de oferta pueden cambiar el promedio requerido.
+</Tip>
 
 Consulta [Habilitaciones de tipo y entrenamiento en Carrera](/es/career-type-ratings-training).
 
@@ -46,7 +50,9 @@ Consulta [Cumplimiento en Carrera](/es/career-compliance).
 
 Los chequeos de línea son más estrictos que los vuelos normales.
 
+<Note>
 Un chequeo de línea debe obtener más de 9.0/10 para aprobar.
+</Note>
 
 Un comandante examinador vuela un tramo después de cada 20 vuelos de Carrera. Si ese vuelo queda por debajo, el comandante vuela de nuevo tu siguiente vuelo sin costo. Un segundo fallo te deja en tierra hasta que pagues una revisión en simulador. Consulta [Cumplimiento en Carrera](/es/career-compliance).
 
@@ -58,7 +64,9 @@ La fatiga de Carrera se basa en el tiempo de vuelo real registrado, la actividad
 
 Las penalizaciones por fatiga solo afectan el puntaje de Carrera y tienen un tope de 4 puntos. FlyHub no aplica una penalización aparte por cantidad de vuelos; los vuelos recientes importan a través del propio puntaje de fatiga.
 
+<Warning>
 Esto puede dañar el entrenamiento, los chequeos de línea, el desempeño semanal y la reputación. Cuando un comandante examinador vuela tu siguiente vuelo, descansa primero.
+</Warning>
 
 Para ejemplos y detalles de recuperación, consulta [Fatiga en Carrera](/es/career-fatigue).
 
@@ -78,7 +86,8 @@ La penalización por puntualidad en la salida tiene un tope de 2.50 puntos.
 
 Ejemplo:
 
-```text
+<CodeGroup>
+```text A tiempo
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -86,7 +95,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text Tarde
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -94,15 +103,18 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text Temprano
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
+<Tip>
 Esto significa que debes generar o importar el OFP antes del vuelo, revisar la hora OUT planificada y empezar el vuelo cerca de esa hora.
+</Tip>
 
 Para la explicación operativa completa del puntaje, incluidos el peso del OFP, el combustible, las reservas y las comprobaciones de rodaje, consulta [Puntaje y XP](/es/scoring-xp).
 
@@ -147,3 +159,20 @@ La entrada del vuelo puede mostrar:
 - Datos de tiempo.
 - Eventos del vuelo.
 - Efectos en la Carrera.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Puntuación y XP" icon="star" href="/es/scoring-xp">
+    La guía completa de puntuación de vuelos.
+  </Card>
+  <Card title="Reputación en Carrera" icon="star" href="/es/career-reputation">
+    Umbrales y penalizaciones exactos de reputación.
+  </Card>
+  <Card title="Cumplimiento en Carrera" icon="shield-check" href="/es/career-compliance">
+    Revisiones semanales, strikes y chequeos en línea.
+  </Card>
+  <Card title="Fatiga en Carrera" icon="battery-low" href="/es/career-fatigue">
+    Cómo la fatiga baja tu puntaje de Carrera.
+  </Card>
+</CardGroup>

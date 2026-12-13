@@ -1,6 +1,8 @@
 ---
 title: "直播叠加层"
 description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠加层。"
+icon: "cast"
+sidebarTitle: "直播叠加层"
 ---
 
 直播叠加层会为 OBS 或 Streamlabs 等直播软件创建一个本地浏览器源叠加层。
@@ -9,11 +11,23 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
 
 ## 打开直播叠加层设置
 
-1. 打开 FlyHub Desktop。
-2. 进入设置。
-3. 选择模拟器。
-4. 找到直播叠加层。
-5. 点击配置。
+<Steps>
+  <Step title="打开 FlyHub Desktop">
+    打开 FlyHub Desktop。
+  </Step>
+  <Step title="进入设置">
+    进入设置。
+  </Step>
+  <Step title="选择模拟器">
+    选择模拟器。
+  </Step>
+  <Step title="找到直播叠加层">
+    找到直播叠加层。
+  </Step>
+  <Step title="点击配置">
+    点击配置。
+  </Step>
+</Steps>
 
 ## 启动叠加层
 
@@ -21,30 +35,68 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
   ![Image](/images/image.png)
 </Frame>
 
-1. 打开直播叠加层设置。
-2. 打开立即运行叠加层。
-3. 等待浏览器源 URL 出现。
-4. 复制浏览器源 URL。
+<Steps>
+  <Step title="打开直播叠加层设置">
+    打开直播叠加层设置。
+  </Step>
+  <Step title="打开立即运行叠加层">
+    打开立即运行叠加层。
+  </Step>
+  <Step title="等待 URL">
+    等待浏览器源 URL 出现。
+  </Step>
+  <Step title="复制浏览器源 URL">
+    复制浏览器源 URL。
+  </Step>
+</Steps>
 
+<Info>
 默认的本地叠加层 URL 使用端口 `41987`。
+</Info>
 
 ## 添加到 OBS
 
-1. 打开 OBS。
-2. 添加一个新的浏览器源。
-3. 粘贴来自 FlyHub 的浏览器源 URL。
-4. 设置你想要的宽度和高度。
-5. 保存该源。
+<Steps>
+  <Step title="打开 OBS">
+    打开 OBS。
+  </Step>
+  <Step title="添加浏览器源">
+    添加一个新的浏览器源。
+  </Step>
+  <Step title="粘贴 URL">
+    粘贴来自 FlyHub 的浏览器源 URL。
+  </Step>
+  <Step title="设置尺寸">
+    设置你想要的宽度和高度。
+  </Step>
+  <Step title="保存该源">
+    保存该源。
+  </Step>
+</Steps>
 
+<Note>
 如果 OBS 与 FlyHub 在同一台电脑上，请使用浏览器源 URL。
+</Note>
 
 ## 添加到 Streamlabs
 
-1. 打开 Streamlabs。
-2. 添加一个浏览器源。
-3. 粘贴来自 FlyHub 的浏览器源 URL。
-4. 设置源的尺寸。
-5. 保存该源。
+<Steps>
+  <Step title="打开 Streamlabs">
+    打开 Streamlabs。
+  </Step>
+  <Step title="添加浏览器源">
+    添加一个浏览器源。
+  </Step>
+  <Step title="粘贴 URL">
+    粘贴来自 FlyHub 的浏览器源 URL。
+  </Step>
+  <Step title="设置尺寸">
+    设置源的尺寸。
+  </Step>
+  <Step title="保存该源">
+    保存该源。
+  </Step>
+</Steps>
 
 ## 随 FlyHub 启动
 
@@ -61,18 +113,32 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
 <Frame>
 </Frame>
 
+<Note>
 只有当你的直播软件运行在同一私有网络中的另一台电脑上时，才使用双机 / 局域网访问。
+</Note>
 
 <Frame>
   ![Theme Overlay](/images/theme-overlay.png)
 </Frame>
 
-1. 打开立即运行叠加层。
-2. 打开双机 / 局域网访问。
-3. 复制直播电脑 URL。
-4. 把该 URL 粘贴到直播电脑上的 OBS 或 Streamlabs 中。
+<Steps>
+  <Step title="打开立即运行叠加层">
+    打开立即运行叠加层。
+  </Step>
+  <Step title="打开双机 / 局域网访问">
+    打开双机 / 局域网访问。
+  </Step>
+  <Step title="复制直播电脑 URL">
+    复制直播电脑 URL。
+  </Step>
+  <Step title="粘贴到直播电脑上">
+    把该 URL 粘贴到直播电脑上的 OBS 或 Streamlabs 中。
+  </Step>
+</Steps>
 
+<Tip>
 如果 FlyHub 提示未找到私有局域网地址，请确保两台电脑位于同一私有网络中。
+</Tip>
 
 ## 轮换局域网 URL
 
@@ -80,16 +146,30 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
 
 点击轮换可以生成新的 URL。轮换之后，请在直播电脑上更新浏览器源。
 
+<Tip>
 如果你不小心分享了该 URL，或者想让旧的直播电脑 URL 失效，请使用轮换。
+</Tip>
 
 ## 修改本地端口
 
+<Warning>
 只有当其他应用已经占用了默认叠加层端口时，才需要修改本地端口。
+</Warning>
 
-1. 输入 1024 到 65535 之间的端口号。
-2. 点击应用。
-3. 复制新的浏览器源 URL。
-4. 更新 OBS 或 Streamlabs。
+<Steps>
+  <Step title="输入端口">
+    输入 1024 到 65535 之间的端口号。
+  </Step>
+  <Step title="点击应用">
+    点击应用。
+  </Step>
+  <Step title="复制新的 URL">
+    复制新的浏览器源 URL。
+  </Step>
+  <Step title="更新 OBS 或 Streamlabs">
+    更新 OBS 或 Streamlabs。
+  </Step>
+</Steps>
 
 ## 选择主题
 
@@ -111,7 +191,9 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
   ![Custom Colors](/images/custom-colors.png)
 </Frame>
 
+<Note>
 只有当主题设置为自定义时，自定义颜色才会生效。
+</Note>
 
 你可以修改：
 
@@ -128,13 +210,21 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
 
 自定义 CSS 允许高级用户为 OBS 修改叠加层样式。
 
-1. 将主题设置为自定义。
-2. 编辑自定义 CSS 文本框。
-3. FlyHub 会在这台电脑上自动保存更改。
+<Steps>
+  <Step title="将主题设置为自定义">
+    将主题设置为自定义。
+  </Step>
+  <Step title="编辑自定义 CSS 文本框">
+    编辑自定义 CSS 文本框。
+  </Step>
+  <Step title="更改会自动保存">
+    FlyHub 会在这台电脑上自动保存更改。
+  </Step>
+</Steps>
 
 使用查看默认可以查看默认 CSS。使用示例可以插入一个入门示例。
 
-自定义 CSS 示例\>
+自定义 CSS 示例：
 
 <Frame>
   ![Overlay Custom Css](/images/overlay-custom-css.png)
@@ -300,20 +390,46 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
 
 ## 添加数据图层
 
-1. 打开布局设计器。
-2. 点击数据。
-3. 选择新添加的图层。
-4. 选择模拟器变量 / 数据字段。
-5. 调整位置、大小、字体、颜色和后缀。
+<Steps>
+  <Step title="打开布局设计器">
+    打开布局设计器。
+  </Step>
+  <Step title="点击数据">
+    点击数据。
+  </Step>
+  <Step title="选择新图层">
+    选择新添加的图层。
+  </Step>
+  <Step title="选择数据字段">
+    选择模拟器变量 / 数据字段。
+  </Step>
+  <Step title="调整图层">
+    调整位置、大小、字体、颜色和后缀。
+  </Step>
+</Steps>
 
 ## 添加图片
 
-1. 打开布局设计器。
-2. 点击图片。
-3. 选择图片图层。
-4. 点击导入图片。
-5. 选择 PNG、JPEG、WEBP 或 GIF。
-6. 调整适配方式、大小和位置。
+<Steps>
+  <Step title="打开布局设计器">
+    打开布局设计器。
+  </Step>
+  <Step title="点击图片">
+    点击图片。
+  </Step>
+  <Step title="选择图片图层">
+    选择图片图层。
+  </Step>
+  <Step title="点击导入图片">
+    点击导入图片。
+  </Step>
+  <Step title="选择文件">
+    选择 PNG、JPEG、WEBP 或 GIF。
+  </Step>
+  <Step title="调整图层">
+    调整适配方式、大小和位置。
+  </Step>
+</Steps>
 
 导入的图片会保存在本地直播叠加层中。
 
@@ -323,7 +439,9 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
 
 ## 应用更改
 
+<Tip>
 修改主要叠加层设置后，请点击应用。部分设计器和样式更改会自动推送，但点击应用是确保叠加层服务器拥有最新配置的最可靠方式。
+</Tip>
 
 ## 实时状态
 
@@ -335,4 +453,23 @@ description: "为 OBS、Streamlabs 和双机直播设置 FlyHub 浏览器源叠�
 - 是否正在接收飞行数据。
 - 叠加层的任何错误。
 
+<Tip>
 如果显示等待飞行数据，请开始或恢复一次 FlyHub 飞行。
+</Tip>
+
+## 相关内容
+
+<CardGroup cols={2}>
+  <Card title="模拟器设置" icon="monitor" href="/zh-CN/settings-simulator">
+    配置直播叠加层的位置。
+  </Card>
+  <Card title="模拟器叠加层" icon="layers" href="/zh-CN/simulator-overlay">
+    模拟器内的 FlyHub 叠加层。
+  </Card>
+  <Card title="当前飞行" icon="plane" href="/zh-CN/active-flight">
+    叠加层显示的飞行数据。
+  </Card>
+  <Card title="在线追踪" icon="radio-tower" href="/zh-CN/online-tracking">
+    FlyHub 如何接收飞行数据。
+  </Card>
+</CardGroup>

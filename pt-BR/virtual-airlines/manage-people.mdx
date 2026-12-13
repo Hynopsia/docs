@@ -1,17 +1,25 @@
 ---
 title: Pessoas da companhia
 description: Analise candidaturas, gerencie a lista de membros e atribua papéis da equipe em uma companhia aérea virtual.
+icon: "users-round"
+sidebarTitle: "Pessoas"
 ---
-
-# Gerenciar companhia: Pessoas
 
 Use **Pessoas** para gerenciar candidaturas de associação, a lista ativa de membros, os papéis da equipe e a atividade dos pilotos. Esta é uma página administrativa; a aba [Pilotos](/pt-BR/virtual-airlines/airline-pilots) do perfil público é somente leitura.
 
 ## Abrir Pessoas
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil dela e selecione **Gerenciar companhia**.
-3. Selecione **Pessoas**.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra o perfil dela e selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra Pessoas">
+    Selecione **Pessoas**.
+  </Step>
+</Steps>
 
 Pessoas usa a **lista compartilhada do grupo**. Candidaturas, pilotos e papéis da equipe pertencem ao grupo quando a companhia faz parte de um grupo, mesmo que cada companhia operadora mantenha as próprias aeronaves, rotas, programações e desempenho de voo.
 
@@ -34,10 +42,20 @@ Candidaturas reúne as solicitações de associação pendentes. Selecione um ca
 
 ### Aceitar uma candidatura
 
-1. Selecione uma candidatura pendente.
-2. Revise o perfil do candidato e o histórico de voos disponível.
-3. Selecione **Aceitar candidatura**.
-4. Confirme **Aceitar piloto**.
+<Steps>
+  <Step title="Selecione a candidatura">
+    Selecione uma candidatura pendente.
+  </Step>
+  <Step title="Revise">
+    Revise o perfil do candidato e o histórico de voos disponível.
+  </Step>
+  <Step title="Aceite">
+    Selecione **Aceitar candidatura**.
+  </Step>
+  <Step title="Confirme">
+    Confirme **Aceitar piloto**.
+  </Step>
+</Steps>
 
 A aceitação ativa a associação, registra a versão atual da política, cria as estatísticas VA do piloto, concede o papel de Piloto e envia a notificação de boas-vindas pela Caixa de entrada. A aceitação não pede um motivo separado.
 
@@ -51,6 +69,12 @@ A lista inclui membros ativos e suspensos. Pesquise por nome ou posto e use **An
 
 O **XP da companhia** em um registro de piloto é o XP que ele ganhou nos voos desta companhia. Voos e horas migrados nunca entram nessa conta.
 
+- **Suspender** um piloto ativo com um motivo.
+- **Restabelecer** um piloto suspenso; a interface pede um motivo.
+- **Remover** um membro suspenso com um motivo.
+
+A página pode exigir que um piloto ativo seja suspenso antes de poder ser removido. Encerrar uma associação revoga as funções ativas de equipe.
+
 ## Migrar voos e horas
 
 Vai trazer sua companhia de Newsky, smartCARS, vAMSYS, phpVMS, VAM ou outro sistema? Abra um piloto e escolha **Migrar voos e horas**. Informe a quantidade de voos, as horas ou ambos, escolha a plataforma anterior e diga como você conferiu os dados, por exemplo com uma exportação do diário de bordo.
@@ -59,23 +83,19 @@ Voos e horas migrados contam para os requisitos de posto e de conquistas, então
 
 A equipe com permissão de gestão de pessoas pode revogar uma migração. Os postos que o piloto já possui são mantidos; use as ferramentas de posto se algum precisar mudar.
 
-- **Suspender** um piloto ativo com um motivo.
-- **Restabelecer** um piloto suspenso; a interface pede um motivo.
-- **Remover** um membro suspenso com um motivo.
-
-A página pode exigir que um piloto ativo seja suspenso antes de poder ser removido. Encerrar uma associação revoga as funções ativas de equipe.
-
 ## Advertências e moderação automática
 
 O registro de um piloto mostra **Último voo VA há N dias** (voos VA concluídos ou desviados em qualquer lugar do grupo).
 
 Quando a companhia liga a moderação automática, o registro também mostra as regras que se aplicam ao piloto:
 
-- **Advertências** aparecem como "N de M", em que M é a próxima etapa (suspensão ou remoção). Uma advertência é um voo aceito com nota abaixo da faixa de aviso da companhia. As advertências são zeradas a cada mês UTC; o registro informa o mês que está sendo contado (por exemplo, outubro de 2026).
+- **Advertências** aparecem como "N de M", em que M é a próxima etapa (suspensão ou remoção). Uma advertência é um voo aceito com nota abaixo do índice de strike da companhia. As advertências são zeradas a cada mês UTC; o registro informa o mês que está sendo contado (por exemplo, outubro de 2026).
 - **Inatividade** — o piloto é removido automaticamente após o número de dias definido sem um voo VA concluído.
 - **Mínimo mensal** — o registro mostra quantos voos VA o piloto fez no mês em relação ao mínimo; pilotos abaixo dele são removidos no fim do mês.
 
+<Note>
 O Proprietário nunca é moderado automaticamente. Com a moderação automática desligada, nenhuma dessas regras é aplicada. Marcar uma nota baixa como revisada em [Operações](/pt-BR/virtual-airlines/manage-operations) não remove uma advertência.
+</Note>
 
 ## Postos e papéis da equipe
 
@@ -94,3 +114,17 @@ Ações que alteram a associação ou os papéis exigem confirmação. Revogaç�
 Se nenhuma companhia estiver selecionada, escolha uma no espaço de gestão. Se o seu papel não incluir Pessoas, peça acesso ao Fundador ou a um Gerente. Cada lista tem sua própria mensagem de vazio, como **Nenhuma candidatura aguardando** ou **Nenhum membro da equipe ainda**, e uma pesquisa sem resultados informa isso.
 
 Se uma lista ou um histórico não carregar, atualize a visão relevante ou recarregue a página. Um problema temporário de carregamento não deve ser interpretado como uma decisão sobre a associação. Siga a instrução de recuperação mostrada pela página.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Recompensas da companhia" icon="award" href="/pt-BR/virtual-airlines/manage-rewards">
+    Postos da companhia, conquistas e acesso a aeronaves.
+  </Card>
+  <Card title="Identidade e perfil da companhia" icon="id-card" href="/pt-BR/virtual-airlines/manage-identity-profile">
+    Identidade, marca e políticas voltadas aos pilotos.
+  </Card>
+  <Card title="Planos e cobrança de VA" icon="credit-card" href="/pt-BR/virtual-airlines/billing">
+    Capacidade gratuita, Growth, grupos e cancelamento.
+  </Card>
+</CardGroup>

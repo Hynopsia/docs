@@ -1,17 +1,25 @@
 ---
 title: Gérer le groupe de compagnies
 description: Organiser un groupe de compagnies d'exploitation sous un même employeur partagé.
+icon: "boxes"
+sidebarTitle: "Groupe de compagnies"
 ---
-
-# Gérer la compagnie : Groupe
 
 Un groupe de compagnies vous permet d'exploiter plusieurs compagnies sous un seul employeur. Le groupe partage son effectif de pilotes, ses candidatures, ses rôles du personnel, ses politiques, ses aéroports et sa trésorerie. Chaque compagnie d'exploitation conserve sa propre identité, son code OACI, son indicatif, son aéroport d'attache, sa flotte, ses routes, ses horaires et ses performances.
 
 ## Ouvrir Groupe
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Groupe**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Groupe">
+    Sélectionnez **Groupe**.
+  </Step>
+</Steps>
 
 La gestion de groupe nécessite l'accès au groupe. Les propriétaires peuvent créer et retirer des compagnies d'exploitation. Les gestionnaires peuvent normalement en créer, mais ne peuvent pas en retirer une sans l'autorité de propriétaire requise. Les autres rôles n'ont pas accès à la gestion de groupe par défaut.
 
@@ -23,14 +31,30 @@ Utilisez **Gérer l'identité** pour ouvrir les paramètres d'identité d'une co
 
 ## Ajouter une compagnie d'exploitation
 
-1. Sélectionnez **Ajouter une compagnie d'exploitation**.
-2. S'il s'agit de la première compagnie d'exploitation, saisissez le nom du groupe, le nom court et l'identifiant du groupe.
-3. Saisissez le nom, le nom court, l'identifiant, le code OACI, l'indicatif et le résumé de la nouvelle compagnie.
-4. Choisissez un aéroport d'attache dans le réseau d'aéroports partagé.
-5. Attendez la vérification de disponibilité du code OACI et résolvez tout avertissement.
-6. Vérifiez les informations et soumettez le formulaire.
+<Steps>
+  <Step title="Commencer">
+    Sélectionnez **Ajouter une compagnie d'exploitation**.
+  </Step>
+  <Step title="Nommer le groupe">
+    S'il s'agit de la première compagnie d'exploitation, saisissez le nom du groupe, le nom court et l'identifiant du groupe.
+  </Step>
+  <Step title="Décrire la compagnie">
+    Saisissez le nom, le nom court, l'identifiant, le code OACI, l'indicatif et le résumé de la nouvelle compagnie.
+  </Step>
+  <Step title="Choisir un aéroport d'attache">
+    Choisissez un aéroport d'attache dans le réseau d'aéroports partagé.
+  </Step>
+  <Step title="Vérifier le code OACI">
+    Attendez la vérification de disponibilité du code OACI et résolvez tout avertissement.
+  </Step>
+  <Step title="Soumettre">
+    Vérifiez les informations et soumettez le formulaire.
+  </Step>
+</Steps>
 
+<Info>
 Le groupe doit disposer d'au moins **FH$100 000** de trésorerie pour ajouter une compagnie, et un groupe peut compter jusqu'à **16 compagnies**. Ces deux règles sont vérifiées par le serveur. Lorsque **Ajouter une compagnie d'exploitation** est indisponible, la page indique la raison, y compris le montant de trésorerie dont vous disposez.
+</Info>
 
 La nouvelle compagnie doit avoir une identité unique, un code OACI valide de trois caractères, un aéroport valide du réseau partagé et un résumé. Certains codes qui représentent de vraies compagnies peuvent nécessiter une approbation. La page n'ouvre pas automatiquement le profil de la nouvelle compagnie après sa création ; rechargez Groupe et sélectionnez-la dans la liste.
 
@@ -48,7 +72,9 @@ Seul le propriétaire peut retirer une compagnie d'exploitation. Avant de confir
 - l'historique des vols terminés reste disponible ;
 - l'employeur partagé, l'effectif, les pilotes, les aéroports, la trésorerie et les politiques restent actifs.
 
+<Warning>
 Le retrait exige la phrase de confirmation exacte et ne peut pas être annulé depuis la page.
+</Warning>
 
 ## États vides et récupération
 
@@ -59,3 +85,17 @@ Si Groupe ne se charge pas, rechargez la page ou accédez-y à nouveau depuis G�
 ## Ce que Groupe ne fait pas
 
 La page Groupe actuelle ne propose pas de contrôles pour dissoudre un groupe, transférer la propriété, fusionner des groupes, modifier la trésorerie partagée, modifier le réseau d'aéroports partagé ou restaurer une compagnie d'exploitation retirée. Utilisez les pages de gestion dédiées pour les fonctions disponibles ailleurs.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Forfaits et facturation" icon="credit-card" href="/fr/virtual-airlines/billing">
+    Capacité gratuite, Growth, groupes et résiliation.
+  </Card>
+  <Card title="Propriété" icon="key-round" href="/fr/virtual-airlines/manage-ownership">
+    Le forfait de la compagnie, les intégrations et le retrait.
+  </Card>
+  <Card title="Identité et profil" icon="id-card" href="/fr/virtual-airlines/manage-identity-profile">
+    Identité, image de marque et règles destinées aux pilotes.
+  </Card>
+</CardGroup>

@@ -1,24 +1,31 @@
 ---
 title: Visão geral da companhia
 description: Use a visão geral de gestão da companhia para acompanhar riscos, recursos e próximas ações.
+icon: "layout-dashboard"
+sidebarTitle: "Visão geral da gestão"
 ---
-
-# Gerenciar companhia: Visão geral
 
 A **Visão geral** de gestão é um resumo de centro de controle de uma companhia. Ela ajuda a equipe autorizada a identificar riscos e a ir direto para a área que precisa de atenção; não é uma tela de reserva de voos nem de edição.
 
 ## Abrir a visão geral
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil público dela.
-3. Selecione **Gerenciar companhia**.
-4. Escolha **Visão geral** no espaço de gestão.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias** e depois abra o perfil público dela.
+  </Step>
+  <Step title="Entre na gestão">
+    Selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Escolha Visão geral">
+    Escolha **Visão geral** no espaço de trabalho de gestão.
+  </Step>
+</Steps>
 
 O espaço de trabalho pode lembrar da sua última seleção de companhia. Em um grupo, a frota, as rotas e os voos da companhia operadora selecionada continuam separados, mesmo quando parte do histórico ou das políticas é compartilhada.
 
 ## O que ela mostra
 
-- **Precisa de atenção**: voos com nota abaixo de 7,0. Eles permanecem aqui até que um gerente os marque como revisados em Operações.
+- **Precisa de atenção**: voos dos últimos 30 dias com nota abaixo de 7,0. Eles permanecem aqui até que um gerente os marque como revisados em Operações.
 - **Voos ativos**: operações em andamento ou recuperáveis.
 - **Frota em serviço**: aeronaves operacionais e que não estão bloqueadas por manutenção.
 - **Rotas abertas**: rotas atualmente abertas para operação.
@@ -50,8 +57,63 @@ O resumo é propositalmente compacto: ele pode mostrar até oito problemas e oit
 
 ## Quando um painel não está disponível
 
+<Tip>
 Os valores financeiros ficam ocultos quando você não tem acesso financeiro. Uma falha temporária pode ocultar análises ou fazer o espaço de trabalho parecer vazio. Use **Tentar novamente** na visão geral, ou reabra a página de gestão se o espaço de trabalho continuar incompleto.
+</Tip>
 
 ## Uma ordem de leitura útil para gerentes
 
 Comece por [Economia e precificação de passagens das Companhias aéreas virtuais](/pt-BR/virtual-airlines/economy-and-pricing) para entender o caixa; depois use a [Auditoria de mercado](/pt-BR/virtual-airlines/manage-market) para demanda e evidências de rota, o [Financeiro](/pt-BR/virtual-airlines/manage-finance) para o resultado de caixa registrado e a [Reputação e progressão da companhia](/pt-BR/virtual-airlines/reputation-and-progress) para a confiança de longo prazo. Essa ordem ajuda a separar uma rota que parece atraente de uma que a companhia consegue operar com lucro e de forma consistente.
+
+## Seções de gestão
+
+<CardGroup cols={2}>
+  <Card title="Identidade e perfil da companhia" icon="id-card" href="/pt-BR/virtual-airlines/manage-identity-profile">
+    Identidade pública, regras, admissões, moderação e padrões operacionais.
+  </Card>
+  <Card title="Rede da companhia" icon="route" href="/pt-BR/virtual-airlines/manage-network">
+    Abra e gerencie rotas e horários.
+  </Card>
+  <Card title="Auditoria de mercado da companhia" icon="chart-line" href="/pt-BR/virtual-airlines/manage-market">
+    Pools de demanda, saúde das rotas e reputação.
+  </Card>
+  <Card title="Gerenciar aeroportos da companhia" icon="map-pin" href="/pt-BR/virtual-airlines/manage-airports">
+    Aeroportos e hubs da rede.
+  </Card>
+  <Card title="Operações da companhia" icon="clipboard-check" href="/pt-BR/virtual-airlines/manage-operations">
+    Revise operações concluídas e encerradas.
+  </Card>
+  <Card title="Tours da companhia" icon="map" href="/pt-BR/virtual-airlines/manage-tours">
+    Crie e publique a biblioteca de tours da companhia.
+  </Card>
+  <Card title="Frota da companhia" icon="plane" href="/pt-BR/virtual-airlines/manage-fleet">
+    Arrende aeronaves e controle o estado operacional delas.
+  </Card>
+  <Card title="Manutenção da companhia" icon="wrench" href="/pt-BR/virtual-airlines/manage-maintenance">
+    Opções de serviço, baias de hangar, achados e o planejador de manutenção.
+  </Card>
+  <Card title="Pessoas da companhia" icon="users" href="/pt-BR/virtual-airlines/manage-people">
+    Membros, candidaturas, funções da equipe e relações com os pilotos.
+  </Card>
+  <Card title="Recompensas da companhia" icon="award" href="/pt-BR/virtual-airlines/manage-rewards">
+    Postos da companhia, conquistas e acesso a aeronaves.
+  </Card>
+  <Card title="Programas da companhia" icon="handshake" href="/pt-BR/virtual-airlines/manage-programs">
+    Programas operacionais, o teto de reputação e a sustentabilidade.
+  </Card>
+  <Card title="Grupo da companhia" icon="network" href="/pt-BR/virtual-airlines/manage-group">
+    Contexto compartilhado do grupo e relações entre companhias operadoras.
+  </Card>
+  <Card title="Financeiro da companhia" icon="wallet" href="/pt-BR/virtual-airlines/manage-finance">
+    Tesouraria, liquidações, obrigações recorrentes e previsões.
+  </Card>
+  <Card title="Propriedade da companhia" icon="key-round" href="/pt-BR/virtual-airlines/manage-ownership">
+    O plano, as integrações e o fluxo irreversível de aposentadoria.
+  </Card>
+  <Card title="Histórico de gestão da companhia" icon="history" href="/pt-BR/virtual-airlines/manage-management-history">
+    Ações de gestão importantes e eventos administrativos.
+  </Card>
+  <Card title="Auditoria da companhia" icon="scroll-text" href="/pt-BR/virtual-airlines/manage-audit">
+    Onde encontrar o histórico de auditoria.
+  </Card>
+</CardGroup>

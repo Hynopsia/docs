@@ -1,9 +1,9 @@
 ---
 title: Gérer l'identité et le profil de la compagnie
 description: Configurer l'identité, l'image de marque, le profil public et les politiques de la compagnie destinées aux pilotes.
+icon: "palette"
+sidebarTitle: "Identité et profil"
 ---
-
-# Gérer la compagnie : Identité et profil
 
 Utilisez **Identité et profil** pour maintenir l'identité publique de la compagnie, son image de marque, son contenu d'accueil, les exigences envers les pilotes et ses politiques d'exploitation.
 
@@ -19,13 +19,17 @@ Vous pouvez configurer :
 - le résumé public : jusqu'à 2 000 caractères ;
 - le logo rond et le logo large.
 
+<Note>
 Le pays affiché sur le profil public est déduit de l'aéroport d'attache sélectionné. Ce n'est pas un champ modifiable séparément.
+</Note>
 
 ## Image de marque et contenu public
 
 Le profil peut inclure une bannière, un logo rond, un logo large, une page d'accueil publiée, des exigences pour les pilotes et un message de bienvenue. Utilisez l'éditeur de base pour la mise en forme et les médias pris en charge. L'éditeur HTML et CSS est disponible pour la page d'accueil et les exigences lorsque vous avez besoin d'un contrôle plus poussé.
 
+<Info>
 Avant publication, FlyHub nettoie le contenu et supprime les scripts, formulaires, gestionnaires et liens non sûrs. Les liens valides doivent utiliser HTTPS ou mailto, et les images doivent provenir de sources approuvées.
+</Info>
 
 ## Enregistrer et publier
 
@@ -63,7 +67,9 @@ Les règles de vol et les règles des pilotes sont enregistrées ensemble avec *
 - **Nombre minimum de vols par mois** : les pilotes en dessous de ce nombre sur un mois UTC terminé sont retirés automatiquement et perdent leurs rôles. Les nouveaux membres ne sont pas concernés pendant leur premier mois. Saisissez 0 pour désactiver.
 - **Dernière activité** : les pilotes sans vol VA terminé depuis ce nombre de jours sont retirés automatiquement et perdent leurs rôles. Les pilotes qui n'ont jamais volé sont comptés à partir de leur adhésion. Saisissez 0 pour désactiver.
 
+<Note>
 Seuls les vols VA terminés comptent pour ces règles. Le propriétaire n'est jamais retiré automatiquement.
+</Note>
 
 ## Permissions et groupes
 
@@ -83,3 +89,17 @@ Dans un groupe, une compagnie d'exploitation conserve sa propre identité, son c
 ## Si l'enregistrement ou le chargement échoue
 
 Vérifiez le format des champs, la disponibilité du code OACI, l'éligibilité de l'aéroport d'attache, le solde, les limites de contenu et les exigences de modération. Rechargez la section si elle reste en état de chargement, puis suivez l'action affichée par la page.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Personnes" icon="users" href="/fr/virtual-airlines/manage-people">
+    Candidatures, effectif et rôles du personnel.
+  </Card>
+  <Card title="Gérer les aéroports" icon="map-pin" href="/fr/virtual-airlines/manage-airports">
+    Construire le réseau d'aéroports et les hubs de la compagnie.
+  </Card>
+  <Card title="Récompenses" icon="award" href="/fr/virtual-airlines/manage-rewards">
+    Grades, succès et accès aux avions de la compagnie.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "联网设置"
 description: "在一台电脑上运行模拟器，在另一台电脑上运行 FlyHub Desktop。"
+icon: "network"
+sidebarTitle: "双电脑设置"
 ---
 
 FlyHub Desktop 可以追踪本地网络中另一台电脑上运行的模拟器。这适用于双电脑配置，例如第二台电脑负责直播、图表或运行 FlyHub 的情况。
@@ -15,7 +17,10 @@ FlyHub Desktop 可以追踪本地网络中另一台电脑上运行的模拟器�
 
 - 两台电脑必须位于同一个本地网络中。
 - 你需要模拟器电脑的 IP 地址。在模拟器电脑上打开命令提示符，运行 `ipconfig`，并记下 **IPv4 地址**（例如 `192.168.1.20`）。
-- 建议为模拟器电脑设置固定 IP 地址。否则，路由器重启后该地址可能会发生变化。
+
+<Tip>
+建议为模拟器电脑设置固定 IP 地址。否则，路由器重启后该地址可能会发生变化。
+</Tip>
 
 ## Microsoft Flight Simulator 和 Prepar3D
 
@@ -47,7 +52,9 @@ FlyHub Desktop 可以追踪本地网络中另一台电脑上运行的模拟器�
 </SimConnect.Comm>
 ```
 
+<Warning>
 保存文件并重启模拟器。如果 Windows 防火墙提示，请允许模拟器在专用网络上通信。
+</Warning>
 
 如果该文件尚不存在，请使用标准的 `SimBase.Document` 外层结构创建它。请参阅 [MSFS 2020](https://docs.flightsimulator.com/html/Programming_Tools/SimConnect/SimConnect_XML_Definition.htm) 和 [MSFS 2024](https://docs.flightsimulator.com/msfs2024/retail/programming-apis/simconnect/simconnect-xml-definition/index.md) 的官方 SimConnect.xml 文档。Prepar3D 使用相同的格式。
 
@@ -55,11 +62,20 @@ FlyHub Desktop 可以追踪本地网络中另一台电脑上运行的模拟器�
 
 在运行 FlyHub Desktop 的电脑上：
 
-1. 打开 **设置 > 模拟器**。
-2. 在 **联网设置** 中，开启 **另一台电脑上的模拟器**。
-3. 选择你的模拟器。
-4. 输入模拟器电脑的 IP 地址，以及 `SimConnect.xml` 中的端口。
-5. 点击 **保存连接**。
+<Steps>
+  <Step title="打开模拟器设置">
+    打开 **设置 > 模拟器**。
+  </Step>
+  <Step title="开启联网模式">
+    在 **联网设置** 中，开启 **另一台电脑上的模拟器**，然后选择你的模拟器。
+  </Step>
+  <Step title="输入地址">
+    输入模拟器电脑的 IP 地址，以及 `SimConnect.xml` 中的端口。
+  </Step>
+  <Step title="保存">
+    点击 **保存连接**。
+  </Step>
+</Steps>
 
 模拟器一运行，FlyHub 就会立即连接。
 
@@ -71,11 +87,23 @@ X-Plane 需要在模拟器电脑上安装 FlyHub 遥测插件，并开启网络�
 
 最简单的方法是让 FlyHub 为你准备插件：
 
-1. 在运行 FlyHub Desktop 的电脑上，打开 **设置 > 模拟器**。
-2. 在 **联网设置** 中，开启 **另一台电脑上的模拟器**，并选择 **X-Plane 11 / 12**。
-3. 点击 **保存插件**，并选择一个文件夹，例如 U 盘或共享文件夹。
-4. 在模拟器电脑上，将已保存的 `FlyHubTelemetry` 文件夹复制到 `X-Plane 12\Resources\plugins`（或 `X-Plane 11\Resources\plugins`）中。如果已有 `FlyHubTelemetry` 文件夹，请将其替换。
-5. 启动 X-Plane。当 Windows 防火墙询问时，请在 **专用网络** 上允许 X-Plane。
+<Steps>
+  <Step title="打开模拟器设置">
+    在运行 FlyHub Desktop 的电脑上，打开 **设置 > 模拟器**。
+  </Step>
+  <Step title="选择 X-Plane">
+    在 **联网设置** 中，开启 **另一台电脑上的模拟器**，并选择 **X-Plane 11 / 12**。
+  </Step>
+  <Step title="保存插件">
+    点击 **保存插件**，并选择一个文件夹，例如 U 盘或共享文件夹。
+  </Step>
+  <Step title="复制到模拟器电脑">
+    在模拟器电脑上，将已保存的 `FlyHubTelemetry` 文件夹复制到 `X-Plane 12\Resources\plugins`（或 `X-Plane 11\Resources\plugins`）中。如果已有 `FlyHubTelemetry` 文件夹，请将其替换。
+  </Step>
+  <Step title="启动 X-Plane">
+    启动 X-Plane。当 Windows 防火墙询问时，请在 **专用网络** 上允许 X-Plane。
+  </Step>
+</Steps>
 
 保存的副本已经开启了网络模式。
 
@@ -91,10 +119,20 @@ X-Plane 需要在模拟器电脑上安装 FlyHub 遥测插件，并开启网络�
 
 在运行 FlyHub Desktop 的电脑上：
 
-1. 打开 **设置 > 模拟器**。
-2. 在 **联网设置** 中，确认已选择 **X-Plane 11 / 12**。
-3. 输入模拟器电脑的 IP 地址和端口 `52000`。
-4. 点击 **保存连接**。
+<Steps>
+  <Step title="打开模拟器设置">
+    打开 **设置 > 模拟器**。
+  </Step>
+  <Step title="检查模拟器">
+    在 **联网设置** 中，确认已选择 **X-Plane 11 / 12**。
+  </Step>
+  <Step title="输入地址">
+    输入模拟器电脑的 IP 地址和端口 `52000`。
+  </Step>
+  <Step title="保存">
+    点击 **保存连接**。
+  </Step>
+</Steps>
 
 X-Plane 加载航班后，FlyHub 就会连接。
 
@@ -108,12 +146,16 @@ X-Plane 加载航班后，FlyHub 就会连接。
 
 ## 注意事项
 
-- 飞行期间无法更改连接。请先完成或关闭航班。
+<Warning>
+飞行期间无法更改连接。请先完成或关闭航班。
+</Warning>
+
 - FlyHub 无法看到另一台电脑上的模拟器进程。如果飞行中连接断开，FlyHub 会等待连接恢复；如果连接未能恢复，则会提供 **恢复飞行** 选项。
 - [场景扫描器](/zh-CN/scenery-scanner)扫描的是运行 FlyHub Desktop 的电脑，而不是模拟器电脑。
 
 ## 故障排除
 
+<Check>
 如果 FlyHub 无法连接：
 
 - 检查 IP 地址和端口。模拟器电脑的地址可能会在重启后改变。
@@ -122,3 +164,22 @@ X-Plane 加载航班后，FlyHub 就会连接。
 - 对于 MSFS 和 Prepar3D，请检查 `SimConnect.xml` 是否位于正确的文件夹中，并在编辑后重启模拟器。
 - 对于 X-Plane，请检查 **Plugins > FlyHub > Allow FlyHub on another PC** 是否已勾选，并且已加载航班。
 - 杀毒软件也可能阻止连接。请同时在其中允许模拟器。
+
+</Check>
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="Microsoft Flight Simulator 设置" icon="monitor" href="/zh-CN/msfs-setup">
+    通过 SimConnect 连接 FlyHub Desktop。
+  </Card>
+  <Card title="X-Plane 插件" icon="puzzle" href="/zh-CN/x-plane-plugin">
+    安装并更新 FlyHub 遥测插件。
+  </Card>
+  <Card title="模拟器设置" icon="joystick" href="/zh-CN/settings-simulator">
+    所有桌面端模拟器工具都在同一个标签页中。
+  </Card>
+  <Card title="恢复向导" icon="rotate-ccw" href="/zh-CN/recovery-wizard">
+    在坠机或连接断开后继续航班。
+  </Card>
+</CardGroup>

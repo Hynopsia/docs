@@ -1,9 +1,9 @@
 ---
 title: Mantenimiento de la aerolínea
 description: Opciones de servicio, bahías de hangar, hallazgos, elementos diferidos, confiabilidad y el planificador de mantenimiento.
+icon: "wrench"
+sidebarTitle: "Mantenimiento"
 ---
-
-# Gestionar aerolínea: Mantenimiento
 
 Cada vuelo desgasta tus aeronaves. El mantenimiento es donde decides cuándo, dónde y cuánto arreglar, intercambiando tiempo fuera de servicio por dinero y por confiabilidad. Nada se cobra sin mostrarse antes, y una aerolínea que descuida el mantenimiento durante un tiempo sigue volando, solo que cada vez peor.
 
@@ -58,7 +58,9 @@ Si el trabajo todavía no puede empezar, el servicio espera y arranca solo en cu
 | Empieza después de su vuelo reservado | Está reservada o en vuelo. |
 | No puede empezar: … | Algo más lo impide, por ejemplo que el hangar no sea uno de tus hubs activos. |
 
+<Note>
 Puedes cancelar un servicio reservado o en curso en cualquier momento. No se cobra nada, y los hallazgos ya detectados permanecen en la aeronave.
+</Note>
 
 Cuando termina el tiempo de trabajo y todos los hallazgos están decididos, la aeronave vuelve al servicio sola en menos de un minuto, o puedes seleccionar **Volver al servicio**. Una aerolínea que no puede pagar mantiene la aeronave en el hangar hasta que pueda.
 
@@ -188,12 +190,34 @@ Cada notificación abre la aeronave o la vista de Mantenimiento. Los canales de 
 
 ## Preguntas
 
-**¿Por qué cambió mi precio entre la reserva y el inicio?** El precio se vuelve a fijar cuando empieza el trabajo, a partir del estado de la aeronave en ese momento y del hub donde se le da servicio.
+<AccordionGroup>
+  <Accordion title="¿Por qué cambió mi precio entre la reserva y el inicio?">
+    El precio se vuelve a fijar cuando empieza el trabajo, a partir del estado de la aeronave en ese momento y del hub donde se le da servicio.
+  </Accordion>
+  <Accordion title="¿Por qué no puedo diferir este hallazgo?">
+    Es obligatorio (una aeronave monomotor no puede diferir una falla de motor), está vencido, o la aeronave ya lleva 3 elementos diferidos.
+  </Accordion>
+  <Accordion title="¿Por qué mi aeronave no vuelve al servicio?">
+    El tiempo de trabajo no ha terminado, hay un hallazgo sin decidir, o la aerolínea todavía no puede pagar. La pestaña **Salud** indica cuál de los casos es.
+  </Accordion>
+  <Accordion title="¿Por qué mi servicio reservado sigue esperando?">
+    Lee la línea de espera: todas las bahías están ocupadas, la aeronave no está en el hub, o está en un vuelo. Compra una bahía, mueve la aeronave o espera; el servicio arranca solo.
+  </Accordion>
+  <Accordion title="¿Por qué los pilotos no pueden reservar un vuelo largo?">
+    Un elemento diferido limita la duración de los tramos. Repáralo en el próximo servicio.
+  </Accordion>
+</AccordionGroup>
 
-**¿Por qué no puedo diferir este hallazgo?** Es obligatorio (una aeronave monomotor no puede diferir una falla de motor), está vencido, o la aeronave ya lleva 3 elementos diferidos.
+## Relacionado
 
-**¿Por qué mi aeronave no vuelve al servicio?** El tiempo de trabajo no ha terminado, hay un hallazgo sin decidir, o la aerolínea todavía no puede pagar. La pestaña **Salud** indica cuál de los casos es.
-
-**¿Por qué mi servicio reservado sigue esperando?** Lee la línea de espera: todas las bahías están ocupadas, la aeronave no está en el hub, o está en un vuelo. Compra una bahía, mueve la aeronave o espera; el servicio arranca solo.
-
-**¿Por qué los pilotos no pueden reservar un vuelo largo?** Un elemento diferido limita la duración de los tramos. Repáralo en el próximo servicio.
+<CardGroup cols={2}>
+  <Card title="Gestionar flota" icon="plane" href="/es/virtual-airlines/manage-fleet">
+    Arrienda, configura, posiciona y supervisa aeronaves.
+  </Card>
+  <Card title="Programas" icon="handshake" href="/es/virtual-airlines/manage-programs">
+    Programas operativos y el techo de reputación.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/es/virtual-airlines/webhooks">
+    Notificaciones de Discord para la actividad de la aerolínea.
+  </Card>
+</CardGroup>

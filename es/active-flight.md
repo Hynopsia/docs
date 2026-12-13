@@ -1,6 +1,8 @@
 ---
 title: "Vuelo activo"
 description: "Usa la página Vuelo activo para preparar, presentar, seguir y gestionar un vuelo reservado en FlyHub."
+icon: "gauge"
+sidebarTitle: "Vuelo activo"
 ---
 
 La página Vuelo activo es donde gestionas el vuelo que estás a punto de volar o que estás siguiendo en este momento.
@@ -59,7 +61,9 @@ Usa estos datos para configurar tu vuelo en el simulador, elegir el aeropuerto c
 
 Si FlyHub tiene información de terminal o puerta de embarque, la muestra aquí para que puedas iniciar y estacionar en el lugar correcto.
 
-**Nota: no todos los vuelos tendrán información de terminal o puerta de embarque**
+<Note>
+No todos los vuelos tendrán información de terminal o puerta de embarque.
+</Note>
 
 ## Herramientas externas de vuelo
 
@@ -94,7 +98,9 @@ Revisa la ruta y los datos de la aeronave antes de enviarlo.
 
 Usa PilotEdge si vuelas en PilotEdge y quieres presentar o preparar el vuelo para esa red.
 
+<Warning>
 Estos botones son atajos. Revisa siempre la información antes de enviar algo a una red en línea.
+</Warning>
 
 ## Cambiar aeronave
 
@@ -107,11 +113,13 @@ Usa Cambiar aeronave si:
 - Quieres volar otro tipo de aeronave compatible.
 - Necesitas que coincida con la aeronave que tienes cargada en el simulador.
 
+<Warning>
 Los cambios de aeronave solo están disponibles antes de completar ciertos pasos.
 
 Una vez que se generó o importó un OFP, FlyHub puede bloquear la aeronave porque la planificación de la ruta, los pesos, el combustible y los datos específicos de la aeronave ya están vinculados a ella.
 
 Si necesitas cambiar de aeronave después de ese punto, puede que tengas que actualizar o volver a crear los datos de planificación del vuelo, según el tipo de vuelo.
+</Warning>
 
 ## Conexión de telemetría
 
@@ -137,7 +145,9 @@ Antes de iniciar el seguimiento en línea, asegúrate de que:
 - El plugin de X-Plane esté instalado si usas X-Plane.
 - SimConnect esté disponible si usas Microsoft Flight Simulator.
 
+<Warning>
 Si la telemetría no está conectada, FlyHub no puede seguir el vuelo en línea.
+</Warning>
 
 Para una explicación completa de las opciones de seguimiento, consulta [Métodos de seguimiento](/es/tracking-methods), [Seguimiento en línea](/es/online-tracking) y [Modo manual y sin conexión](/es/manual-mode).
 
@@ -173,9 +183,11 @@ El OFP se genera a partir de los datos del vuelo y de la aeronave seleccionada.
 
 Revísalo antes de iniciar el vuelo para entender la ruta, el combustible, la planificación de crucero y los tiempos previstos.
 
+<Tip>
 Si guardaste perfiles personalizados de aeronave en SimBrief para la aeronave activa, FlyHub te pregunta qué perfil usar antes de generar el OFP. Elige Predeterminado para usar el ICAO de aeronave normal, o elige un perfil guardado para usar ese ID interno de SimBrief.
 
 Consulta [Perfiles personalizados de aeronave en SimBrief](/es/simbrief-custom-profiles) para la configuración.
+</Tip>
 
 ## Actualizar OFP
 
@@ -311,22 +323,34 @@ Los vuelos sin conexión se registran y puntúan según tus check-ins y el infor
 
 Cuando el vuelo esté completo, FlyHub guarda el resultado y crea una entrada en la bitácora.
 
-Para el seguimiento en línea:
-
-1. Aterriza y rueda hasta la posición.
-2. Completa tu procedimiento normal de apagado o llegada.
-3. Usa la acción Cerrar vuelo o Finalizar vuelo cuando FlyHub te lo pida.
-4. Confirma la finalización.
-5. FlyHub calcula la puntuación, guarda la entrada en la bitácora y actualiza la XP.
-
-Para el seguimiento sin conexión:
-
-1. Registra los check-ins necesarios durante el vuelo.
-2. Guarda el check-in Estacionado o completado.
-3. Abre el informe final.
-4. Introduce la calidad del aterrizaje y cualquier incidencia.
-5. Revisa las advertencias de XP o verosimilitud que aparezcan.
-6. Envía el informe final.
+<Tabs>
+  <Tab title="Seguimiento en línea">
+    <Steps>
+      <Step title="Aterriza y rueda a la posición">
+        Aterriza, rueda a la posición y termina tu flujo normal de apagado o llegada.
+      </Step>
+      <Step title="Cierra el vuelo">
+        Usa la acción **Cerrar vuelo** o **Finalizar vuelo** cuando FlyHub te lo pida y luego confirma que terminaste.
+      </Step>
+      <Step title="FlyHub guarda el resultado">
+        FlyHub calcula la puntuación, guarda la entrada en la bitácora y actualiza la XP.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Seguimiento sin conexión">
+    <Steps>
+      <Step title="Registra los check-ins">
+        Registra los check-ins requeridos durante el vuelo y luego guarda el check-in de Estacionado o de vuelo completado.
+      </Step>
+      <Step title="Completa el informe final">
+        Abre el informe final e introduce la calidad del aterrizaje y cualquier incidencia.
+      </Step>
+      <Step title="Revisa y envía">
+        Revisa las advertencias de XP sin conexión o de verosimilitud que aparezcan y luego envía el informe final.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
 
 Una vez guardado el vuelo, puedes abrir la entrada desde tu bitácora para revisar:
 
@@ -350,28 +374,36 @@ Esto es útil si:
 - Necesitas parar antes de la salida.
 - Ya no quieres continuar el vuelo.
 
-Abortar un vuelo es distinto de finalizarlo.
-
-Finaliza el vuelo solo cuando realmente lo hayas completado.
+<Warning>
+Abortar un vuelo no es lo mismo que finalizarlo. Finaliza el vuelo solo cuando de verdad lo hayas completado.
+</Warning>
 
 ## Recuperar vuelo tras un CTD
 
 Si tu simulador se cae o se cierra durante el vuelo:
 
-1. Vuelve a abrir FlyHub lo antes posible.
-2. En el Panel o en Mis vuelos, busca el botón Recuperar vuelo.
-3. Haz clic en él para abrir el flujo de recuperación.
-4. FlyHub restaura la última posición y el último estado conocidos del vuelo cuando hay una instantánea de recuperación disponible.
-5. Carga la misma aeronave en el simulador.
-6. Ajusta el combustible y la carga de pago lo más cerca posible de los valores que muestra FlyHub.
-7. Aparece en la posición restaurada, o lo más cerca que te permita el simulador.
-8. Continúa el vuelo y finalízalo con normalidad.
+<Steps>
+  <Step title="Vuelve a abrir FlyHub">
+    Vuelve a abrir FlyHub lo antes posible.
+  </Step>
+  <Step title="Haz clic en Recuperar vuelo">
+    En el Panel o en Mis vuelos, busca el botón **Recuperar vuelo** y haz clic para abrir la recuperación. FlyHub restaura la última posición y estado conocidos del vuelo cuando hay una instantánea de recuperación disponible.
+  </Step>
+  <Step title="Iguala el simulador">
+    Carga la misma aeronave en el simulador. Ajusta el combustible y la carga de pago lo más parecido posible a los valores que muestra FlyHub.
+  </Step>
+  <Step title="Aparece y continúa">
+    Aparece en la posición restaurada, o lo más cerca que permita tu simulador. Continúa el vuelo y termínalo normalmente.
+  </Step>
+</Steps>
 
-La recuperación solo aparece cuando FlyHub tuvo suficiente telemetría para guardar una instantánea de recuperación.
+<Warning>
+La recuperación solo aparece cuando FlyHub tuvo suficiente telemetría para guardar una instantánea de recuperación. Las instantáneas de recuperación caducan después de 6 horas.
+</Warning>
 
-Las instantáneas de recuperación caducan a las 6 horas.
-
+<Info>
 El tiempo en que el simulador no estuvo en ejecución no cuenta como tiempo de vuelo. Cualquier tramo de más de 5 minutos sin telemetría, como el tiempo entre la caída y tu recuperación, se excluye del tiempo de bloque registrado. Después de una restauración, la puntuación se pausa brevemente mientras estabilizas la aeronave.
+</Info>
 
 Para el proceso completo de recuperación paso a paso, consulta [Asistente de recuperación](/es/recovery-wizard).
 
@@ -402,3 +434,20 @@ Consulta [Overlay del simulador](/es/simulator-overlay) para la guía de configu
 - Finalizar cuando el vuelo no se completó realmente.
 - Cerrar el simulador antes de cerrar el vuelo en FlyHub.
 - Saltarse los check-ins sin conexión en el modo sin conexión.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Mis vuelos" icon="list-checks" href="/es/my-flights">
+    Tu cola de reservas e Iniciar vuelo.
+  </Card>
+  <Card title="Puntuación y XP" icon="star" href="/es/scoring-xp">
+    Cómo se puntúa tu vuelo terminado.
+  </Card>
+  <Card title="Asistente de recuperación" icon="rotate-ccw" href="/es/recovery-wizard">
+    El proceso completo de recuperación después de un cierre inesperado.
+  </Card>
+  <Card title="Generar un OFP de SimBrief" icon="file-text" href="/es/simbrief-ofp-generation">
+    Genera y actualiza tu OFP.
+  </Card>
+</CardGroup>

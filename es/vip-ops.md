@@ -1,6 +1,8 @@
 ---
 title: "VIP Ops"
 description: "Usa VIP Ops de FlyHub para misiones del tablón de charters, charters de eventos reales, tramos encadenados, clientes que repiten, ofertas VIP manuales, aeronaves privadas y progresión VIP."
+icon: "gem"
+sidebarTitle: "VIP Ops"
 ---
 
 VIP Ops es una función premium de Vuelo Libre para operaciones de charter privado.
@@ -9,9 +11,9 @@ VIP Ops es una función premium de Vuelo Libre para operaciones de charter priva
 
 ## Acceso
 
-VIP Ops requiere Captain.
-
-Los usuarios gratuitos ven un estado bloqueado de premium.
+<Info>
+VIP Ops requiere Captain. Los usuarios gratuitos ven la sección bloqueada como premium.
+</Info>
 
 Los usuarios premium ven dos pestañas principales:
 
@@ -87,15 +89,20 @@ Los detalles expandidos pueden mostrar el resumen de la misión, el contexto del
 
 ## Aceptar una misión VIP
 
-1. Abre VIP Ops.
-2. Elige Tablón de charters.
-3. Revisa el mapa y la lista de misiones.
-4. Haz clic en Aceptar o Tomar en una misión.
-5. Revisa el diálogo Aceptar charter VIP.
-6. Elige una aeronave del catálogo de aeronaves de FlyHub.
-7. Haz clic en Aceptar charter.
-8. FlyHub agrega la misión a Mis vuelos.
-9. Inicia el vuelo desde Mis vuelos.
+<Steps>
+  <Step title="Abre el Tablón de chárteres">
+    Abre VIP Ops, elige **Tablón de chárteres** y revisa el mapa y la lista de misiones.
+  </Step>
+  <Step title="Elige una misión">
+    Haz clic en **Aceptar** o **Tomar** en una misión y revisa el diálogo Aceptar chárter VIP.
+  </Step>
+  <Step title="Elige una aeronave">
+    Elige una aeronave del catálogo de FlyHub y luego haz clic en **Aceptar chárter**. FlyHub agrega la misión a Mis vuelos.
+  </Step>
+  <Step title="Vuélala">
+    Inicia el vuelo desde [Mis vuelos](/es/my-flights).
+  </Step>
+</Steps>
 
 ## Reglas de bloqueo del tablón
 
@@ -103,7 +110,9 @@ Las misiones del tablón VIP usan un bloqueo de reserva en vivo.
 
 Si ya tienes una misión o cadena activa del tablón, este puede mostrar un estado de bloqueo e impedir otra misión del tablón.
 
+<Note>
 Los vuelos VIP manuales son independientes del bloqueo del tablón.
+</Note>
 
 ## Charters de eventos
 
@@ -123,15 +132,25 @@ FlyHub publica un nuevo grupo de eventos cada pocos días. Cada evento tiene exa
 
 ### Reservar un charter de evento
 
-1. Abre VIP Ops.
-2. Elige Tablón de charters.
-3. Abre la pestaña Eventos o haz clic en la ruta de un evento en el mapa.
-4. Haz clic en Elegir jet en el evento.
-5. Elige un operador de jets ejecutivos de FlyHub y una aeronave. Puedes filtrar la lista por operador.
-6. Opcionalmente, cambia la aeronave que vas a volar. El selector sugiere primero la flota del operador elegido y puedes buscar en todo el catálogo de aeronaves.
-7. Opcionalmente, escribe un número de vuelo. Déjalo en blanco para usar el número de horario del operador para esa ruta, si tiene uno.
-8. Confirma con Volar con el operador.
-9. FlyHub agrega el charter a Mis vuelos.
+<Steps>
+  <Step title="Abre la pestaña Eventos">
+    Abre VIP Ops, elige **Tablón de chárteres** y luego abre la pestaña **Eventos** o haz clic en una ruta de evento en el mapa.
+  </Step>
+  <Step title="Haz clic en Elegir jet">
+    Haz clic en **Elegir jet** en el evento.
+  </Step>
+  <Step title="Elige un operador y una aeronave">
+    Elige un operador de jets ejecutivos de FlyHub y una aeronave. Puedes filtrar la lista por operador.
+
+    Opcionalmente, cambia la aeronave que vas a volar. El selector sugiere primero la flota del operador elegido y puedes buscar en todo el catálogo de aeronaves.
+  </Step>
+  <Step title="Define un número de vuelo (opcional)">
+    Opcionalmente, escribe un número de vuelo. Déjalo en blanco para usar el número de horario del operador para esa ruta, si tiene uno.
+  </Step>
+  <Step title="Confirma">
+    Confirma con **Volar con** el operador. FlyHub agrega el chárter a Mis vuelos.
+  </Step>
+</Steps>
 
 ### Cómo elegir el jet adecuado
 
@@ -174,16 +193,20 @@ Pueden representar cadenas de rutas o cadenas de eventos de temporada.
 
 ## Aceptar una cadena
 
-1. Abre VIP Ops.
-2. Elige Tablón de charters.
-3. Abre Multi-Leg.
-4. Revisa la ruta y los tramos de la cadena.
-5. Selecciona la cadena.
-6. Haz clic en la acción de aceptar cadena.
-7. Revisa el diálogo Encolar cadena completa.
-8. Elige un tipo de aeronave para toda la cadena.
-9. Confirma la cadena.
-10. FlyHub agrega todos los tramos de la cadena a Mis vuelos, en orden.
+<Steps>
+  <Step title="Abre Multitramo">
+    Abre VIP Ops, elige **Tablón de chárteres** y abre **Multitramo**.
+  </Step>
+  <Step title="Selecciona una cadena">
+    Revisa la ruta y los tramos de la cadena, selecciona la cadena y haz clic en la acción de aceptar cadena.
+  </Step>
+  <Step title="Elige un tipo de aeronave">
+    Revisa el diálogo Poner en cola la cadena completa y elige un tipo de aeronave para toda la cadena.
+  </Step>
+  <Step title="Confirma la cadena">
+    Confirma la cadena. FlyHub agrega todos los tramos de la cadena a Mis vuelos en orden.
+  </Step>
+</Steps>
 
 ## Reglas de las cadenas
 
@@ -210,19 +233,25 @@ Las misiones de clientes que regresan pueden representar:
 - Continuaciones.
 - Vuelos por referido.
 
+<Note>
 Las solicitudes pueden vencer, y las solicitudes urgentes tienen ventanas más cortas.
+</Note>
 
 ## Completar vuelos VIP
 
 Los vuelos VIP se vuelan desde Mis vuelos, igual que las demás reservas de Vuelo Libre.
 
-1. Acepta o crea una reserva VIP.
-2. Abre Mis vuelos.
-3. Inicia el vuelo.
-4. Vuela en línea o sin conexión.
-5. Termina el vuelo.
-6. FlyHub guarda el resultado.
-7. La progresión VIP se actualiza si corresponde.
+<Steps>
+  <Step title="Reserva">
+    Acepta o crea una reserva VIP.
+  </Step>
+  <Step title="Empieza desde Mis vuelos">
+    Abre Mis vuelos e inicia el vuelo.
+  </Step>
+  <Step title="Vuela y termina">
+    Vuela en línea o sin conexión y luego termina el vuelo. FlyHub guarda el resultado y actualiza la progresión VIP si corresponde.
+  </Step>
+</Steps>
 
 La progresión VIP puede afectar:
 
@@ -233,13 +262,15 @@ La progresión VIP puede afectar:
 - Los tiempos de espera.
 - Las solicitudes de seguimiento.
 
+<Tip>
 Los vuelos suaves y confiables mejoran las relaciones VIP. Los vuelos malos, los accidentes y las cancelaciones pueden reducir los valores de relación o crear tiempos de espera.
+</Tip>
 
 ## Vuelo VIP manual
 
 El Vuelo VIP manual permite a los usuarios premium crear operaciones VIP fuera del tablón de charters en vivo.
 
-Tiene dos modos:
+Tiene tres modos:
 
 - Oferta manual.
 - Weather Scout.
@@ -255,16 +286,20 @@ Tiene dos modos:
 
 La Oferta manual busca horarios reservables para VIP.
 
-1. Abre VIP Ops.
-2. Elige Vuelo VIP manual.
-3. Elige Oferta manual.
-4. Ajusta los filtros de ruta, distancia, operador, aeronave u hora de vuelo.
-5. Haz clic en Buscar.
-6. Revisa las filas de horarios.
-7. Haz clic en Reservar.
-8. Elige una aeronave sugerida u otra aeronave del catálogo.
-9. Confirma la oferta.
-10. Abre Mis vuelos.
+<Steps>
+  <Step title="Abre la Solicitud manual">
+    Abre VIP Ops, elige **Vuelo VIP manual** y luego **Solicitud manual**.
+  </Step>
+  <Step title="Busca">
+    Define filtros de ruta, distancia, operador, aeronave o tiempo de vuelo y haz clic en **Buscar**.
+  </Step>
+  <Step title="Reserva un horario">
+    Revisa las filas de horarios y haz clic en **Reservar**. Elige una aeronave sugerida u otra del catálogo y luego confirma la solicitud.
+  </Step>
+  <Step title="Abre Mis vuelos">
+    Abre Mis vuelos para volarlo.
+  </Step>
+</Steps>
 
 La Oferta VIP manual sirve cuando quieres una operación VIP basada en horarios en lugar de una misión del tablón.
 
@@ -274,17 +309,23 @@ Weather Scout busca horarios de ofertas VIP manuales según el METAR actual.
 
 Úsalo cuando quieras una ruta VIP con un estilo de clima específico, como una salida VFR limpia, una llegada exigente, ráfagas, baja visibilidad, niebla, nieve, lluvia, tormenta eléctrica o una ruta que toque escenario escaneado.
 
-1. Abre VIP Ops.
-2. Elige Vuelo VIP manual.
-3. Elige Weather Scout.
-4. Selecciona un Perfil de clima, un Objetivo de clima y las condiciones obligatorias que necesites.
-5. Si hace falta, ajusta los operadores VIP, aeronaves, aeropuertos, distancia, tiempo calzo a calzo o preferencia de escenario.
-6. Haz clic en Buscar rutas VIP por clima.
-7. Revisa las tarjetas de rutas ordenadas.
-8. Revisa los resúmenes de METAR de origen y llegada.
-9. Carga los TAF si quieres contexto de pronóstico.
-10. Elige una aeronave y haz clic en Reservar.
-11. Abre Mis vuelos.
+<Steps>
+  <Step title="Abre Weather Scout">
+    Abre VIP Ops, elige **Vuelo VIP manual** y luego **Weather Scout**.
+  </Step>
+  <Step title="Define el tiempo que quieres">
+    Selecciona un Perfil de clima, un Objetivo de clima y las condiciones obligatorias que necesites.
+  </Step>
+  <Step title="Acota la búsqueda">
+    Define operadores VIP, aeronaves, aeropuertos, distancia, tiempo calzo a calzo o preferencia de escenario si hace falta y luego haz clic en **Buscar rutas VIP por clima**.
+  </Step>
+  <Step title="Revisa los resultados">
+    Revisa las tarjetas de ruta ordenadas y los resúmenes METAR de origen y llegada. Carga los TAF si quieres contexto del pronóstico.
+  </Step>
+  <Step title="Reserva">
+    Elige una aeronave y haz clic en **Reservar**; luego abre Mis vuelos.
+  </Step>
+</Steps>
 
 Weather Scout VIP reserva a través del mismo sistema de reservas de ofertas VIP manuales que Oferta manual.
 
@@ -298,16 +339,20 @@ Para la guía completa de búsqueda por clima, consulta [Weather Scout](/es/weat
 
 El Constructor de vuelos crea un vuelo VIP desde cero.
 
-1. Abre VIP Ops.
-2. Elige Vuelo VIP manual.
-3. Elige Constructor de vuelos.
-4. Selecciona el modo Aerolínea VIP o Aeronave privada.
-5. Elige el origen y el destino.
-6. Elige la aeronave.
-7. Revisa las advertencias de la vista previa.
-8. Completa los campos específicos del modo.
-9. Crea el vuelo VIP.
-10. Abre Mis vuelos.
+<Steps>
+  <Step title="Abre el Constructor de vuelos">
+    Abre VIP Ops, elige **Vuelo VIP manual** y luego **Constructor de vuelos**.
+  </Step>
+  <Step title="Elige un modo">
+    Selecciona el modo Aerolínea VIP o Aeronave privada.
+  </Step>
+  <Step title="Define ruta y aeronave">
+    Elige origen y destino y luego la aeronave. Revisa las advertencias de la vista previa.
+  </Step>
+  <Step title="Crea el vuelo">
+    Completa los campos propios del modo y crea el vuelo VIP; luego abre Mis vuelos.
+  </Step>
+</Steps>
 
 ## Modo Aerolínea VIP
 
@@ -372,3 +417,20 @@ Reglas de las matrículas:
 - Cancelar una cadena VIP cuando solo querías detener un tramo.
 - Olvidar que los vuelos VIP también se inician desde Mis vuelos.
 - Usar Vuelo VIP manual cuando querías un vuelo manual normal.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Vuelos manuales" icon="pencil-line" href="/es/manual-flights">
+    Rutas premium personalizadas fuera de VIP Ops.
+  </Card>
+  <Card title="Weather Scout" icon="cloud-sun" href="/es/weather-scout">
+    La guía completa de búsqueda por clima.
+  </Card>
+  <Card title="Mis vuelos" icon="list-checks" href="/es/my-flights">
+    Dónde se inicia cada reserva VIP.
+  </Card>
+  <Card title="Precios y planes" icon="credit-card" href="/es/pricing-plans">
+    Lo que incluye Captain.
+  </Card>
+</CardGroup>

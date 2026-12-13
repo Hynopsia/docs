@@ -1,9 +1,9 @@
 ---
 title: Manage Airline Programs
 description: Contract operating programs that make every flight earn more or cost less, raise the reputation ceiling, and read the airline's sustainability at a glance.
+icon: "sparkles"
+sidebarTitle: "Programs"
 ---
-
-# Manage Airline: Programs
 
 **Programs** are operating contracts the airline pays for every day. In return, every flight settled while a contract runs earns more or costs less. Programs are also the only way to raise the airline's reputation ceiling above 7.
 
@@ -11,9 +11,17 @@ The page also shows what is limiting the airline today, how long the cash lasts,
 
 ## Open Programs
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Programs**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Programs">
+    Select **Programs**.
+  </Step>
+</Steps>
 
 Programs follows Finance access. Owners, Managers, and Finance staff normally see it. You need finance permission to contract or end a program.
 
@@ -29,7 +37,7 @@ The top of the page answers whether the airline can carry its commitments.
 | Reputation | Current reputation out of 10, its cap, and how much programs add to what passengers see. |
 | Program fees | Total program fees per day, and the next contract to end. |
 
-**Cash lasts**, **Break-even**, **Fixed costs per day**, and **Average net per flight** are the same numbers as on [Finance](./manage-finance#shared-numbers-with-programs).
+**Cash lasts**, **Break-even**, **Fixed costs per day**, and **Average net per flight** are the same numbers as on [Finance](/virtual-airlines/manage-finance#shared-numbers-with-programs).
 
 The limit is checked in this order, and the first one that applies is shown:
 
@@ -44,7 +52,7 @@ The limit is checked in this order, and the first one that applies is shown:
 | Reputation | Reputation is below 4 and no program is running. | Contract catering, crew training, or a campaign. |
 | Growth | The operation covers its costs. | Reinvest the margin in programs. |
 
-The same strip appears on the management [Overview](./manage-overview) and [Finance](./manage-finance). **Cash lasts** assumes the airline keeps flying as it has been. Finance's **If nobody flies** is the worst case with no flight income; see [Shared numbers with Programs](./manage-finance#shared-numbers-with-programs).
+The same strip appears on the management [Overview](/virtual-airlines/manage-overview) and [Finance](/virtual-airlines/manage-finance). **Cash lasts** assumes the airline keeps flying as it has been. Finance's **If nobody flies** is the worst case with no flight income; see [Shared numbers with Programs](/virtual-airlines/manage-finance#shared-numbers-with-programs).
 
 ## Side panel
 
@@ -88,7 +96,7 @@ Reliability over time.
 | 2. Reliability program | −14% airframe operating cost, −40% unscheduled repairs | 3 operating aircraft |
 | 3. Heavy maintenance partner | −20% airframe operating cost, −50% unscheduled repairs | 6 operating aircraft, 60 settled flights in 90 days |
 
-A maintenance program also makes [findings](./manage-maintenance#findings) rarer and cheaper to fix: up to 30% fewer and 25% cheaper at level 3. The Heavy maintenance partner also fixes one finding a month for free.
+A maintenance program also makes [findings](/virtual-airlines/manage-maintenance#findings) rarer and cheaper to fix: up to 30% fewer and 25% cheaper at level 3. The Heavy maintenance partner also fixes one finding a month for free.
 
 ### Ground operations
 
@@ -133,15 +141,29 @@ Every catering, crew, maintenance, and ground level also raises the reputation c
 
 ## Contract a program
 
-1. Select an available level on the roadmap.
-2. Review **What it does** and **Requirements**.
-3. Choose a contract length of 30, 60, or 90 days. Longer contracts are discounted 4% for 60 days and 8% for 90 days.
-4. Review the price per day, the setup fee, the total over the term, and the estimated value per month.
-5. Select **Contract and pay**.
+<Steps>
+  <Step title="Pick a level">
+    Select an available level on the roadmap.
+  </Step>
+  <Step title="Check it">
+    Review **What it does** and **Requirements**.
+  </Step>
+  <Step title="Choose a length">
+    Choose a contract length of 30, 60, or 90 days. Longer contracts are discounted 4% for 60 days and 8% for 90 days.
+  </Step>
+  <Step title="Review the cost">
+    Review the price per day, the setup fee, the total over the term, and the estimated value per month.
+  </Step>
+  <Step title="Pay">
+    Select **Contract and pay**.
+  </Step>
+</Steps>
 
 To contract, the airline needs the setup fee plus 7 days of the daily fee in cash. If it is short, the button is disabled and the dialog says how much more is needed.
 
+<Warning>
 The setup fee is paid when you sign. The daily fee is charged every night at 00:10 UTC with the airline's other fixed costs, even if cash goes below zero. A contract starts after a short lead time of one to four days, shown in the dialog.
+</Warning>
 
 The dialog estimates whether the program pays for itself at the airline's current flying. If the fee outweighs the direct return, it says so. Programs that raise the reputation ceiling can still be worth it for the long term.
 
@@ -179,9 +201,11 @@ Reputation runs from 0 to 10, and every airline starts at 1.0. Every Monday it m
 | Activity | 10% |
 | Track record | 15% |
 
-It climbs only in weeks the airline flies, by up to +0.30 a week while under 3 and more slowly at each tier above that. It can drop up to 0.40 a week. See [What moves overall reputation](./reputation-and-progress#what-moves-overall-reputation). Higher reputation means more passengers and better fares.
+It climbs only in weeks the airline flies, by up to +0.30 a week while under 3 and more slowly at each tier above that. It can drop up to 0.40 a week. See [What moves overall reputation](/virtual-airlines/reputation-and-progress#what-moves-overall-reputation). Higher reputation means more passengers and better fares.
 
+<Tip>
 In short: fly clean, well-scored flights every week to raise reputation, and run catering, crew, maintenance, or ground programs to raise the cap.
+</Tip>
 
 Airline reputation can rise only up to its ceiling (the cap). The base ceiling is **7 out of 10**.
 
@@ -214,11 +238,13 @@ Use it to follow long-term progress when cash is being reinvested.
 
 ## In Finance
 
-Program fees appear in [Finance](./manage-finance) as **Program fees** under **Fixed costs per day**, and in the ledger as **Program fees** and **Program setup fees**.
+Program fees appear in [Finance](/virtual-airlines/manage-finance) as **Program fees** under **Fixed costs per day**, and in the ledger as **Program fees** and **Program setup fees**.
 
 ## Read next
 
-- [Virtual Airlines Economy and Ticket Pricing](./economy-and-pricing)
-- [Airline Reputation and Progression](./reputation-and-progress)
-- [Manage Airline: Finance](./manage-finance)
-- [Manage Airline: Overview](./manage-overview)
+<CardGroup cols={2}>
+  <Card title="Virtual Airlines Economy and Ticket Pricing" icon="coins" href="/virtual-airlines/economy-and-pricing" />
+  <Card title="Airline Reputation and Progression" icon="trending-up" href="/virtual-airlines/reputation-and-progress" />
+  <Card title="Manage Airline: Finance" icon="wallet" href="/virtual-airlines/manage-finance" />
+  <Card title="Manage Airline: Overview" icon="layout-dashboard" href="/virtual-airlines/manage-overview" />
+</CardGroup>

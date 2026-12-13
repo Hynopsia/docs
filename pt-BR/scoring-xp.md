@@ -1,6 +1,8 @@
 ---
 title: Pontuação e XP
 description: Entenda como o FlyHub pontua os voos, aplica penalidades, concede XP e ranqueia os pilotos nos modos de rastreamento online e offline.
+icon: "star"
+sidebarTitle: "Pontuação e XP"
 ---
 
 O FlyHub usa a pontuação para medir o quão seguro e realista foi a conclusão de um voo.
@@ -113,23 +115,26 @@ Na comunidade de simuladores, um pouso "butter" (um toque tão suave que quase n
 
 ### O que dá errado em um pouso butter
 
-1. **Você gasta pista enquanto flutua**
-   Um toque muito suave geralmente significa que você segurou o flare e deixou a aeronave flutuar logo acima da pista. Nas velocidades típicas de aproximação de aeronaves comerciais, você percorre cerca de 70 m (230 ft) a cada segundo. Alguns segundos de flutuação podem levar o toque centenas de metros além da zona de toque. As distâncias de pouso publicadas assumem um flare e um toque normais, então cada metro que você flutua sai da sua margem de segurança. Saídas de pista e excursões estão entre os tipos mais comuns de acidentes com aeronaves comerciais, e pousos longos e flutuados são uma causa bem conhecida.
-
-2. **A aeronave demora a "perceber" que pousou**
-   Os spoilers de solo, os freios automáticos e o empuxo reverso dependem de a aeronave detectar que está no solo (sensores de peso nas rodas e aceleração das rodas). Um toque mal perceptível pode atrasar essa detecção. Até os spoilers serem acionados, as asas ainda geram sustentação, então as rodas levam menos peso, a frenagem é mais fraca e a aeronave tem mais chance de derrapar ou quicar.
-
-3. **Menos aderência em pistas molhadas ou contaminadas**
-   Em uma pista molhada, um toque positivo empurra os pneus através da película de água para que eles consigam aderir ao asfalto. Um toque suave deixa os pneus deslizando sobre a água, o que aumenta o risco de aquaplanagem. Os manuais de treinamento dos fabricantes de aeronaves recomendam especificamente um toque firme em pistas molhadas e contaminadas.
-
-4. **Controle pior com vento cruzado e rajadas**
-   Flutuar com vento cruzado dá ao vento mais tempo para empurrar a aeronave para o lado ou tirá-la do eixo da pista. Colocar as rodas firmemente no chão permite que os pneus e a direção do trem do nariz assumam o controle direcional.
-
-5. **Maior risco de batida de cauda e quicadas**
-   Esticar o flare significa puxar o nariz mais para cima enquanto a velocidade diminui. Isso aumenta o risco de batida de cauda, e um toque tardio e suave, com as asas ainda sustentando, costuma virar uma quicada.
-
-6. **Um pouso firme não é um pouso duro**
-   Aeronaves comerciais são projetadas para aguentar toques positivos normais em todos os voos. Um pouso firme fica bem dentro dos limites de projeto da aeronave e não a danifica. Inspeções estruturais só entram em cena com impactos muito maiores, que o FlyHub pontua nas faixas Severo e Estrutural.
+<AccordionGroup>
+  <Accordion title="Você gasta pista enquanto flutua">
+    Um toque muito suave geralmente significa que você segurou o flare e deixou a aeronave flutuar logo acima da pista. Nas velocidades típicas de aproximação de aeronaves comerciais, você percorre cerca de 70 m (230 ft) a cada segundo. Alguns segundos de flutuação podem levar o toque centenas de metros além da zona de toque. As distâncias de pouso publicadas assumem um flare e um toque normais, então cada metro que você flutua sai da sua margem de segurança. Saídas de pista e excursões estão entre os tipos mais comuns de acidentes com aeronaves comerciais, e pousos longos e flutuados são uma causa bem conhecida.
+  </Accordion>
+  <Accordion title='A aeronave demora a "perceber" que pousou'>
+    Os spoilers de solo, os freios automáticos e o empuxo reverso dependem de a aeronave detectar que está no solo (sensores de peso nas rodas e aceleração das rodas). Um toque mal perceptível pode atrasar essa detecção. Até os spoilers serem acionados, as asas ainda geram sustentação, então as rodas levam menos peso, a frenagem é mais fraca e a aeronave tem mais chance de derrapar ou quicar.
+  </Accordion>
+  <Accordion title="Menos aderência em pistas molhadas ou contaminadas">
+    Em uma pista molhada, um toque positivo empurra os pneus através da película de água para que eles consigam aderir ao asfalto. Um toque suave deixa os pneus deslizando sobre a água, o que aumenta o risco de aquaplanagem. Os manuais de treinamento dos fabricantes de aeronaves recomendam especificamente um toque firme em pistas molhadas e contaminadas.
+  </Accordion>
+  <Accordion title="Controle pior com vento cruzado e rajadas">
+    Flutuar com vento cruzado dá ao vento mais tempo para empurrar a aeronave para o lado ou tirá-la do eixo da pista. Colocar as rodas firmemente no chão permite que os pneus e a direção do trem do nariz assumam o controle direcional.
+  </Accordion>
+  <Accordion title="Maior risco de batida de cauda e quicadas">
+    Esticar o flare significa puxar o nariz mais para cima enquanto a velocidade diminui. Isso aumenta o risco de batida de cauda, e um toque tardio e suave, com as asas ainda sustentando, costuma virar uma quicada.
+  </Accordion>
+  <Accordion title="Um pouso firme não é um pouso duro">
+    Aeronaves comerciais são projetadas para aguentar toques positivos normais em todos os voos. Um pouso firme fica bem dentro dos limites de projeto da aeronave e não a danifica. Inspeções estruturais só entram em cena com impactos muito maiores, que o FlyHub pontua nas faixas Severo e Estrutural.
+  </Accordion>
+</AccordionGroup>
 
 Os passageiros gostam de um pouso suave, e o FlyHub não penaliza toques suaves, mas positivos: tudo entre 1.05 G e 1.40 G ganha 10 completo. O que ele não recompensa é perseguir o número mais suave possível às custas da pista, da frenagem e do controle.
 
@@ -143,10 +148,12 @@ Os passageiros gostam de um pouso suave, e o FlyHub não penaliza toques suaves,
 
 ### Como pousar na faixa-alvo
 
+<Tip>
 - Faça uma aproximação estável e mire nas marcações da zona de toque, e não no toque mais suave.
 - Faça o flare para parar a descida, não para impedir que a aeronave toque o solo. Depois de definir a atitude, deixe a aeronave assentar na pista.
 - Não segure a aeronave acima da pista para diminuir os últimos pés por minuto.
 - Em pistas molhadas, pistas curtas ou com vento cruzado e rajadas, planeje um toque deliberadamente firme.
+</Tip>
 
 ## Pontuação de pista
 
@@ -187,7 +194,11 @@ Essas verificações servem para identificar o uso inseguro da pista, não para 
 
 Quando o FlyHub consegue associar o título da aeronave do simulador a um perfil de aeronave publicado, ele aplica os limites daquela aeronave. Isso torna as verificações mais realistas do que usar um único limite genérico para todos os aviões.
 
-A correspondência da aeronave usa as informações reportadas pelo simulador. Se o FlyHub não conseguir associar a aeronave com confiança, essas verificações adicionais específicas da aeronave são ignoradas. Seu voo não é penalizado por um limite que o FlyHub não consegue verificar.
+A correspondência da aeronave usa as informações reportadas pelo simulador.
+
+<Note>
+Se o FlyHub não conseguir associar a aeronave com confiança, essas verificações adicionais específicas da aeronave são ignoradas. Seu voo não é penalizado por um limite que o FlyHub não consegue verificar.
+</Note>
 
 ### Configuração de flaps
 
@@ -250,7 +261,9 @@ O FlyHub só pode aplicar penalidades baseadas no OFP quando os dados necessári
 
 O OFP pode estar em quilogramas ou libras. O FlyHub converte os valores do OFP para que correspondam à telemetria do simulador antes de comparar.
 
+<Note>
 Se o FlyHub estiver sem um campo obrigatório do OFP, se as unidades do OFP forem incertas ou se a amostra de telemetria não estiver disponível, o FlyHub ignora aquela penalidade específica em vez de adivinhar.
+</Note>
 
 As verificações baseadas no OFP incluem:
 
@@ -339,7 +352,9 @@ O FlyHub procura o valor do OFP nesta ordem:
 2. Combustível planejado de decolagem.
 3. Combustível planejado no pátio menos o combustível de táxi.
 
+<Note>
 A penalidade é por abastecimento insuficiente. O FlyHub não penaliza o piloto por levar mais combustível do que o mínimo/planejado para a decolagem.
+</Note>
 
 O relatório do voo pode mostrar:
 
@@ -374,7 +389,9 @@ Landing fuel: 700 kg
 Result: insufficient fuel reserves
 ```
 
+<Warning>
 Reservas de combustível insuficientes são tratadas como um problema grave de gestão de combustível. Quando se aplica, descontam 2.00 pontos da nota do voo.
+</Warning>
 
 O relatório do voo pode mostrar:
 
@@ -438,7 +455,8 @@ A penalidade de pontualidade de partida é limitada a 2.50 pontos.
 
 Exemplo:
 
-```text
+<CodeGroup>
+```text No horário
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -446,7 +464,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text Atrasado
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -454,13 +472,14 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text Adiantado
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
 O relatório do voo pode mostrar:
 
@@ -472,7 +491,9 @@ O relatório do voo pode mostrar:
 - A penalidade por minuto.
 - A penalidade máxima de pontualidade de partida.
 
+<Info>
 Esta penalidade é exclusiva do Modo Carreira. Ela não se aplica ao rastreamento regular do Voo Livre.
+</Info>
 
 ### Marcadores de eventos operacionais
 
@@ -556,7 +577,9 @@ As penalidades por quicada dependem de quantas quicadas foram detectadas e de qu
 
 ## Detecção de queda
 
+<Warning>
 A detecção de queda zera a nota do voo e o XP.
+</Warning>
 
 O FlyHub pode tratar um voo como queda quando os dados do pouso ou do voo mostram um comportamento grave e inseguro, como:
 
@@ -593,13 +616,15 @@ Alguns voos são mais difíceis que outros. O FlyHub registra as condições pre
 - Uma pista molhada, com poças, nevada ou congelada, informada pelo simulador, quando ele fornece telemetria da superfície da pista.
 - Uma janela ativa de tesoura de vento (windshear).
 
-Em condições normais, a tolerância total de linha central continua sendo de 4 metros. Em condições difíceis, ela aumenta para 8 metros. As faixas de pontuação do pouso também ficam um pouco mais generosas: um pouso continua na faixa ótima até 1.50 G, em vez de 1.40 G, e na faixa média até 1.80 G, em vez de 1.70 G. A força G do toque medida não é alterada; apenas a faixa de pontuação é ajustada.
+Em condições normais, a tolerância total de linha central continua sendo de 4 metros. Em condições difíceis, ela aumenta para 8 metros. As faixas de pontuação do pouso também ficam um pouco mais generosas: um pouso continua na faixa ótima até 1.50 G, em vez de 1.40 G, e na faixa Bom até 1.80 G, em vez de 1.70 G. A força G do toque medida não é alterada; apenas a faixa de pontuação é ajustada.
 
 A penalidade de linha central é calculada somente além da tolerância aplicável e tem limite. Uma janela ativa de tesoura de vento suprime completamente a penalidade de precisão de linha central. Dados ausentes do simulador não criam um gatilho de condição difícil.
 
 No relatório do voo, um banner de condições diz em palavras simples o que tornou o pouso mais difícil, como vento cruzado, tesoura de vento ou pista escorregadia. Quando a tolerância foi aplicada, ele mostra **Pontuação mais fácil** e exibe a tolerância maior de linha central, o toque mais firme permitido e os pontos economizados. Se o seu pouso foi limpo de qualquer forma, ele diz que nenhuma ajuda foi necessária. Os dados brutos de vento, da superfície da pista e dos gatilhos ficam em **Dados técnicos**.
 
+<Note>
 Isso não apaga voos inseguros. Saídas de pista, ultrapassagens, batidas da aeronave, quedas e violações dos limites de vento da aeronave continuam sendo avaliadas normalmente.
+</Note>
 
 ## Revisão da pontuação do rastreamento online
 
@@ -663,7 +688,9 @@ Isso pode incluir:
 - Problemas operacionais.
 - Qualquer informação de apoio solicitada pelo fluxo do voo.
 
+<Warning>
 O debrief deve corresponder ao que realmente aconteceu. Informar um debrief perfeito em todos os voos não protege automaticamente a nota se o tempo, os pontos de controle ou a plausibilidade da rota não fizerem sentido.
+</Warning>
 
 ### Multiplicador de XP offline
 
@@ -750,4 +777,23 @@ Estes são os motivos mais comuns para um voo ser pontuado abaixo do esperado:
 - Esquecer os check-ins offline.
 - Informar dados de debrief offline que não correspondem à rota ou ao tempo.
 
+<Tip>
 A melhor forma de melhorar a sua nota é voar o procedimento completo com limpeza: planeje o voo, use o modo de rastreamento correto, voe de forma estável, gerencie os sistemas da aeronave, pouse na zona de toque, permaneça na pista e revise o relatório do voo depois.
+</Tip>
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Perfil e diário de bordo" icon="book-open" href="/pt-BR/profile-logbook">
+    Abra um registro de voo e revise o relatório.
+  </Card>
+  <Card title="Modo manual e offline" icon="clipboard-check" href="/pt-BR/manual-mode">
+    Rastreamento offline e check-ins passo a passo.
+  </Card>
+  <Card title="Ranking" icon="trophy" href="/pt-BR/leaderboard">
+    Veja como o seu XP e as suas notas se classificam.
+  </Card>
+  <Card title="Gerar um OFP do SimBrief" icon="file-text" href="/pt-BR/simbrief-ofp-generation">
+    Gere o OFP usado nas verificações de peso e combustível.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "Networked Setup"
 description: "Run your simulator on one PC and FlyHub Desktop on another."
+icon: "network"
+sidebarTitle: "Two-PC setup"
 ---
 
 FlyHub Desktop can track a simulator running on another PC on your home network. This is useful for dual-PC setups, for example when a second PC handles streaming, charts, or FlyHub.
@@ -15,7 +17,10 @@ Networked setup works with:
 
 - Both PCs must be on the same local network.
 - You need the IP address of the simulator PC. On the simulator PC, open Command Prompt, run `ipconfig`, and note the **IPv4 Address** (for example `192.168.1.20`).
-- A fixed IP address for the simulator PC is recommended. Otherwise the address can change after a router restart.
+
+<Tip>
+A fixed IP address for the simulator PC is recommended. Otherwise the address can change after a router restart.
+</Tip>
 
 ## Microsoft Flight Simulator and Prepar3D
 
@@ -47,7 +52,9 @@ Add this entry inside the `<SimBase.Document>` element. Replace the address with
 </SimConnect.Comm>
 ```
 
+<Warning>
 Save the file and restart the simulator. If Windows Firewall asks, allow the simulator on private networks.
+</Warning>
 
 If the file does not exist yet, create it with the standard `SimBase.Document` wrapper. See the official SimConnect.xml documentation for [MSFS 2020](https://docs.flightsimulator.com/html/Programming_Tools/SimConnect/SimConnect_XML_Definition.htm) and [MSFS 2024](https://docs.flightsimulator.com/msfs2024/retail/programming-apis/simconnect/simconnect-xml-definition/index.md). Prepar3D uses the same format.
 
@@ -55,11 +62,20 @@ If the file does not exist yet, create it with the standard `SimBase.Document` w
 
 On the PC running FlyHub Desktop:
 
-1. Open **Settings > Simulator**.
-2. In **Networked setup**, turn on **Simulator on another PC**.
-3. Choose your simulator.
-4. Enter the simulator PC's IP address and the port from `SimConnect.xml`.
-5. Click **Save connection**.
+<Steps>
+  <Step title="Open Simulator settings">
+    Open **Settings > Simulator**.
+  </Step>
+  <Step title="Turn on networked mode">
+    In **Networked setup**, turn on **Simulator on another PC**, then choose your simulator.
+  </Step>
+  <Step title="Enter the address">
+    Enter the simulator PC's IP address and the port from `SimConnect.xml`.
+  </Step>
+  <Step title="Save">
+    Click **Save connection**.
+  </Step>
+</Steps>
 
 FlyHub connects as soon as the simulator is running.
 
@@ -71,11 +87,23 @@ X-Plane needs the FlyHub telemetry plugin on the simulator PC, with network mode
 
 The easiest way is to let FlyHub prepare the plugin:
 
-1. On the PC running FlyHub Desktop, open **Settings > Simulator**.
-2. In **Networked setup**, turn on **Simulator on another PC** and choose **X-Plane 11 / 12**.
-3. Click **Save plugin** and choose a folder, such as a USB drive or a shared folder.
-4. On the simulator PC, copy the saved `FlyHubTelemetry` folder into `X-Plane 12\Resources\plugins` (or `X-Plane 11\Resources\plugins`). Replace the existing `FlyHubTelemetry` folder if there is one.
-5. Start X-Plane. When Windows Firewall asks about X-Plane, allow it on **private networks**.
+<Steps>
+  <Step title="Open Simulator settings">
+    On the PC running FlyHub Desktop, open **Settings > Simulator**.
+  </Step>
+  <Step title="Choose X-Plane">
+    In **Networked setup**, turn on **Simulator on another PC** and choose **X-Plane 11 / 12**.
+  </Step>
+  <Step title="Save the plugin">
+    Click **Save plugin** and choose a folder, such as a USB drive or a shared folder.
+  </Step>
+  <Step title="Copy it to the simulator PC">
+    On the simulator PC, copy the saved `FlyHubTelemetry` folder into `X-Plane 12\Resources\plugins` (or `X-Plane 11\Resources\plugins`). Replace the existing `FlyHubTelemetry` folder if there is one.
+  </Step>
+  <Step title="Start X-Plane">
+    Start X-Plane. When Windows Firewall asks about X-Plane, allow it on **private networks**.
+  </Step>
+</Steps>
 
 The saved copy already has network mode turned on.
 
@@ -91,10 +119,20 @@ In X-Plane, open the **Plugins** menu, then **FlyHub**. **Allow FlyHub on anothe
 
 On the PC running FlyHub Desktop:
 
-1. Open **Settings > Simulator**.
-2. In **Networked setup**, make sure **X-Plane 11 / 12** is selected.
-3. Enter the simulator PC's IP address and port `52000`.
-4. Click **Save connection**.
+<Steps>
+  <Step title="Open Simulator settings">
+    Open **Settings > Simulator**.
+  </Step>
+  <Step title="Check the simulator">
+    In **Networked setup**, make sure **X-Plane 11 / 12** is selected.
+  </Step>
+  <Step title="Enter the address">
+    Enter the simulator PC's IP address and port `52000`.
+  </Step>
+  <Step title="Save">
+    Click **Save connection**.
+  </Step>
+</Steps>
 
 FlyHub connects once X-Plane has loaded a flight.
 
@@ -108,12 +146,16 @@ Turn off **Simulator on another PC** and click **Save connection**. FlyHub goes 
 
 ## Things to know
 
-- You cannot change the connection during a flight. Finish or close the flight first.
+<Warning>
+You cannot change the connection during a flight. Finish or close the flight first.
+</Warning>
+
 - FlyHub cannot see the simulator's process on another PC. If the connection drops mid-flight, FlyHub waits for it to come back and offers Recover Flight if it does not.
 - The [Scenery Scanner](/scenery-scanner) scans the PC that runs FlyHub Desktop, not the simulator PC.
 
 ## Troubleshooting
 
+<Check>
 If FlyHub does not connect:
 
 - Check the IP address and port. The simulator PC's address can change after a restart.
@@ -122,3 +164,21 @@ If FlyHub does not connect:
 - For MSFS and Prepar3D, check that `SimConnect.xml` is in the right folder, and restart the simulator after editing it.
 - For X-Plane, check that **Plugins > FlyHub > Allow FlyHub on another PC** is checked and that a flight is loaded.
 - Antivirus software can also block the connection. Allow the simulator there too.
+</Check>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Microsoft Flight Simulator Setup" icon="monitor" href="/msfs-setup">
+    Connect FlyHub Desktop through SimConnect.
+  </Card>
+  <Card title="X-Plane Plugin" icon="puzzle" href="/x-plane-plugin">
+    Install and update the FlyHub telemetry plugin.
+  </Card>
+  <Card title="Simulator Settings" icon="joystick" href="/settings-simulator">
+    All desktop simulator tools in one tab.
+  </Card>
+  <Card title="Recovery Wizard" icon="rotate-ccw" href="/recovery-wizard">
+    Resume a flight after a crash or dropped connection.
+  </Card>
+</CardGroup>

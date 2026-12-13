@@ -1,13 +1,17 @@
 ---
 title: "Calendar"
 description: "Plan Free Flight bookings on a monthly roster, move flights between days, and view route maps."
+icon: "calendar-days"
+sidebarTitle: "Calendar"
 ---
 
 Calendar lets you plan when to fly your Free Flight bookings.
 
 It shows a monthly roster, pending queue, selected-day panel, and route map.
 
-Career Mode uses a separate Career calendar and assignment rules.
+<Note>
+Career Mode uses a separate [Career calendar](/career-calendar) and assignment rules.
+</Note>
 
 <Frame>
   ![Screenshot 2026 05 02 203009](/images/Screenshot-2026-05-02-203009.png)
@@ -67,7 +71,9 @@ Dropping a flight on a date schedules it for that date.
 
 Dropping a flight into Pending clears the scheduled date.
 
+<Info>
 FlyHub saves the change after the move. If saving fails, the flight returns to its previous state.
+</Info>
 
 ## Completed flights
 
@@ -91,15 +97,39 @@ The map automatically fits the visible route area.
 
 ## Step-by-step scheduling
 
-1. Open Calendar.
-2. Find a flight in Pending.
-3. Drag it onto the day you want.
-4. Wait for the success message.
-5. Click that day to confirm the flight is listed.
-6. Open My Flights when you are ready to start it.
+<Steps>
+  <Step title="Open Calendar">
+    Open Calendar.
+  </Step>
+  <Step title="Find a pending flight">
+    Find the flight in Pending.
+  </Step>
+  <Step title="Drag it onto a day">
+    Drag it onto the day you want and wait for the success message.
+  </Step>
+  <Step title="Confirm the day">
+    Click that day to confirm the flight is listed.
+  </Step>
+  <Step title="Start from My Flights">
+    Open [My Flights](/my-flights) when you are ready to start it.
+  </Step>
+</Steps>
 
 ## Common mistakes
 
+<Warning>
 - Trying to drag completed flights.
 - Forgetting that Calendar only schedules the booking date; you still start the flight from My Flights.
 - Looking for Career assignments on the Free Flight Calendar.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Start, resume and manage the bookings you scheduled.
+  </Card>
+  <Card title="Schedules" icon="search" href="/schedules">
+    Find and book new routes to plan.
+  </Card>
+</CardGroup>

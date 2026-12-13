@@ -1,19 +1,27 @@
 ---
 title: "Airline verwalten: Touren"
 description: Strukturierte Touren mit mehreren Abschnitten für eine virtuelle Airline anlegen, veröffentlichen und pflegen.
+icon: "map"
+sidebarTitle: "Touren"
 ---
-
-# Airline verwalten: Touren
 
 Nutze **Touren** in Airline verwalten, um strukturierte Reisen für deine Piloten anzulegen. Eine Tour ist eine Sammlung von Flugabschnitten mit fester Reihenfolge, betreibender Airline, Verfügbarkeitszeitraum und zugelassenen Flugzeugen.
 
-Die Tourverwaltung ist getrennt von der Tourenübersicht für Piloten und von [Belohnungen](./manage-rewards). Sie legt Touren an und veröffentlicht sie. Sie zeigt keinen Pilotenfortschritt und vergibt keine Tour-Abzeichen manuell.
+Die Tourverwaltung ist getrennt von der [Tourenübersicht](/de/virtual-airlines/tours) für Piloten und von [Belohnungen](/de/virtual-airlines/manage-rewards). Sie legt Touren an und veröffentlicht sie. Sie zeigt keinen Pilotenfortschritt und vergibt keine Tour-Abzeichen manuell.
 
 ## Tourverwaltung öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Touren**.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Touren öffnen">
+    Wähle **Touren**.
+  </Step>
+</Steps>
 
 In einer Gruppe werden Touren vom Flaggschiff aus verwaltet. Jede Tour ist einer aktiven betreibenden Airline der Gruppe zugewiesen. Die betreibende Airline bestimmt die Identität und die Flotte der Tour. Nach dem ersten Speichern lässt sich die Wahl der betreibenden Airline nicht mehr ändern.
 
@@ -37,17 +45,39 @@ Eine Tourkarte kann Banner, Abzeichen, Code der betreibenden Airline, Status, Ti
 
 Wähle **Tour erstellen**, um den **Tour-Editor** zu öffnen. Um eine bestehende Tour zu ändern, wähle **Tour bearbeiten** auf ihrer Karte. Fülle vor dem Speichern die Pflichtbereiche aus:
 
-1. Wähle die aktive betreibende Airline.
-2. Gib Titel und Beschreibung der Tour ein.
-3. Füge Abzeichen- und Bannergrafik hinzu.
-4. Füge Flugabschnitte hinzu und ordne sie an.
-5. Wähle die Abschlussregel.
-6. Lege optional Start- und Ablaufdatum fest.
-7. Wähle die für die Tour zugelassenen Flugzeugtypen.
-8. Prüfe die Karte und die Veröffentlichungszusammenfassung.
-9. Wähle **Entwurf speichern**.
+<Steps>
+  <Step title="Betreibende Airline wählen">
+    Wähle die aktive betreibende Airline.
+  </Step>
+  <Step title="Benennen">
+    Gib Titel und Beschreibung der Tour ein.
+  </Step>
+  <Step title="Grafiken hinzufügen">
+    Füge Abzeichen- und Bannergrafik hinzu.
+  </Step>
+  <Step title="Abschnitte aufbauen">
+    Füge Flugabschnitte hinzu und ordne sie an.
+  </Step>
+  <Step title="Abschlussregel wählen">
+    Wähle die Abschlussregel.
+  </Step>
+  <Step title="Daten festlegen">
+    Lege optional Start- und Ablaufdatum fest.
+  </Step>
+  <Step title="Flugzeuge wählen">
+    Wähle die für die Tour zugelassenen Flugzeugtypen.
+  </Step>
+  <Step title="Prüfen">
+    Prüfe die Karte und die Veröffentlichungszusammenfassung.
+  </Step>
+  <Step title="Speichern">
+    Wähle **Entwurf speichern**.
+  </Step>
+</Steps>
 
+<Note>
 Obwohl die Aktion **Entwurf speichern** heißt, speichert das aktuelle Formular keine unvollständige Tour. Es verlangt einen gültigen Titel, Grafiken, eine betreibende Airline, mindestens einen Flugzeugtyp, vollständige Abschnitte und gültige Daten, wenn ein Zeitfenster genutzt wird.
+</Note>
 
 ## Route aufbauen
 
@@ -95,7 +125,9 @@ Das Formular liefert für Tour-Grafiken einen Standardalternativtext. Der aktuel
 
 Das Startdatum ist optional. Ohne Startdatum wird die Tour mit der Veröffentlichung verfügbar. Auch das Ablaufdatum ist optional, muss aber nach dem Startdatum liegen, wenn es genutzt wird. Eine Tour ohne Ablaufdatum bleibt offen, bis sie archiviert wird oder einen anderen Endzustand erreicht.
 
+<Warning>
 Hat eine veröffentlichte Tour ihr Ablaufdatum überschritten, zeigt die Bibliothek sie als **Beendet** an. Piloten können ihr nicht mehr beitreten und ihre Abschnitte nicht mehr fliegen. Wähle das Ablaufdatum sorgfältig, denn eine veröffentlichte Tour lässt sich nicht bearbeiten.
+</Warning>
 
 Wähle eine Abschlussregel:
 
@@ -133,7 +165,11 @@ Archiviere eine aktive Tour, wenn sie keine neuen Fortschritte mehr annehmen sol
 
 ### Entwurf löschen
 
-Nur Entwürfe lassen sich aus der Verwaltung löschen. Prüfe die Bestätigung genau: Das Löschen lässt sich auf der Seite nicht rückgängig machen. Veröffentlichte, archivierte oder abgeschlossene Touren nutzen stattdessen ihre Lebenszyklus-Steuerung, nicht das Löschen von Entwürfen.
+<Warning>
+Nur Entwürfe lassen sich aus der Verwaltung löschen. Prüfe die Bestätigung genau: Das Löschen lässt sich auf der Seite nicht rückgängig machen.
+</Warning>
+
+Veröffentlichte, archivierte oder abgeschlossene Touren nutzen stattdessen ihre Lebenszyklus-Steuerung, nicht das Löschen von Entwürfen.
 
 Wird eine betreibende Airline geschlossen, können ihre Touren automatisch archiviert werden. Das Flaggschiff und die Gruppe bleiben vom Tour-Lebenszyklus dieser betreibenden Airline getrennt.
 
@@ -157,3 +193,17 @@ Schlägt das Laden einer Liste, die Flughafensuche, der Bildupload, das Speicher
 - **Öffentliches Profil → Touren & Auszeichnungen** zeigt veröffentlichte Touren und aktive Airline-Erfolge.
 
 Die Tourverwaltung legt den Ablauf und seine Regeln fest. Sie ersetzt nicht Dispatch, zeigt keine Kaderliste oder Fortschrittsberichte und vergibt keine Belohnungen manuell.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Touren" icon="map" href="/de/virtual-airlines/tours">
+    Geordnete Streckenserien über Airlines hinweg.
+  </Card>
+  <Card title="Belohnungen" icon="award" href="/de/virtual-airlines/manage-rewards">
+    Airline-Ränge, Erfolge und Flugzeugzugang.
+  </Card>
+  <Card title="Tab Touren und Auszeichnungen" icon="map" href="/de/virtual-airlines/airline-tours">
+    Von der Airline veröffentlichte Touren und dein Fortschritt.
+  </Card>
+</CardGroup>

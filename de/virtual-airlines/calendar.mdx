@@ -1,9 +1,9 @@
 ---
 title: Virtual-Airlines-Kalender
 description: Plane VA-Flüge in deinem Betriebskalender.
+icon: "calendar-days"
+sidebarTitle: "Kalender"
 ---
-
-# Kalender
 
 Der VA-Kalender zeigt deinen eigenen Virtual-Airlines-Dienstplan. Nutze ihn, um berechtigte gebuchte Flüge auf Betriebstage zu legen, frühere Flüge zu prüfen und die Kartenansicht deines geplanten Netzwerks zu öffnen.
 
@@ -22,10 +22,20 @@ Mit den Verlaufssteuerungen zeigst du die letzten 7 Tage, 30 Tage, 6 Monate, ein
 
 ## Einen Flug terminieren
 
-1. Suche einen Flug in der Liste der nicht terminierten Flüge.
-2. Ziehe ihn auf einen Betriebstag oder nutze die verfügbare Datumsaktion.
-3. Prüfe das UTC-Datum und die Route.
-4. Öffne Meine Flüge, wenn du bereit bist, den Flug durchzuführen.
+<Steps>
+  <Step title="Flug finden">
+    Suche einen Flug in der Liste der nicht terminierten Flüge.
+  </Step>
+  <Step title="Platzieren">
+    Ziehe ihn auf einen Betriebstag oder nutze die verfügbare Datumsaktion.
+  </Step>
+  <Step title="Prüfen">
+    Prüfe das UTC-Datum und die Route.
+  </Step>
+  <Step title="Fliegen">
+    Öffne Meine Flüge, wenn du bereit bist, den Flug durchzuführen.
+  </Step>
+</Steps>
 
 Du kannst einen Flug zurück nach **Nicht terminiert** ziehen, um sein geplantes Datum zu entfernen. Änderungen werden im Kalender sofort übernommen. Schlägt das Speichern fehl, wird die vorherige Platzierung wiederhergestellt.
 
@@ -43,3 +53,17 @@ Du kannst einen Flug zurück nach **Nicht terminiert** ziehen, um sein geplantes
 Der Kalender kann leer sein, wenn du keine gebuchten Flüge oder im gewählten Zeitraum keinen abgeschlossenen Verlauf hast. Eine Route kann auch fehlen, wenn ihre Flughafeninformationen nicht verfügbar sind.
 
 Schlägt eine Datumsänderung fehl, warte, bis die ursprüngliche Position zurückkehrt, und versuche es erneut. Ist die Karte nicht verfügbar, nutze weiter die Kalenderliste und lade später neu. Folge der Wiederherstellungsanweisung, die die Seite anzeigt.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Meine Flüge" icon="plane-takeoff" href="/de/virtual-airlines/my-flights">
+    Starte, verfolge, rette und beende deine VA-Flüge.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/de/virtual-airlines/dispatch">
+    Wähle Airline-Betrieb, Flugzeug, Strecke und Nutzlast.
+  </Card>
+  <Card title="Vom Dispatch bis zur Abrechnung" icon="route" href="/de/virtual-airlines/flight-lifecycle">
+    Begleite einen Flug vom Angebot bis zum geprüften Ergebnis.
+  </Card>
+</CardGroup>

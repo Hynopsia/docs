@@ -1,17 +1,25 @@
 ---
 title: "Airline verwalten: Belohnungen"
 description: Ränge, eigene Erfolge und den Flugzeugzugang für eine virtuelle Airline konfigurieren.
+icon: "gift"
+sidebarTitle: "Belohnungen"
 ---
-
-# Airline verwalten: Belohnungen
 
 Nutze **Belohnungen**, um das Anerkennungssystem für deine Airline-Gruppe zu konfigurieren. Diese Verwaltungsseite unterscheidet sich vom Reiter **Touren & Auszeichnungen** im öffentlichen Profil. Der öffentliche Reiter zeigt aktive Airline-Erfolge und veröffentlichte Touren, während Belohnungen die administrativen Einstellungen bietet.
 
 ## Belohnungen öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Belohnungen**.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Belohnungen öffnen">
+    Wähle **Belohnungen**.
+  </Step>
+</Steps>
 
 Die Verwaltung der Belohnungen erfordert den Belohnungszugriff der Airline. Inhaber, Manager und Betrieb erhalten ihn normalerweise. Bei eigenen Rollen hängt er von den zugewiesenen Zugriffen ab. Piloten und Besucher des öffentlichen Profils können veröffentlichte Informationen sehen, aber die Belohnungseinstellungen nicht ändern.
 
@@ -30,7 +38,9 @@ Der Arbeitsbereich erlaubt berechtigtem Personal:
 - Piloten zu prüfen und zu sehen, was jeder für seinen nächsten regulären Rang noch braucht;
 - die Pilotenliste zu durchsuchen und zu blättern.
 
+<Note>
 Tour-Abzeichen sind von Belohnungen getrennt. Ein Pilot erhält ein Tour-Abzeichen, wenn er jeden Pflichtabschnitt einer veröffentlichten Tour abschließt. Personal vergibt Tour-Abzeichen auf dieser Seite nicht. Allgemeine Pilotenerfolge, die im persönlichen Profil stehen, sind ebenfalls von Airline-Erfolgen getrennt.
+</Note>
 
 ## Ränge konfigurieren
 
@@ -40,18 +50,36 @@ Du kannst außerdem Ehrenränge anlegen und manuell vergeben. Eingebaute Ränge 
 
 Um die Reihenfolge der Ränge zu ändern, ziehe einen Rang in der Liste oder nutze die Pfeile nach oben und unten. Eine Änderung einer Voraussetzung entzieht keinen Rang, den ein Pilot bereits erworben hat. Das Löschen eines eigenen Rangs entfernt ihn von den Piloten, die ihn halten, und setzt sie auf den höchsten verbleibenden Rang, für den sie sich qualifizieren. Du kannst den Rang eines Piloten sperren. Ein gesperrter Pilot erhält keine automatischen Beförderungen, bis du ihn entsperrst. Beim Entsperren wird sein Rang aus seinem Datensatz neu berechnet.
 
-Damit sich ein Rang wie eine Belohnung anfühlt, reserviere dafür Flugzeuge in der Flotte (**Wer es fliegen kann**). Die Rangleiter zeigt diese Flugzeuge dann als durch diesen Rang freigeschaltet an. Siehe Airline verwalten: Flotte.
+<Tip>
+Damit sich ein Rang wie eine Belohnung anfühlt, reserviere dafür Flugzeuge in der Flotte (**Wer es fliegen kann**). Die Rangleiter zeigt diese Flugzeuge dann als durch diesen Rang freigeschaltet an. Siehe [Airline verwalten: Flotte](/de/virtual-airlines/manage-fleet).
+</Tip>
 
 ## Eigenen Erfolg anlegen
 
-1. Wähle **Erfolg erstellen**.
-2. Gib einen Namen und eine Beschreibung ein.
-3. Wähle **Automatisch** oder **Manuell durch Personal**.
-4. Bei einem automatischen Erfolg lege eine Schwelle für abgeschlossene Flüge, eine Stundenschwelle oder beide fest.
-5. Füge bei Bedarf ein genehmigtes Abzeichenbild hinzu.
-6. Speichere den Erfolg und lasse **Kann noch verdient werden** eingeschaltet, sobald er für das öffentliche Profil bereit ist.
+<Steps>
+  <Step title="Starten">
+    Wähle **Erfolg erstellen**.
+  </Step>
+  <Step title="Beschreiben">
+    Gib einen Namen und eine Beschreibung ein.
+  </Step>
+  <Step title="Art wählen">
+    Wähle **Automatisch** oder **Manuell durch Personal**.
+  </Step>
+  <Step title="Schwellen festlegen">
+    Bei einem automatischen Erfolg lege eine Schwelle für abgeschlossene Flüge, eine Stundenschwelle oder beide fest.
+  </Step>
+  <Step title="Abzeichen hinzufügen">
+    Füge bei Bedarf ein genehmigtes Abzeichenbild hinzu.
+  </Step>
+  <Step title="Speichern">
+    Speichere den Erfolg und lasse **Kann noch verdient werden** eingeschaltet, sobald er für das öffentliche Profil bereit ist.
+  </Step>
+</Steps>
 
+<Warning>
 Um einen Erfolg nicht mehr zu verwenden, öffne ihn und wähle **Erfolg einstellen**. Piloten können ihn dann nicht mehr verdienen, und er verschwindet aus der Liste. Die Vergabehistorie bleibt erhalten. Das Einstellen lässt sich nicht rückgängig machen.
+</Warning>
 
 Manuelle Erfolge können keine automatischen Schwellen nutzen. Automatische Erfolge brauchen mindestens eine Schwelle. Ein aktiver Erfolg kann im öffentlichen Katalog **Touren & Auszeichnungen** der Airline erscheinen. Er taucht aber nicht in den verdienten Belohnungen eines Piloten auf, bevor er vergeben oder automatisch zugesprochen wurde.
 
@@ -87,3 +115,17 @@ Schlägt eine Liste oder Aktion fehl, nutze **Erneut versuchen** oder lade den A
 ## Belohnungen und Touren sind unterschiedlich
 
 Belohnungen steuern Ränge, Airline-Erfolge und Flugzeugzugang. **Tourverwaltung** steuert veröffentlichte Touren. Ein Tour-Abzeichen wird automatisch vergeben, nachdem ein Pilot alle Pflichtabschnitte einer Tour mit konfiguriertem Abzeichen abgeschlossen hat. Es wird nicht in den Belohnungen angelegt oder vergeben.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Flotte verwalten" icon="plane" href="/de/virtual-airlines/manage-fleet">
+    Flugzeuge leasen, konfigurieren, positionieren und überwachen.
+  </Card>
+  <Card title="Touren verwalten" icon="map" href="/de/virtual-airlines/manage-tours">
+    Mehrteilige Touren anlegen und veröffentlichen.
+  </Card>
+  <Card title="Auszeichnungen" icon="award" href="/de/virtual-airlines/airline-awards">
+    Airline-Auszeichnungen und Tour-Abzeichen.
+  </Card>
+</CardGroup>

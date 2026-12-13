@@ -1,11 +1,15 @@
 ---
 title: "模拟器叠加层"
 description: "在模拟器内显示 FlyHub 着陆提示和关闭飞行提示。"
+icon: "layers"
+sidebarTitle: "模拟器叠加层"
 ---
 
 模拟器叠加层是在模拟器飞行时使用的小型 FlyHub 游戏内叠加层。
 
-它与直播叠加层不同。模拟器叠加层是给你在飞行时看的，直播叠加层则是给 OBS 或直播观众看的。
+<Note>
+它与[直播叠加层](/zh-CN/stream-overlay)不同。模拟器叠加层是给你在飞行时看的，直播叠加层则是给 OBS 或直播观众看的。
+</Note>
 
 <Frame>
   ![Overlay Landing](/images/overlay-landing.png)
@@ -24,11 +28,17 @@ description: "在模拟器内显示 FlyHub 着陆提示和关闭飞行提示。"
 
 ## 开启或关闭
 
-1. 打开 FlyHub Desktop。
-2. 进入设置。
-3. 选择模拟器。
-4. 找到模拟器叠加层。
-5. 打开或关闭开关。
+<Steps>
+  <Step title="打开设置">
+    打开 FlyHub Desktop，然后进入设置。
+  </Step>
+  <Step title="选择模拟器">
+    选择模拟器，然后找到模拟器叠加层。
+  </Step>
+  <Step title="切换开关">
+    打开或关闭开关。
+  </Step>
+</Steps>
 
 ## 何时使用
 
@@ -42,14 +52,41 @@ description: "在模拟器内显示 FlyHub 着陆提示和关闭飞行提示。"
 
 请尝试以下步骤：
 
-1. 确保 FlyHub Desktop 已打开。
-2. 确保模拟器叠加层开关已启用。
-3. 启动你的模拟器。
-4. 把模拟器窗口切换到最前面。
-5. 开始或恢复你的 FlyHub 飞行。
+<Steps>
+  <Step title="打开 FlyHub Desktop">
+    确保 FlyHub Desktop 已打开。
+  </Step>
+  <Step title="检查开关">
+    确保模拟器叠加层开关已启用。
+  </Step>
+  <Step title="启动模拟器">
+    启动你的模拟器。
+  </Step>
+  <Step title="切到模拟器窗口">
+    把模拟器窗口切换到最前面。
+  </Step>
+  <Step title="开始或恢复飞行">
+    开始或恢复你的 FlyHub 飞行。
+  </Step>
+</Steps>
 
+<Tip>
 叠加层会附着在模拟器窗口上。如果模拟器刚刚重启，请等待几秒钟，让 FlyHub 重新检测到它。
+</Tip>
 
 ## 模拟器支持
 
+<Info>
 模拟器叠加层面向桌面应用和受支持的模拟器窗口。它不是仅限网页的功能。
+</Info>
+
+## 相关内容
+
+<CardGroup cols={2}>
+  <Card title="直播叠加层" icon="monitor-up" href="/zh-CN/stream-overlay">
+    用于 OBS、Streamlabs 和直播观众的浏览器源叠加层。
+  </Card>
+  <Card title="模拟器设置" icon="joystick" href="/zh-CN/settings-simulator">
+    所有桌面模拟器工具都在这个标签页中。
+  </Card>
+</CardGroup>

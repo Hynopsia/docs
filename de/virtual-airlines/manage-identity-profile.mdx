@@ -1,9 +1,9 @@
 ---
 title: "Airline verwalten: Identität und Profil"
 description: Richte Identität, Branding, öffentliches Profil und die Richtlinien für Piloten einer Airline ein.
+icon: "palette"
+sidebarTitle: "Identität und Profil"
 ---
-
-# Airline verwalten: Identität und Profil
 
 Nutze **Identität und Profil**, um die öffentliche Identität der Airline, das Branding, Begrüßungsinhalte, Anforderungen für Piloten und die Betriebsrichtlinien zu pflegen.
 
@@ -19,13 +19,17 @@ Du kannst einstellen:
 - öffentliche Zusammenfassung: bis zu 2.000 Zeichen;
 - rundes Logo und breites Logo.
 
+<Note>
 Das Land auf dem öffentlichen Profil wird aus dem gewählten Heimatflughafen abgeleitet. Es ist kein eigenes Feld zum Bearbeiten.
+</Note>
 
 ## Branding und öffentliche Inhalte
 
 Das Profil kann ein Banner, ein rundes Logo, ein breites Logo, eine veröffentlichte Startseite, Anforderungen für Piloten und eine Begrüßungsnachricht enthalten. Nutze den **Basis-Editor** für unterstützte Formatierung und Medien. Der **HTML- & CSS-Editor** steht für die Startseite und die Anforderungen zur Verfügung, wenn du mehr Kontrolle brauchst.
 
+<Info>
 Vor dem Veröffentlichen bereinigt FlyHub die Inhalte und entfernt unsichere Skripte, Formulare, Ereignishandler und Links. Gültige Links müssen HTTPS oder mailto verwenden, und Bilder müssen aus freigegebenen Quellen stammen.
+</Info>
 
 ## Speichern und veröffentlichen
 
@@ -63,7 +67,9 @@ Flugregeln und Pilotenregeln werden gemeinsam mit **Richtlinie veröffentlichen*
 - **Mindestflüge pro Monat**: Piloten unter dieser Zahl in einem abgeschlossenen UTC-Monat werden automatisch entfernt und verlieren ihre Rollen. Neue Mitglieder überspringen ihren ersten Monat. 0 deaktiviert die Regel.
 - **Letzte Aktivität**: Piloten ohne abgeschlossenen VA-Flug in so vielen Tagen werden automatisch entfernt und verlieren ihre Rollen. Piloten, die nie geflogen sind, zählen ab ihrem Beitritt. 0 deaktiviert die Regel.
 
+<Note>
 Nur abgeschlossene VA-Flüge zählen für diese Regeln. Der Inhaber wird nie automatisch entfernt.
+</Note>
 
 ## Berechtigungen und Gruppen
 
@@ -83,3 +89,17 @@ In einer Gruppe behält eine betreibende Airline ihre eigene Identität, ICAO, i
 ## Wenn Speichern oder Laden fehlschlägt
 
 Prüfe das Feldformat, die ICAO-Verfügbarkeit, die Eignung der Heimatbasis, das Guthaben, die Inhaltsgrenzen und die Moderationsanforderungen. Lade den Bereich neu, wenn er im Ladezustand hängen bleibt, und folge dann der Aktion, die die Seite anzeigt.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Personal" icon="users" href="/de/virtual-airlines/manage-people">
+    Bewerbungen, Kader und Teamrollen.
+  </Card>
+  <Card title="Flughäfen verwalten" icon="map-pin" href="/de/virtual-airlines/manage-airports">
+    Baue das Flughafennetz und die Drehkreuze der Airline auf.
+  </Card>
+  <Card title="Belohnungen" icon="award" href="/de/virtual-airlines/manage-rewards">
+    Airline-Ränge, Erfolge und Flugzeugzugang.
+  </Card>
+</CardGroup>

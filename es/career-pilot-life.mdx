@@ -1,6 +1,8 @@
 ---
 title: "Vida del piloto y operaciones personales"
 description: "Usa el dinero para mejorar las probabilidades, la recuperación, la comodidad y la flexibilidad de tu piloto de Carrera, sin crear inmunidad ni pagos extra por vuelo."
+icon: "coffee"
+sidebarTitle: "Vida del piloto"
 ---
 
 **Vida del piloto** es la parte práctica de las Finanzas de Carrera. Te permite gastar dinero en las condiciones que rodean tu vuelo: dónde vives, cómo te recuperas, cómo manejas las enfermedades, qué paga la aerolínea y qué beneficios recibes.
@@ -11,14 +13,30 @@ El dinero no hace invencible a un piloto. Compra mejores probabilidades, acceso 
 
 ## El ciclo simple
 
-1. Revisa la luz de servicio y la fila **¿Listo para volar?**.
-2. Busca la condición más débil: fatiga, salud, sueño, estrés, comidas o reserva de caja.
-3. Abre ese sistema y compara las opciones disponibles.
-4. Revisa **Precio ahora**, **Tu mensual**, **Saldo después** y **Reserva después** antes de comprar.
-5. Equipa la opción, o selecciona **Ahorrar para esto** para seguir una meta personal.
-6. Vuela, descansa, trata una enfermedad cuando sea necesario y revisa el libro mayor para ver el resultado.
+<Steps>
+  <Step title="Comprueba si estás listo para volar">
+    Revisa la luz de servicio y la fila **¿Listo para volar?**.
+  </Step>
+  <Step title="Busca la condición más débil">
+    Busca la condición más débil: fatiga, salud, sueño, estrés, comidas o reserva de caja.
+  </Step>
+  <Step title="Compara las opciones">
+    Abre ese sistema y compara las opciones disponibles.
+  </Step>
+  <Step title="Revisa el precio antes de comprar">
+    Revisa **Precio ahora**, **Tu mensual**, **Saldo después** y **Reserva después** antes de comprar.
+  </Step>
+  <Step title="Equípalo o ahorra para ello">
+    Equipa la opción, o selecciona **Ahorrar para esto** para seguir una meta personal.
+  </Step>
+  <Step title="Vuela y revisa el resultado">
+    Vuela, descansa, trata una enfermedad cuando sea necesario y revisa el libro mayor para ver el resultado.
+  </Step>
+</Steps>
 
+<Tip>
 La recomendación **Mejor próximo dólar** señala la mejora que ayuda al cuello de botella actual. Es una recomendación, no una compra automática. **Si no haces nada** muestra las horas y el pago estimado que podrían estar en riesgo.
+</Tip>
 
 ## Qué muestra la página de Finanzas
 
@@ -32,7 +50,9 @@ La recomendación **Mejor próximo dólar** señala la mejora que ayuda al cuell
 | Paquete del empleador | Qué te da tu aerolínea actual además de la tarifa por hora. |
 | Libro mayor | Qué se registró realmente en la cuenta, incluidos los costos de vida semanales agrupados. |
 
+<Note>
 El pago proyectado se basa en las horas de vuelo completadas y no está garantizado. No hay pago por enfermedad automático: si pierdes un vuelo, pierdes esas horas.
+</Note>
 
 ## Los siete sistemas
 
@@ -70,9 +90,13 @@ Si te enfermas:
 4. Si la clínica cuesta más que tu saldo actual, un **Adelanto médico** puede levantar la pausa ahora y se devuelve con tus ingresos futuros con un recargo.
 5. Después de la pausa, **Recuperándote** puede reducir temporalmente la velocidad de recuperación.
 
+<Tip>
 La pausa es intencionalmente corta para un juego. El dinero compra velocidad y acceso, no inmunidad. Mantén un colchón de efectivo, porque una enfermedad grave cuesta más que una leve.
+</Tip>
 
+<Note>
 La autorización médica trimestral es un requisito aparte. Un plan personal ayuda con el tratamiento de enfermedades; no reemplaza un pago obligatorio de autorización.
+</Note>
 
 ### Hoteles
 
@@ -153,9 +177,11 @@ Para las reglas económicas completas, consulta [Economía de Carrera y niveles 
 
 El tablero de preparación es una vista operativa rápida:
 
-- **GO**: ningún problema actual bloquea el servicio normal.
-- **ADVERTENCIA**: normalmente puedes volar, pero una condición está aumentando la fatiga, el estrés, el costo o la exposición a enfermedades.
-- **BLOQUEO**: un problema obligatorio debe resolverse antes de que puedas seguir de servicio.
+| Estado | Significado |
+| --- | --- |
+| **GO** | Ningún problema actual bloquea el servicio normal. |
+| **ADVISORY** | Normalmente puedes volar, pero una condición está aumentando la fatiga, el estrés, el costo o la exposición a enfermedades. |
+| **HOLD** | Hay que resolver un problema obligatorio antes de que el servicio pueda continuar. |
 
 La fatiga, el sueño, el estrés, las comidas y la reserva de caja generan consecuencias leves. No te bloquean por días por sí solos. Una enfermedad activa, una autorización médica vencida o un nuevo chequeo de línea fallido pueden crear un bloqueo real.
 
@@ -181,9 +207,23 @@ Consulta [Nómina y libro mayor de Carrera](/es/career-payroll-ledger) para la g
 
 ## Páginas relacionadas
 
-- [Finanzas de Carrera](/es/career-finance)
-- [Nómina y libro mayor de Carrera](/es/career-payroll-ledger)
-- [Mi empresa](/es/career-company)
-- [Fatiga en Carrera](/es/career-fatigue)
-- [Base y ubicación actual en Carrera](/es/career-base-location)
-- [Economía de Carrera y niveles de aerolínea](/es/career-economy-tiers)
+<CardGroup cols={2}>
+  <Card title="Finanzas de Carrera" icon="wallet" href="/es/career-finance">
+    Saldo, préstamos, propiedades e inversiones.
+  </Card>
+  <Card title="Nómina y libro mayor de Carrera" icon="receipt" href="/es/career-payroll-ledger">
+    Tu pago semanal y cada movimiento del libro mayor.
+  </Card>
+  <Card title="Mi empresa" icon="building-2" href="/es/career-company">
+    El paquete de tu empleador y la afiliación al sindicato.
+  </Card>
+  <Card title="Fatiga en Carrera" icon="battery-low" href="/es/career-fatigue">
+    Cómo el descanso y la recuperación afectan tu vuelo.
+  </Card>
+  <Card title="Base y ubicación actual en Carrera" icon="map-pin" href="/es/career-base-location">
+    Cambiar de base y lo que cambia.
+  </Card>
+  <Card title="Economía de Carrera y niveles de aerolíneas" icon="calculator" href="/es/career-economy-tiers">
+    Las reglas completas de economía detrás de tu paquete.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: Efeitos da pontuação na Carreira
 description: Entenda como as pontuações dos voos afetam treinamento, reputação, cheques em rota, advertências, fadiga e a progressão da Carreira.
+icon: "target"
+sidebarTitle: "Efeitos da pontuação"
 ---
 
 O Modo Carreira usa a pontuação de voo do FlyHub como parte da progressão.
@@ -30,7 +32,9 @@ Os contratos de treinamento exigem uma média mínima de pontuação.
 
 Se a sua média de treinamento ficar abaixo do requisito do contrato, você pode reprovar no programa de treinamento.
 
+<Tip>
 Sempre confira o contrato antes de começar. A dificuldade inicial e o tipo da oferta podem mudar a média exigida.
+</Tip>
 
 Veja [Habilitações de tipo e treinamento da Carreira](/pt-BR/career-type-ratings-training).
 
@@ -46,7 +50,9 @@ Veja [Conformidade da Carreira](/pt-BR/career-compliance).
 
 Os cheques em rota são mais rigorosos que os voos normais.
 
+<Note>
 Um cheque em rota precisa de nota maior que 9,0/10 para ser aprovado.
+</Note>
 
 Um comandante checador voa em um voo a cada 20 voos da Carreira. Se essa avaliação ficar abaixo da nota, o comandante voa no seu próximo voo novamente, sem custo. Uma segunda falha deixa você em solo até pagar uma recertificação em simulador. Veja [Conformidade da Carreira](/pt-BR/career-compliance).
 
@@ -58,7 +64,9 @@ A fadiga da Carreira se baseia no tempo de voo real registrado, na atividade rec
 
 As penalidades por fadiga afetam apenas a pontuação da Carreira e são limitadas a 4 pontos. O FlyHub não aplica uma penalidade rígida separada por quantidade de voos; os voos recentes importam pelo próprio índice de fadiga.
 
+<Warning>
 Isso pode prejudicar treinamento, cheques em rota, desempenho semanal e reputação. Quando um comandante checador estiver voando no seu próximo voo, descanse antes.
+</Warning>
 
 Para exemplos e detalhes de recuperação, veja [Fadiga na Carreira](/pt-BR/career-fatigue).
 
@@ -78,7 +86,8 @@ A penalidade de pontualidade na partida é limitada a 2,50 pontos.
 
 Exemplo:
 
-```text
+<CodeGroup>
+```text No horário
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -86,7 +95,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text Atrasado
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -94,15 +103,18 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text Adiantado
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
+<Tip>
 Isso significa que você deve gerar ou importar o OFP antes do voo, revisar o horário OUT planejado e iniciar o voo perto desse horário.
+</Tip>
 
 Para a explicação operacional completa da pontuação, incluindo peso do OFP, combustível, reservas e verificações de táxi, veja [Pontuação e XP](/pt-BR/scoring-xp).
 
@@ -147,3 +159,20 @@ A entrada do voo pode mostrar:
 - Dados de tempo.
 - Eventos do voo.
 - Efeitos na Carreira.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Pontuação e XP" icon="star" href="/pt-BR/scoring-xp">
+    O guia completo de pontuação de voo.
+  </Card>
+  <Card title="Reputação da Carreira" icon="star" href="/pt-BR/career-reputation">
+    Faixas e penalidades exatas de reputação.
+  </Card>
+  <Card title="Conformidade na Carreira" icon="shield-check" href="/pt-BR/career-compliance">
+    Avaliações semanais, advertências e checagens em rota.
+  </Card>
+  <Card title="Fadiga na Carreira" icon="battery-low" href="/pt-BR/career-fatigue">
+    Como a fadiga reduz a sua nota na Carreira.
+  </Card>
+</CardGroup>

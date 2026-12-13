@@ -1,6 +1,8 @@
 ---
 title: Fatigue en Carrière
 description: Comprenez comment la fatigue en Carrière s'accumule, récupère et affecte le score.
+icon: "battery-low"
+sidebarTitle: "Fatigue"
 ---
 
 Le mode Carrière inclut un système de fatigue conçu pour simuler la charge de travail opérationnelle et décourager le surmenage irréaliste, tout en permettant aux pilotes actifs de voler souvent.
@@ -16,7 +18,9 @@ Le système est conçu pour fonctionner équitablement pour :
 - Les utilisateurs occasionnels.
 - Les utilisateurs très actifs.
 
+<Info>
 Les pénalités de fatigue n'affectent que le score Carrière et sont plafonnées à 4 points au maximum.
+</Info>
 
 ## Fonctionnement de la fatigue
 
@@ -89,7 +93,9 @@ Exemple :
 - Le vol terminé conserve l'état de départ avec lequel il a commencé.
 - Le score Carrière futur peut être affecté si vous continuez à voler sans assez de repos.
 
+<Tip>
 Cela rend la fatigue prévisible : l'état affiché sur le tableau de bord avant le départ est celui utilisé pour le score de fatigue de ce vol.
+</Tip>
 
 ## Temps réel et vitesse de simulation
 
@@ -117,7 +123,9 @@ La fatigue augmente plus rapidement lorsque :
 - L'activité Carrière est excessive sur plusieurs jours consécutifs.
 - Vous vous mettez vous-même en service depuis la réserve. Le premier tronçon de cet appel ajoute 4 points de fatigue supplémentaires.
 
+<Tip>
 Attendre que les Opérations vous appellent depuis la réserve fonctionne à l'inverse : le premier tronçon de cet appel ajoute 2 points de fatigue en moins. Voir [Réserve en Carrière](/fr/career-reserve).
+</Tip>
 
 **Reposé à domicile** offre le même soulagement. Si vous vous reposez au moins 10 heures à votre base avant un départ, ce vol ajoute 2 points de fatigue en moins. Cela ne se cumule pas avec un rapport de réserve reposé, et cela ne fait jamais descendre la fatigue d'un vol en dessous de zéro. Les détails de fatigue du vol affichent **Reposé à domicile** comme raison. Voir [Reposé à domicile](/fr/career-base-location).
 
@@ -195,11 +203,9 @@ Ces exemples utilisent des valeurs approximatives issues du réglage actuel de l
 
 ### Pilote occasionnel
 
-Scénario :
+**Scénario :** Un vol Carrière de 2 heures par jour pendant 3 jours.
 
-Un vol Carrière de 2 heures par jour pendant 3 jours.
-
-Résultat :
+**Résultat :**
 
 | Jour | Fatigue au départ | Fatigue après le vol | Pénalité |
 | --- | ---: | ---: | ---: |
@@ -211,11 +217,9 @@ Le repos entre les jours élimine entièrement la petite quantité de fatigue. L
 
 ### Journée régionale normale
 
-Scénario :
+**Scénario :** 6 vols d'une heure dans une journée, avec des rotations de 45 minutes.
 
-6 vols d'une heure dans une journée, avec des rotations de 45 minutes.
-
-Résultat :
+**Résultat :**
 
 | Moment de la journée | Fatigue approx. |
 | --- | ---: |
@@ -223,19 +227,15 @@ Résultat :
 | Après le tronçon 3 | 3.8 |
 | Après le tronçon 6 | 7.3 |
 
-Pénalité :
-
-0 point.
+**Pénalité :** 0 point.
 
 Une journée régionale chargée doit rester viable. La fatigue monte, mais elle reste en dessous de la plage d'avertissement seul.
 
 ### Journée régionale serrée
 
-Scénario :
+**Scénario :** 8 vols courts de 45 minutes, avec des rotations de 25 minutes.
 
-8 vols courts de 45 minutes, avec des rotations de 25 minutes.
-
-Résultat :
+**Résultat :**
 
 | Moment de la journée | Fatigue approx. |
 | --- | ---: |
@@ -244,19 +244,15 @@ Résultat :
 | Après le tronçon 6 | 9.1 |
 | Après le tronçon 8 | 12.2 |
 
-Pénalité :
-
-0 point.
+**Pénalité :** 0 point.
 
 C'est une journée exigeante : le pilote atteint la plage d'avertissement, mais le système laisse suffisamment de marge pour des opérations court-courriers réalistes.
 
 ### Enchaînement de sauts courts
 
-Scénario :
+**Scénario :** 14 vols de trente minutes, avec des rotations de 10 minutes.
 
-14 vols de trente minutes, avec des rotations de 10 minutes.
-
-Résultat :
+**Résultat :**
 
 | Moment de la session | Fatigue approx. |
 | --- | ---: |
@@ -265,19 +261,15 @@ Résultat :
 | Après le tronçon 12 | 24.6 |
 | Après le tronçon 14 | 28.8 |
 
-Pénalité :
-
-Les vols suivants reçoivent des déductions de fatigue qui commencent petites et atteignent environ -2.3 points au dernier tronçon.
+**Pénalité :** Les vols suivants reçoivent des déductions de fatigue qui commencent petites et atteignent environ -2.3 points au dernier tronçon.
 
 C'est le genre de schéma que la fatigue est censée décourager : beaucoup de vols courts avec presque aucun repos entre eux.
 
 ### Un long-courrier par jour
 
-Scénario :
+**Scénario :** Un long-courrier de 14 heures par jour pendant 5 jours.
 
-Un long-courrier de 14 heures par jour pendant 5 jours.
-
-Résultat :
+**Résultat :**
 
 | Jour | Repos avant le vol | Fatigue au départ | Fatigue après le vol | Pénalité |
 | --- | ---: | ---: | ---: | ---: |
@@ -287,19 +279,15 @@ Résultat :
 | 4 | 10 h | 8.0 | 19.0 | 0 |
 | 5 | 10 h | 11.0 | 22.0 | 0 |
 
-Résultat :
-
-Aucune déduction de fatigue pendant la semaine de 5 jours.
+**Résultat :** Aucune déduction de fatigue pendant la semaine de 5 jours.
 
 Le pilote accumule clairement de la fatigue en fin de semaine, mais un long-courrier par jour reste jouable. Un week-end de repos normal élimine entièrement ce type de fatigue.
 
 ### Un long-courrier par jour à vitesse de simulation élevée
 
-Scénario :
+**Scénario :** Un long-courrier planifié de 14 heures par jour à 4× de vitesse de simulation pendant 5 jours.
 
-Un long-courrier planifié de 14 heures par jour à 4× de vitesse de simulation pendant 5 jours.
-
-Résultat :
+**Résultat :**
 
 | Jour | Temps réel suivi | Repos avant le jour suivant | Fatigue au départ | Fatigue après le vol | Pénalité |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -313,11 +301,9 @@ La vitesse de simulation ajoute bien de la pression, car 14 heures planifiées s
 
 ### Deux long-courriers à vitesse de simulation élevée par jour
 
-Scénario :
+**Scénario :** Deux long-courriers planifiés de 14 heures par jour à 4× de vitesse de simulation, espacés d'environ 12 heures.
 
-Deux long-courriers planifiés de 14 heures par jour à 4× de vitesse de simulation, espacés d'environ 12 heures.
-
-Résultat après 7 jours :
+**Résultat après 7 jours :**
 
 - Fatigue finale : environ 19.4.
 - Départs pénalisés : 0 sur 14.
@@ -333,13 +319,9 @@ L'espacement compte. La vitesse de simulation est autorisée, mais enchaîner de
 
 ### Enchaînement extrême de long-courriers
 
-Scénario :
+**Scénario :** Deux long-courriers de 14 heures par jour à vitesse normale.
 
-Deux long-courriers de 14 heures par jour à vitesse normale.
-
-Résultat :
-
-Ce n'est pas physiquement possible dans une journée normale, car cela nécessite 28 heures de vol réel suivi par jour.
+**Résultat :** Ce n'est pas physiquement possible dans une journée normale, car cela nécessite 28 heures de vol réel suivi par jour.
 
 S'ils sont enchaînés comme 14 long-courriers consécutifs de 14 heures :
 
@@ -351,7 +333,26 @@ C'est le type de charge de travail contre lequel le système de fatigue est con�
 
 ## Notes importantes
 
+<Note>
 - La fatigue n'est pas censée empêcher les utilisateurs de voler.
 - Le système est conçu pour créer des conséquences opérationnelles souples plutôt que des restrictions strictes.
 - La récupération de la fatigue repose entièrement sur le temps réel passé loin des vols Carrière.
 - Le système peut continuer à évoluer au fil de l'expansion du mode Carrière.
+</Note>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Vie de pilote et opérations personnelles" icon="house" href="/fr/career-pilot-life">
+    Logement, repas et trajets qui influencent la récupération.
+  </Card>
+  <Card title="Compétences Carrière" icon="sparkles" href="/fr/career-skills">
+    Compétences de récupération et de bien-être.
+  </Card>
+  <Card title="Réserve en Carrière" icon="phone-call" href="/fr/career-reserve">
+    Comment les appels de réserve modifient la fatigue du premier tronçon.
+  </Card>
+  <Card title="Effets du score" icon="gauge" href="/fr/career-scoring-effects">
+    Comment la Carrière ajuste votre score de vol.
+  </Card>
+</CardGroup>

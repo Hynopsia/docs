@@ -1,6 +1,8 @@
 ---
 title: "VIP Ops"
 description: "Use o FlyHub VIP Ops para missões do Quadro de fretamentos, fretamentos de eventos reais, cadeias com várias etapas, clientes recorrentes, solicitações manuais VIP, matrículas privadas e progressão VIP."
+icon: "gem"
+sidebarTitle: "VIP Ops"
 ---
 
 O VIP Ops é um recurso premium do Voo Livre para operações de fretamento privado.
@@ -9,9 +11,9 @@ Use quando quiser missões de clientes, reputação de fretamento, clientes reco
 
 ## Acesso
 
-O VIP Ops exige o plano Captain.
-
-Usuários gratuitos veem um estado bloqueado de recurso premium.
+<Info>
+O VIP Ops exige o plano Captain. Usuários gratuitos veem um estado bloqueado de recurso premium.
+</Info>
 
 Usuários premium veem duas abas principais:
 
@@ -87,15 +89,20 @@ Os detalhes expandidos podem mostrar o briefing da missão, o contexto do client
 
 ## Aceitando uma missão VIP
 
-1. Abra o VIP Ops.
-2. Escolha Quadro de fretamentos.
-3. Revise o mapa e a lista de missões.
-4. Clique em Aceitar ou Pegar em uma missão.
-5. Revise a caixa de diálogo Aceitar fretamento VIP.
-6. Escolha uma aeronave do catálogo de aeronaves do FlyHub.
-7. Clique em Aceitar fretamento.
-8. O FlyHub adiciona a missão em Meus voos.
-9. Inicie o voo em Meus voos.
+<Steps>
+  <Step title="Abra o Quadro de fretamentos">
+    Abra o VIP Ops, escolha **Quadro de fretamentos** e revise o mapa e a lista de missões.
+  </Step>
+  <Step title="Escolha uma missão">
+    Clique em **Aceitar** ou **Pegar** em uma missão e revise a caixa de diálogo Aceitar fretamento VIP.
+  </Step>
+  <Step title="Escolha uma aeronave">
+    Escolha uma aeronave do catálogo de aeronaves do FlyHub e clique em **Aceitar fretamento**. O FlyHub adiciona a missão em Meus voos.
+  </Step>
+  <Step title="Voe">
+    Inicie o voo em [Meus voos](/pt-BR/my-flights).
+  </Step>
+</Steps>
 
 ## Regras de bloqueio do quadro
 
@@ -103,7 +110,9 @@ As missões do quadro VIP usam um bloqueio de reserva ao vivo.
 
 Se você já tiver uma missão ou cadeia ativa no quadro, o quadro pode mostrar um estado de bloqueio e impedir outra missão do quadro.
 
+<Note>
 Os voos VIP manuais são separados do bloqueio do quadro.
+</Note>
 
 ## Fretamentos de eventos
 
@@ -123,15 +132,25 @@ O FlyHub publica um novo conjunto de eventos a cada poucos dias. Cada evento rec
 
 ### Reservando um fretamento de evento
 
-1. Abra o VIP Ops.
-2. Escolha Quadro de fretamentos.
-3. Abra a aba Eventos ou clique em uma rota de evento no mapa.
-4. Clique em Escolher jato no evento.
-5. Escolha um operador de jatos executivos do FlyHub e uma aeronave. Você pode filtrar a lista por operador.
-6. Se quiser, troque a aeronave que vai voar. O seletor sugere primeiro a frota do operador escolhido, e você pode pesquisar no catálogo completo de aeronaves.
-7. Se quiser, informe um número de voo. Deixe em branco para usar o número de escala do operador para a rota, quando existir.
-8. Confirme com Voar com o operador.
-9. O FlyHub adiciona o fretamento em Meus voos.
+<Steps>
+  <Step title="Abra a aba Eventos">
+    Abra o VIP Ops, escolha **Quadro de fretamentos** e abra a aba **Eventos** ou clique em uma rota de evento no mapa.
+  </Step>
+  <Step title="Clique em Escolher jato">
+    Clique em **Escolher jato** no evento.
+  </Step>
+  <Step title="Escolha operador e aeronave">
+    Escolha um operador de jatos executivos do FlyHub e uma aeronave. Você pode filtrar a lista por operador.
+
+    Se quiser, troque a aeronave que vai voar. O seletor sugere primeiro a frota do operador escolhido, e você pode pesquisar no catálogo completo de aeronaves.
+  </Step>
+  <Step title="Defina um número de voo (opcional)">
+    Se quiser, informe um número de voo. Deixe em branco para usar o número de escala do operador para a rota, quando existir.
+  </Step>
+  <Step title="Confirme">
+    Confirme com **Voar com** o operador. O FlyHub adiciona o fretamento em Meus voos.
+  </Step>
+</Steps>
 
 ### Escolhendo o jato certo
 
@@ -174,16 +193,20 @@ Elas podem representar cadeias de rotas ou cadeias de eventos sazonais.
 
 ## Aceitando uma cadeia
 
-1. Abra o VIP Ops.
-2. Escolha Quadro de fretamentos.
-3. Abra Multietapas.
-4. Revise a rota e as etapas da cadeia.
-5. Selecione a cadeia.
-6. Clique na ação de aceitar a cadeia.
-7. Revise a caixa de diálogo Colocar a cadeia completa na fila.
-8. Escolha um tipo de aeronave para a cadeia inteira.
-9. Confirme a cadeia.
-10. O FlyHub adiciona todas as etapas da cadeia em Meus voos, em ordem.
+<Steps>
+  <Step title="Abra Multietapas">
+    Abra o VIP Ops, escolha **Quadro de fretamentos** e abra **Multietapas**.
+  </Step>
+  <Step title="Selecione uma cadeia">
+    Revise a rota e as etapas da cadeia, selecione a cadeia e clique na ação de aceitar a cadeia.
+  </Step>
+  <Step title="Escolha um tipo de aeronave">
+    Revise a caixa de diálogo Colocar a cadeia completa na fila e escolha um tipo de aeronave para a cadeia inteira.
+  </Step>
+  <Step title="Confirme a cadeia">
+    Confirme a cadeia. O FlyHub adiciona todas as etapas da cadeia em Meus voos, em ordem.
+  </Step>
+</Steps>
 
 ## Regras das cadeias
 
@@ -210,19 +233,25 @@ Missões de clientes recorrentes podem representar:
 - Continuações.
 - Voos por indicação.
 
+<Note>
 As solicitações podem expirar, e as solicitações urgentes têm janelas mais curtas.
+</Note>
 
 ## Concluindo voos VIP
 
 Voos VIP são voados em Meus voos, como as outras reservas de Voo Livre.
 
-1. Aceite ou crie uma reserva VIP.
-2. Abra Meus voos.
-3. Inicie o voo.
-4. Voe online ou offline.
-5. Finalize o voo.
-6. O FlyHub salva o resultado.
-7. A progressão VIP é atualizada, se aplicável.
+<Steps>
+  <Step title="Reserve">
+    Aceite ou crie uma reserva VIP.
+  </Step>
+  <Step title="Comece por Meus voos">
+    Abra Meus voos e inicie o voo.
+  </Step>
+  <Step title="Voe e finalize">
+    Voe online ou offline e depois finalize o voo. O FlyHub salva o resultado e a progressão VIP é atualizada, se aplicável.
+  </Step>
+</Steps>
 
 A progressão VIP pode afetar:
 
@@ -233,13 +262,15 @@ A progressão VIP pode afetar:
 - Períodos de espera.
 - Solicitações de acompanhamento.
 
+<Tip>
 Voos suaves e confiáveis melhoram o relacionamento VIP. Voos ruins, quedas e cancelamentos podem reduzir os valores de relacionamento ou criar períodos de espera.
+</Tip>
 
 ## Voo VIP manual
 
 O Voo VIP manual permite que usuários premium criem operações VIP fora do Quadro de fretamentos.
 
-Ele tem dois modos:
+Ele tem três modos:
 
 - Solicitação manual.
 - Weather Scout.
@@ -255,16 +286,20 @@ Ele tem dois modos:
 
 A Solicitação manual pesquisa horários reserváveis para VIP.
 
-1. Abra o VIP Ops.
-2. Escolha Voo VIP manual.
-3. Escolha Solicitação manual.
-4. Defina filtros de rota, distância, operador, aeronave ou horário de voo.
-5. Clique em Pesquisar.
-6. Revise as linhas de horários.
-7. Clique em Reservar.
-8. Escolha uma aeronave sugerida ou outra aeronave do catálogo.
-9. Confirme a solicitação.
-10. Abra Meus voos.
+<Steps>
+  <Step title="Abra a Solicitação manual">
+    Abra o VIP Ops, escolha **Voo VIP manual** e depois **Solicitação manual**.
+  </Step>
+  <Step title="Pesquise">
+    Defina filtros de rota, distância, operador, aeronave ou horário de voo e clique em **Pesquisar**.
+  </Step>
+  <Step title="Reserve um horário">
+    Revise as linhas de horários e clique em **Reservar**. Escolha uma aeronave sugerida ou outra aeronave do catálogo e confirme a solicitação.
+  </Step>
+  <Step title="Abra Meus voos">
+    Abra Meus voos para voar.
+  </Step>
+</Steps>
 
 A Solicitação manual VIP é útil quando você quer uma operação VIP baseada em horários, em vez de uma missão do quadro.
 
@@ -274,17 +309,23 @@ O Weather Scout pesquisa horários de Solicitação manual VIP pelo clima METAR 
 
 Use quando quiser uma rota VIP com um estilo de clima específico, como uma saída VFR limpa, uma chegada desafiadora, rajadas, baixa visibilidade, neblina, neve, chuva, tempestade ou uma rota que toque cenários escaneados.
 
-1. Abra o VIP Ops.
-2. Escolha Voo VIP manual.
-3. Escolha Weather Scout.
-4. Selecione um Perfil de clima, um Alvo de clima e os filtros de condição obrigatórios.
-5. Se precisar, defina operadores VIP, aeronaves, aeroportos, distância, tempo de bloco ou preferência de cenário.
-6. Clique em Pesquisar rotas VIP por clima.
-7. Revise os cartões de rota ranqueados.
-8. Confira os resumos de METAR de origem e de chegada.
-9. Carregue os TAFs se quiser contexto de previsão.
-10. Escolha uma aeronave e clique em Reservar.
-11. Abra Meus voos.
+<Steps>
+  <Step title="Abra o Weather Scout">
+    Abra o VIP Ops, escolha **Voo VIP manual** e depois **Weather Scout**.
+  </Step>
+  <Step title="Defina o tempo que você quer">
+    Selecione um Perfil de clima, um Alvo de clima e os filtros de condição obrigatórios.
+  </Step>
+  <Step title="Refine a busca">
+    Se precisar, defina operadores VIP, aeronaves, aeroportos, distância, tempo de bloco ou preferência de cenário e clique em **Pesquisar rotas VIP por clima**.
+  </Step>
+  <Step title="Revise os resultados">
+    Revise os cartões de rota ranqueados e confira os resumos de METAR de origem e de chegada. Carregue os TAFs se quiser contexto de previsão.
+  </Step>
+  <Step title="Reserve">
+    Escolha uma aeronave, clique em **Reservar** e depois abra Meus voos.
+  </Step>
+</Steps>
 
 O Weather Scout VIP reserva pelo mesmo sistema de reserva da Solicitação manual VIP.
 
@@ -298,16 +339,20 @@ Para o guia completo da pesquisa baseada em clima, veja [Weather Scout](/pt-BR/w
 
 O Construtor de voo cria um voo VIP do zero.
 
-1. Abra o VIP Ops.
-2. Escolha Voo VIP manual.
-3. Escolha Construtor de voo.
-4. Selecione o modo Companhia VIP ou Matrícula privada.
-5. Escolha origem e destino.
-6. Escolha a aeronave.
-7. Revise os avisos de prévia.
-8. Preencha os campos específicos do modo.
-9. Crie o voo VIP.
-10. Abra Meus voos.
+<Steps>
+  <Step title="Abra o Construtor de voo">
+    Abra o VIP Ops, escolha **Voo VIP manual** e depois **Construtor de voo**.
+  </Step>
+  <Step title="Escolha um modo">
+    Selecione o modo Companhia VIP ou Matrícula privada.
+  </Step>
+  <Step title="Defina rota e aeronave">
+    Escolha origem e destino e depois a aeronave. Revise os avisos de prévia.
+  </Step>
+  <Step title="Crie o voo">
+    Preencha os campos específicos do modo, crie o voo VIP e depois abra Meus voos.
+  </Step>
+</Steps>
 
 ## Modo Companhia VIP
 
@@ -372,3 +417,20 @@ Regras das matrículas:
 - Cancelar uma cadeia VIP quando você só queria parar uma etapa.
 - Esquecer que os voos VIP também começam em Meus voos.
 - Usar o Voo VIP manual quando queria um voo manual comum.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Voos manuais" icon="pencil-line" href="/pt-BR/manual-flights">
+    Rotas premium personalizadas fora do VIP Ops.
+  </Card>
+  <Card title="Weather Scout" icon="cloud-sun" href="/pt-BR/weather-scout">
+    O guia completo de busca por clima.
+  </Card>
+  <Card title="Meus voos" icon="list-checks" href="/pt-BR/my-flights">
+    Onde toda reserva VIP é iniciada.
+  </Card>
+  <Card title="Preços e planos" icon="credit-card" href="/pt-BR/pricing-plans">
+    O que o Captain inclui.
+  </Card>
+</CardGroup>

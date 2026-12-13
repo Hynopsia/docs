@@ -1,9 +1,9 @@
 ---
 title: Eventos de Virtual Airlines
 description: Encuentra eventos de vuelo en línea y reserva una operación compatible de Virtual Airlines.
+icon: "party-popper"
+sidebarTitle: "Eventos"
 ---
-
-# Eventos
 
 La página de Eventos de VA lista los próximos eventos de VATSIM e IVAO y te ayuda a convertir una ruta de evento en un vuelo de Virtual Airlines.
 
@@ -13,13 +13,23 @@ Los eventos se muestran para los próximos siete días. Selecciona un evento par
 
 ## Reservar un vuelo de evento
 
-1. Abre los detalles del evento.
-2. Elige una intención de ruta.
-3. Selecciona **Continuar al Despacho de VA**.
-4. Confirma el tipo de operación y la aerolínea.
-5. Elige una aeronave y una carga elegibles.
-6. Revisa la ruta y el contexto del evento.
-7. Selecciona **Reservar** y continúa en Mis vuelos.
+<Steps>
+  <Step title="Abre el evento">
+    Abre los detalles del evento y elige una intención de ruta.
+  </Step>
+  <Step title="Continúa a Despacho">
+    Selecciona **Continuar al Despacho de VA** y luego confirma el tipo de operación y la aerolínea.
+  </Step>
+  <Step title="Elige aeronave y carga de pago">
+    Elige una aeronave y una carga elegibles.
+  </Step>
+  <Step title="Revisa">
+    Revisa la ruta y el contexto del evento.
+  </Step>
+  <Step title="Reserva">
+    Selecciona **Reservar** y continúa en Mis vuelos.
+  </Step>
+</Steps>
 
 El evento aporta o bloquea la ruta para que el vuelo resultante siga asociado a la actividad. Una reserva de evento normalmente contiene un tramo de vuelo libre.
 
@@ -27,7 +37,9 @@ El evento aporta o bloquea la ruta para que el vuelo resultante siga asociado a 
 
 Necesitas una membresía de Virtual Airlines y una aerolínea y una aeronave que puedan operar la ruta. La ventana de reserva se abre una hora antes del evento y se cierra tres horas después de que termina. Una intención de ruta entre aeropuertos puede incluir hasta 16 aeropuertos.
 
+<Note>
 Si un evento ya se finalizó o sus datos del proveedor no están disponibles, algunas intenciones de ruta pueden no ser reservables. Lee el estado actual del evento que muestra la página.
+</Note>
 
 ## Estados vacíos y de error
 
@@ -35,4 +47,13 @@ Puede que no haya eventos en los próximos siete días, o que un evento no tenga
 
 ## Economía y resultados del evento
 
-Un evento puede bloquear su ruta, su horario, su aeronave o su carga. Trata la cotización del Despacho como la oportunidad específica del evento, luego usa [Del despacho a la liquidación](./flight-lifecycle) para entender la validación, y [Economía y precios de Virtual Airlines](./economy-and-pricing) para entender qué carga genera realmente ingresos.
+Un evento puede fijar su ruta, horario, aeronave o carga de pago. Toma su cotización de Despacho como la oportunidad propia del evento y luego usa Del despacho a la liquidación para entender la validación, y Economía y precios de Virtual Airlines para entender qué carga de pago genera ingresos de verdad.
+
+<CardGroup cols={2}>
+  <Card title="Del despacho a la liquidación" icon="route" href="/es/virtual-airlines/flight-lifecycle">
+    Cómo funciona la validación.
+  </Card>
+  <Card title="Economía y precios de los billetes" icon="coins" href="/es/virtual-airlines/economy-and-pricing">
+    Qué carga de pago genera ingresos de verdad.
+  </Card>
+</CardGroup>

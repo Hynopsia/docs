@@ -1,65 +1,85 @@
 ---
 title: "Erste Schritte"
+sidebarTitle: "Dein erster Flug"
 description: "Richte FlyHub ein, buche deine erste Route und schließe deinen ersten Flug ab."
+icon: "rocket"
 ---
 
-Diese Anleitung führt dich durch den normalen Ablauf des ersten Fluges für einen neuen FlyHub-Piloten.
+Diese Anleitung führt dich durch deinen ersten FlyHub-Flug, von der Registrierung bis zum Flugbuch.
 
-Diese Seite gilt für den Modus Freier Flug. Wenn du eine strukturierte Pilotenentwicklung willst, lies zuerst [Spielmodi](/de/game-modes) und [Karrieremodus](/de/career-mode).
+<Note>
+Diese Seite gilt für den Modus Freier Flug. Wenn du eine strukturierte Pilotenkarriere willst, lies zuerst [Spielmodi](/de/game-modes) und [Karrieremodus](/de/career-mode).
+</Note>
 
-## Konto erstellen
+<Steps>
+  <Step title="Konto erstellen">
+    Öffne FlyHub und erstelle ein Konto. Dein Pilotenprofil startet im Rang Cadet und beginnt, XP, Flüge, Distanz und Landeleistung zu erfassen.
 
-<Frame>
-  ![Screenshot 2026 05 02 192514](/images/Screenshot-2026-05-02-192514.png)
-</Frame>
+    <Frame>
+      ![Screenshot 2026 05 02 192514](/images/Screenshot-2026-05-02-192514.png)
+    </Frame>
+  </Step>
 
-Öffne FlyHub und erstelle ein Konto. Dein Pilotenprofil startet im Rang Cadet und beginnt, XP, Flüge, Distanz und Landeleistung zu erfassen.
+  <Step title="Tracking-Modus wählen">
+    Wähle den Modus, der zu deinem Simulator-Setup passt:
 
-## Wähle deinen Tracking-Modus
+    | Setup | Nutze diesen Modus |
+    | --- | --- |
+    | PC mit Microsoft Flight Simulator | Online-Telemetrie |
+    | PC mit X-Plane 12 | Online-Telemetrie nach Installation des Plugins |
+    | Xbox oder PlayStation | Manuell/Offline |
+    | PC ohne Telemetrie | Manuell/Offline |
 
-Wähle den Modus, der zu deinem Simulator-Setup passt:
+    <Frame>
+      ![Tracking-Methode](/images/tracking-method.png)
+    </Frame>
 
-Den vollständigen Vergleich findest du unter [Tracking-Methoden](/de/tracking-methods).
+    Den vollständigen Vergleich findest du unter [Tracking-Methoden](/de/tracking-methods).
+  </Step>
 
-| Setup | Nutze diesen Modus |
-| --- | --- |
-| PC mit Microsoft Flight Simulator | Online-Telemetrie |
-| PC mit X-Plane 12 | Online-Telemetrie nach Installation des Plugins |
-| Xbox oder PlayStation | Manuell/Offline |
-| PC ohne Telemetrie | Manuell/Offline |
+  <Step title="Desktop-App installieren">
+    Die Desktop-App wird PC-Piloten empfohlen, weil sie FlyHub mit dem Simulator verbindet. Microsoft Flight Simulator nutzt SimConnect. X-Plane nutzt das FlyHub-Plugin.
 
-<Frame>
-  ![Tracking-Methode](/images/tracking-method.png)
-</Frame>
+    Konsolen-Piloten können diesen Schritt überspringen und Flüge manuell abschließen. Siehe [Desktop-App installieren](/de/installing-desktop).
+  </Step>
 
-## Desktop-App installieren
+  <Step title="Flug buchen">
+    1. Öffne [Flugpläne](/de/schedules) oder [Meine Flüge](/de/my-flights).
+    2. Wähle eine Route.
+    3. Wähle ein Flugzeug, wenn du dazu aufgefordert wirst.
+    4. Buche den Flug.
+    5. Prüfe, ob er in Meine Flüge erscheint.
 
-Die Desktop-App wird PC-Piloten empfohlen, weil sie FlyHub mit dem Simulator verbindet. Microsoft Flight Simulator nutzt SimConnect. X-Plane nutzt das FlyHub-Plugin.
+    <Frame>
+      ![Meine Flüge](/images/my-flights.png)
+    </Frame>
+  </Step>
 
-Konsolen-Piloten können FlyHub trotzdem über manuelles oder Offline-Abschließen nutzen.
+  <Step title="Vor dem Abflug starten">
+    Starte den Flug in FlyHub, bevor du abfliegst. Für Online-Telemetrie spawnst du am Abflughafen und lässt FlyHub während des Fluges geöffnet.
+  </Step>
 
-## Flug buchen
-
-1. Öffne Flugpläne oder Meine Flüge.
-2. Wähle eine Route.
-3. Wähle ein Flugzeug, wenn du dazu aufgefordert wirst.
-4. Buche den Flug.
-5. Prüfe, ob er in Meine Flüge erscheint.
-   <Frame>
-     ![Meine Flüge](/images/my-flights.png)
-   </Frame>
-
-## Vor dem Abflug starten
-
-Starte den Flug in FlyHub, bevor du abfliegst. Für Online-Telemetrie spawnst du am Abflughafen und lässt FlyHub während des Fluges geöffnet.
-
-## Nach der Landung beenden
-
-Schließe den Flug in FlyHub, nachdem du gelandet und zum Gate gerollt bist. FlyHub speichert den Logbucheintrag, berechnet deine Bewertung und vergibt XP.
+  <Step title="Nach der Ankunft beenden">
+    Schließe den Flug in FlyHub, nachdem du gelandet und zum Gate gerollt bist. FlyHub speichert den Flugbucheintrag, berechnet deine Bewertung und vergibt XP. Siehe [Bewertung und XP](/de/scoring-xp).
+  </Step>
+</Steps>
 
 ## Häufige Fehler beim ersten Flug
 
+<Warning>
 - Den Simulator-Flug starten, aber vergessen, die FlyHub-Buchung zu starten.
 - Das X-Plane-Plugin installieren, ohne X-Plane neu zu starten.
 - Den Simulator schließen, bevor du den Flug in FlyHub schließt.
 - Den Offline-Modus nutzen, obwohl Online-Telemetrie gewollt war.
+</Warning>
+
+## Nächste Schritte
+
+<CardGroup cols={2}>
+  <Card title="SimBrief-OFP erstellen" icon="file-text" href="/de/simbrief-ofp-generation">
+    Plane Kraftstoff und Nutzlast für deine Buchung.
+  </Card>
+  <Card title="Karrieremodus ausprobieren" icon="briefcase" href="/de/career-mode">
+    Lass dich einstellen, flieg einen Dienstplan und bau deine Pilotenkarriere auf.
+  </Card>
+</CardGroup>

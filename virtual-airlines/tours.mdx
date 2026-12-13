@@ -1,9 +1,9 @@
 ---
 title: Virtual Airlines Tours
 description: Join a Virtual Airlines tour and complete its route one leg at a time.
+icon: "map"
+sidebarTitle: "Tours"
 ---
-
-# Tours
 
 The VA Tours page is a library of tours created for an airline or airline group. It is separate from the general Free Flight Tours page.
 
@@ -15,18 +15,30 @@ Search by title, description, airline, ICAO code, or an airport used by a leg. U
 
 ## Join and fly a tour
 
-1. Open an active tour.
-2. Select **Join Tour** and confirm.
-3. Review the leg list and map.
-4. Choose an available leg.
-5. Select **Book this leg** to open VA Dispatch with the route, operating airline, tour, and aircraft types supplied.
-6. Choose an eligible aircraft, finish the booking, and operate it from My Flights.
+<Steps>
+  <Step title="Join the tour">
+    Open an active tour, select **Join Tour**, and confirm.
+  </Step>
+  <Step title="Choose a leg">
+    Review the leg list and map, then choose an available leg.
+  </Step>
+  <Step title="Open Dispatch">
+    Select **Book this leg** to open VA Dispatch with the route, operating airline, tour, and aircraft types supplied.
+  </Step>
+  <Step title="Book and fly">
+    Choose an eligible aircraft, finish the booking, and operate it from My Flights.
+  </Step>
+</Steps>
 
 **In order** tours unlock legs consecutively. **Any order** tours let you choose any pending leg. A completed leg cannot be booked again, and an active or reserved tour flight must be finished or cancelled before another leg can be booked.
 
 ## Progress and rewards
 
-Progress is not marked manually. A flight advances the tour only after it is completed and accepted, with the tour, leg, route, operating airline, aircraft, dates, and membership matching the requirements. Completing every leg records the tour completion and grants its badge when one is configured.
+<Note>
+Progress is not marked manually. A flight advances the tour only after it is completed and accepted, with the tour, leg, route, operating airline, aircraft, dates, and membership matching the requirements.
+</Note>
+
+Completing every leg records the tour completion and grants its badge when one is configured.
 
 Leaving a tour keeps completed legs but stops new flights from counting until you join again. The tour page can also show custom airline awards; those awards are separate from tour badges.
 
@@ -34,8 +46,22 @@ Leaving a tour keeps completed legs but stops new flights from counting until yo
 
 You need an active membership and an aircraft that belongs to the operating airline and is allowed for the tour. Published tours can contain 1–100 legs and 1–500 eligible aircraft types. Airports must be valid, open, and distinct for each leg. Dates and the operating airline must remain valid.
 
-If there is no active membership, use [Find Airlines](./find-airlines). If no tour is available, the library explains that there are no published tours or no search matches. If a leg is locked, read the reason shown on the leg and complete the required previous leg or enrollment step.
+If there is no active membership, use [Find Airlines](/virtual-airlines/find-airlines). If no tour is available, the library explains that there are no published tours or no search matches. If a leg is locked, read the reason shown on the leg and complete the required previous leg or enrollment step.
 
 ## Tours and the wider economy
 
-A tour is an ordered activity, not a promise that every leg is a profitable standalone route. Its published route and rules can lock the operation, and completion is tracked separately from airline Rewards. Read [From Dispatch to Settlement](./flight-lifecycle) for the shared flight rules and [Virtual Airlines Economy and Ticket Pricing](./economy-and-pricing) for the difference between a tour opportunity and ordinary scheduled demand.
+A tour is an ordered activity, not a promise that every leg is a profitable standalone route. Its published route and rules can lock the operation, and completion is tracked separately from airline Rewards. Read [From Dispatch to Settlement](/virtual-airlines/flight-lifecycle) for the shared flight rules and [Virtual Airlines Economy and Ticket Pricing](/virtual-airlines/economy-and-pricing) for the difference between a tour opportunity and ordinary scheduled demand.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="From Dispatch to Settlement" icon="route" href="/virtual-airlines/flight-lifecycle">
+    Follow a flight from quote to validated result.
+  </Card>
+  <Card title="Economy and Ticket Pricing" icon="coins" href="/virtual-airlines/economy-and-pricing">
+    How FH$, demand, fares, costs, and leases work.
+  </Card>
+  <Card title="Tours and Awards tab" icon="map" href="/virtual-airlines/airline-tours">
+    Tours published by the airline and your progress.
+  </Card>
+</CardGroup>

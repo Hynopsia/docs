@@ -1,23 +1,27 @@
 ---
 title: "Schedules"
 description: "Search current official routes, book flights, generate itineraries, and suggest missing recent routes."
+icon: "calendar-search"
+sidebarTitle: "Schedules"
 ---
 
 <iframe src="https://www.youtube.com/embed/2-IlgTrcdRw" title="YouTube video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
 <iframe src="https://www.youtube.com/embed/JtnQWu_GHqM" title="YouTube video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
-# Schedules
+
 
 Schedules is the main Free Flight page for current official airline routes.
 
 Use it to search routes manually, generate an itinerary, and submit missing recent schedule routes for review.
 
-This page is for Free Flight Mode. Career Mode has its own dispatch flow.
+<Note>
+This page is for Free Flight Mode. Career Mode has its own [dispatch flow](/career-dispatch).
+</Note>
 
 ## Modes
 
-Schedules has two modes:
+Schedules has three modes:
 
 | Mode | Use it when |
 | --- | --- |
@@ -38,7 +42,9 @@ Free users can book routes from:
 
 Premium users can book from all active official FlyHub airlines.
 
+<Info>
 Schedules only uses airlines in the official FlyHub roster. If you want to fly a non-roster airline, use [Manual Flights](/manual-flights) as a premium user.
+</Info>
 
 ## Manual Bid overview
 
@@ -117,15 +123,23 @@ When aircraft filters are selected, FlyHub also checks aircraft-specific flight 
 
 ## Manual Bid step-by-step
 
-1. Open Schedules.
-2. Choose Manual Bid.
-3. Select airlines, aircraft, departure, arrival, distance, or flight time filters.
-4. Click Search Routes.
-5. Review the route results.
-6. Click Book on the route you want.
-7. If the route has multiple aircraft types, choose the aircraft you will fly.
-8. Confirm the booking.
-9. Open My Flights when you are ready to start.
+<Steps>
+  <Step title="Open Manual Bid">
+    Open Schedules and choose **Manual Bid**.
+  </Step>
+  <Step title="Set your filters">
+    Select airlines, aircraft, departure, arrival, distance, or flight time filters.
+  </Step>
+  <Step title="Search routes">
+    Click **Search Routes** and review the route results.
+  </Step>
+  <Step title="Book a route">
+    Click **Book** on the route you want. If the route has multiple aircraft types, choose the aircraft you will fly, then confirm the booking.
+  </Step>
+  <Step title="Fly it from My Flights">
+    Open [My Flights](/my-flights) when you are ready to start.
+  </Step>
+</Steps>
 
 ## Route results
 
@@ -178,7 +192,9 @@ Use these when you want the itinerary to begin or finish at a specific place.
 
 For Roundtrip routing, enter the hub airport.
 
+<Warning>
 Roundtrip itineraries require an even number of legs because each outbound leg needs a return leg.
+</Warning>
 
 ### Avoid round-trip duplicates
 
@@ -234,20 +250,26 @@ You can also choose which scenery sources count, such as MSFS, X-Plane, or manua
 
 ## Scheduler step-by-step
 
-1. Open Schedules.
-2. Choose Scheduler.
-3. Select number of legs.
-4. Choose Random, Continuous, or Roundtrip.
-5. Set start, end, or hub airport if needed.
-6. Choose airlines.
-7. Choose aircraft types if you want to restrict the fleet.
-8. Set distance and flight time ranges.
-9. Add airport rules if needed.
-10. Choose scenery preferences if needed.
-11. Click Generate Itinerary.
-12. Review the generated legs on the map and list.
-13. Select aircraft for any leg that still needs an aircraft choice.
-14. Click Save to My Flights.
+<Steps>
+  <Step title="Open Scheduler">
+    Open Schedules and choose **Scheduler**.
+  </Step>
+  <Step title="Shape the itinerary">
+    Select the number of legs and choose Random, Continuous, or Roundtrip. Set a start, end, or hub airport if needed.
+  </Step>
+  <Step title="Pick airlines and aircraft">
+    Choose airlines. Choose aircraft types if you want to restrict the fleet.
+  </Step>
+  <Step title="Set ranges and rules">
+    Set distance and flight time ranges. Add airport rules and choose scenery preferences if needed.
+  </Step>
+  <Step title="Generate and review">
+    Click **Generate Itinerary** and review the generated legs on the map and list.
+  </Step>
+  <Step title="Save to My Flights">
+    Select aircraft for any leg that still needs an aircraft choice, then click **Save to My Flights**.
+  </Step>
+</Steps>
 
 ## Saving an itinerary
 
@@ -269,29 +291,52 @@ Submit a Schedules suggestion when:
 - The airline is already part of FlyHub's official roster.
 - The route is missing from the latest data update.
 
-Do not use Schedules suggestions for older routes.
-
-Older routes belong in [Historical Routes](/historical-routes).
+<Warning>
+Do not use Schedules suggestions for older routes. Older routes belong in [Historical Routes](/historical-routes).
 
 Do not submit Schedules suggestions for airlines that are not part of FlyHub's official roster. Premium users who want to fly a non-roster airline should use [Manual Flights](/manual-flights).
+</Warning>
 
 ## Suggest a route step-by-step
 
-1. Click Suggest a route.
-2. Enter airline ICAO.
-3. Enter flight number.
-4. Enter origin ICAO.
-5. Enter destination ICAO.
-6. Enter aircraft type or types.
-7. Add a proof link if you have one.
-8. Submit the suggestion.
-
-Admins review suggestions before they appear in FlyHub.
+<Steps>
+  <Step title="Click Suggest a route">
+    Click **Suggest a route**.
+  </Step>
+  <Step title="Enter the route">
+    Enter the airline ICAO, flight number, origin ICAO and destination ICAO.
+  </Step>
+  <Step title="Add aircraft and proof">
+    Enter the aircraft type or types. Add a proof link if you have one.
+  </Step>
+  <Step title="Submit">
+    Submit the suggestion. Admins review suggestions before they appear in FlyHub.
+  </Step>
+</Steps>
 
 ## Common mistakes
 
+<Warning>
 - Suggesting an old route in Schedules instead of Historical Routes.
 - Suggesting a route for an airline that is not in the official FlyHub roster.
 - Forgetting to select aircraft before saving a generated itinerary.
 - Using Roundtrip with an odd number of legs.
 - Excluding the same airport you entered as a departure, arrival, or hub.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Weather Scout" icon="cloud-sun" href="/weather-scout">
+    Find routes by live weather.
+  </Card>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Start the flights you booked.
+  </Card>
+  <Card title="Historical Routes" icon="history" href="/historical-routes">
+    Fly routes that no longer operate.
+  </Card>
+  <Card title="Scenery Scanner" icon="scan-search" href="/scenery-scanner">
+    Prefer airports you have scenery for.
+  </Card>
+</CardGroup>

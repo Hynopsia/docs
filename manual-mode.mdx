@@ -1,6 +1,8 @@
 ---
 title: Manual and Offline Mode
 description: Complete FlyHub flights manually when telemetry is unavailable or when flying on console.
+icon: "wifi-off"
+sidebarTitle: "Manual and offline mode"
 ---
 
 Manual and Offline Mode lets you complete FlyHub flights without live simulator telemetry.
@@ -18,7 +20,9 @@ Use Manual and Offline Mode if:
 - You do not want automatic tracking for this flight.
 - You are flying in a setup where FlyHub Desktop is not available.
 
+<Tip>
 If you fly Microsoft Flight Simulator or X-Plane on PC and telemetry works, use [Online Tracking](/online-tracking) instead.
+</Tip>
 
 ## What offline mode means
 
@@ -44,25 +48,38 @@ You should:
 - Report major issues honestly.
 - Submit the flight after arrival.
 
+<Note>
 Offline mode is built on trust, but FlyHub still checks whether the entry looks realistic.
+</Note>
 
 ## Normal offline flight flow
 
-1. Book or select a flight in FlyHub.
-2. Click Start Flight.
-3. Choose Offline if FlyHub asks for a tracking method.
-4. The Active Flight page opens the offline mission tracker.
-5. Click Start Flight and enter the actual UTC preflight time.
-6. Record pushback when you push back or begin ground movement.
-7. Record takeoff when you depart.
-8. Record required checkpoints during the route.
-9. Record landing after touchdown.
-10. Record parked when you arrive at the gate, stand, ramp, or parking spot.
-11. Open the debrief after the parked check-in is saved.
-12. Enter the requested final details.
-13. Review the XP multiplier and plausibility warning if one appears.
-14. Submit the flight.
-15. Check the saved flight in your logbook.
+<Steps>
+  <Step title="Start the flight offline">
+    Book or select a flight in FlyHub and click Start Flight. Choose Offline if FlyHub asks for a tracking method. The Active Flight page opens the offline mission tracker.
+  </Step>
+  <Step title="Record preflight">
+    Click Start Flight and enter the actual UTC preflight time.
+  </Step>
+  <Step title="Record pushback and takeoff">
+    Record pushback when you push back or begin ground movement. Record takeoff when you depart.
+  </Step>
+  <Step title="Record checkpoints">
+    Record required checkpoints during the route.
+  </Step>
+  <Step title="Record landing and parked">
+    Record landing after touchdown. Record parked when you arrive at the gate, stand, ramp, or parking spot.
+  </Step>
+  <Step title="Complete the debrief">
+    Open the debrief after the parked check-in is saved and enter the requested final details.
+  </Step>
+  <Step title="Review and submit">
+    Review the XP multiplier and plausibility warning if one appears, then submit the flight.
+  </Step>
+  <Step title="Check your logbook">
+    Check the saved flight in your logbook.
+  </Step>
+</Steps>
 
 ## Offline mission check-ins
 
@@ -81,7 +98,9 @@ Required check-ins can include:
 
 FlyHub uses these check-ins to build the offline flight timeline, estimate progress, show the flight on the Live Map when available, and calculate punctuality.
 
+<Warning>
 Check-ins must be recorded in order. FlyHub will not accept a check-in time that is earlier than your previous recorded check-in.
+</Warning>
 
 ## Required route checkpoints
 
@@ -91,7 +110,9 @@ When the OFP route has usable named fixes, FlyHub chooses checkpoints along the 
 
 Record each required checkpoint when you reach it or as close as possible to the actual crossing time.
 
+<Note>
 Required checkpoints matter because they are part of offline punctuality scoring.
+</Note>
 
 ## Optional OFP fixes
 
@@ -107,7 +128,9 @@ During cruise, the offline tracker may offer AFK Cruise Mode.
 
 AFK Cruise Mode pauses checkpoint prompts and can auto-record OFP fixes by dead-reckoning while it is active.
 
+<Tip>
 Use it when you will be away during cruise. Turn it off when you are ready to continue recording the flight normally.
+</Tip>
 
 ## What you enter at the end
 
@@ -137,7 +160,9 @@ Common landing quality values are:
 | Hard | Hard landing. |
 | Crash | The flight ended in a crash. |
 
+<Warning>
 Do not choose Perfect for every flight. FlyHub treats very high manual scores as a normal warning signal because real landings vary.
+</Warning>
 
 ## Reported issues
 
@@ -189,7 +214,9 @@ Trust changes after offline flights.
 | Good realistic landing score | Trust can improve slightly. |
 | Always reporting perfect landings | Does not build trust as strongly. |
 
+<Tip>
 The best way to build trust is to submit realistic flight times, routes, aircraft, and landing results consistently.
+</Tip>
 
 ## Plausibility score
 
@@ -218,6 +245,7 @@ FlyHub may show a plausibility alert before you submit.
 
 This does not always mean you did something wrong. It means the entry deserves a second look.
 
+<Check>
 Check:
 
 - Did you enter the correct flight time?
@@ -227,6 +255,7 @@ Check:
 - Was the landing quality entered honestly?
 
 If the warning is caused by a mistake, correct the entry before submitting.
+</Check>
 
 ## Offline XP multipliers
 
@@ -242,9 +271,11 @@ The multiplier can change depending on trust and plausibility.
 | Questionable plausibility | Reduced below the normal multiplier. |
 | Very suspicious plausibility | Can be reduced heavily. |
 
+<Info>
 Punctuality can add up to an additional 20% when the flight type supports punctuality scoring.
 
 The final offline multiplier is capped so offline flights do not exceed full online XP.
+</Info>
 
 ## Why offline XP is reduced
 
@@ -305,3 +336,20 @@ If you need those features, use Online Tracking.
 - Use realistic aircraft for the route.
 - Correct plausibility warnings before submitting.
 - Use Online Tracking when telemetry is available.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tracking Methods" icon="split" href="/tracking-methods">
+    Compare online and offline tracking.
+  </Card>
+  <Card title="Online Tracking" icon="radio-tower" href="/online-tracking">
+    Full telemetry tracking on PC.
+  </Card>
+  <Card title="Scoring and XP" icon="star" href="/scoring-xp">
+    How flights are scored.
+  </Card>
+  <Card title="Profile and Logbook" icon="book-open" href="/profile-logbook">
+    Where your saved flights appear.
+  </Card>
+</CardGroup>

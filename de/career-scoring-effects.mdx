@@ -1,6 +1,8 @@
 ---
 title: Career-Wertungseffekte
 description: Verstehe, wie Flugwertungen Schulung, Reputation, Line Checks, Verwarnungen, Ermüdung und den Career-Fortschritt beeinflussen.
+icon: "target"
+sidebarTitle: "Wertung und Karriere"
 ---
 
 Der Karrieremodus nutzt die FlyHub-Flugwertung als Teil des Fortschritts.
@@ -30,7 +32,9 @@ Schulungsverträge verlangen einen Mindestdurchschnitt bei der Wertung.
 
 Liegt dein Schulungsdurchschnitt unter der Vertragsvorgabe, kannst du das Schulungsprogramm nicht bestehen.
 
+<Tip>
 Prüfe den Vertrag immer, bevor du startest. Der Schwierigkeitsgrad für Einsteiger und die Angebotsart können den geforderten Durchschnitt ändern.
+</Tip>
 
 Siehe [Karriere-Musterberechtigungen und Training](/de/career-type-ratings-training).
 
@@ -46,9 +50,11 @@ Siehe [Karriere-Regeln](/de/career-compliance).
 
 Line Checks sind strenger als normale Flüge.
 
+<Note>
 Ein Line Check muss mit mehr als 9,0/10 bewertet werden, um zu bestehen.
+</Note>
 
-Ein Prüfkapitän fliegt nach jeweils 20 Career-Flügen eine Etappe mit. Fällt dieser Flug zu schwach aus, fliegt der Prüfkapitän deinen nächsten Flug erneut ohne Kosten mit. Ein zweites Verfehlen setzt dich am Boden, bis du eine Simulator-Wiederholungsprüfung bezahlst. Siehe [Karriere-Regeln](/de/career-compliance).
+Ein Prüfkapitän fliegt nach jeweils 20 Career-Flügen eine Etappe mit. Fällt dieser Flug zu schwach aus, fliegt der Prüfkapitän deinen nächsten Flug erneut ohne Kosten mit. Ein zweites Verfehlen setzt dich am Boden, bis du eine Simulator-Wiederholungsprüfung bezahlst. Siehe [Karriere-Regeln](/de/career-compliance#line-checks).
 
 ## Ermüdungsabzüge
 
@@ -58,7 +64,9 @@ Die Career-Ermüdung beruht auf der realen erfassten Flugzeit, der jüngeren Car
 
 Ermüdungsabzüge wirken nur auf die Career-Wertung und sind auf 4 Punkte begrenzt. FlyHub wendet keinen separaten harten Abzug für die Anzahl der Flüge an; jüngste Flüge wirken über den Ermüdungswert selbst.
 
+<Warning>
 Das kann Schulung, Line Checks, die wöchentliche Leistung und die Reputation schädigen. Wenn ein Prüfkapitän deinen nächsten Flug begleitet, ruh dich vorher aus.
+</Warning>
 
 Beispiele und Erholungsdetails findest du unter [Karriere-Ermüdung](/de/career-fatigue).
 
@@ -78,7 +86,8 @@ Der Abzug für Pünktlichkeit beim Abflug ist auf 2,50 Punkte begrenzt.
 
 Beispiel:
 
-```text
+<CodeGroup>
+```text Pünktlich
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -86,7 +95,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text Verspätet
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -94,17 +103,20 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text Zu früh
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
+<Tip>
 Das heißt: Erzeuge oder importiere das OFP vor dem Flug, prüfe die geplante OUT-Zeit und starte möglichst nah an dieser Zeit.
+</Tip>
 
-Die vollständige betriebliche Wertungserklärung, einschließlich OFP-Gewichtung, Treibstoff, Reserven und Rollkontrollen, findest du unter [Wertung und XP](/de/scoring-xp).
+Die vollständige betriebliche Wertungserklärung, einschließlich OFP-Gewichtung, Treibstoff, Reserven und Rollkontrollen, findest du unter [Wertung und XP](/de/scoring-xp#bewertung-der-betrieblichen-einhaltung).
 
 ## Offline-Tracking
 
@@ -147,3 +159,20 @@ Der Flugeintrag kann zeigen:
 - Zeitdaten.
 - Flugereignisse.
 - Career-Auswirkungen.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Wertung und XP" icon="star" href="/de/scoring-xp">
+    Die vollständige Anleitung zur Flugwertung.
+  </Card>
+  <Card title="Career-Reputation" icon="star" href="/de/career-reputation">
+    Genaue Reputationsschwellen und Abzüge.
+  </Card>
+  <Card title="Karriere-Regeln" icon="shield-check" href="/de/career-compliance">
+    Wochenbewertungen, Verwarnungen und Line Checks.
+  </Card>
+  <Card title="Karriere-Ermüdung" icon="battery-low" href="/de/career-fatigue">
+    Wie Ermüdung deine Career-Wertung senkt.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "我的航班"
 description: "管理你的自由飞行队列，开始航班，恢复中断的航班，调整签派顺序，并取消预订。"
+icon: "list-checks"
+sidebarTitle: "我的航班"
 ---
 
 我的航班是你的自由飞行签派队列。
@@ -56,17 +58,26 @@ FlyHub 将我的航班视为一个有序队列。
 
 ## 开始航班
 
-1. 打开我的航班。
-2. 找到第一个即将进行的预订。
-3. 如有需要，展开该行。
-4. 点击 **开始飞行**。
-5. 如果 FlyHub 询问，请选择 **在线** 或 **离线**。
-6. 可选：将该选择保存为默认追踪模式。
-7. FlyHub 会激活该预订并打开 **当前飞行**。
+<Steps>
+  <Step title="找到第一个即将进行的预订">
+    打开我的航班，找到第一个即将进行的预订。如有需要，展开该行。
+  </Step>
+  <Step title="点击开始飞行">
+    点击 **开始飞行**。
+  </Step>
+  <Step title="选择追踪模式">
+    如果 FlyHub 询问，请选择 **在线** 或 **离线**。可选：将该选择保存为默认追踪模式。
 
-如果你已保存默认追踪模式，FlyHub 可以直接使用该模式。
+    如果你已保存默认追踪模式，FlyHub 可以直接使用该模式。
+  </Step>
+  <Step title="在当前飞行中继续">
+    FlyHub 会激活该预订并打开[当前飞行](/zh-CN/active-flight)。
+  </Step>
+</Steps>
 
+<Tip>
 预订打开后，请在当前飞行中生成 SimBrief OFP。如果机型已保存 SimBrief 自定义机身配置，FlyHub 会在生成 OFP 前询问使用默认配置还是你保存的某个配置。请参阅 [SimBrief 自定义机身配置](/zh-CN/simbrief-custom-profiles)。
+</Tip>
 
 ## 在线与离线开始
 
@@ -96,19 +107,31 @@ FlyHub 将我的航班视为一个有序队列。
 
 **从头开始** 会清除恢复状态，将预订移回即将进行，并让你从头重新开始。
 
+<Warning>
 恢复快照会在一段有限的时间后过期。请参阅[恢复向导](/zh-CN/recovery-wizard)。
+</Warning>
 
 ## 调整航班顺序
 
 高级用户可以调整自由飞行队列的顺序。
 
-1. 点击 **调整顺序**。
-2. 将预订拖动到你想要的顺序。
-3. 点击 **保存**。
+<Steps>
+  <Step title="点击调整顺序">
+    点击 **调整顺序**。
+  </Step>
+  <Step title="拖动预订">
+    将预订拖动到你想要的顺序。
+  </Step>
+  <Step title="点击保存">
+    点击 **保存**。
+  </Step>
+</Steps>
 
 免费用户尝试调整顺序时可能会看到高级版提示。
 
+<Note>
 部分 VIP 连程预订必须保持其连程顺序。
+</Note>
 
 ## 全部清除
 
@@ -116,19 +139,29 @@ FlyHub 将我的航班视为一个有序队列。
 
 在活动追踪正在记录时，该功能不可用。
 
+<Warning>
 只有在你确定要移除队列中的航班时才使用它。
+</Warning>
 
 ## 取消签派
 
 使用 **取消签派** 可以移除单个预订。
 
-1. 展开该预订。
-2. 点击 **取消签派**。
-3. 确认取消。
+<Steps>
+  <Step title="展开预订">
+    展开该预订行。
+  </Step>
+  <Step title="点击取消签派">
+    点击 **取消签派**。
+  </Step>
+  <Step title="确认">
+    确认取消。该预订会从可见队列中移除。
+  </Step>
+</Steps>
 
-该预订会从可见队列中移除。
-
+<Note>
 VIP 连程可能需要取消整个连程，而不能只取消其中一段。
+</Note>
 
 ## 预订标记
 
@@ -146,8 +179,29 @@ VIP 连程可能需要取消整个连程，而不能只取消其中一段。
 
 ## 常见错误
 
+<Warning>
+
 - 在完成当前航班之前尝试开始后面的航班。
 - 取消 VIP 连程时没有意识到整个连程可能都会受到影响。
 - 本想只取消一次签派，却清空了队列。
 - 本想使用在线遥测，却以离线方式开始。
 - 没有在恢复窗口过期前完成恢复。
+
+</Warning>
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="当前飞行" icon="plane" href="/zh-CN/active-flight">
+    开始预订后会发生什么。
+  </Card>
+  <Card title="日历" icon="calendar-days" href="/zh-CN/calendar">
+    将预订排到具体日期。
+  </Card>
+  <Card title="恢复向导" icon="rotate-ccw" href="/zh-CN/recovery-wizard">
+    继续中断的在线航班。
+  </Card>
+  <Card title="追踪方式" icon="radio-tower" href="/zh-CN/tracking-methods">
+    在线追踪与离线追踪对比。
+  </Card>
+</CardGroup>

@@ -1,11 +1,20 @@
 ---
 title: Base y ubicación actual en Carrera
 description: Entiende la base, la ubicación actual, los viajes y el bono de base, el estatus en la base, la reubicación, los desplazamientos y el jumpseat en el Modo Carrera.
+icon: "map-pin"
+sidebarTitle: "Base y ubicación"
 ---
 
-El Modo Carrera hace seguimiento tanto de tu base como de tu ubicación actual.
+El Modo Carrera registra tanto tu base como tu ubicación actual. No siempre son lo mismo.
 
-No siempre son lo mismo.
+<CardGroup cols={2}>
+  <Card title="Base" icon="house">
+    El aeropuerto al que te asigna tu aerolínea. Los viajes empiezan y terminan aquí.
+  </Card>
+  <Card title="Ubicación actual" icon="map-pin">
+    Dónde está tu piloto ahora mismo. El despacho planifica desde aquí.
+  </Card>
+</CardGroup>
 
 ## Base
 
@@ -39,12 +48,14 @@ El Despacho puede tener en cuenta tu ubicación actual, porque tu piloto tiene q
 
 Puedes tener tu base en un aeropuerto y estar ubicado en otro.
 
-Ejemplo:
+<Info>
+**Ejemplo**
 
 - Tu base es KATL.
 - Vuelas de KATL a KJFK.
 - Tu ubicación actual ahora es KJFK, y estás en un viaje.
 - Puedes seguir volando desde KJFK, o volver a KATL para terminar el viaje y cobrar tu bono de base.
+</Info>
 
 Esto hace que el Modo Carrera se comporte como un rol real y no como un simple selector de rutas.
 
@@ -102,13 +113,17 @@ Un tramo de MAYDAY cuenta como tramo de tu viaje, pero nunca como tramo limpio, 
 | Estás pendiente de volver a casa y tomas el traslado gratuito desde el Jumpseat. | Se paga | Sí |
 | Compras tu propio boleto de jumpseat hasta tu base. | No se paga | No |
 
+<Warning>
 Si compras tu propio boleto de vuelta, el viaje se cierra sin bono y el Panel muestra **Viaje cerrado**. Para conservar el bono, vuela el último tramo hasta la base, o espera a que te toque volver a casa para el traslado gratuito.
+</Warning>
 
 ### Duración del viaje y toca volver a base
 
 Un viaje puede durar un número fijo de tramos: **8** al inicio. Tu estatus en la base y la habilidad **Commuter** (+2 tramos) lo alargan.
 
+<Note>
 El límite cuenta **tramos, no días**. El tiempo sin conexión no consume tu viaje.
+</Note>
 
 Cuando hayas volado todos los tramos, toca **volver a base**:
 
@@ -162,7 +177,9 @@ Un cambio de base de la compañía tiene un precio de **6 horas de pago**, redon
 | Subsidio de reubicación | −25% en rango 1, −50% en rango 2 |
 | Movilidad global | Gratis |
 
+<Tip>
 Cambiar de base también modifica tu alojamiento y tu desplazamiento, así que revisa la vista previa en Vida del piloto. No lo hagas a menos que te ayude en tu plan a largo plazo.
+</Tip>
 
 ## Jumpseat
 
@@ -203,3 +220,20 @@ Para los detalles financieros, consulta [Finanzas de Carrera](/es/career-finance
 - Buscar rutas desde la base cuando tu ubicación actual está en otro lugar.
 - Ignorar los requisitos de reubicación en las reservas o en las ofertas de trabajo.
 - Comprar tu propio boleto de jumpseat de vuelta durante un viaje. Eso cierra el viaje sin bono de base. Vuela el último tramo hasta la base, o espera a que te toque volver a casa para el traslado gratuito.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Jumpseat" icon="armchair" href="/es/career-jumpseat">
+    Reposiciónate sin volar el tramo.
+  </Card>
+  <Card title="Despacho" icon="route" href="/es/career-dispatch">
+    Planifica vuelos desde tu ubicación actual.
+  </Card>
+  <Card title="Fatiga" icon="battery-low" href="/es/career-fatigue">
+    Descansa en casa para empezar más fresco.
+  </Card>
+  <Card title="Finanzas" icon="wallet" href="/es/career-finance">
+    Gastos fuera de base y precios de progresión.
+  </Card>
+</CardGroup>

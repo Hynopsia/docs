@@ -1,19 +1,27 @@
 ---
 title: Manage Airline Tours
 description: Create, publish, and maintain structured multi-leg tours for a Virtual Airline.
+icon: "map"
+sidebarTitle: "Tours"
 ---
-
-# Manage Airline: Tours
 
 Use **Tours** in Manage airline to create structured journeys for your pilots. A tour is a collection of flight legs with a defined order, operating airline, availability window, and eligible aircraft.
 
-Manage Tours is separate from the pilot-facing [Tours](./tours) board and from [Rewards](./manage-rewards). It creates and publishes tours; it does not show pilot progress or award tour badges manually.
+Manage Tours is separate from the pilot-facing [Tours](/virtual-airlines/tours) board and from [Rewards](/virtual-airlines/manage-rewards). It creates and publishes tours; it does not show pilot progress or award tour badges manually.
 
 ## Open Tour management
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Tours**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Tours">
+    Select **Tours**.
+  </Step>
+</Steps>
 
 In a group, tours are managed from the flagship airline. Each tour is assigned to one active operating airline in that group. The operating airline determines the identity and fleet used for the tour. After a tour is first saved, its operating-airline choice cannot be changed.
 
@@ -37,17 +45,39 @@ A tour card can show its banner, badge, operating-airline code, status, title, f
 
 Select **Create tour** to open the **Tour editor**. To change an existing tour, select **Edit tour** on its card. Complete the required sections before saving:
 
-1. Choose the active operating airline.
-2. Enter the tour title and description.
-3. Add the badge and banner artwork.
-4. Add and arrange the flight legs.
-5. Choose the completion rule.
-6. Set optional start and expiry dates.
-7. Select the aircraft types allowed for the tour.
-8. Review the map and publication summary.
-9. Select **Save draft**.
+<Steps>
+  <Step title="Choose the operating airline">
+    Choose the active operating airline.
+  </Step>
+  <Step title="Name it">
+    Enter the tour title and description.
+  </Step>
+  <Step title="Add artwork">
+    Add the badge and banner artwork.
+  </Step>
+  <Step title="Build the legs">
+    Add and arrange the flight legs.
+  </Step>
+  <Step title="Choose the completion rule">
+    Choose the completion rule.
+  </Step>
+  <Step title="Set dates">
+    Set optional start and expiry dates.
+  </Step>
+  <Step title="Pick aircraft">
+    Select the aircraft types allowed for the tour.
+  </Step>
+  <Step title="Review">
+    Review the map and publication summary.
+  </Step>
+  <Step title="Save">
+    Select **Save draft**.
+  </Step>
+</Steps>
 
+<Note>
 Although the action is called **Save draft**, the current form does not save an incomplete tour. It requires a valid title, artwork, operating airline, at least one aircraft type, complete legs, and valid dates when a date window is used.
+</Note>
 
 ## Build the route
 
@@ -95,7 +125,9 @@ The form supplies standard alternative text for tour artwork. The current editor
 
 The start date is optional. Without one, the tour becomes available when it is published. The expiry date is also optional, but when used it must be after the start date. A tour without an expiry remains open until it is archived or otherwise reaches an end state.
 
+<Warning>
 Once a published tour passes its expiry date, the library shows it as **Ended**. Pilots can't join it or fly its legs anymore. Pick the expiry date carefully: a published tour can't be edited.
+</Warning>
 
 Choose one completion rule:
 
@@ -133,7 +165,11 @@ Archive an active tour when it should no longer accept new progress. Archiving s
 
 ### Delete a draft
 
-Only drafts can be deleted from the management workspace. Review the confirmation carefully: deletion has no undo on the page. Published, archived, or completed tours use their lifecycle controls instead of draft deletion.
+<Warning>
+Only drafts can be deleted from the management workspace. Review the confirmation carefully: deletion has no undo on the page.
+</Warning>
+
+Published, archived, or completed tours use their lifecycle controls instead of draft deletion.
 
 If an operating airline is closed, its tours can be archived automatically. The group and flagship remain separate from that operating airline's tour lifecycle.
 
@@ -157,3 +193,17 @@ If a list, airport search, image upload, save, publish, or archive action fails,
 - **Public profile → Tours & Awards** shows published tours and active airline achievements.
 
 Manage Tours defines the journey and its rules. It does not replace Dispatch, display a pilot roster or progress report, or grant a reward manually.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tours" icon="map" href="/virtual-airlines/tours">
+    Ordered route series across airlines.
+  </Card>
+  <Card title="Rewards" icon="award" href="/virtual-airlines/manage-rewards">
+    Airline ranks, achievements, and aircraft access.
+  </Card>
+  <Card title="Tours and Awards tab" icon="map" href="/virtual-airlines/airline-tours">
+    Tours published by the airline and your progress.
+  </Card>
+</CardGroup>

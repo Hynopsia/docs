@@ -1,9 +1,9 @@
 ---
 title: Airline Profile Network
 description: Explore an airline's airports, open routes, and positioned fleet.
+icon: "route"
+sidebarTitle: "Network"
 ---
-
-# Airline Profile: Network
 
 The **Network** tab is a visual, read-only map of the airline's operating network. It shows the airports FlyHub can place on the map, open connections, and aircraft positioned at those airports.
 
@@ -19,14 +19,28 @@ The map can mark the **Home base**, **Hub**, and the airline's own short code fo
 
 ## Explore an airport
 
-1. Search by airport code, name, municipality, country, aircraft registration, aircraft type, or aircraft name.
-2. Select a station from the list or a map marker.
-3. Review its airport details, connections, and aircraft currently positioned there.
-4. Select a connection to focus the opposite airport.
-5. Use **Routes** to show or hide route lines and **Fleet** to control aircraft details on the map.
-6. Use **Fit network** to return to the full network view.
+<Steps>
+  <Step title="Search">
+    Search by airport code, name, municipality, country, aircraft registration, aircraft type, or aircraft name.
+  </Step>
+  <Step title="Select a station">
+    Select a station from the list or a map marker.
+  </Step>
+  <Step title="Review the airport">
+    Review its airport details, connections, and aircraft currently positioned there.
+  </Step>
+  <Step title="Follow a connection">
+    Select a connection to focus the opposite airport.
+  </Step>
+  <Step title="Adjust the map">
+    Use **Routes** to show or hide route lines and **Fleet** to control aircraft details on the map.
+  </Step>
+  <Step title="Reset the view">
+    Use **Fit network** to return to the full network view.
+  </Step>
+</Steps>
 
-This tab does not create, edit, suspend, import, or book routes. Select [Dispatch](./dispatch) when you want to operate a flight.
+This tab does not create, edit, suspend, import, or book routes. Select [Dispatch](/virtual-airlines/dispatch) when you want to operate a flight.
 
 ## Groups and visibility
 
@@ -37,3 +51,17 @@ A group's profile can aggregate routes from operating airlines while using the f
 If the airline has no mappable network airports, the page explains that airports added in management will appear here. If an airport has no aircraft or open connections, its detail panel says so. If a search has no match, clear the search.
 
 The public map is a summary of the airline's network. If the profile cannot load, return to **My airlines** or reload it.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Dispatch" icon="send" href="/virtual-airlines/dispatch">
+    Choose an airline operation, aircraft, route, and payload.
+  </Card>
+  <Card title="Manage Network" icon="route" href="/virtual-airlines/manage-network">
+    Create and manage route schedules.
+  </Card>
+  <Card title="Airline profile overview" icon="building-2" href="/virtual-airlines/airline-overview">
+    The public home of an airline.
+  </Card>
+</CardGroup>

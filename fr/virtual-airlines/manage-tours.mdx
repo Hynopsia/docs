@@ -1,19 +1,27 @@
 ---
 title: Gérer les tours de la compagnie
 description: Créez, publiez et tenez à jour des tours structurés en plusieurs étapes pour une Virtual Airline.
+icon: "map"
+sidebarTitle: "Tours"
 ---
-
-# Gérer la compagnie : Tours
 
 Utilisez **Tours** dans Gérer la compagnie pour créer des parcours structurés pour vos pilotes. Un tour est un ensemble d'étapes de vol avec un ordre défini, une compagnie d'exploitation, une fenêtre de disponibilité et des appareils éligibles.
 
-La gestion des tours est distincte du tableau [Tours](./tours) destiné aux pilotes et de [Récompenses](./manage-rewards). Elle crée et publie les tours ; elle n'affiche pas la progression des pilotes et n'attribue pas manuellement de badges de tour.
+La gestion des tours est distincte du tableau [Tours](/fr/virtual-airlines/tours) destiné aux pilotes et de [Récompenses](/fr/virtual-airlines/manage-rewards). Elle crée et publie les tours ; elle n'affiche pas la progression des pilotes et n'attribue pas manuellement de badges de tour.
 
 ## Ouvrir la gestion des tours
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Tours**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Tours">
+    Sélectionnez **Tours**.
+  </Step>
+</Steps>
 
 Dans un groupe, les tours sont gérés depuis la compagnie principale. Chaque tour est attribué à une seule compagnie d'exploitation active du groupe. La compagnie d'exploitation détermine l'identité et la flotte utilisées pour le tour. Une fois le tour enregistré pour la première fois, son choix de compagnie d'exploitation ne peut plus être modifié.
 
@@ -37,17 +45,39 @@ Une carte de tour peut afficher sa bannière, son badge, le code de la compagnie
 
 Sélectionnez **Créer un tour** pour ouvrir l'**Éditeur de tour**. Pour modifier un tour existant, sélectionnez **Modifier le tour** sur sa carte. Complétez les sections requises avant d'enregistrer :
 
-1. Choisissez la compagnie d'exploitation active.
-2. Saisissez le titre et la description du tour.
-3. Ajoutez les visuels du badge et de la bannière.
-4. Ajoutez les étapes de vol et organisez-les.
-5. Choisissez la règle d'achèvement.
-6. Définissez les dates de début et d'expiration facultatives.
-7. Sélectionnez les types d'appareils autorisés pour le tour.
-8. Examinez la carte et le résumé de publication.
-9. Sélectionnez **Enregistrer le brouillon**.
+<Steps>
+  <Step title="Choisir la compagnie d'exploitation">
+    Choisissez la compagnie d'exploitation active.
+  </Step>
+  <Step title="Le nommer">
+    Saisissez le titre et la description du tour.
+  </Step>
+  <Step title="Ajouter les visuels">
+    Ajoutez les visuels du badge et de la bannière.
+  </Step>
+  <Step title="Construire les étapes">
+    Ajoutez les étapes de vol et organisez-les.
+  </Step>
+  <Step title="Choisir la règle d'achèvement">
+    Choisissez la règle d'achèvement.
+  </Step>
+  <Step title="Définir les dates">
+    Définissez les dates de début et d'expiration facultatives.
+  </Step>
+  <Step title="Choisir les appareils">
+    Sélectionnez les types d'appareils autorisés pour le tour.
+  </Step>
+  <Step title="Vérifier">
+    Examinez la carte et le résumé de publication.
+  </Step>
+  <Step title="Enregistrer">
+    Sélectionnez **Enregistrer le brouillon**.
+  </Step>
+</Steps>
 
+<Note>
 Bien que l'action s'appelle **Enregistrer le brouillon**, le formulaire actuel n'enregistre pas un tour incomplet. Il exige un titre valide, des visuels, une compagnie d'exploitation, au moins un type d'appareil, des étapes complètes et des dates valides lorsqu'une fenêtre de dates est utilisée.
+</Note>
 
 ## Construire l'itinéraire
 
@@ -95,7 +125,9 @@ Le formulaire fournit un texte alternatif standard pour les visuels du tour. L'�
 
 La date de début est facultative. Sans date, le tour devient disponible à sa publication. La date d'expiration est également facultative, mais lorsqu'elle est utilisée, elle doit être postérieure à la date de début. Un tour sans expiration reste ouvert jusqu'à son archivage ou jusqu'à atteindre un autre état final.
 
+<Warning>
 Une fois qu'un tour publié dépasse sa date d'expiration, la bibliothèque l'affiche comme **Terminé**. Les pilotes ne peuvent plus le rejoindre ni voler ses étapes. Choisissez la date d'expiration avec soin : un tour publié ne peut plus être modifié.
+</Warning>
 
 Choisissez une règle d'achèvement :
 
@@ -133,7 +165,11 @@ Archivez un tour actif lorsqu'il ne doit plus accepter de nouvelle progression. 
 
 ### Supprimer un brouillon
 
-Seuls les brouillons peuvent être supprimés depuis l'espace de gestion. Lisez attentivement la confirmation : la suppression est irréversible depuis la page. Les tours publiés, archivés ou terminés utilisent leurs contrôles de cycle de vie au lieu de la suppression de brouillon.
+<Warning>
+Seuls les brouillons peuvent être supprimés depuis l'espace de gestion. Lisez attentivement la confirmation : la suppression est irréversible depuis la page.
+</Warning>
+
+Les tours publiés, archivés ou terminés utilisent leurs contrôles de cycle de vie au lieu de la suppression de brouillon.
 
 Si une compagnie d'exploitation est fermée, ses tours peuvent être archivés automatiquement. Le groupe et la compagnie principale restent séparés du cycle de vie des tours de cette compagnie d'exploitation.
 
@@ -157,3 +193,17 @@ Si une liste, une recherche d'aéroport, un téléversement d'image, un enregist
 - **Profil public → Tours et récompenses** affiche les tours publiés et les succès actifs de la compagnie.
 
 La gestion des tours définit le parcours et ses règles. Elle ne remplace ni Dispatch, ni l'effectif de pilotes ou le rapport de progression, et n'accorde aucune récompense manuellement.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Tours" icon="map" href="/fr/virtual-airlines/tours">
+    Séries de routes ordonnées, sur plusieurs compagnies.
+  </Card>
+  <Card title="Récompenses" icon="award" href="/fr/virtual-airlines/manage-rewards">
+    Grades, succès et accès aux avions de la compagnie.
+  </Card>
+  <Card title="Onglet Tours et récompenses" icon="map" href="/fr/virtual-airlines/airline-tours">
+    Les tours publiés par la compagnie et votre progression.
+  </Card>
+</CardGroup>

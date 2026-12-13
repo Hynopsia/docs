@@ -1,9 +1,9 @@
 ---
 title: 从签派到结算
 description: 跟踪一趟虚拟航空航班，从报价和预订，到验证、恢复、评分和财务结算。
+icon: "refresh-cw"
+sidebarTitle: "航班生命周期"
 ---
-
-# 从签派到结算
 
 一趟虚拟航空航班有完整的生命周期。你在签派中看到的数字，是针对特定机会的预测；财务中的数字，则是航班经过验证后记录的结果。了解各个阶段，有助于你理解为何已预订的航班仍可能发生变化、失败，或与最初的预览结算结果不同。
 
@@ -35,7 +35,9 @@ description: 跟踪一趟虚拟航空航班，从报价和预订，到验证、�
 
 结果就是一份报价：一份关于该运营当前所能支撑内容的快照。它可以包括乘客人数、货物重量、燃油、无燃油重量、起飞重量以及预期的财务信息。
 
+<Note>
 市场暂存是临时的。如果另一项运营占用了需求、飞机状态发生变化、每周市场轮换，或暂存到期，刷新后的报价可能会有所不同。
+</Note>
 
 ## 2. 预订会冻结重要选择
 
@@ -65,7 +67,9 @@ description: 跟踪一趟虚拟航空航班，从报价和预订，到验证、�
 
 时间加速是一项政策选择，而不是消除成本的方式。允许使用时，成本依然存在，正收益和经验值会被削减。禁止使用时，结果可能被视为无效，不进行正常结算，也不获得经验值，飞机会留在原来的位置。
 
+<Info>
 运营日和若干时间窗口均采用 UTC。因此，本地午夜跨越的时间，可能属于与你电脑上不同的运营日。
+</Info>
 
 ## 5. 完成与确认业载
 
@@ -125,7 +129,7 @@ description: 跟踪一趟虚拟航空航班，从报价和预订，到验证、�
 被拒绝的航班也会影响飞机：
 
 - **坠机**：收取 FH$1,000,000，每个系统增加 10 点磨损，并停飞 24 小时。
-- **作弊**：没有薪酬、经验值或磨损，飞机留在航班开始之前的位置。
+- **违规**（例如航空公司不允许的拖动、瞬移或时间加速）：没有薪酬、经验值或磨损，飞机留在航班开始之前的位置。
 - **其他拒绝**：没有薪酬或经验值；如果已知，飞机会被记录在其实际降落的位置。
 
 正常和定期航班通常会在运营成功完成后，将飞机移动到运营的目的地。自由飞行同样如此，除非航空公司允许自由飞行从任何地方开始且不移动飞机；此时飞机会留在原处。部分活动和包机流程会根据其活动规则保留存储的位置。结算后 FlyHub 显示的位置具有权威性；不要手动假设每一种特殊运营都与定期航线的行为相同。
@@ -141,14 +145,18 @@ description: 跟踪一趟虚拟航空航班，从报价和预订，到验证、�
 5. 财务或经济记录中的结算明细。
 6. 在首次报价之后，市场或某项经常性费用是否发生了变化。
 
+<Warning>
 在我的航班或财务仍在刷新时，不要重复预订。请重新加载页面，并先使用其恢复操作。
+</Warning>
 
 ## 延伸阅读
 
-- [虚拟航空工作原理](/zh-CN/virtual-airlines/how-virtual-airlines-works)
-- [虚拟航空经济与票价定价](/zh-CN/virtual-airlines/economy-and-pricing)
-- [签派](/zh-CN/virtual-airlines/dispatch)
-- [我的航班](/zh-CN/virtual-airlines/my-flights)
-- [日历](/zh-CN/virtual-airlines/calendar)
-- [管理航空公司：财务](/zh-CN/virtual-airlines/manage-finance)
-- [管理航空公司：运营](/zh-CN/virtual-airlines/manage-operations)
+<CardGroup cols={2}>
+  <Card title="虚拟航空工作原理" icon="book-open" href="/zh-CN/virtual-airlines/how-virtual-airlines-works" />
+  <Card title="虚拟航空经济与票价定价" icon="coins" href="/zh-CN/virtual-airlines/economy-and-pricing" />
+  <Card title="签派" icon="send" href="/zh-CN/virtual-airlines/dispatch" />
+  <Card title="我的航班" icon="plane-takeoff" href="/zh-CN/virtual-airlines/my-flights" />
+  <Card title="日历" icon="calendar" href="/zh-CN/virtual-airlines/calendar" />
+  <Card title="管理航空公司：财务" icon="wallet" href="/zh-CN/virtual-airlines/manage-finance" />
+  <Card title="管理航空公司：运营" icon="clipboard-check" href="/zh-CN/virtual-airlines/manage-operations" />
+</CardGroup>

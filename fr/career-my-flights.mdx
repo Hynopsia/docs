@@ -1,6 +1,8 @@
 ---
 title: Mes vols de carrière et vol actif
 description: Démarrez les dispatches de carrière, choisissez le mode de suivi, terminez les vols actifs et consultez les résultats du carnet de vol de carrière.
+icon: "list-checks"
+sidebarTitle: "Mes vols"
 ---
 
 Mes vols de carrière est l'endroit où les affectations de carrière verrouillées deviennent volables.
@@ -11,13 +13,21 @@ Le vol actif de carrière est l'endroit où vous démarrez, suivez, terminez ou 
 
 Les affectations de carrière suivent généralement ce chemin :
 
-1. Le Dispatch crée ou accepte du travail.
-2. Le Dispatch transmet le travail au Calendrier.
-3. Le Calendrier planifie les affectations.
-4. Le Calendrier verrouille le planning.
-5. Les affectations verrouillées apparaissent dans Mes vols de carrière.
+<Steps>
+  <Step title="Dispatch">
+    Le Dispatch crée ou accepte du travail, puis le transmet au Calendrier.
+  </Step>
+  <Step title="Calendrier">
+    Le Calendrier planifie les affectations et verrouille le planning.
+  </Step>
+  <Step title="Mes vols">
+    Les affectations verrouillées apparaissent dans Mes vols de carrière.
+  </Step>
+</Steps>
 
+<Tip>
 Si un vol n'apparaît pas encore dans Mes vols de carrière, vérifiez d'abord le Dispatch et le Calendrier.
+</Tip>
 
 ## Mes vols de carrière
 
@@ -44,19 +54,26 @@ Cela protège le planning de carrière et garde cohérents la position, la paie 
 
 Annuler un dispatch de carrière n'est pas simplement supprimer une réservation occasionnelle.
 
-L'annulation de carrière peut entraîner une pénalité, notamment un coût basé sur les heures du contrat.
-
-Annulez uniquement lorsque vous êtes certain de ne pas pouvoir effectuer l'affectation.
+<Warning>
+L'annulation de carrière peut entraîner une pénalité, notamment un coût basé sur les heures du contrat. Annulez uniquement lorsque vous êtes certain de ne pas pouvoir effectuer l'affectation.
+</Warning>
 
 ## Démarrer un vol de carrière
 
-1. Ouvrez Mes vols de carrière.
-2. Développez le dispatch si nécessaire.
-3. Examinez la route et l'appareil.
-4. Générez ou examinez l'OFP si nécessaire.
-5. Cliquez sur Démarrer le vol.
-6. Choisissez le Suivi en ligne ou le Débriefing hors ligne.
-7. FlyHub ouvre le Vol actif de carrière.
+<Steps>
+  <Step title="Ouvrir le dispatch">
+    Ouvrez Mes vols de carrière et développez le dispatch si nécessaire.
+  </Step>
+  <Step title="Examiner le vol">
+    Examinez la route et l'appareil. Générez ou examinez l'OFP si nécessaire.
+  </Step>
+  <Step title="Démarrer le vol">
+    Cliquez sur Démarrer le vol.
+  </Step>
+  <Step title="Choisir un mode de suivi">
+    Choisissez le Suivi en ligne ou le Débriefing hors ligne. FlyHub ouvre le Vol actif de carrière.
+  </Step>
+</Steps>
 
 Si l'appareil du dispatch dispose de profils d'avion personnalisés SimBrief enregistrés, FlyHub vous demande s'il faut utiliser Par défaut ou un profil enregistré lorsque vous générez l'OFP dans le Vol actif de carrière. Voir [Profils d'avion personnalisés SimBrief](/fr/simbrief-custom-profiles).
 
@@ -75,7 +92,9 @@ Il peut afficher :
 - Les contrôles de suivi.
 - Le panneau de mission hors ligne lors d'un Débriefing hors ligne.
 
+<Info>
 Si le vol est signalé **Commandant examinateur à bord**, il s'agit de votre vol de contrôle en ligne. Le vol doit obtenir plus de 9,0/10 pour être validé.
+</Info>
 
 Les vols de carrière utilisent les systèmes de suivi partagés de FlyHub :
 
@@ -110,7 +129,9 @@ Pendant le vol, enregistrez les pointages requis :
 - Atterrissage.
 - Stationné.
 
+<Note>
 Utilisez les heures UTC. Les points de contrôle obligatoires peuvent affecter la ponctualité.
+</Note>
 
 Une fois l'état Stationné enregistré, ouvrez le débriefing, saisissez les résultats finaux et envoyez.
 
@@ -150,3 +171,20 @@ Vous pouvez consulter les résultats des vols de carrière dans :
 - Démarrer trop loin de l'aéroport de départ.
 - Utiliser l'heure locale au lieu de l'UTC dans le Débriefing hors ligne.
 - Annuler un dispatch sans vérifier la pénalité.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Calendrier Carrière" icon="calendar-days" href="/fr/career-calendar">
+    Planifiez les affectations et verrouillez votre planning.
+  </Card>
+  <Card title="Dispatch en Carrière" icon="route" href="/fr/career-dispatch">
+    Créez et transmettez le travail qui arrive dans Mes vols.
+  </Card>
+  <Card title="Effets de la notation" icon="star" href="/fr/career-scoring-effects">
+    Ce que votre note change pour la paie, la réputation et les contrôles.
+  </Card>
+  <Card title="Méthodes de suivi" icon="radio-tower" href="/fr/tracking-methods">
+    Suivi en ligne ou Débriefing hors ligne.
+  </Card>
+</CardGroup>

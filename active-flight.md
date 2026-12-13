@@ -1,6 +1,8 @@
 ---
 title: "Active Flight"
 description: "Use the Active Flight page to prepare, file, track, and manage a booked FlyHub flight."
+icon: "gauge"
+sidebarTitle: "Active flight"
 ---
 
 The Active Flight page is where you manage the flight you are about to fly or are currently tracking.
@@ -59,7 +61,9 @@ Use these details to set up your simulator flight, pick the correct airport, and
 
 If terminal or gate information is available, FlyHub shows it here so you can start and park in the right place.
 
-**Note: not every flight will have gate/terminal information**
+<Note>
+Not every flight will have gate/terminal information.
+</Note>
 
 ## External flight tools
 
@@ -94,7 +98,9 @@ Review the route and aircraft details before submitting.
 
 Use PilotEdge if you are flying on PilotEdge and want to file or prepare the flight for that network.
 
+<Warning>
 These buttons are shortcuts. Always review the information before submitting anything to an online network.
+</Warning>
 
 ## Change aircraft
 
@@ -107,11 +113,13 @@ Use Change Aircraft if:
 - You want to fly another compatible aircraft type.
 - You need to match the aircraft you actually have loaded in the simulator.
 
+<Warning>
 Aircraft changes are only available before certain steps are completed.
 
 Once an OFP has been generated or imported, FlyHub may lock the aircraft because the route planning, weights, fuel, and aircraft-specific data are already tied to that aircraft.
 
 If you need to change aircraft after that point, you may need to refresh or recreate the flight planning data depending on the flight type.
+</Warning>
 
 ## Telemetry connection
 
@@ -137,7 +145,9 @@ Before starting online tracking, make sure:
 - The X-Plane plugin is installed if you are using X-Plane.
 - SimConnect is available if you are using Microsoft Flight Simulator.
 
+<Warning>
 If telemetry is not connected, FlyHub cannot track the flight online.
+</Warning>
 
 For a full explanation of tracking choices, see [Tracking Methods](/tracking-methods), [Online Tracking](/online-tracking), and [Manual and Offline Mode](/manual-mode).
 
@@ -173,9 +183,11 @@ The OFP is generated from the flight data and selected aircraft.
 
 Review it before starting the flight so you understand the route, fuel, cruise planning, and expected timing.
 
+<Tip>
 If you saved custom SimBrief airframe profiles for the active aircraft, FlyHub asks which profile to use before generating the OFP. Choose Default to use the normal aircraft ICAO, or choose a saved profile to use that SimBrief Internal ID.
 
 See [SimBrief Custom Airframe Profiles](/simbrief-custom-profiles) for setup.
+</Tip>
 
 ## Refresh OFP
 
@@ -311,22 +323,34 @@ Offline flights are logged and scored from your check-ins and debrief. Offline X
 
 When the flight is complete, FlyHub saves the result and creates a logbook entry.
 
-For online tracking:
-
-1. Land and taxi in.
-2. Finish your normal shutdown or arrival flow.
-3. Use the Close Flight or Finish Flight action when FlyHub prompts you.
-4. Confirm the completion.
-5. FlyHub computes the score, saves the logbook entry, and updates XP.
-
-For offline tracking:
-
-1. Record the required check-ins during the flight.
-2. Save the Parked or completed check-in.
-3. Open the debrief.
-4. Enter landing quality and any issues.
-5. Review any offline XP or plausibility warnings shown.
-6. Submit the debrief.
+<Tabs>
+  <Tab title="Online tracking">
+    <Steps>
+      <Step title="Land and taxi in">
+        Land, taxi in, and finish your normal shutdown or arrival flow.
+      </Step>
+      <Step title="Close the flight">
+        Use the **Close Flight** or **Finish Flight** action when FlyHub prompts you, then confirm the completion.
+      </Step>
+      <Step title="FlyHub saves the result">
+        FlyHub computes the score, saves the logbook entry, and updates XP.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Offline tracking">
+    <Steps>
+      <Step title="Record check-ins">
+        Record the required check-ins during the flight, then save the Parked or completed check-in.
+      </Step>
+      <Step title="Fill in the debrief">
+        Open the debrief and enter landing quality and any issues.
+      </Step>
+      <Step title="Review and submit">
+        Review any offline XP or plausibility warnings shown, then submit the debrief.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
 
 After the flight is saved, you can open the flight entry from your logbook to review:
 
@@ -350,28 +374,36 @@ This is useful if:
 - You need to stop before departure.
 - You no longer want to continue the flight.
 
-Aborting a flight is different from finishing a flight.
-
-Only finish the flight when you actually completed it.
+<Warning>
+Aborting a flight is different from finishing a flight. Only finish the flight when you actually completed it.
+</Warning>
 
 ## Flight Recovery After CTD
 
 If your simulator crashes or closes mid-flight:
 
-1. Reopen FlyHub as soon as you can.
-2. On the Dashboard or My Flights, look for the Recover Flight button.
-3. Click it to open the recovery flow.
-4. FlyHub restores the last known flight position and state when a recovery snapshot is available.
-5. Load the same aircraft in the simulator.
-6. Match the fuel and payload values shown by FlyHub as closely as possible.
-7. Spawn at the restored position, or as close as your simulator allows.
-8. Continue the flight and finish normally.
+<Steps>
+  <Step title="Reopen FlyHub">
+    Reopen FlyHub as soon as you can.
+  </Step>
+  <Step title="Click Recover Flight">
+    On the Dashboard or My Flights, look for the **Recover Flight** button and click it to open the recovery flow. FlyHub restores the last known flight position and state when a recovery snapshot is available.
+  </Step>
+  <Step title="Match the simulator">
+    Load the same aircraft in the simulator. Match the fuel and payload values shown by FlyHub as closely as possible.
+  </Step>
+  <Step title="Spawn and continue">
+    Spawn at the restored position, or as close as your simulator allows. Continue the flight and finish normally.
+  </Step>
+</Steps>
 
-Recovery only appears when FlyHub had enough telemetry to save a recovery snapshot.
+<Warning>
+Recovery only appears when FlyHub had enough telemetry to save a recovery snapshot. Recovery snapshots expire after 6 hours.
+</Warning>
 
-Recovery snapshots expire after 6 hours.
-
+<Info>
 Time while the simulator was not running does not count as flight time. Any stretch longer than 5 minutes with no telemetry, such as the time between a crash and your recovery, is left out of the logged block time. After a restore, scoring pauses briefly while you stabilize the aircraft.
+</Info>
 
 For the full step-by-step recovery process, see [Recovery Wizard](/recovery-wizard).
 
@@ -402,3 +434,20 @@ See [Simulator Overlay](/simulator-overlay) for the setup guide.
 - Finishing when the flight was not actually completed.
 - Closing the simulator before closing the flight in FlyHub.
 - Skipping offline check-ins when using Offline Mode.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Your booking queue and Start Flight.
+  </Card>
+  <Card title="Scoring and XP" icon="star" href="/scoring-xp">
+    How your finished flight is scored.
+  </Card>
+  <Card title="Recovery Wizard" icon="rotate-ccw" href="/recovery-wizard">
+    The full recovery process after a crash.
+  </Card>
+  <Card title="SimBrief OFP Generation" icon="file-text" href="/simbrief-ofp-generation">
+    Generate and refresh your OFP.
+  </Card>
+</CardGroup>

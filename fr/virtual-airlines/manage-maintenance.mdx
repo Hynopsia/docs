@@ -1,9 +1,9 @@
 ---
 title: Gérer la maintenance de la compagnie
 description: Options d'entretien, baies de hangar, constatations, éléments différés, fiabilité et planificateur de maintenance.
+icon: "wrench"
+sidebarTitle: "Maintenance"
 ---
-
-# Gérer la compagnie : Maintenance
 
 Chaque vol use vos avions. La maintenance est l'endroit où vous décidez quand, où et dans quelle mesure réparer, en arbitrant entre temps d'immobilisation, coût et fiabilité. Rien n'est facturé sans être montré au préalable, et une compagnie qui néglige la maintenance pendant un certain temps continue de voler, simplement moins bien.
 
@@ -58,7 +58,9 @@ Si les travaux ne peuvent pas encore démarrer, l'entretien attend et démarre a
 | Démarre après son vol réservé | Il est réservé ou en vol. |
 | Impossible de démarrer : … | Autre chose fait obstacle, par exemple le hangar ne fait pas partie de vos hubs actifs. |
 
+<Note>
 Vous pouvez annuler un entretien réservé ou en cours à tout moment. Rien n'est facturé, et les constatations déjà relevées restent sur l'avion.
+</Note>
 
 Lorsque la durée des travaux est écoulée et que toutes les constatations ont été tranchées, l'avion revient automatiquement en service dans la minute, ou vous pouvez sélectionner **Remettre en service**. Une compagnie qui ne peut pas payer garde l'avion au hangar jusqu'à ce qu'elle le puisse.
 
@@ -119,7 +121,7 @@ Les constatations fonctionnent de la même manière, du Cessna 152 à l'A380. Ch
 
 Un pilotage prudent se voit : un avion piloté en douceur présente moins de constatations. Un entretien sans constatation rend le suivant légèrement plus chanceux ; une constatation remet ce compteur à zéro.
 
-Le programme **Prestataire de maintenance** rend les constatations plus rares et moins coûteuses à corriger. Le niveau 3 (Partenaire de maintenance lourde) corrige également une constatation par mois gratuitement. Voir [Programmes](./manage-programs).
+Le programme **Prestataire de maintenance** rend les constatations plus rares et moins coûteuses à corriger. Le niveau 3 (Partenaire de maintenance lourde) corrige également une constatation par mois gratuitement. Voir [Programmes](/fr/virtual-airlines/manage-programs).
 
 ### Comptes rendus des pilotes
 
@@ -147,7 +149,7 @@ La fiabilité correspond à la part des vols effectués en bon état par vos avi
 | Effectué avec une cabine usée | ¼ de vol |
 | Effectué avec des éléments différés | ⅒ de vol |
 
-La fiabilité alimente la [réputation](./reputation-and-progress) de votre compagnie : le score de fiabilité de la réputation ne peut pas dépasser la fiabilité de maintenance, et une faible fiabilité réduit la partie qualité de vol de la réputation (90 % de fiabilité coûte 0,2 point, 50 % coûte 1 point, au maximum 2).
+La fiabilité alimente la [réputation](/fr/virtual-airlines/reputation-and-progress) de votre compagnie : le score de fiabilité de la réputation ne peut pas dépasser la fiabilité de maintenance, et une faible fiabilité réduit la partie qualité de vol de la réputation (90 % de fiabilité coûte 0,2 point, 50 % coûte 1 point, au maximum 2).
 
 ## Outils de planification
 
@@ -184,16 +186,38 @@ Les gestionnaires disposant de l'accès à la maintenance reçoivent des notific
 - un élément différé n'a plus que 2 vols, devient en retard ou s'aggrave ;
 - un avis de flotte arrive.
 
-Chaque notification ouvre l'avion ou la vue Maintenance. Les canaux Discord peuvent également recevoir les **Actualités de maintenance** (entretien démarré, retour en service, avis de flotte). Voir [Webhooks](./webhooks).
+Chaque notification ouvre l'avion ou la vue Maintenance. Les canaux Discord peuvent également recevoir les **Actualités de maintenance** (entretien démarré, retour en service, avis de flotte). Voir [Webhooks](/fr/virtual-airlines/webhooks).
 
 ## Questions
 
-**Pourquoi mon prix a-t-il changé entre la réservation et le démarrage ?** Le prix est recalculé au démarrage des travaux, en fonction de l'état de l'avion à cet instant et du hub où il est entretenu.
+<AccordionGroup>
+  <Accordion title="Pourquoi mon prix a-t-il changé entre la réservation et le démarrage ?">
+    Le prix est recalculé au démarrage des travaux, en fonction de l'état de l'avion à cet instant et du hub où il est entretenu.
+  </Accordion>
+  <Accordion title="Pourquoi ne puis-je pas différer cette constatation ?">
+    Elle est obligatoire (un avion monomoteur ne peut pas différer une panne moteur), elle est en retard, ou l'avion porte déjà 3 éléments différés.
+  </Accordion>
+  <Accordion title="Pourquoi mon avion ne revient-il pas en service ?">
+    La durée des travaux n'est pas terminée, une constatation n'est pas tranchée, ou la compagnie ne peut pas encore payer. L'onglet **Santé** indique laquelle.
+  </Accordion>
+  <Accordion title="Pourquoi mon entretien réservé attend-il toujours ?">
+    Lisez la ligne d'attente : toutes les baies sont occupées, l'avion n'est pas au hub, ou il est en vol. Achetez une baie, déplacez l'avion ou patientez ; il démarre automatiquement.
+  </Accordion>
+  <Accordion title="Pourquoi les pilotes ne peuvent-ils pas réserver un long vol ?">
+    Un élément différé limite la durée des tronçons. Corrigez-le lors du prochain entretien.
+  </Accordion>
+</AccordionGroup>
 
-**Pourquoi ne puis-je pas différer cette constatation ?** Elle est obligatoire (un avion monomoteur ne peut pas différer une panne moteur), elle est en retard, ou l'avion porte déjà 3 éléments différés.
+## Voir aussi
 
-**Pourquoi mon avion ne revient-il pas en service ?** La durée des travaux n'est pas terminée, une constatation n'est pas tranchée, ou la compagnie ne peut pas encore payer. L'onglet **Santé** indique laquelle.
-
-**Pourquoi mon entretien réservé attend-il toujours ?** Lisez la ligne d'attente : toutes les baies sont occupées, l'avion n'est pas au hub, ou il est en vol. Achetez une baie, déplacez l'avion ou patientez ; il démarre automatiquement.
-
-**Pourquoi les pilotes ne peuvent-ils pas réserver un long vol ?** Un élément différé limite la durée des tronçons. Corrigez-le lors du prochain entretien.
+<CardGroup cols={2}>
+  <Card title="Gérer la flotte" icon="plane" href="/fr/virtual-airlines/manage-fleet">
+    Louer, configurer, positionner et suivre les avions.
+  </Card>
+  <Card title="Programmes" icon="handshake" href="/fr/virtual-airlines/manage-programs">
+    Programmes d'exploitation et plafond de réputation.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/fr/virtual-airlines/webhooks">
+    Notifications Discord sur l'activité de la compagnie.
+  </Card>
+</CardGroup>

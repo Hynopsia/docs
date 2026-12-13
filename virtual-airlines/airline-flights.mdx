@@ -1,9 +1,9 @@
 ---
 title: Airline Profile Flights
 description: Review an airline's recent and historical Virtual Airlines flights.
+icon: "plane"
+sidebarTitle: "Flights"
 ---
-
-# Airline Profile: Flights
 
 The **Flights** tab is a read-only board of flights associated with the airline. It is useful for seeing the airline's activity and opening a pilot or logbook record; it does not reserve a flight.
 
@@ -27,7 +27,7 @@ The list focuses on the current week and the previous seven weeks. Use **Previou
 
 Select a pilot to open the pilot's public VA profile. When a logbook link is available, use it to inspect the corresponding record. A profile visitor can read the board without being a member of the airline.
 
-The tab does not provide controls to edit, cancel, settle, or book another pilot's operation. Use [Dispatch](./dispatch) for your own new flight.
+The tab does not provide controls to edit, cancel, settle, or book another pilot's operation. Use [Dispatch](/virtual-airlines/dispatch) for your own new flight.
 
 ## Statuses
 
@@ -37,4 +37,20 @@ The interface can describe results such as scheduled, en route, landed, closed, 
 
 For a group profile, the visible activity can include flights from its operating airlines. The tab does not provide filters to split that activity by operating airline. The page is paginated, but it does not expose every possible historical record in one view.
 
+<Warning>
 If the board cannot load, reload the profile and try again. A missing page of results is not a reason to submit a duplicate booking.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Dispatch" icon="send" href="/virtual-airlines/dispatch">
+    Choose an airline operation, aircraft, route, and payload.
+  </Card>
+  <Card title="My Flights" icon="plane-takeoff" href="/virtual-airlines/my-flights">
+    Start, track, recover, and finish your VA flights.
+  </Card>
+  <Card title="From Dispatch to Settlement" icon="route" href="/virtual-airlines/flight-lifecycle">
+    Follow a flight from quote to validated result.
+  </Card>
+</CardGroup>

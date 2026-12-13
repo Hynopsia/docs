@@ -1,15 +1,19 @@
 ---
 title: "Profil et carnet de vol"
 description: "Comprenez le profil Vol libre, l'XP, les statistiques de carrière, le passeport, les qualifications de type, les succès, les badges épinglés et les entrées du carnet de vol."
+icon: "book-open"
+sidebarTitle: "Profil et carnet de vol"
 ---
 
 Votre profil Vol libre est votre dossier de pilote.
 
 Utilisez-le pour consulter votre XP, votre grade, vos statistiques, vos badges, vos qualifications de type, vos succès, votre passeport et chaque entrée terminée du carnet de vol Vol libre.
 
+<Note>
 Le Mode Carrière dispose d'un profil et d'un carnet de vol distincts pour chaque sauvegarde de carrière. Cette page explique le profil Vol libre habituel.
 
 Pour la sélection des sauvegardes et la façon dont les profils, statistiques, passeports, qualifications et succès de carrière restent séparés, consultez [Sauvegardes de carrière](/fr/career-saves) et [Profil de carrière](/fr/career-profile).
+</Note>
 
 <Frame>
   ![Screenshot 2026 05 02 205444](/images/Screenshot-2026-05-02-205444.png)
@@ -68,7 +72,9 @@ Pour le détail de la notation, consultez [Notation et XP](/fr/scoring-xp).
 
 L'onglet Statistiques de carrière est une page d'analyse du Vol libre.
 
+<Info>
 Ce n'est pas la progression du Mode Carrière. C'est une vue détaillée des statistiques de votre historique en Vol libre.
+</Info>
 
 Les statistiques de carrière peuvent afficher :
 
@@ -147,11 +153,11 @@ Les exigences peuvent inclure :
 - Un score minimum sur les 10 derniers vols.
 - Un score moyen sur les 30 derniers vols.
 
-Si une qualification est marquée en formation, vous avez commencé la progression mais ne l'avez pas encore obtenue.
-
-Si une qualification est marquée actuelle, elle est obtenue et toujours valide.
-
-Si une qualification est marquée expirée, elle a été obtenue auparavant, mais vous devez effectuer un nouveau vol qualifiant récent pour retrouver sa validité.
+| Statut | Signification |
+| --- | --- |
+| En formation | Vous avez commencé la progression mais ne l'avez pas encore obtenue. |
+| Actuelle | Elle est obtenue et toujours valide. |
+| Expirée | Elle a été obtenue auparavant, mais vous devez effectuer un nouveau vol qualifiant récent pour retrouver sa validité. |
 
 ## Épingler les badges de qualification de type
 
@@ -159,12 +165,21 @@ Vous pouvez épingler les qualifications de type obtenues sur votre profil.
 
 Pour épingler une qualification de type :
 
-1. Ouvrez votre profil.
-2. Cliquez sur **Qualifications de type**.
-3. Repérez une qualification obtenue.
-4. Cliquez sur **Épingler**.
+<Steps>
+  <Step title="Ouvrez Qualifications de type">
+    Ouvrez votre profil et cliquez sur **Qualifications de type**.
+  </Step>
+  <Step title="Repérez une qualification obtenue">
+    Repérez une qualification obtenue.
+  </Step>
+  <Step title="Cliquez sur Épingler">
+    Cliquez sur **Épingler**.
+  </Step>
+</Steps>
 
+<Info>
 Vous pouvez épingler jusqu'à 8 qualifications de type.
+</Info>
 
 Les qualifications épinglées apparaissent sur la vue d'ensemble du profil afin que les autres pilotes voient rapidement les avions que vous souhaitez mettre en avant.
 
@@ -199,10 +214,17 @@ Vous pouvez épingler les badges de succès terminés sur votre profil.
 
 Pour épingler un succès :
 
-1. Ouvrez votre profil.
-2. Cliquez sur **Succès**.
-3. Repérez un badge terminé.
-4. Cliquez sur **Épingler**.
+<Steps>
+  <Step title="Ouvrez Succès">
+    Ouvrez votre profil et cliquez sur **Succès**.
+  </Step>
+  <Step title="Repérez un badge terminé">
+    Repérez un badge terminé.
+  </Step>
+  <Step title="Cliquez sur Épingler">
+    Cliquez sur **Épingler**.
+  </Step>
+</Steps>
 
 Les badges de succès épinglés apparaissent sur la vue d'ensemble du profil.
 
@@ -245,11 +267,17 @@ Voici des exemples de badges :
 
 Pour consulter un vol terminé :
 
-1. Ouvrez votre profil.
-2. Faites défiler jusqu'au Carnet de vol.
-3. Cliquez sur l'entrée de vol que vous voulez examiner.
-
-La page de détail du vol s'ouvre.
+<Steps>
+  <Step title="Ouvrez votre profil">
+    Ouvrez votre profil.
+  </Step>
+  <Step title="Faites défiler jusqu'au Carnet de vol">
+    Faites défiler jusqu'à la section Carnet de vol.
+  </Step>
+  <Step title="Cliquez sur une entrée de vol">
+    Cliquez sur l'entrée de vol que vous voulez examiner. La page de détail du vol s'ouvre.
+  </Step>
+</Steps>
 
 ## Page de détail du vol
 
@@ -313,12 +341,15 @@ Pour les vols en ligne, il peut afficher :
 - Un graphique d'analyse d'atterrissage.
 - Le contexte de télémétrie enregistré.
 
+<Note>
 Les vols hors ligne n'ont pas de télémétrie complète, car FlyHub n'a pas reçu de données en direct du simulateur. Ils peuvent tout de même afficher les informations de notation hors ligne, le calendrier basé sur les pointages et les données du bilan final lorsqu'elles sont disponibles.
+</Note>
 
 ## Supprimer des entrées du carnet de vol
 
 Vous pouvez supprimer vos propres entrées du carnet de vol Vol libre.
 
+<Warning>
 Règles importantes :
 
 - Vous pouvez supprimer jusqu'à 5 entrées par mois.
@@ -327,6 +358,7 @@ Règles importantes :
 - La suppression ne peut pas être annulée par l'utilisateur.
 
 Supprimez avec précaution.
+</Warning>
 
 ## Questions fréquentes
 
@@ -349,3 +381,20 @@ Une qualification de type peut expirer si vous n'avez pas volé sur cette qualif
 ### Pourquoi mes badges n'apparaissent-ils pas sur le profil principal ?
 
 Ouvrez Succès ou Qualifications de type et épinglez les badges que vous voulez afficher.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Score et XP" icon="star" href="/fr/scoring-xp">
+    Comment le score et l'XP de chaque vol sont calculés.
+  </Card>
+  <Card title="Classement" icon="trophy" href="/fr/leaderboard">
+    Comparez vos statistiques Vol libre avec celles des autres pilotes.
+  </Card>
+  <Card title="Tours" icon="map" href="/fr/tours">
+    Gagnez des badges de tours pour vos Succès.
+  </Card>
+  <Card title="Profil de carrière" icon="id-card" href="/fr/career-profile">
+    Votre dossier distinct du Mode Carrière.
+  </Card>
+</CardGroup>

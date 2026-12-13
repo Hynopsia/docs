@@ -1,6 +1,8 @@
 ---
 title: "Tours"
 description: "Explora tours, inscríbete, reserva tramos de tours, sigue tu progreso y completa colecciones de rutas temáticas."
+icon: "map"
+sidebarTitle: "Tours"
 ---
 
 Los tours son conjuntos seleccionados de vuelos organizados alrededor de un tema, una región, una aeronave, una aerolínea o un evento especial.
@@ -60,7 +62,9 @@ Las tarjetas de tours pueden mostrar:
 
 Puedes marcar tours como favoritos, salvo que el tipo de tour desactive los favoritos.
 
+<Note>
 Los tours mensuales no se pueden marcar como favoritos.
+</Note>
 
 ## Página de detalle del tour
 
@@ -76,11 +80,21 @@ Abre un tour para ver:
 
 ## Inscribirse
 
-1. Abre un tour activo.
-2. Haz clic en Inscribirse para empezar.
-3. FlyHub empieza a seguir tu progreso en ese tour.
+<Steps>
+  <Step title="Abre un tour activo">
+    Abre un tour activo.
+  </Step>
+  <Step title="Inscríbete">
+    Haz clic en Inscribirse para empezar.
+  </Step>
+  <Step title="Empieza el seguimiento del progreso">
+    FlyHub empieza a seguir tu progreso en ese tour.
+  </Step>
+</Steps>
 
+<Note>
 Los tours próximos y finalizados no se pueden iniciar.
+</Note>
 
 Puedes salir de un tour en el que estás inscrito desde la página de detalle del tour. Si sales, el seguimiento del progreso se detiene hasta que vuelvas a inscribirte.
 
@@ -97,15 +111,35 @@ Los tramos completados aparecen marcados como completados.
 
 ## Reservar un tramo de tour
 
-1. Abre un tour.
-2. Inscríbete si todavía no lo estás.
-3. Selecciona el tramo que quieres volar.
-4. Revisa los horarios disponibles para ese tramo.
-5. Haz clic en Reservar en el horario que quieras.
-6. Elige la aeronave si FlyHub lo pide.
-7. Confirma la reserva.
-8. Abre Mis vuelos.
-9. Inicia y completa el vuelo.
+<Steps>
+  <Step title="Abre un tour">
+    Abre un tour.
+  </Step>
+  <Step title="Inscríbete">
+    Inscríbete si todavía no lo estás.
+  </Step>
+  <Step title="Selecciona un tramo">
+    Selecciona el tramo que quieres volar.
+  </Step>
+  <Step title="Revisa los horarios">
+    Revisa los horarios disponibles para ese tramo.
+  </Step>
+  <Step title="Reserva un horario">
+    Haz clic en Reservar en el horario que quieras.
+  </Step>
+  <Step title="Elige una aeronave">
+    Elige la aeronave si FlyHub lo pide.
+  </Step>
+  <Step title="Confirma la reserva">
+    Confirma la reserva.
+  </Step>
+  <Step title="Abre Mis vuelos">
+    Abre [Mis vuelos](/es/my-flights).
+  </Step>
+  <Step title="Vuela el tramo">
+    Inicia y completa el vuelo.
+  </Step>
+</Steps>
 
 Las reservas exitosas van a Mis vuelos.
 
@@ -113,8 +147,8 @@ Las reservas exitosas van a Mis vuelos.
 
 Algunos tours usan comportamientos de reserva especiales:
 
-- Los tours históricos crean reservas históricas.
-- Los tours VIP crean reservas de tours VIP.
+- Los tours históricos crean [reservas históricas](/es/historical-routes).
+- Los tours VIP crean [reservas de tours VIP](/es/vip-ops).
 - Los tours normales crean reservas normales de Vuelo Libre vinculadas al tramo del tour.
 
 ## Seguimiento del progreso
@@ -131,7 +165,26 @@ La página de detalle puede mostrar:
 
 ## Errores comunes
 
+<Warning>
 - Intentar reservar un tramo antes de inscribirte.
 - Intentar reservar un tour próximo o finalizado.
 - Intentar saltarte tramos en un tour con secuencia bloqueada.
 - Olvidar que la reserva todavía debe volarse desde Mis vuelos.
+</Warning>
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Mis vuelos" icon="list-checks" href="/es/my-flights">
+    Inicia y completa los tramos reservados de tus tours.
+  </Card>
+  <Card title="Horarios" icon="list-filter" href="/es/schedules">
+    Explora los horarios detrás de cada tramo.
+  </Card>
+  <Card title="Rutas históricas" icon="history" href="/es/historical-routes">
+    Cómo funcionan las reservas históricas.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/es/vip-ops">
+    Misiones premium del tablón de chárteres y operaciones VIP.
+  </Card>
+</CardGroup>

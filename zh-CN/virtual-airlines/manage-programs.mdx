@@ -1,9 +1,9 @@
 ---
 title: 管理航空公司：项目
 description: 签约每日运营项目，让每趟航班收入更多或成本更低，提高声望上限，并一目了然地了解航空公司的可持续性。
+icon: "sparkles"
+sidebarTitle: "项目"
 ---
-
-# 管理航空公司：项目
 
 **项目**是航空公司每天支付费用的运营合同。作为回报，合同有效期内结算的每趟航班都会获得更多收入或承担更低成本。项目也是航空公司声望上限超过 7 的唯一途径。
 
@@ -11,9 +11,17 @@ description: 签约每日运营项目，让每趟航班收入更多或成本更�
 
 ## 打开项目
 
-1. 在**航空公司**中打开一家有效的航空公司。
-2. 打开其资料页，然后选择**管理航空公司**。
-3. 选择**项目**。
+<Steps>
+  <Step title="打开航空公司">
+    在**航空公司**中打开一家有效的航空公司。
+  </Step>
+  <Step title="进入管理">
+    打开其资料页，然后选择**管理航空公司**。
+  </Step>
+  <Step title="打开项目">
+    选择**项目**。
+  </Step>
+</Steps>
 
 项目页面遵循财务权限：所有者、经理和财务人员通常可以看到。签约或结束项目需要财务权限。
 
@@ -133,15 +141,29 @@ description: 签约每日运营项目，让每趟航班收入更多或成本更�
 
 ## 签约项目
 
-1. 在路线图上选择一个可签约的等级。
-2. 查看**功能说明**和**要求**。
-3. 选择 30、60 或 90 天的合同期限。较长的合同有折扣：60 天优惠 4%，90 天优惠 8%。
-4. 查看每日价格、设立费用、整个期限的总费用，以及每月的预估价值。
-5. 选择**签约并付款**。
+<Steps>
+  <Step title="选择等级">
+    在路线图上选择一个可签约的等级。
+  </Step>
+  <Step title="查看详情">
+    查看**功能说明**和**要求**。
+  </Step>
+  <Step title="选择期限">
+    选择 30、60 或 90 天的合同期限。较长的合同有折扣：60 天优惠 4%，90 天优惠 8%。
+  </Step>
+  <Step title="核对费用">
+    查看每日价格、设立费用、整个期限的总费用，以及每月的预估价值。
+  </Step>
+  <Step title="付款">
+    选择**签约并付款**。
+  </Step>
+</Steps>
 
 签约前，航空公司需要有设立费用加上 7 天每日费用的现金。如果现金不足，按钮会被禁用，对话框会说明还需要多少资金。
 
+<Warning>
 设立费用在签约时支付。每日费用会在每晚 00:10 UTC 与航空公司的其他固定成本一起收取，即使现金变为负数也照常收取。合同会在较短的生效前置时间（1 至 4 天，对话框中会显示）之后开始。
+</Warning>
 
 对话框会预估该项目在航空公司当前飞行量下能否回本。如果费用超过直接回报，它会明确提示。提高声望上限的项目，从长期来看仍可能值得投资。
 
@@ -181,7 +203,9 @@ description: 签约每日运营项目，让每趟航班收入更多或成本更�
 
 只有在航空公司飞行的周里，声望才会上升：声望低于 3 时每周最多 +0.30，之后每升高一档，增幅会逐步放缓。声望每周最多可下降 0.40。参见[影响整体声望的因素](/zh-CN/virtual-airlines/reputation-and-progress)。声望越高，乘客越多，票价也越好。
 
+<Tip>
 简而言之：每周都飞干净、高评分的航班以提升声望；同时运营餐饮、机组、维护或地面项目，以提高上限。
+</Tip>
 
 航空公司的声望只能上升到其上限（天花板）。基础上限为 **7 分（满分 10 分）**。
 
@@ -218,7 +242,9 @@ description: 签约每日运营项目，让每趟航班收入更多或成本更�
 
 ## 延伸阅读
 
-- [虚拟航空经济与票价定价](/zh-CN/virtual-airlines/economy-and-pricing)
-- [航空公司声望与进阶](/zh-CN/virtual-airlines/reputation-and-progress)
-- [管理航空公司：财务](/zh-CN/virtual-airlines/manage-finance)
-- [管理航空公司：概览](/zh-CN/virtual-airlines/manage-overview)
+<CardGroup cols={2}>
+  <Card title="虚拟航空经济与票价定价" icon="coins" href="/zh-CN/virtual-airlines/economy-and-pricing" />
+  <Card title="航空公司声望与进阶" icon="trending-up" href="/zh-CN/virtual-airlines/reputation-and-progress" />
+  <Card title="管理航空公司：财务" icon="wallet" href="/zh-CN/virtual-airlines/manage-finance" />
+  <Card title="管理航空公司：概览" icon="layout-dashboard" href="/zh-CN/virtual-airlines/manage-overview" />
+</CardGroup>

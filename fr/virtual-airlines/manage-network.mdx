@@ -1,17 +1,25 @@
 ---
 title: Gérer le réseau de la compagnie
 description: Créer et gérer les horaires de routes d'une compagnie virtuelle.
+icon: "route"
+sidebarTitle: "Réseau"
 ---
-
-# Gérer la compagnie : Réseau
 
 Utilisez **Gestion de la compagnie → Réseau** pour créer et gérer les horaires de routes. Ce n'est pas la même chose que l'onglet **Réseau** du profil public, qui est en lecture seule.
 
 ## Ouvrir Réseau
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Réseau**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Réseau">
+    Sélectionnez **Réseau**.
+  </Step>
+</Steps>
 
 Dans un groupe, choisissez une **Compagnie d'exploitation** lorsque le sélecteur est disponible. Les horaires et la flotte appartiennent à la compagnie d'exploitation sélectionnée ; les aéroports et les fonds peuvent être partagés par le groupe.
 
@@ -49,13 +57,29 @@ Passez de **Horaires** à **Carte** pour voir le réseau sur une carte. Elle aff
 
 ## Créer ou modifier un horaire
 
-1. Sélectionnez **Nouvel horaire** ou choisissez **Modifier** sur un horaire existant.
-2. Sélectionnez des aéroports de départ et d'arrivée différents, actifs dans le réseau du groupe.
-3. Choisissez passagers ou fret.
-4. Définissez le suffixe du numéro de vol et les jours d'exploitation. Les jours sont des jours UTC.
-5. Choisissez les types d'avions, les catégories, les tailles, ou les inclusions et exclusions dynamiques.
-6. Vérifiez la durée et l'estimation de coût.
-7. Enregistrez l'horaire.
+<Steps>
+  <Step title="Commencer">
+    Sélectionnez **Nouvel horaire** ou choisissez **Modifier** sur un horaire existant.
+  </Step>
+  <Step title="Choisir les aéroports">
+    Sélectionnez des aéroports de départ et d'arrivée différents, actifs dans le réseau du groupe.
+  </Step>
+  <Step title="Choisir l'opération">
+    Choisissez passagers ou fret.
+  </Step>
+  <Step title="Numéro et jours">
+    Définissez le suffixe du numéro de vol et les jours d'exploitation. Les jours sont des jours UTC.
+  </Step>
+  <Step title="Choisir les avions">
+    Choisissez les types d'avions, les catégories, les tailles, ou les inclusions et exclusions dynamiques.
+  </Step>
+  <Step title="Vérifier">
+    Vérifiez la durée et l'estimation de coût.
+  </Step>
+  <Step title="Enregistrer">
+    Enregistrez l'horaire.
+  </Step>
+</Steps>
 
 Deux horaires peuvent partager un numéro de vol lorsqu'ils desservent des routes différentes, par exemple un aller et un retour. Le même numéro de vol sur la même route n'est autorisé qu'une seule fois.
 
@@ -65,7 +89,7 @@ Avant l'enregistrement, FlyHub vérifie les aéroports, les jours, l'éligibilit
 
 Les avions passagers peuvent assurer les horaires passagers, les avions cargo peuvent assurer les horaires fret, et les avions Combi peuvent assurer les deux. Un type marqué **Autre** n'est pas utilisable tant qu'il n'a pas reçu une classification valide.
 
-Vous pouvez choisir des types d'avions précis, ou une taille ou une catégorie entière. Avec une taille ou une catégorie, les avions de ce type que vous louerez plus tard rejoignent automatiquement l'horaire. Si aucun avion actif n'est éligible, ajoutez ou configurez un avion éligible dans la [Flotte](./manage-fleet) avant d'enregistrer.
+Vous pouvez choisir des types d'avions précis, ou une taille ou une catégorie entière. Avec une taille ou une catégorie, les avions de ce type que vous louerez plus tard rejoignent automatiquement l'horaire. Si aucun avion actif n'est éligible, ajoutez ou configurez un avion éligible dans la [Flotte](/fr/virtual-airlines/manage-fleet) avant d'enregistrer.
 
 ## Coût et cycle de vie des routes
 
@@ -80,7 +104,9 @@ Les horaires sont **En service**, **Suspendus** ou **Retirés**.
 - **Retirer** arrête définitivement l'horaire et le déplace dans la liste des Retirés, où ses vols et ses revenus restent consignés. Cette action est irréversible.
 - **Supprimer** retire définitivement l'horaire et ses totaux de la page Réseau. Les carnets de bord des pilotes conservent les vols déjà effectués. Utilisez cette action pour les horaires créés par erreur ; retirez un horaire qui a déjà volé si vous souhaitez conserver son historique ici.
 
+<Warning>
 Retirer et Supprimer sont tous deux indisponibles tant qu'un pilote a un vol réservé ou en cours sur l'horaire. Attendez que ces vols se terminent ou soient annulés. Les vols à venir qu'aucun pilote n'a réservés sont annulés par l'une ou l'autre action. Si vous supprimez le dernier horaire d'une route, la route est suspendue et cesse de facturer.
+</Warning>
 
 ## Règles d'aéroport
 
@@ -99,7 +125,9 @@ Les règles s'appliquent à chaque nouvelle réservation de la compagnie : horai
 
 **Importer** accepte les fichiers CSV de FlyHub et de Newsky. La page valide l'intégralité du fichier et affiche un aperçu avant votre confirmation. Un même numéro de vol peut desservir plusieurs routes ; les lignes répétées identiques sont ignorées et comptées dans l'aperçu. Le même numéro de vol et la même route avec des détails différents sont signalés afin que vous puissiez en conserver un. L'importation remplace les horaires actuels de la compagnie d'exploitation sélectionnée, conserve les réservations existantes et l'historique terminé, et retire les places futures non réservées des horaires remplacés. Elle ne modifie pas les autres compagnies d'exploitation.
 
+<Warning>
 La boîte de dialogue d'importation valide le fichier avant de l'appliquer. Respectez les limites de taille et d'horaires affichées dans la boîte de dialogue, et vérifiez l'aperçu avant de confirmer le remplacement.
+</Warning>
 
 ## Limites et récupération
 
@@ -108,3 +136,17 @@ La liste des horaires affiche 25 lignes par page et prend en charge des tailles 
 Si le Réseau est vide, utilisez **Nouvel horaire** après avoir configuré les Aéroports et la Flotte. Si un horaire ne peut pas être enregistré, vérifiez la paire d'aéroports, les jours d'exploitation, l'éligibilité des avions, les permissions, le solde disponible et les vols en cours. Si un chargement ou une mise à jour échoue, actualisez la page et rouvrez la section. Les imports, les retraits et les suppressions n'ont pas d'action d'annulation.
 
 La page Carte du réseau du profil public ne permet pas de créer ni de modifier des horaires. Utilisez cette page de gestion pour ces actions.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Gérer les aéroports" icon="map-pin" href="/fr/virtual-airlines/manage-airports">
+    Construire le réseau d'aéroports et les hubs de la compagnie.
+  </Card>
+  <Card title="Audit du marché" icon="chart-line" href="/fr/virtual-airlines/manage-market">
+    Demande hebdomadaire, santé des routes et réputation.
+  </Card>
+  <Card title="Gérer la flotte" icon="plane" href="/fr/virtual-airlines/manage-fleet">
+    Louer, configurer, positionner et suivre les avions.
+  </Card>
+</CardGroup>

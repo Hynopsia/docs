@@ -1,6 +1,8 @@
 ---
 title: "Voo ativo"
 description: "Use a página Voo ativo para preparar, registrar, acompanhar e gerenciar um voo reservado na FlyHub."
+icon: "gauge"
+sidebarTitle: "Voo ativo"
 ---
 
 A página Voo ativo é onde você gerencia o voo que está prestes a fazer ou que está sendo acompanhado no momento.
@@ -59,7 +61,9 @@ Use esses detalhes para configurar seu voo no simulador, escolher o aeroporto ce
 
 Se as informações de terminal ou portão estiverem disponíveis, a FlyHub mostra aqui para que você possa iniciar e estacionar no lugar certo.
 
-**Observação: nem todo voo terá informações de portão ou terminal**
+<Note>
+Nem todo voo terá informações de portão ou terminal.
+</Note>
 
 ## Ferramentas externas de voo
 
@@ -94,7 +98,9 @@ Revise a rota e os detalhes da aeronave antes de enviar.
 
 Use a PilotEdge se você estiver voando na PilotEdge e quiser registrar ou preparar o voo para essa rede.
 
+<Warning>
 Esses botões são atalhos. Sempre revise as informações antes de enviar qualquer coisa para uma rede online.
+</Warning>
 
 ## Trocar aeronave
 
@@ -107,11 +113,13 @@ Use Trocar aeronave se:
 - Você quer voar outro tipo de aeronave compatível.
 - Você precisa combinar com a aeronave que realmente está carregada no simulador.
 
+<Warning>
 Trocas de aeronave só estão disponíveis antes de certas etapas serem concluídas.
 
 Depois que um OFP for gerado ou importado, a FlyHub pode travar a aeronave, porque o planejamento da rota, os pesos, o combustível e os dados específicos da aeronave já estão vinculados a ela.
 
 Se você precisar trocar de aeronave depois desse ponto, pode ser necessário atualizar ou recriar os dados de planejamento de voo, dependendo do tipo de voo.
+</Warning>
 
 ## Conexão de telemetria
 
@@ -137,7 +145,9 @@ Antes de iniciar o rastreamento online, verifique se:
 - O plugin do X-Plane está instalado, se você estiver usando X-Plane.
 - O SimConnect está disponível, se você estiver usando Microsoft Flight Simulator.
 
+<Warning>
 Se a telemetria não estiver conectada, a FlyHub não consegue rastrear o voo online.
+</Warning>
 
 Para uma explicação completa sobre as opções de rastreamento, veja [Métodos de rastreamento](/pt-BR/tracking-methods), [Rastreamento online](/pt-BR/online-tracking) e [Modo manual e offline](/pt-BR/manual-mode).
 
@@ -173,9 +183,11 @@ O OFP é gerado a partir dos dados do voo e da aeronave selecionada.
 
 Revise-o antes de iniciar o voo para entender a rota, o combustível, o planejamento de cruzeiro e o tempo esperado.
 
+<Tip>
 Se você salvou perfis personalizados de célula (airframe) do SimBrief para a aeronave ativa, a FlyHub pergunta qual perfil usar antes de gerar o OFP. Escolha Default para usar o código ICAO normal da aeronave, ou escolha um perfil salvo para usar esse ID Interno do SimBrief.
 
 Veja [Perfis personalizados de célula do SimBrief](/pt-BR/simbrief-custom-profiles) para a configuração.
+</Tip>
 
 ## Atualizar OFP
 
@@ -311,22 +323,34 @@ Voos offline são registrados e pontuados com base nos seus check-ins e no debri
 
 Quando o voo estiver concluído, a FlyHub salva o resultado e cria um registro no diário de bordo.
 
-Para o rastreamento online:
-
-1. Pouse e taxie até o pátio.
-2. Finalize o procedimento normal de desligamento ou chegada.
-3. Use a ação Encerrar voo ou Finalizar voo quando a FlyHub pedir.
-4. Confirme a conclusão.
-5. A FlyHub calcula a pontuação, salva o registro no diário de bordo e atualiza o XP.
-
-Para o rastreamento offline:
-
-1. Registre os check-ins obrigatórios durante o voo.
-2. Salve o check-in Estacionado ou concluído.
-3. Abra o debriefing.
-4. Informe a qualidade do pouso e quaisquer problemas.
-5. Revise os avisos de XP offline ou de plausibilidade exibidos.
-6. Envie o debriefing.
+<Tabs>
+  <Tab title="Rastreamento online">
+    <Steps>
+      <Step title="Pouse e taxie até o pátio">
+        Pouse, taxie até o pátio e finalize o procedimento normal de desligamento ou chegada.
+      </Step>
+      <Step title="Encerre o voo">
+        Use a ação **Encerrar voo** ou **Finalizar voo** quando a FlyHub pedir e confirme a conclusão.
+      </Step>
+      <Step title="A FlyHub salva o resultado">
+        A FlyHub calcula a pontuação, salva o registro no diário de bordo e atualiza o XP.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Rastreamento offline">
+    <Steps>
+      <Step title="Registre os check-ins">
+        Registre os check-ins obrigatórios durante o voo e depois salve o check-in Estacionado ou concluído.
+      </Step>
+      <Step title="Preencha o debriefing">
+        Abra o debriefing e informe a qualidade do pouso e quaisquer problemas.
+      </Step>
+      <Step title="Revise e envie">
+        Revise os avisos de XP offline ou de plausibilidade exibidos e depois envie o debriefing.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
 
 Depois que o voo for salvo, você pode abrir o registro do voo no seu diário de bordo para revisar:
 
@@ -350,28 +374,36 @@ Isso é útil se:
 - Você precisa parar antes da partida.
 - Você não quer mais continuar o voo.
 
-Abortar um voo é diferente de finalizar um voo.
-
-Finalize o voo somente quando você realmente o concluiu.
+<Warning>
+Abortar um voo é diferente de finalizar um voo. Finalize o voo somente quando você realmente o concluiu.
+</Warning>
 
 ## Recuperar voo após CTD
 
 Se o seu simulador travar ou fechar no meio do voo:
 
-1. Reabra a FlyHub o quanto antes.
-2. No Painel ou em Meus voos, procure o botão Recuperar voo.
-3. Clique nele para abrir o fluxo de recuperação.
-4. A FlyHub restaura a última posição e o último estado conhecidos do voo, quando há um snapshot de recuperação disponível.
-5. Carregue a mesma aeronave no simulador.
-6. Ajuste o combustível e a carga paga o mais próximo possível dos valores mostrados pela FlyHub.
-7. Posicione a aeronave na posição restaurada, ou o mais perto que o seu simulador permitir.
-8. Continue o voo e finalize normalmente.
+<Steps>
+  <Step title="Reabra a FlyHub">
+    Reabra a FlyHub o quanto antes.
+  </Step>
+  <Step title="Clique em Recuperar voo">
+    No Painel ou em Meus voos, procure o botão **Recuperar voo** e clique nele para abrir o fluxo de recuperação. A FlyHub restaura a última posição e o último estado conhecidos do voo, quando há um snapshot de recuperação disponível.
+  </Step>
+  <Step title="Ajuste o simulador">
+    Carregue a mesma aeronave no simulador. Ajuste o combustível e a carga paga o mais próximo possível dos valores mostrados pela FlyHub.
+  </Step>
+  <Step title="Posicione e continue">
+    Posicione a aeronave na posição restaurada, ou o mais perto que o seu simulador permitir. Continue o voo e finalize normalmente.
+  </Step>
+</Steps>
 
-A recuperação só aparece quando a FlyHub tinha telemetria suficiente para salvar um snapshot de recuperação.
+<Warning>
+A recuperação só aparece quando a FlyHub tinha telemetria suficiente para salvar um snapshot de recuperação. Os snapshots de recuperação expiram após 6 horas.
+</Warning>
 
-Os snapshots de recuperação expiram após 6 horas.
-
+<Info>
 O tempo em que o simulador não estava em execução não conta como tempo de voo. Qualquer trecho maior que 5 minutos sem telemetria, como o tempo entre um travamento e a sua recuperação, fica de fora do tempo de bloco registrado. Depois de uma restauração, a pontuação fica pausada por um breve momento enquanto você estabiliza a aeronave.
+</Info>
 
 Para o passo a passo completo da recuperação, veja [Assistente de recuperação](/pt-BR/recovery-wizard).
 
@@ -402,3 +434,20 @@ Veja [Overlay do simulador](/pt-BR/simulator-overlay) para o guia de configuraç
 - Finalizar quando o voo não foi realmente concluído.
 - Fechar o simulador antes de encerrar o voo na FlyHub.
 - Pular os check-ins offline ao usar o Modo offline.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Meus voos" icon="list-checks" href="/pt-BR/my-flights">
+    Sua fila de reservas e o botão Iniciar voo.
+  </Card>
+  <Card title="Pontuação e XP" icon="star" href="/pt-BR/scoring-xp">
+    Como o seu voo concluído recebe nota.
+  </Card>
+  <Card title="Assistente de recuperação" icon="rotate-ccw" href="/pt-BR/recovery-wizard">
+    O processo completo de recuperação após um travamento.
+  </Card>
+  <Card title="Geração de OFP do SimBrief" icon="file-text" href="/pt-BR/simbrief-ofp-generation">
+    Gere e atualize o seu OFP.
+  </Card>
+</CardGroup>

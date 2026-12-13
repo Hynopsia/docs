@@ -1,6 +1,8 @@
 ---
 title: "Aktiver Flug"
 description: "Auf der Seite Aktiver Flug bereitest du einen gebuchten FlyHub-Flug vor, reichst deinen Flugplan ein, verfolgst ihn und verwaltest ihn."
+icon: "gauge"
+sidebarTitle: "Aktiver Flug"
 ---
 
 Die Seite Aktiver Flug ist der Ort, an dem du den Flug verwaltest, den du gleich fliegst oder gerade verfolgst.
@@ -59,7 +61,9 @@ Nutze diese Angaben, um deinen Simulatorflug einzurichten, den richtigen Flughaf
 
 Wenn Terminal- oder Gate-Informationen vorhanden sind, zeigt FlyHub sie hier an, damit du am richtigen Ort startest und parkst.
 
-**Hinweis: Nicht jeder Flug hat Gate- und Terminalinformationen**
+<Note>
+Nicht jeder Flug hat Gate- und Terminalinformationen.
+</Note>
 
 ## Externe Flugtools
 
@@ -94,7 +98,9 @@ Prüfe Route und Flugzeugdaten, bevor du absendest.
 
 Nutze PilotEdge, wenn du bei PilotEdge fliegst und den Flug für dieses Netzwerk einreichen oder vorbereiten möchtest.
 
+<Warning>
 Diese Schaltflächen sind Abkürzungen. Prüfe die Angaben immer, bevor du etwas an ein Online-Netzwerk sendest.
+</Warning>
 
 ## Flugzeug wechseln
 
@@ -107,11 +113,13 @@ Nutze Flugzeug wechseln, wenn:
 - Du einen anderen kompatiblen Flugzeugtyp fliegen möchtest.
 - Du das Flugzeug angleichen musst, das in deinem Simulator tatsächlich geladen ist.
 
+<Warning>
 Flugzeugwechsel sind nur vor bestimmten Schritten möglich.
 
 Sobald ein OFP erstellt oder importiert wurde, sperrt FlyHub das Flugzeug möglicherweise, weil Routenplanung, Gewichte, Treibstoff und flugzeugspezifische Daten bereits an dieses Flugzeug gebunden sind.
 
 Wenn du das Flugzeug danach wechseln musst, musst du je nach Flugtyp eventuell die Flugplanungsdaten aktualisieren oder neu erstellen.
+</Warning>
 
 ## Telemetrie-Verbindung
 
@@ -137,7 +145,9 @@ Bevor du das Online-Tracking startest, stelle sicher, dass:
 - Das X-Plane-Plugin installiert ist, falls du X-Plane nutzt.
 - SimConnect verfügbar ist, falls du Microsoft Flight Simulator nutzt.
 
+<Warning>
 Ist die Telemetrie nicht verbunden, kann FlyHub den Flug nicht online verfolgen.
+</Warning>
 
 Eine vollständige Erklärung der Tracking-Optionen findest du unter [Tracking-Methoden](/de/tracking-methods), [Online-Tracking](/de/online-tracking) und [Manueller und Offline-Modus](/de/manual-mode).
 
@@ -173,9 +183,11 @@ Das OFP wird aus den Flugdaten und dem gewählten Flugzeug erstellt.
 
 Prüfe es vor dem Start, damit du Route, Treibstoff, Reiseflugplanung und die erwartete Dauer verstehst.
 
+<Tip>
 Wenn du für das aktive Flugzeug eigene SimBrief-Flugzeugprofile gespeichert hast, fragt FlyHub vor der OFP-Erstellung, welches Profil verwendet werden soll. Wähle Default, um den normalen ICAO-Typ des Flugzeugs zu verwenden, oder ein gespeichertes Profil, um dessen SimBrief-Interne-ID zu nutzen.
 
 Die Einrichtung beschreibt [SimBrief-Benutzerdefinierte Flugzeugprofile](/de/simbrief-custom-profiles).
+</Tip>
 
 ## OFP neu laden
 
@@ -311,22 +323,34 @@ Offline-Flüge werden anhand deiner Check-ins und des Debriefings protokolliert 
 
 Ist der Flug abgeschlossen, speichert FlyHub das Ergebnis und erstellt einen Logbucheintrag.
 
-Beim Online-Tracking:
-
-1. Lande und rolle zur Parkposition.
-2. Führe dein übliches Herunterfahren oder den Ankunftsablauf durch.
-3. Nutze die Aktion Flug schließen oder Flug beenden, wenn FlyHub dazu auffordert.
-4. Bestätige den Abschluss.
-5. FlyHub berechnet die Wertung, speichert den Logbucheintrag und aktualisiert die XP.
-
-Beim Offline-Tracking:
-
-1. Trage die erforderlichen Check-ins während des Flugs ein.
-2. Speichere den Check-in Geparkt oder abgeschlossen.
-3. Öffne das Debriefing.
-4. Trage die Landequalität und eventuelle Probleme ein.
-5. Prüfe die angezeigten Offline-XP- oder Plausibilitätswarnungen.
-6. Sende das Debriefing ab.
+<Tabs>
+  <Tab title="Online-Tracking">
+    <Steps>
+      <Step title="Landen und zur Parkposition rollen">
+        Lande, rolle zur Parkposition und führe dein übliches Herunterfahren oder den Ankunftsablauf durch.
+      </Step>
+      <Step title="Flug schließen">
+        Nutze die Aktion **Flug schließen** oder **Flug beenden**, wenn FlyHub dazu auffordert, und bestätige den Abschluss.
+      </Step>
+      <Step title="FlyHub speichert das Ergebnis">
+        FlyHub berechnet die Wertung, speichert den Logbucheintrag und aktualisiert die XP.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Offline-Tracking">
+    <Steps>
+      <Step title="Check-ins eintragen">
+        Trage die erforderlichen Check-ins während des Flugs ein und speichere dann den Check-in Geparkt oder abgeschlossen.
+      </Step>
+      <Step title="Debriefing ausfüllen">
+        Öffne das Debriefing und trage die Landequalität und eventuelle Probleme ein.
+      </Step>
+      <Step title="Prüfen und absenden">
+        Prüfe die angezeigten Offline-XP- oder Plausibilitätswarnungen und sende dann das Debriefing ab.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
 
 Nachdem der Flug gespeichert wurde, kannst du den Flugeintrag aus deinem Logbuch öffnen und prüfen:
 
@@ -350,28 +374,36 @@ Das ist hilfreich, wenn:
 - Du vor dem Abflug stoppen musst.
 - Du den Flug nicht mehr fortsetzen möchtest.
 
-Einen Flug abzubrechen ist etwas anderes, als ihn zu beenden.
-
-Beende den Flug nur, wenn du ihn tatsächlich abgeschlossen hast.
+<Warning>
+Einen Flug abzubrechen ist etwas anderes, als ihn zu beenden. Beende den Flug nur, wenn du ihn tatsächlich abgeschlossen hast.
+</Warning>
 
 ## Flugwiederherstellung nach einem Absturz
 
 Wenn dein Simulator mitten im Flug abstürzt oder sich schließt:
 
-1. Öffne FlyHub so schnell wie möglich wieder.
-2. Suche auf dem Dashboard oder unter Meine Flüge die Schaltfläche Flug wiederherstellen.
-3. Klicke darauf, um den Wiederherstellungsablauf zu öffnen.
-4. FlyHub stellt die letzte bekannte Flugposition und den Zustand wieder her, wenn ein Wiederherstellungs-Snapshot verfügbar ist.
-5. Lade dasselbe Flugzeug im Simulator.
-6. Stelle Treibstoff und Zuladung so genau wie möglich auf die Werte ein, die FlyHub anzeigt.
-7. Setze das Flugzeug an der wiederhergestellten Position ab, oder so nah dran, wie es dein Simulator erlaubt.
-8. Setze den Flug fort und beende ihn normal.
+<Steps>
+  <Step title="FlyHub wieder öffnen">
+    Öffne FlyHub so schnell wie möglich wieder.
+  </Step>
+  <Step title="Auf Flug wiederherstellen klicken">
+    Suche auf dem Dashboard oder unter Meine Flüge die Schaltfläche **Flug wiederherstellen** und klicke darauf, um den Wiederherstellungsablauf zu öffnen. FlyHub stellt die letzte bekannte Flugposition und den Zustand wieder her, wenn ein Wiederherstellungs-Snapshot verfügbar ist.
+  </Step>
+  <Step title="Simulator angleichen">
+    Lade dasselbe Flugzeug im Simulator. Stelle Treibstoff und Zuladung so genau wie möglich auf die Werte ein, die FlyHub anzeigt.
+  </Step>
+  <Step title="Absetzen und weiterfliegen">
+    Setze das Flugzeug an der wiederhergestellten Position ab, oder so nah dran, wie es dein Simulator erlaubt. Setze den Flug fort und beende ihn normal.
+  </Step>
+</Steps>
 
-Die Wiederherstellung erscheint nur, wenn FlyHub genug Telemetrie hatte, um einen Wiederherstellungs-Snapshot zu speichern.
+<Warning>
+Die Wiederherstellung erscheint nur, wenn FlyHub genug Telemetrie hatte, um einen Wiederherstellungs-Snapshot zu speichern. Wiederherstellungs-Snapshots laufen nach 6 Stunden ab.
+</Warning>
 
-Wiederherstellungs-Snapshots laufen nach 6 Stunden ab.
-
+<Info>
 Zeit, in der der Simulator nicht lief, zählt nicht als Flugzeit. Jeder Abschnitt von mehr als 5 Minuten ohne Telemetrie, etwa die Zeit zwischen Absturz und Wiederherstellung, wird aus der protokollierten Blockzeit herausgerechnet. Nach einer Wiederherstellung pausiert die Wertung kurz, während du das Flugzeug stabilisierst.
+</Info>
 
 Die vollständige Schritt-für-Schritt-Anleitung findest du unter [Wiederherstellungs-Assistent](/de/recovery-wizard).
 
@@ -402,3 +434,20 @@ Die Einrichtung beschreibt die Seite [Simulator-Overlay](/de/simulator-overlay).
 - Beenden, obwohl der Flug nicht wirklich abgeschlossen wurde.
 - Den Simulator schließen, bevor du den Flug in FlyHub schließt.
 - Offline-Check-ins auslassen, wenn du den Offline-Modus nutzt.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Meine Flüge" icon="list-checks" href="/de/my-flights">
+    Deine Buchungsliste und Flug starten.
+  </Card>
+  <Card title="Bewertung und XP" icon="star" href="/de/scoring-xp">
+    Wie dein abgeschlossener Flug bewertet wird.
+  </Card>
+  <Card title="Wiederherstellungs-Assistent" icon="rotate-ccw" href="/de/recovery-wizard">
+    Die vollständige Wiederherstellung nach einem Absturz.
+  </Card>
+  <Card title="SimBrief-OFP erstellen" icon="file-text" href="/de/simbrief-ofp-generation">
+    Erstelle und aktualisiere dein OFP.
+  </Card>
+</CardGroup>

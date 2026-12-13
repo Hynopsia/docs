@@ -1,6 +1,8 @@
 ---
 title: "Perfis personalizados de aeronave do SimBrief"
 description: "Crie aeronaves personalizadas no SimBrief, salve os IDs internos no FlyHub e escolha o perfil certo ao gerar um OFP."
+icon: "sliders"
+sidebarTitle: "Aeronaves do SimBrief"
 ---
 
 Os perfis personalizados de aeronave do SimBrief permitem que o FlyHub gere um OFP com a configuração exata que você usa no simulador.
@@ -15,19 +17,31 @@ Exemplos:
 | A320 | ToLiss A320 IAE | `90588_1780582170413` |
 | B38M | iFly 737 MAX 8 | `90588_1714947818386` |
 
+<Note>
 O FlyHub continua mantendo a aeronave reservada como o ICAO normal da aeronave. O perfil personalizado só muda o que o FlyHub envia ao SimBrief para gerar o OFP.
+</Note>
 
 ## Como isso se encaixa no fluxo do FlyHub
 
 O fluxo é o mesmo no Voo Livre e no Modo Carreira:
 
-1. Reserve ou receba um voo.
-2. Abra Meus voos.
-3. Inicie o voo para abrir o Voo ativo.
-4. No Voo ativo, clique em Gerar OFP.
-5. Se você salvou um ou mais perfis para essa aeronave, o FlyHub pergunta qual perfil usar.
-6. Escolha Padrão ou um dos seus perfis salvos.
-7. O FlyHub envia o valor da aeronave escolhido ao SimBrief e salva o OFP gerado no voo.
+<Steps>
+  <Step title="Consiga um voo">
+    Reserve ou receba um voo.
+  </Step>
+  <Step title="Inicie o voo">
+    Abra Meus voos e inicie o voo para abrir o Voo ativo.
+  </Step>
+  <Step title="Gere o OFP">
+    No Voo ativo, clique em Gerar OFP.
+  </Step>
+  <Step title="Escolha um perfil">
+    Se você salvou um ou mais perfis para essa aeronave, o FlyHub pergunta qual perfil usar. Escolha Padrão ou um dos seus perfis salvos.
+  </Step>
+  <Step title="O FlyHub envia ao SimBrief">
+    O FlyHub envia o valor da aeronave escolhido ao SimBrief e salva o OFP gerado no voo.
+  </Step>
+</Steps>
 
 O seletor de perfis só aparece quando o FlyHub encontra perfis salvos para a aeronave do voo ativo.
 
@@ -46,13 +60,23 @@ Se não houver perfis salvos para a aeronave, o FlyHub pula o seletor e gera o O
 
 O FlyHub não cria nem lê automaticamente suas aeronaves privadas do SimBrief. Você cria a aeronave no SimBrief e depois copia o ID interno dela para o FlyHub.
 
-1. Abra [Aeronaves do SimBrief](https://dispatch.simbrief.com/airframes).
-2. Entre com sua conta Navigraph/SimBrief.
-3. Crie uma nova aeronave ou edite uma existente.
-4. Preencha os dados da aeronave no SimBrief, como tipo base, código ICAO, tipo de motor, matrícula, layout, unidades e comentários.
-5. Clique em Salvar aeronave.
-6. Encontre o ID interno perto do topo do editor de aeronaves do SimBrief.
-7. Copie o ID interno.
+<Steps>
+  <Step title="Abra Aeronaves do SimBrief">
+    Abra [Aeronaves do SimBrief](https://dispatch.simbrief.com/airframes) e entre com sua conta Navigraph/SimBrief.
+  </Step>
+  <Step title="Crie ou edite uma aeronave">
+    Crie uma nova aeronave ou edite uma existente.
+  </Step>
+  <Step title="Preencha os dados da aeronave">
+    Preencha os dados da aeronave no SimBrief, como tipo base, código ICAO, tipo de motor, matrícula, layout, unidades e comentários.
+  </Step>
+  <Step title="Salve a aeronave">
+    Clique em Salvar aeronave.
+  </Step>
+  <Step title="Copie o ID interno">
+    Encontre o ID interno perto do topo do editor de aeronaves do SimBrief e copie-o.
+  </Step>
+</Steps>
 
 O ID interno tem este formato:
 
@@ -60,19 +84,31 @@ O ID interno tem este formato:
 90588_1780596614666
 ```
 
+<Warning>
 Não copie o ICAO da aeronave, a matrícula nem o número de cauda para o campo de ID interno do FlyHub. O FlyHub precisa do ID interno do SimBrief.
+</Warning>
 
 ## Salve o perfil no FlyHub
 
 Depois de copiar o ID interno do SimBrief:
 
-1. Abra o FlyHub Desktop.
-2. Abra as Configurações.
-3. Selecione Perfis do SimBrief.
-4. Escolha o ICAO da aeronave, como `A320`, `B738` ou `B38M`.
-5. Digite um nome de perfil que ajude você a reconhecer a aeronave do simulador.
-6. Cole o ID interno do SimBrief.
-7. Salve o perfil.
+<Steps>
+  <Step title="Abra Perfis do SimBrief">
+    Abra o FlyHub Desktop, abra as Configurações e selecione Perfis do SimBrief.
+  </Step>
+  <Step title="Escolha a aeronave">
+    Escolha o ICAO da aeronave, como `A320`, `B738` ou `B38M`.
+  </Step>
+  <Step title="Dê um nome ao perfil">
+    Digite um nome de perfil que ajude você a reconhecer a aeronave do simulador.
+  </Step>
+  <Step title="Cole o ID interno">
+    Cole o ID interno do SimBrief.
+  </Step>
+  <Step title="Salve">
+    Salve o perfil.
+  </Step>
+</Steps>
 
 Bons nomes de perfil são curtos e específicos:
 
@@ -82,7 +118,9 @@ Bons nomes de perfil são curtos e específicos:
 - PMDG 737-800 BW
 - iFly B38M MAX
 
+<Info>
 Você pode salvar até 20 perfis por ICAO de aeronave.
+</Info>
 
 ## Escolha o perfil durante a geração do OFP
 
@@ -99,11 +137,15 @@ Depois de escolher, continue o fluxo do SimBrief normalmente. O FlyHub salva o O
 
 Os perfis personalizados de aeronave só aparecem para correspondências exatas de aeronave.
 
+<Note>
 Por exemplo, um perfil `A320` aparece para um voo `A320`. Ele não aparece automaticamente para `A20N`, `A321` ou outras aeronaves da mesma família.
+</Note>
 
 Mudanças feitas depois no SimBrief valem imediatamente. Se você editar a aeronave no SimBrief, as próximas gerações de OFP no FlyHub que usarem esse ID interno vão usar a aeronave atualizada.
 
+<Warning>
 Se você excluir a aeronave no SimBrief, as próximas gerações de OFP com o ID interno salvo podem falhar com um erro de aeronave desconhecida. Nesse caso, exclua ou atualize o perfil correspondente no FlyHub.
+</Warning>
 
 ## Solução de problemas
 
@@ -127,3 +169,14 @@ Abra [Aeronaves do SimBrief](https://dispatch.simbrief.com/airframes), confirme 
 Gere ou importe um novo OFP antes de iniciar o rastreamento.
 
 Depois que o OFP é gerado, o plano, o combustível, os dados de rota e a saída específica da aeronave no SimBrief ficam vinculados a essa escolha.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gerar um OFP do SimBrief" icon="file-text" href="/pt-BR/simbrief-ofp-generation">
+    O fluxo completo de geração do OFP.
+  </Card>
+  <Card title="Configurações" icon="settings" href="/pt-BR/settings">
+    Onde ficam os Perfis do SimBrief.
+  </Card>
+</CardGroup>

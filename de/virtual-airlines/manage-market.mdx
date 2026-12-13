@@ -1,17 +1,25 @@
 ---
 title: "Airline verwalten: Marktanalyse"
 description: Prüfe wöchentliche Nachfrage, Routenzustand und Ruf einer Virtual Airline.
+icon: "chart-column"
+sidebarTitle: "Marktanalyse"
 ---
-
-# Airline verwalten: Marktanalyse
 
 Der Verwaltungsbereich trennt **Netzwerk** von der **Marktanalyse**. Im Netzwerk verwaltest du die Routenpläne. Die Marktanalyse hilft dir zu verstehen, wie stark Passagier- und Frachtnachfrage ist, wie gesund die Routen sind, wie belastet Flughäfen sind und wie es um deinen Ruf steht. Die Marktanalyse ist eine reine Auswertungsansicht.
 
 ## Marktanalyse öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Marktanalyse**.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Marktanalyse öffnen">
+    Wähle **Marktanalyse**.
+  </Step>
+</Steps>
 
 Die Marktanalyse ist für aktive Airline-Mitglieder mit Sicht auf das Netzwerk verfügbar. Finanzielle Beitragszahlen siehst du nur, wenn deine Rolle auch Finanzzugriff hat.
 
@@ -47,7 +55,9 @@ Wähle eine Route, um ihren Status, den Grund in Zahlen, einen vorgeschlagenen n
 | **Im Plan** | Nichts in den Zahlen verlangt eine Änderung. | Keiner. |
 | **Noch nicht geflogen** | Die Route hat noch keine Wochenzahlen. | Einen Flug darauf abschließen. |
 
+<Note>
 Ein Status ist nur eine Orientierung. Er bearbeitet keine Route, ändert keinen Flugplan und reserviert keine Nachfrage automatisch.
+</Note>
 
 ### Flughafennachfrage
 
@@ -59,13 +69,13 @@ Jeder Pool öffnet sich im Laufe der Woche: 3/7 am Montag, einen Tag mehr jeden 
 - **Gebucht**: was alle Airlines in dieser Woche gebucht haben;
 - **Jetzt offen**: was heute noch gebucht werden kann.
 
-Ein Beispiel findest du unter [Tägliche Freigabe](./economy-and-pricing).
+Ein Beispiel findest du unter [Tägliche Freigabe](/de/virtual-airlines/economy-and-pricing#tägliche-freigabe).
 
 Nutze die Flughafensuche, um einen Flughafen nach Code, Name oder Stadt zu finden. Die Seite kann für den gewählten Flughafen ein Kreisdiagramm und eine Tabelle nach Richtungen zeigen.
 
 ### Ruf
 
-Die Rufansicht kann den Gesamtruf von 10, die letzten Perioden und die Entwicklung über die Zeit zeigen. Der Ruf verändert sich jeden Montag in Richtung eines Ziels, das aus Flugqualität (40%), Zuverlässigkeit (20%), Gewinnmarge der letzten 90 Tage (15%), Aktivität (10%) und Erfolgsbilanz (15%) gebildet wird. Er steigt nur in Wochen, in denen die Airline fliegt. Ein höherer Ruf bedeutet bessere Tarife. Siehe [Rufobergrenze](./manage-programs).
+Die Rufansicht kann den Gesamtruf von 10, die letzten Perioden und die Entwicklung über die Zeit zeigen. Der Ruf verändert sich jeden Montag in Richtung eines Ziels, das aus Flugqualität (40%), Zuverlässigkeit (20%), Gewinnmarge der letzten 90 Tage (15%), Aktivität (10%) und Erfolgsbilanz (15%) gebildet wird. Er steigt nur in Wochen, in denen die Airline fliegt. Ein höherer Ruf bedeutet bessere Tarife. Siehe [Rufobergrenze](/de/virtual-airlines/manage-programs#rufobergrenze).
 
 Zuverlässigkeit, Betrieb, Passagiererlebnis und Community-Stärke sind Nebenindikatoren auf einer Skala von 0 bis 100. Sie verändern den Rufwert nicht. Gibt es noch keinen Rufverlauf, erklärt die Ansicht, dass noch kein Verlauf verfügbar ist.
 
@@ -80,7 +90,7 @@ Nutze die aktuellen Ansichtssteuerelemente, um:
 - Flughäfen zu suchen;
 - eine Routen- oder Flughafen-Detailansicht zu öffnen.
 
-Die Marktanalyse öffnet oder schließt keine Routen, setzt keine Preise, reserviert keine Nachfrage und setzt keine Flüge aus. Für Flugplanänderungen nutze [Netzwerk](./manage-network), für das Hauptbuch [Finanzen](./manage-finance).
+Die Marktanalyse öffnet oder schließt keine Routen, setzt keine Preise, reserviert keine Nachfrage und setzt keine Flüge aus. Für Flugplanänderungen nutze [Netzwerk](/de/virtual-airlines/manage-network), für das Hauptbuch [Finanzen](/de/virtual-airlines/manage-finance).
 
 ## Wöchentlicher Markt und Gruppen
 
@@ -104,4 +114,11 @@ Kann die Marktanalyse nicht laden, wähle **Erneut versuchen** oder lade die Ver
 
 Nachfrage ist begrenzt und richtungsabhängig. Ein Flughafen mit hoher Nachfrage kann trotzdem eine schwache Route haben, wenn Preis, Frequenz, Flugzeuggröße, Zustand oder Ruf der Airline nicht zu den verfügbaren Kunden passen. Nutze die Analyse, um den Grund zu finden, und nimm die Änderungen dann im Netzwerk, in der Flotte, bei den Flughäfen oder in der Betriebsrichtlinie vor.
 
-[Wirtschaft und Ticketpreise bei Virtual Airlines](./economy-and-pricing) erklärt den Nachfrage-Trichter und die Preisabwägungen. [Ruf und Fortschritt von Airlines](./reputation-and-progress) erklärt, warum der Ruf die Preistoleranz und die Nachfrage verändert, ohne direkt als Geldmultiplikator zu wirken.
+<CardGroup cols={2}>
+  <Card title="Wirtschaft und Ticketpreise" icon="coins" href="/de/virtual-airlines/economy-and-pricing">
+    Der Nachfrage-Trichter und die Preisabwägungen.
+  </Card>
+  <Card title="Airline-Reputation und Fortschritt" icon="trending-up" href="/de/virtual-airlines/reputation-and-progress">
+    Warum der Ruf die Preistoleranz und die Nachfrage verändert, ohne direkt als Geldmultiplikator zu wirken.
+  </Card>
+</CardGroup>

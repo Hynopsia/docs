@@ -1,6 +1,8 @@
 ---
 title: "Online-Tracking"
 description: "Verfolge FlyHub-Flüge mit Live-Simulatortelemetrie von MSFS oder X-Plane."
+icon: "wifi"
+sidebarTitle: "Online-Tracking"
 ---
 
 Online-Tracking ist die vollständige Telemetrie-Methode von FlyHub.
@@ -34,39 +36,63 @@ Du musst das Ergebnis nicht manuell eingeben. FlyHub baut den Flugeintrag aus de
 | --- | --- |
 | Microsoft Flight Simulator 2020 | FlyHub Desktop und SimConnect. |
 | Microsoft Flight Simulator 2024 | FlyHub Desktop und SimConnect. |
+| Prepar3D | FlyHub Desktop und SimConnect. |
 | X-Plane 12 | FlyHub Desktop und das FlyHub-X-Plane-Plugin. |
 
+<Note>
 Microsoft Flight Simulator braucht kein FlyHub-Simulator-Plugin. Er verbindet sich über SimConnect.
 
 X-Plane braucht das FlyHub-X-Plane-Plugin. Siehe [X-Plane-Plugin](/de/x-plane-plugin).
+</Note>
 
 ## Bevor du anfängst
 
 Bevor du einen Online-getrackten Flug startest:
 
-1. Installiere FlyHub Desktop.
-2. Öffne deinen Simulator.
-3. Öffne FlyHub Desktop.
-4. Stelle sicher, dass du angemeldet bist.
-5. Buche oder wähle den Flug in FlyHub.
-6. Spawne am richtigen Abflughafen.
-7. Starte den Flug in FlyHub vor dem Abflug.
-8. Wähle Online, wenn FlyHub nach einer Tracking-Methode fragt.
+<Steps>
+  <Step title="FlyHub Desktop installieren">
+    Installiere FlyHub Desktop.
+  </Step>
+  <Step title="Simulator und FlyHub öffnen">
+    Öffne deinen Simulator, dann FlyHub Desktop, und stelle sicher, dass du angemeldet bist.
+  </Step>
+  <Step title="Flug auswählen">
+    Buche oder wähle den Flug in FlyHub.
+  </Step>
+  <Step title="Am Abflughafen spawnen">
+    Spawne am richtigen Abflughafen.
+  </Step>
+  <Step title="Flug starten">
+    Starte den Flug in FlyHub vor dem Abflug. Wähle Online, wenn FlyHub nach einer Tracking-Methode fragt.
+  </Step>
+</Steps>
 
+<Warning>
 Warte mit dem Start nicht bis zum Reiseflug. FlyHub braucht den Anfang des Flugs, um den gesamten Betrieb nachvollziehen zu können.
+</Warning>
 
 ## Normaler Online-Flugablauf
 
-1. Starte den Simulator.
-2. Öffne FlyHub Desktop.
-3. Öffne deinen gebuchten Flug.
-4. Klicke auf Flug starten.
-5. Wähle Online.
-6. Fliege normal.
-7. Lande am Ziel.
-8. Rolle zum Gate.
-9. Nutze Flug abschließen, wenn FlyHub dazu auffordert.
-10. Prüfe den gespeicherten Flug in deinem Logbuch.
+<Steps>
+  <Step title="Simulator und FlyHub starten">
+    Starte den Simulator und öffne dann FlyHub Desktop.
+  </Step>
+  <Step title="Gebuchten Flug starten">
+    Öffne deinen gebuchten Flug, klicke auf Flug starten und wähle Online.
+  </Step>
+  <Step title="Normal fliegen">
+    Fliege normal.
+  </Step>
+  <Step title="Landen und einrollen">
+    Lande am Ziel und rolle zum Gate.
+  </Step>
+  <Step title="Flug abschließen">
+    Nutze Flug abschließen, wenn FlyHub dazu auffordert.
+  </Step>
+  <Step title="Ergebnis prüfen">
+    Prüfe den gespeicherten Flug in deinem Logbuch.
+  </Step>
+</Steps>
 
 ## Was FlyHub beim Online-Tracking erwartet
 
@@ -120,7 +146,9 @@ FlyHub kann Folgendes werten oder erkennen:
 
 Online-Flüge erhalten normalerweise volle XP vor eventuellen Abzügen.
 
+<Note>
 XP können durch schwerwiegende Wertungsprobleme, Abstürze, Schummeln oder Sim-Rate-Abzüge reduziert werden.
+</Note>
 
 ## Flug abschließen
 
@@ -130,14 +158,27 @@ Schließe den Flug nach der Ankunft ab, nicht vor der Landung.
 
 Empfohlener Ablauf:
 
-1. Lande.
-2. Verlasse die Landebahn.
-3. Rolle zur Parkposition oder zum Gate.
-4. Bringe das Flugzeug zum Stehen.
-5. Nutze in FlyHub Flug abschließen.
-6. Bestätige das Ergebnis.
+<Steps>
+  <Step title="Landen">
+    Lande.
+  </Step>
+  <Step title="Landebahn verlassen">
+    Verlasse die Landebahn.
+  </Step>
+  <Step title="Zur Parkposition rollen">
+    Rolle zur Parkposition oder zum Gate und bringe das Flugzeug zum Stehen.
+  </Step>
+  <Step title="Flug abschließen">
+    Nutze in FlyHub Flug abschließen.
+  </Step>
+  <Step title="Bestätigen">
+    Bestätige das Ergebnis.
+  </Step>
+</Steps>
 
+<Warning>
 Schließt du zuerst den Simulator, kann FlyHub die letzte Telemetrie verlieren, die für einen sauberen Abschluss nötig ist.
+</Warning>
 
 ## Wiederherstellung
 
@@ -145,7 +186,9 @@ Online-Tracking unterstützt Wiederherstellungs-Snapshots.
 
 Wenn dein Simulator abstürzt, dein PC neu startet, FlyHub sich schließt oder der Strom ausfällt, bietet FlyHub dir bei deiner Rückkehr möglicherweise den Wiederherstellungs-Assistenten an.
 
+<Note>
 Wiederherstellung ist nur verfügbar, wenn FlyHub genug Online-Telemetrie für die Wiederherstellungsdaten gespeichert hat. Wiederherstellungs-Snapshots laufen nach begrenzter Zeit ab.
+</Note>
 
 Den vollständigen Leitfaden findest du unter [Wiederherstellungs-Assistent](/de/recovery-wizard).
 
@@ -158,7 +201,9 @@ Bestätigt FlyHub die Netzwerkpräsenz, kann der Flug Folgendes erhalten:
 - Ein Netzwerk-Badge.
 - Einen +10 % XP-Bonus.
 
-Die gespeicherte VATSIM- oder IVAO-ID muss zu dem Konto passen, das du online nutzt.
+<Tip>
+Die gespeicherte VATSIM- oder IVAO-ID muss zu dem Konto passen, das du online nutzt. Siehe [Integrationen](/de/settings-integrations).
+</Tip>
 
 ## Häufige Probleme beim Online-Tracking
 
@@ -178,3 +223,20 @@ Die gespeicherte VATSIM- oder IVAO-ID muss zu dem Konto passen, das du online nu
 - Nutze das Overlay, wenn du Aufforderungen zum Abschließen im Simulator sehen willst.
 - Halte das X-Plane-Plugin aktuell.
 - Nutze den manuellen und Offline-Modus nur, wenn keine Telemetrie verfügbar oder gewollt ist.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Tracking-Methoden" icon="split" href="/de/tracking-methods">
+    Vergleiche Online- und Offline-Tracking.
+  </Card>
+  <Card title="Manueller und Offline-Modus" icon="clipboard-pen" href="/de/manual-mode">
+    Protokolliere Flüge ohne Telemetrie.
+  </Card>
+  <Card title="Wiederherstellungs-Assistent" icon="rotate-ccw" href="/de/recovery-wizard">
+    Setze einen Flug nach einem Absturz fort.
+  </Card>
+  <Card title="Bewertung und XP" icon="star" href="/de/scoring-xp">
+    Wie Flüge bewertet werden.
+  </Card>
+</CardGroup>

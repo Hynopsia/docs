@@ -1,6 +1,8 @@
 ---
 title: Configuration de Microsoft Flight Simulator
 description: Connectez FlyHub Desktop à Microsoft Flight Simulator via SimConnect.
+icon: "monitor"
+sidebarTitle: "Configuration de MSFS"
 ---
 
 FlyHub Desktop se connecte à Microsoft Flight Simulator 2020 et 2024 via SimConnect.
@@ -13,16 +15,29 @@ FlyHub Desktop se connecte à Microsoft Flight Simulator 2020 et 2024 via SimCon
 
 ## Configuration
 
-1. Lancez Microsoft Flight Simulator.
-2. Chargez l'aéroport de départ de votre route réservée.
-3. Ouvrez FlyHub Desktop.
-4. Démarrez le vol réservé depuis Mes vols.
-5. Choisissez la télémétrie en ligne si FlyHub vous le demande.
+<Steps>
+  <Step title="Lancez le simulateur">
+    Lancez Microsoft Flight Simulator.
+  </Step>
+  <Step title="Chargez l'aéroport de départ">
+    Chargez l'aéroport de départ de votre route réservée.
+  </Step>
+  <Step title="Ouvrez FlyHub Desktop">
+    Ouvrez FlyHub Desktop.
+  </Step>
+  <Step title="Démarrez le vol réservé">
+    Démarrez le vol réservé depuis Mes vols.
+  </Step>
+  <Step title="Choisissez la télémétrie en ligne">
+    Choisissez la télémétrie en ligne si FlyHub vous le demande.
+  </Step>
+</Steps>
 
 FlyHub devrait détecter le simulateur automatiquement.
 
 ## Si la télémétrie n'apparaît pas
 
+<Check>
 Vérifiez les points suivants :
 
 - Microsoft Flight Simulator est bien lancé.
@@ -30,6 +45,7 @@ Vérifiez les points suivants :
 - Vous êtes apparu à l'aéroport de départ réservé.
 - Redémarrez FlyHub Desktop une fois le simulateur entièrement chargé.
 - Évitez de démarrer en mode hors ligne ou manuel, sauf si c'est voulu.
+</Check>
 
 ## Pendant le vol
 
@@ -38,3 +54,20 @@ Gardez FlyHub Desktop ouvert pendant que vous volez. FlyHub suit la position, la
 ## Après l'arrivée
 
 Atterrissez, roulez jusqu'à votre place et clôturez le vol dans FlyHub lorsque l'application le demande. La clôture du vol enregistre l'entrée du carnet de vol et attribue l'XP.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Suivi en ligne" icon="radio-tower" href="/fr/online-tracking">
+    Comment fonctionne le suivi par télémétrie en direct.
+  </Card>
+  <Card title="Overlay du simulateur" icon="layers" href="/fr/simulator-overlay">
+    Messages d'atterrissage et invites de fermeture du vol dans le simulateur.
+  </Card>
+  <Card title="Configuration en réseau" icon="network" href="/fr/networked-setup">
+    Lancez le simulateur et FlyHub Desktop sur des PC différents.
+  </Card>
+  <Card title="Assistant de récupération" icon="rotate-ccw" href="/fr/recovery-wizard">
+    Reprenez un vol après un crash du simulateur.
+  </Card>
+</CardGroup>

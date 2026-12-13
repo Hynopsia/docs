@@ -1,6 +1,8 @@
 ---
 title: "Weather Scout"
 description: "Find FlyHub routes by current METAR weather, VFR conditions, challenging arrivals, scenery, TAFs, and weather-ranked route cards."
+icon: "cloud-sun"
+sidebarTitle: "Weather Scout"
 ---
 
 Weather Scout helps you choose a FlyHub route based on current airport weather.
@@ -47,11 +49,23 @@ Weather Scout starts from FlyHub routes you can actually book, then ranks matchi
 
 For example:
 
-1. You choose filters such as airline, aircraft, origin, destination, distance, or block time.
-2. FlyHub finds matching bookable routes.
-3. FlyHub checks current weather for the origin and destination airports.
-4. FlyHub ranks those routes by your Weather Profile, Weather Target, condition rules, scenery preference, and aircraft filters.
-5. Weather Scout returns up to 10 ranked route cards.
+<Steps>
+  <Step title="You choose filters">
+    You choose filters such as airline, aircraft, origin, destination, distance, or block time.
+  </Step>
+  <Step title="FlyHub finds bookable routes">
+    FlyHub finds matching bookable routes.
+  </Step>
+  <Step title="FlyHub checks the weather">
+    FlyHub checks current weather for the origin and destination airports.
+  </Step>
+  <Step title="FlyHub ranks the routes">
+    FlyHub ranks those routes by your Weather Profile, Weather Target, condition rules, scenery preference, and aircraft filters.
+  </Step>
+  <Step title="You get ranked route cards">
+    Weather Scout returns up to 10 ranked route cards.
+  </Step>
+</Steps>
 
 This keeps the feature focused on flights you can book, not random airports with no FlyHub route attached.
 
@@ -66,9 +80,11 @@ Weather Profile controls the overall ranking style.
 | VFR Window | You want cleaner flying. It prefers VFR, better visibility, higher ceilings, lighter winds, and fewer hazards. |
 | VFR Out / Challenge In | You want a clean departure into a harder destination. |
 
+<Note>
 Profiles rank results. They are not the same as hard filters.
 
 If you choose VFR Window and also require Snow, FlyHub will try to find the cleanest routes that still match Snow. That may return no results because the two goals conflict.
+</Note>
 
 ## Weather target
 
@@ -114,7 +130,9 @@ Available condition rules can include:
 - Crosswind.
 - VFR.
 
+<Warning>
 Use hard filters carefully. They can easily remove every route if combined with a profile that points in the opposite direction.
+</Warning>
 
 Examples:
 
@@ -158,7 +176,9 @@ Weather Scout can use airports from your [Scenery Scanner](/scenery-scanner).
 
 Weather profiles are scenery-agnostic. Scenery is controlled only by the Scenery Preference section.
 
+<Tip>
 If Only removes too many routes, switch to Prefer.
+</Tip>
 
 ## Top Weather Airports
 
@@ -235,7 +255,9 @@ Weather Scout shows trust signals such as:
 - METAR stale warnings.
 - Leaderboard refresh countdown.
 
+<Warning>
 If a METAR is stale, treat the weather ranking as a hint, not a guarantee.
+</Warning>
 
 ## No results and blocker messages
 
@@ -287,8 +309,20 @@ After booking, open [My Flights](/my-flights) to start the flight.
 
 ## Related guides
 
-- [Schedules](/schedules)
-- [Historical Routes](/historical-routes)
-- [VIP Ops](/vip-ops)
-- [Scenery Scanner](/scenery-scanner)
-- [My Flights](/my-flights)
+<CardGroup cols={2}>
+  <Card title="Schedules" icon="list-filter" href="/schedules">
+    Current official FlyHub schedules.
+  </Card>
+  <Card title="Historical Routes" icon="history" href="/historical-routes">
+    Premium historical route catalog.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/vip-ops">
+    VIP manual-bid schedules.
+  </Card>
+  <Card title="Scenery Scanner" icon="scan" href="/scenery-scanner">
+    Build your scenery airport list.
+  </Card>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Start your booked flight.
+  </Card>
+</CardGroup>

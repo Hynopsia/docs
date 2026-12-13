@@ -1,17 +1,25 @@
 ---
 title: Red de la aerolínea
 description: Crea y gestiona los horarios de rutas de una aerolínea virtual.
+icon: "route"
+sidebarTitle: "Red"
 ---
-
-# Gestionar aerolínea: Red
 
 Usa **Gestión de aerolínea → Red** para crear y gestionar los horarios de las rutas. Esto es distinto de la pestaña **Red** del perfil público, que es solo de vista.
 
 ## Abrir Red
 
-1. Abre una aerolínea activa desde **Aerolíneas**.
-2. Abre su perfil y selecciona **Gestionar aerolínea**.
-3. Selecciona **Red**.
+<Steps>
+  <Step title="Abre la aerolínea">
+    Abre una aerolínea activa desde **Aerolíneas**.
+  </Step>
+  <Step title="Entra en la gestión">
+    Abre su perfil y selecciona **Gestionar aerolínea**.
+  </Step>
+  <Step title="Abre Red">
+    Selecciona **Red**.
+  </Step>
+</Steps>
 
 En un grupo, elige una **Aerolínea operadora** cuando el selector esté disponible. Los horarios y la flota pertenecen a la aerolínea operadora seleccionada; los aeropuertos y los fondos pueden ser compartidos por el grupo.
 
@@ -49,13 +57,29 @@ Cambia de **Horarios** a **Mapa** para ver la red en un mapa. Muestra cada aerop
 
 ## Crear o editar un horario
 
-1. Selecciona **Nuevo horario** o elige **Editar** en un horario existente.
-2. Selecciona aeropuertos de origen y destino distintos que estén activos en la red del grupo.
-3. Elige pasajeros o carga.
-4. Define el sufijo del número de vuelo y los días de operación. Los días son días UTC.
-5. Elige los tipos de aeronave, categorías, tamaños o inclusiones y exclusiones dinámicas.
-6. Revisa la duración y la estimación de costo.
-7. Guarda el horario.
+<Steps>
+  <Step title="Empieza">
+    Selecciona **Nuevo horario** o elige **Editar** en un horario existente.
+  </Step>
+  <Step title="Elige los aeropuertos">
+    Selecciona aeropuertos de origen y destino distintos que estén activos en la red del grupo.
+  </Step>
+  <Step title="Elige la operación">
+    Elige pasajeros o carga.
+  </Step>
+  <Step title="Define el número y los días">
+    Define el sufijo del número de vuelo y los días de operación. Los días son días UTC.
+  </Step>
+  <Step title="Elige la aeronave">
+    Elige los tipos de aeronave, categorías, tamaños o inclusiones y exclusiones dinámicas.
+  </Step>
+  <Step title="Revisa">
+    Revisa la duración y la estimación de costo.
+  </Step>
+  <Step title="Guarda">
+    Guarda el horario.
+  </Step>
+</Steps>
 
 Dos horarios pueden compartir un número de vuelo cuando vuelan rutas distintas, por ejemplo un tramo de ida y otro de vuelta. El mismo número de vuelo en la misma ruta solo se permite una vez.
 
@@ -80,7 +104,9 @@ Los horarios pueden estar **En vuelo**, **Pausados** o **Retirados**.
 - **Retirar** detiene el horario de forma definitiva y lo pasa a la lista de Retirados, donde sus vuelos y ganancias quedan registrados. No se puede deshacer.
 - **Eliminar** quita el horario y sus totales de la página de Red de forma definitiva. Los diarios de vuelo de los pilotos conservan los vuelos que ya volaron. Úsalo para horarios creados por error; retira un horario que ya voló si quieres conservar su registro aquí.
 
+<Warning>
 Retirar y Eliminar no están disponibles mientras un piloto tenga un vuelo reservado o en curso en el horario. Espera a que esos vuelos terminen o se cancelen. Los vuelos próximos que ningún piloto haya reservado se cancelan con cualquiera de las dos acciones. Si eliminas el último horario de una ruta, la ruta se pausa y deja de cobrar.
+</Warning>
 
 ## Reglas de aeropuertos
 
@@ -99,7 +125,9 @@ Las reglas se aplican a cada nueva reserva de esa aerolínea: horarios, vuelos l
 
 **Importar** acepta archivos CSV de FlyHub y de Newsky. La página valida el archivo completo y muestra una vista previa antes de que confirmes. Un mismo número de vuelo puede volar varias rutas; las filas repetidas idénticas se omiten y se cuentan en la vista previa. El mismo número de vuelo y la misma ruta con datos distintos se reportan para que conserves una sola. La importación reemplaza los horarios actuales de la aerolínea operadora seleccionada, conserva las reservas existentes y el historial completado, y elimina el inventario futuro no reclamado de los horarios que se reemplazan. No cambia otras aerolíneas operadoras.
 
+<Warning>
 El diálogo de importación valida el archivo antes de aplicarlo. Respeta los límites de tamaño y de horarios que muestra el diálogo, y revisa la vista previa antes de confirmar el reemplazo.
+</Warning>
 
 ## Límites y recuperación
 
@@ -108,3 +136,17 @@ La lista de horarios empieza con 25 filas por página y admite tamaños de pági
 Si la Red está vacía, usa **Nuevo horario** después de configurar Aeropuertos y Flota. Si un horario no puede guardarse, revisa el par de aeropuertos, los días de operación, la elegibilidad de las aeronaves, los permisos, el saldo disponible y los vuelos abiertos. Si una carga o una actualización falla, actualiza la página y vuelve a abrir la sección. Las importaciones, los retiros y las eliminaciones no tienen acción de deshacer.
 
 La página de mapa de la red del perfil público no puede crear ni editar horarios. Usa esta página de gestión para esas acciones.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Gestionar aeropuertos" icon="map-pin" href="/es/virtual-airlines/manage-airports">
+    Crea la red de aeropuertos y hubs de la aerolínea.
+  </Card>
+  <Card title="Auditoría de mercado" icon="chart-line" href="/es/virtual-airlines/manage-market">
+    Demanda semanal, salud de las rutas y reputación.
+  </Card>
+  <Card title="Gestionar flota" icon="plane" href="/es/virtual-airlines/manage-fleet">
+    Arrienda, configura, posiciona y supervisa aeronaves.
+  </Card>
+</CardGroup>

@@ -1,24 +1,31 @@
 ---
 title: Manage Airline Overview
 description: Use the airline management overview to monitor risks, resources, and next actions.
+icon: "layout-dashboard"
+sidebarTitle: "Management overview"
 ---
-
-# Manage Airline: Overview
 
 The management **Overview** is a control-room summary for an airline. It helps authorized staff spot risks and jump to the area that needs attention; it is not a flight-booking or editing screen.
 
 ## Open the overview
 
-1. Open an active airline from **Airlines**.
-2. Open its public profile.
-3. Select **Manage airline**.
-4. Choose **Overview** in the management workspace.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**, then open its public profile.
+  </Step>
+  <Step title="Enter management">
+    Select **Manage airline**.
+  </Step>
+  <Step title="Choose Overview">
+    Choose **Overview** in the management workspace.
+  </Step>
+</Steps>
 
 The workspace can remember your last airline selection. In a group, the selected operating airline's fleet, routes, and flights remain separate even when some history or policies are shared.
 
 ## What it shows
 
-- **Needs attention**: flights scoring under 7.0. They stay here until a manager marks them reviewed in Operations.
+- **Needs attention**: flights from the last 30 days scoring under 7.0. They stay here until a manager marks them reviewed in Operations.
 - **Active flights**: current or recoverable operations.
 - **Fleet serviceable**: aircraft that are operational and not in a maintenance-blocked state.
 - **Open routes**: routes currently open for operation.
@@ -29,12 +36,12 @@ The workspace can remember your last airline selection. In a group, the selected
 
 With finance access, a **What limits the airline** strip also shows the airline's current bottleneck with a direct action, plus:
 
-- **Cash lasts**: cash divided by the daily result of the last 30 days of flying, after fixed costs. **Covered by flying** means the airline earns more than it spends. This is not the same as Finance's **If nobody flies**, which counts no flight income; see [Two runway numbers](./manage-finance#two-runway-numbers).
+- **Cash lasts**: cash divided by the daily result of the last 30 days of flying, after fixed costs. **Covered by flying** means the airline earns more than it spends. This is not the same as Finance's **If nobody flies**, which counts no flight income; see [Two runway numbers](/virtual-airlines/manage-finance#two-runway-numbers).
 - **Break-even**: your 30-day average flights a week against the number needed to cover fixed costs.
-- **Reputation**: out of 10, with the airline's current cap. See [Programs](./manage-programs#reputation-ceiling).
+- **Reputation**: out of 10, with the airline's current cap. See [Programs](/virtual-airlines/manage-programs#reputation-ceiling).
 - **Standby savings**: what idle schedules, stations, and leased aircraft save per day. They can still fly.
 
-See [Programs](./manage-programs#sustainability).
+See [Programs](/virtual-airlines/manage-programs#sustainability).
 
 The queue lists a short set of issues and current or upcoming flights. The health panel links to Finance, Fleet, Network, Operations, and People.
 
@@ -50,8 +57,63 @@ The summary is intentionally compact: it can show up to eight issues and eight f
 
 ## When a panel is unavailable
 
+<Tip>
 Finance values are hidden when you do not have finance access. A temporary failure can hide analytics or make a workspace look empty. Use **Try again** on the overview, or reopen the management page if the workspace still appears incomplete.
+</Tip>
 
 ## A useful manager reading order
 
-Start with [Virtual Airlines Economy and Ticket Pricing](./economy-and-pricing) to understand the treasury, then use [Market audit](./manage-market) for demand and route evidence, [Finance](./manage-finance) for the recorded cash result, and [Airline Reputation and Progression](./reputation-and-progress) for long-term trust. That order helps separate an attractive-looking route from one that the airline can operate profitably and consistently.
+Start with [Virtual Airlines Economy and Ticket Pricing](/virtual-airlines/economy-and-pricing) to understand the treasury, then use [Market audit](/virtual-airlines/manage-market) for demand and route evidence, [Finance](/virtual-airlines/manage-finance) for the recorded cash result, and [Airline Reputation and Progression](/virtual-airlines/reputation-and-progress) for long-term trust. That order helps separate an attractive-looking route from one that the airline can operate profitably and consistently.
+
+## Management sections
+
+<CardGroup cols={2}>
+  <Card title="Identity and Profile" icon="id-card" href="/virtual-airlines/manage-identity-profile">
+    Public identity, rules, admissions, moderation, and operating standards.
+  </Card>
+  <Card title="Network" icon="route" href="/virtual-airlines/manage-network">
+    Open and manage routes and schedules.
+  </Card>
+  <Card title="Market audit" icon="chart-line" href="/virtual-airlines/manage-market">
+    Demand pools, route health, and reputation.
+  </Card>
+  <Card title="Airports" icon="map-pin" href="/virtual-airlines/manage-airports">
+    Network airports and hubs.
+  </Card>
+  <Card title="Operations" icon="clipboard-check" href="/virtual-airlines/manage-operations">
+    Review completed and closed operations.
+  </Card>
+  <Card title="Tours" icon="map" href="/virtual-airlines/manage-tours">
+    Create and publish the airline's tour library.
+  </Card>
+  <Card title="Fleet" icon="plane" href="/virtual-airlines/manage-fleet">
+    Lease aircraft and control their operational state.
+  </Card>
+  <Card title="Maintenance" icon="wrench" href="/virtual-airlines/manage-maintenance">
+    Service options, hangar bays, findings, and the maintenance planner.
+  </Card>
+  <Card title="People" icon="users" href="/virtual-airlines/manage-people">
+    Members, applications, staff roles, and pilot relationships.
+  </Card>
+  <Card title="Rewards" icon="award" href="/virtual-airlines/manage-rewards">
+    Airline ranks, achievements, and aircraft access.
+  </Card>
+  <Card title="Programs" icon="handshake" href="/virtual-airlines/manage-programs">
+    Operating programs, the reputation ceiling, and sustainability.
+  </Card>
+  <Card title="Group" icon="network" href="/virtual-airlines/manage-group">
+    Shared group context and operating-airline relationships.
+  </Card>
+  <Card title="Finance" icon="wallet" href="/virtual-airlines/manage-finance">
+    Treasury, settlements, recurring obligations, and forecasts.
+  </Card>
+  <Card title="Ownership" icon="key-round" href="/virtual-airlines/manage-ownership">
+    The plan, integrations, and the irreversible retirement flow.
+  </Card>
+  <Card title="Management history" icon="history" href="/virtual-airlines/manage-management-history">
+    Important management actions and administrative events.
+  </Card>
+  <Card title="Audit" icon="scroll-text" href="/virtual-airlines/manage-audit">
+    Where to find the audit history.
+  </Card>
+</CardGroup>

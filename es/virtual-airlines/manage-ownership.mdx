@@ -1,17 +1,25 @@
 ---
 title: "Gestionar aerolínea: Propiedad"
 description: Gestiona el plan de la aerolínea, las conexiones con sitios web, las notificaciones de Discord y el retiro permanente.
+icon: "key-round"
+sidebarTitle: "Propiedad"
 ---
-
-# Gestionar aerolínea: Propiedad
 
 **Propiedad** es el área de gestión del plan de la aerolínea, las conexiones con sitios web, las notificaciones de Discord y el retiro permanente. Los controles de plan y de retiro son solo para el dueño; los controles de conexiones y notificaciones están disponibles para los dueños y gerentes con el acceso de Integraciones necesario. No es una página para transferir la propiedad ni para gestionar pilotos.
 
 ## Abrir Propiedad
 
-1. Abre una aerolínea activa desde **Aerolíneas**.
-2. Abre su perfil y selecciona **Gestionar aerolínea**.
-3. Selecciona **Propiedad**.
+<Steps>
+  <Step title="Abre la aerolínea">
+    Abre una aerolínea activa desde **Aerolíneas**.
+  </Step>
+  <Step title="Entra en la gestión">
+    Abre su perfil y selecciona **Gestionar aerolínea**.
+  </Step>
+  <Step title="Abre Propiedad">
+    Selecciona **Propiedad**.
+  </Step>
+</Steps>
 
 Solo el dueño actual puede gestionar el plan o retirar la aerolínea. Los dueños y los gerentes con acceso a Integraciones pueden gestionar las conexiones con sitios web y las notificaciones de Discord. El fundador es la persona que creó originalmente la aerolínea; FlyHub no ofrece una transferencia de propiedad en autoservicio, un sistema de copropietarios ni una acción para recuperar la propiedad.
 
@@ -37,7 +45,9 @@ Usa la acción de la página para iniciar el plan mensual. El pago abre el check
 
 El portal de facturación puede permitir actualizar el método de pago y otros controles de la cuenta. FlyHub podría no mostrar un botón de cancelación separado dentro de Propiedad. Si el plan pertenece a otro pagador, contacta al Soporte de FlyHub; es un problema de la cuenta de facturación, no una transferencia de propiedad.
 
+<Warning>
 Si el estado del plan no se actualiza de inmediato, espera a que termine la confirmación y recarga Propiedad. No inicies otro checkout mientras haya uno pendiente.
+</Warning>
 
 ## Conexiones con sitios web
 
@@ -51,7 +61,11 @@ Las conexiones con sitios web permiten que un sitio externo aprobado lea informa
 - copiar el secreto una sola vez;
 - revocar una clave.
 
-Puedes tener hasta 10 claves activas. Cada clave puede leer 5,000 filas por hora, y todas las claves de una aerolínea comparten un límite de 15,000 filas por hora; por eso agregar claves no aumenta lo que la aerolínea puede leer. El secreto se muestra una sola vez, así que guárdalo antes de cerrar el diálogo. Guárdalo en el servidor de tu sitio web, nunca en el código del navegador, en código fuente público ni en Discord. Una clave revocada deja de funcionar de inmediato, no se puede restaurar desde Propiedad y no funciona para una aerolínea cerrada.
+Puedes tener hasta 10 claves activas. Cada clave puede leer 5,000 filas por hora, y todas las claves de una aerolínea comparten un límite de 15,000 filas por hora, así que agregar claves no aumenta cuánto puede leer la aerolínea.
+
+<Warning>
+El secreto se muestra una sola vez, así que guárdalo antes de cerrar el diálogo. Guárdalo en el servidor de tu sitio web, nunca en código del navegador, en código fuente público ni en Discord. Una clave revocada deja de funcionar al instante, no se puede restaurar desde Propiedad y no funciona para una aerolínea cerrada.
+</Warning>
 
 Para el catálogo completo de endpoints, las estructuras de respuesta, los alcances, las reglas de paginación y el patrón seguro para rotar claves, consulta la [Referencia de la API de aerolíneas virtuales](/es/virtual-airlines/api-reference). Para los tipos de eventos de Discord, los payloads, los reintentos y la solución de problemas, consulta los [Webhooks de aerolíneas virtuales](/es/virtual-airlines/webhooks).
 
@@ -71,7 +85,11 @@ Eliminar un destino detiene las entregas futuras y no se puede deshacer. Las int
 
 ## Retirar una aerolínea de forma permanente
 
-El retiro es irreversible desde FlyHub. Lee el resumen completo del impacto antes de continuar. Según si retiras una aerolínea independiente o una aerolínea operadora, el resumen puede incluir:
+<Warning>
+El retiro es irreversible desde FlyHub. Lee el resumen completo de impacto antes de continuar.
+</Warning>
+
+Según si retiras una aerolínea independiente o una aerolínea operadora, el resumen puede incluir:
 
 - rutas y horarios que se cerrarán;
 - aeronaves arrendadas que se devolverán;
@@ -111,3 +129,20 @@ Si la facturación, una integración o el resumen de un retiro no cargan, usa **
 ## Cancelación y registros conservados
 
 Los pagos vencidos tienen siete días de gracia. Una cancelación programada conserva la cobertura hasta su fin efectivo. Con 20 miembros activos o menos, el plan gratuito sigue disponible. Por encima de 20 sin cobertura, todas las aerolíneas del grupo quedan suspendidas y se bloquean las nuevas reservas y admisiones; los miembros existentes, las solicitudes pendientes, los saldos, la reputación, el historial y las reservas aceptadas siguen sus reglas normales. Consulta [la guía completa de facturación](/es/virtual-airlines/billing) antes de cambiar el plan.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Planes y facturación" icon="credit-card" href="/es/virtual-airlines/billing">
+    Capacidad gratuita, Growth, grupos y cancelación.
+  </Card>
+  <Card title="Referencia de la API" icon="code" href="/es/virtual-airlines/api-reference">
+    Lee los datos de la aerolínea desde tus propias herramientas.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/es/virtual-airlines/webhooks">
+    Notificaciones de Discord para la actividad de la aerolínea.
+  </Card>
+  <Card title="Grupo" icon="network" href="/es/virtual-airlines/manage-group">
+    Operar aerolíneas bajo un mismo empleador compartido.
+  </Card>
+</CardGroup>

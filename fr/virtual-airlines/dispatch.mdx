@@ -1,11 +1,11 @@
 ---
 title: Dispatch Virtual Airlines
 description: Préparez et réservez une opération Virtual Airlines.
+icon: "clipboard-list"
+sidebarTitle: "Dispatch"
 ---
 
-# Dispatch
-
-Utilisez Dispatch VA pour transformer une opportunité de compagnie, un événement, un charter ou une étape de tour en vol réservable. Dispatch vous guide à travers le type d'opération, la compagnie, la route, l'avion et la charge utile avant de placer le vol dans [Mes vols](./my-flights).
+Utilisez Dispatch VA pour transformer une opportunité de compagnie, un événement, un charter ou une étape de tour en vol réservable. Dispatch vous guide à travers le type d'opération, la compagnie, la route, l'avion et la charge utile avant de placer le vol dans [Mes vols](/fr/virtual-airlines/my-flights).
 
 Dispatch est aussi le point de contrôle commercial avant le vol. Le devis combine une demande de marché limitée, le prix et la réputation de la compagnie, la fréquence de service, la capacité de l'avion, son état et ses limites de masse. Ce n'est pas la même chose que le nombre maximal de sièges de l'avion ou la masse maximale de fret qu'il peut emporter.
 
@@ -26,15 +26,35 @@ La source peut verrouiller certains choix. Par exemple, un événement ou une é
 
 ## Réserver un vol
 
-1. Ouvrez Dispatch depuis la navigation VA ou depuis une étape d'événement, de charter ou de tour.
-2. Choisissez le type d'opération.
-3. Sélectionnez la compagnie, si plusieurs adhésions actives sont disponibles.
-4. Choisissez une route admissible, ou confirmez la route fournie par l'activité.
-5. Sélectionnez un avion disponible, opérationnel, correctement positionné et autorisé pour l'opération.
-6. Vérifiez la charge utile passagers ou fret ainsi que les chiffres proposés.
-7. Choisissez un suffixe de numéro de vol si nécessaire.
-8. Sélectionnez **Réserver**.
-9. Ouvrez Mes vols pour examiner la nouvelle opération.
+<Steps>
+  <Step title="Ouvrir Dispatch">
+    Ouvrez Dispatch depuis la navigation VA ou depuis une étape d'événement, de charter ou de tour.
+  </Step>
+  <Step title="Choisir le type d'opération">
+    Choisissez le type d'opération.
+  </Step>
+  <Step title="Choisir la compagnie">
+    Sélectionnez la compagnie, si plusieurs adhésions actives sont disponibles.
+  </Step>
+  <Step title="Choisir la route">
+    Choisissez une route admissible, ou confirmez la route fournie par l'activité.
+  </Step>
+  <Step title="Choisir un avion">
+    Sélectionnez un avion disponible, opérationnel, correctement positionné et autorisé pour l'opération.
+  </Step>
+  <Step title="Vérifier la charge">
+    Vérifiez la charge utile passagers ou fret ainsi que les chiffres proposés.
+  </Step>
+  <Step title="Définir le numéro de vol">
+    Choisissez un suffixe de numéro de vol si nécessaire.
+  </Step>
+  <Step title="Réserver">
+    Sélectionnez **Réserver**.
+  </Step>
+  <Step title="Vérifier Mes vols">
+    Ouvrez Mes vols pour examiner la nouvelle opération.
+  </Step>
+</Steps>
 
 Le devis peut inclure passagers, fret, masses de charge utile, carburant, masse sans carburant et masse au décollage. Vérifiez le récapitulatif final de la réservation avant de quitter Dispatch.
 
@@ -53,13 +73,15 @@ Pour les opérations prises en charge, le planificateur peut créer un schéma t
 - Vous pouvez conserver jusqu'à cinq préréglages.
 - Un suffixe de numéro de vol est limité à un à quatre caractères.
 
+<Note>
 L'aperçu du devis et la réservation finale peuvent utiliser des limites de sécurité différentes. Considérez le résultat final de la réservation comme la référence.
+</Note>
 
 ## Pourquoi la réservation peut être indisponible
 
 La réservation exige une adhésion active à une compagnie et la capacité de vol nécessaire. Elle peut aussi être bloquée lorsqu'aucun avion admissible n'est disponible, que l'avion est en maintenance ou sur le mauvais aéroport, que la route est en dehors du réseau de la compagnie, ou qu'une autre réservation active est en conflit avec l'opération.
 
-Un avion indisponible affiche la raison réelle, comme une immobilisation après un crash, un vol interrompu, une maintenance due ou une réservation par un autre pilote, ainsi que l'heure à laquelle il se libère lorsque l'immobilisation prend fin d'elle-même. Un avion posé sur le mauvais aéroport affiche **Stationné à X ; ce vol part de Y**. Voir [Gérer la flotte](./manage-fleet) pour connaître toutes les raisons.
+Un avion indisponible affiche la raison réelle, comme une immobilisation après un crash, un vol interrompu, une maintenance due ou une réservation par un autre pilote, ainsi que l'heure à laquelle il se libère lorsque l'immobilisation prend fin d'elle-même. Un avion posé sur le mauvais aéroport affiche **Stationné à X ; ce vol part de Y**. Voir [Gérer la flotte](/fr/virtual-airlines/manage-fleet#pourquoi-un-avion-ne-peut-pas-voler) pour connaître toutes les raisons.
 
 Certaines compagnies limitent le nombre de vols libres par mois pour chaque pilote. Dispatch affiche alors le nombre qu'il vous reste, par exemple **3 vols libres passagers restants sur 5 ce mois-ci**. Lorsqu'il n'en reste plus, les horaires, les tours, les événements, les charters, la Coupe hebdomadaire et les duels restent ouverts, et le compteur se réinitialise le 1er (UTC). Les grades supérieurs peuvent ne pas avoir de limite.
 
@@ -67,8 +89,17 @@ Les gestionnaires peuvent restreindre les aéroports. Un aéroport peut être **
 
 Lorsque la compagnie autorise les vols libres à démarrer n'importe où sans déplacer l'avion, un vol libre laisse l'avion stationné là où il se trouvait. Les vols réguliers ne peuvent alors l'utiliser qu'à partir de cet aéroport.
 
+<Tip>
 Utilisez **Réessayer**, **Actualiser le manifeste** ou **Effacer les filtres** lorsque ces commandes sont proposées. Si un vol a bien été réservé mais n'apparaît pas tout de suite, ouvrez Mes vols et rechargez la page avant de tenter de réserver à nouveau.
+</Tip>
 
 ## Lire le devis
 
-Lisez [Économie et tarification Virtual Airlines](./economy-and-pricing) pour comprendre pourquoi un prix plus bas peut attirer plus de demande tout en rapportant moins par client. Lisez [Du Dispatch au règlement](./flight-lifecycle) pour voir comment cet aperçu devient un instantané réservé, puis un résultat financier validé.
+<CardGroup cols={2}>
+  <Card title="Économie et tarification" icon="coins" href="/fr/virtual-airlines/economy-and-pricing">
+    Pourquoi un prix plus bas peut attirer plus de demande tout en rapportant moins par client.
+  </Card>
+  <Card title="Du Dispatch au règlement" icon="route" href="/fr/virtual-airlines/flight-lifecycle">
+    Comment cet aperçu devient un instantané réservé, puis un résultat financier validé.
+  </Card>
+</CardGroup>

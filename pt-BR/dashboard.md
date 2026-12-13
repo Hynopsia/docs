@@ -1,6 +1,8 @@
 ---
 title: "Painel"
 description: "Entenda o Painel do Voo Livre, o cartão da próxima missão, o rodízio de companhias, a escolha mensal de companhia, as estatísticas e os atalhos."
+icon: "layout-dashboard"
+sidebarTitle: "Painel"
 ---
 
 O Painel é o centro principal do Modo Voo Livre.
@@ -11,7 +13,9 @@ O Painel é o centro principal do Modo Voo Livre.
 
 Use-o para ver o que voar em seguida, conferir seu acesso às companhias do plano gratuito, revisar as estatísticas do seu piloto e ir para as principais páginas do Voo Livre.
 
-A Carreira tem o seu próprio Painel da Carreira e suas páginas de progressão.
+<Note>
+A Carreira tem o seu próprio [Painel da Carreira](/pt-BR/career-dashboard) e suas páginas de progressão.
+</Note>
 
 ## O que o Painel mostra
 
@@ -41,7 +45,9 @@ A faixa Próxima missão mostra a ação mais importante neste momento.
 | Voo ativo | Retomar missão | Abre Voo ativo para você continuar o rastreamento ou finalizar. |
 | Voo recuperável | Recuperar voo | Abre o Assistente de recuperação para um voo online interrompido. |
 
+<Info>
 O FlyHub prioriza os voos ativos primeiro. Se você tiver um voo ativo e vários voos agendados, o voo ativo é mostrado como a próxima missão.
+</Info>
 
 ## Cartão de embarque
 
@@ -96,14 +102,21 @@ Usuários Cadet podem escolher uma companhia extra para o mês UTC atual.
 
 Se você ainda não escolheu uma:
 
-1. Abra o Painel.
-2. Encontre a seção Companhia pessoal mensal.
-3. Selecione a companhia que você quer.
-4. Clique em Bloquear companhia.
+<Steps>
+  <Step title="Abra o Painel">
+    Abra o Painel e encontre a seção Companhia pessoal mensal.
+  </Step>
+  <Step title="Selecione uma companhia">
+    Selecione a companhia que você quer.
+  </Step>
+  <Step title="Clique em Bloquear companhia">
+    Clique em **Bloquear companhia**. Ela continua disponível até o próximo mês UTC.
+  </Step>
+</Steps>
 
-Depois de bloquear a companhia mensal, ela continua disponível até o próximo mês UTC.
-
+<Warning>
 Você não pode continuar trocando a companhia mensal durante o mesmo mês UTC.
+</Warning>
 
 ## Aviso Premium
 
@@ -167,12 +180,33 @@ Você pode:
 - Continuar rastreando e permanecer no fluxo atual.
 - Redefinir e sair, o que move as reservas ativas do Voo Livre de volta para Meus voos quando possível.
 
+<Warning>
 Não redefina a menos que você entenda que o estado ativo atual pode ser limpo.
+</Warning>
 
 ## Erros comuns
 
+<Warning>
 - Procurar atribuições da Carreira no Painel do Voo Livre.
 - Ignorar o rodízio semanal de companhias como usuário gratuito.
 - Esquecer que a companhia mensal fica bloqueada durante o mês UTC.
 - Esperar Recuperar voo quando não existe um snapshot recente de recuperação online.
 - Sair do Voo Livre com um voo ativo sem ler a confirmação.
+</Warning>
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Horários" icon="search" href="/pt-BR/schedules">
+    Encontre e reserve uma rota.
+  </Card>
+  <Card title="Meus voos" icon="list-checks" href="/pt-BR/my-flights">
+    Inicie e gerencie as reservas na fila.
+  </Card>
+  <Card title="Preços e planos" icon="credit-card" href="/pt-BR/pricing-plans">
+    O que o Captain desbloqueia.
+  </Card>
+  <Card title="Ranking" icon="trophy" href="/pt-BR/leaderboard">
+    Rankings completos do Voo Livre.
+  </Card>
+</CardGroup>

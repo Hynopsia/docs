@@ -1,6 +1,8 @@
 ---
 title: "Tableau de bord"
 description: "Comprenez le Tableau de bord du Vol libre, la carte de mission suivante, la rotation des compagnies, le choix mensuel de compagnie, les statistiques et les liens rapides."
+icon: "layout-dashboard"
+sidebarTitle: "Tableau de bord"
 ---
 
 Le Tableau de bord est le centre névralgique du Mode Vol libre.
@@ -11,7 +13,9 @@ Le Tableau de bord est le centre névralgique du Mode Vol libre.
 
 Utilisez-le pour voir ce que vous allez voler ensuite, vérifier votre accès aux compagnies de la formule gratuite, consulter vos statistiques de pilote et accéder aux principales pages du Vol libre.
 
-Le Mode Carrière dispose de son propre Tableau de bord Carrière et de pages de progression dédiées.
+<Note>
+Le Mode Carrière dispose de son propre [Tableau de bord Carrière](/fr/career-dashboard) et de pages de progression dédiées.
+</Note>
 
 ## Ce qu’affiche le Tableau de bord
 
@@ -41,7 +45,9 @@ La bande Mission suivante affiche l’action la plus importante du moment.
 | Vol en cours | Reprendre la mission | Ouvre le Vol en cours pour continuer le suivi ou terminer le vol. |
 | Vol récupérable | Récupérer le vol | Ouvre l’Assistant de récupération pour un vol en ligne interrompu. |
 
+<Info>
 FlyHub privilégie d’abord les vols en cours. Si vous avez un vol en cours et plusieurs vols à venir, le vol en cours s’affiche comme mission suivante.
+</Info>
 
 ## Carte d’embarquement
 
@@ -96,14 +102,21 @@ Les utilisateurs Cadet peuvent choisir une compagnie supplémentaire pour le moi
 
 Si vous n’avez pas encore choisi :
 
-1. Ouvrez le Tableau de bord.
-2. Repérez la section Compagnie personnelle du mois.
-3. Sélectionnez la compagnie souhaitée.
-4. Cliquez sur Verrouiller la compagnie.
+<Steps>
+  <Step title="Ouvrez le Tableau de bord">
+    Ouvrez le Tableau de bord et repérez la section Compagnie personnelle du mois.
+  </Step>
+  <Step title="Sélectionnez une compagnie">
+    Sélectionnez la compagnie souhaitée.
+  </Step>
+  <Step title="Cliquez sur Verrouiller la compagnie">
+    Cliquez sur **Verrouiller la compagnie**. Elle reste disponible jusqu’au mois UTC suivant.
+  </Step>
+</Steps>
 
-Une fois la compagnie mensuelle verrouillée, elle reste disponible jusqu’au mois UTC suivant.
-
+<Warning>
 Vous ne pouvez pas changer de compagnie mensuelle pendant le même mois UTC.
+</Warning>
 
 ## Invitation Premium
 
@@ -167,12 +180,33 @@ Vous pouvez :
 - Continuer le suivi et rester dans le parcours en cours.
 - Réinitialiser et quitter, ce qui renvoie les réservations Vol libre actives dans Mes vols lorsque c’est possible.
 
+<Warning>
 Ne réinitialisez pas sans savoir que l’état du vol en cours peut être effacé.
+</Warning>
 
 ## Erreurs fréquentes
 
+<Warning>
 - Chercher des affectations Carrière sur le Tableau de bord du Vol libre.
 - Ignorer la rotation hebdomadaire des compagnies en formule gratuite.
 - Oublier que la compagnie mensuelle est verrouillée pour le mois UTC.
 - Chercher le bouton Récupérer le vol alors qu’aucune sauvegarde de récupération en ligne récente n’existe.
 - Quitter le Vol libre pendant un vol en cours sans lire la confirmation.
+</Warning>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Horaires des vols" icon="search" href="/fr/schedules">
+    Trouvez et réservez une route.
+  </Card>
+  <Card title="Mes vols" icon="list-checks" href="/fr/my-flights">
+    Démarrez et gérez vos réservations en attente.
+  </Card>
+  <Card title="Tarifs et offres" icon="credit-card" href="/fr/pricing-plans">
+    Ce que débloque Captain.
+  </Card>
+  <Card title="Classement" icon="trophy" href="/fr/leaderboard">
+    Le classement complet du Vol libre.
+  </Card>
+</CardGroup>

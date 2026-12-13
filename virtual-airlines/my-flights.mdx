@@ -1,9 +1,9 @@
 ---
 title: Virtual Airlines My Flights
 description: Start, track, recover, and finish your Virtual Airlines flights.
+icon: "list-checks"
+sidebarTitle: "My Flights"
 ---
-
-# My Flights
 
 **My Flights** is the operational queue for your Virtual Airlines flights. The VA view uses the same flight workspace as the rest of FlyHub, while keeping the airline, route, aircraft, and activity context attached to each operation.
 
@@ -20,11 +20,23 @@ The queue can also show weather and the operation's airline context. An active f
 
 ## Start or resume a flight
 
-1. Open the flight from the queue.
-2. Review the route, aircraft, payload, and operating day.
-3. Generate, import, or enter the operational flight plan.
-4. Choose **Online Tracking** or **Offline Debrief**.
-5. Select **Start** or **Resume** and follow the flight workflow.
+<Steps>
+  <Step title="Open the flight">
+    Open the flight from the queue.
+  </Step>
+  <Step title="Review">
+    Review the route, aircraft, payload, and operating day.
+  </Step>
+  <Step title="Prepare the flight plan">
+    Generate, import, or enter the operational flight plan.
+  </Step>
+  <Step title="Choose tracking">
+    Choose **Online Tracking** or **Offline Debrief**.
+  </Step>
+  <Step title="Start">
+    Select **Start** or **Resume** and follow the flight workflow.
+  </Step>
+</Steps>
 
 Online Tracking connects the operation to the supported telemetry flow. Offline Debrief lets you enter the result after the flight. The available controls depend on the flight state and the tracking method.
 
@@ -42,7 +54,9 @@ An operational flight plan for the next booking expires after two hours if it is
 
 Close the flight only after the flight is complete and the required information has been recorded. If you abort or close an operation, review the result shown by FlyHub before starting another one.
 
+<Warning>
 **MAYDAY** is an emergency action. It is irreversible and does not grant a flight score, XP, progression, or settlement for that operation. Use it only when the flight genuinely cannot continue.
+</Warning>
 
 ## Limits and troubleshooting
 
@@ -57,4 +71,11 @@ If an action fails, keep the flight open and review its current state before try
 
 Finishing a flight starts validation; it does not instantly guarantee a successful settlement. FlyHub checks the route, aircraft, timing, payload, operating score, and policy compliance. An accepted result is settled once into the airline ledger, while an invalid or emergency result can close without the normal score, XP, or airline settlement.
 
-See [From Dispatch to Settlement](./flight-lifecycle) for the complete lifecycle and [Virtual Airlines Economy and Ticket Pricing](./economy-and-pricing) for the difference between recognized payload, revenue, costs, and airline cash flow.
+<CardGroup cols={2}>
+  <Card title="From Dispatch to Settlement" icon="route" href="/virtual-airlines/flight-lifecycle">
+    The complete flight lifecycle.
+  </Card>
+  <Card title="Economy and Ticket Pricing" icon="coins" href="/virtual-airlines/economy-and-pricing">
+    Recognized payload, revenue, costs, and airline cash flow.
+  </Card>
+</CardGroup>

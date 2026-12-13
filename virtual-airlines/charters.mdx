@@ -1,9 +1,9 @@
 ---
 title: Virtual Airlines Charters
 description: Browse shared charter demand and book a Virtual Airlines charter mission.
+icon: "ticket"
+sidebarTitle: "Charters"
 ---
-
-# Charters
 
 Charters are time-limited missions created from shared Virtual Airlines demand. A charter can give you a route, time window, and operating goal that you book with an eligible airline aircraft.
 
@@ -23,15 +23,33 @@ Use the operation and availability filters to narrow the board. The board can di
 
 ## Book a charter
 
-1. Choose an available charter.
-2. Select the airline and confirm your pilot identity.
-3. Choose an eligible aircraft.
-4. Set the payload within the charter's capacity and performance rules.
-5. Choose a one-to-four-character alphanumeric flight suffix when prompted.
-6. Review the mission and select **Book**.
-7. Continue the operation from My Flights.
+<Steps>
+  <Step title="Choose a charter">
+    Choose an available charter.
+  </Step>
+  <Step title="Select the airline">
+    Select the airline and confirm your pilot identity.
+  </Step>
+  <Step title="Choose an aircraft">
+    Choose an eligible aircraft.
+  </Step>
+  <Step title="Set the payload">
+    Set the payload within the charter's capacity and performance rules.
+  </Step>
+  <Step title="Add a flight suffix">
+    Choose a one-to-four-character alphanumeric flight suffix when prompted.
+  </Step>
+  <Step title="Book">
+    Review the mission and select **Book**.
+  </Step>
+  <Step title="Fly it">
+    Continue the operation from My Flights.
+  </Step>
+</Steps>
 
+<Info>
 An unstarted reservation is held for two hours. Releasing it before the flight starts returns the demand to the board. The standard charter multiplier is 1.5. VIP charter demand is separate from VIP Operations.
+</Info>
 
 ## Eligibility and limits
 
@@ -39,7 +57,9 @@ You need an active airline membership and permission to fly the operation. The a
 
 Some airlines keep aircraft for charters only, sometimes for senior ranks. They show a **Charter fleet** label and appear first in the aircraft list. If your rank is too low, the aircraft says which rank you need.
 
+<Note>
 A charter cannot be booked with zero payload. Demand may carry over between board refreshes, so an item that was available can become held or depleted before you submit the booking.
+</Note>
 
 ## When a charter is unavailable
 
@@ -47,4 +67,18 @@ The mission may be upcoming, depleted, expired, held by another pilot, or incomp
 
 ## Charters are not ordinary scheduled routes
 
-A charter is a special mission with its own demand, availability, and booking rules. Do not assume that a charter's payload or position behavior matches a scheduled operation. Read the final booking summary and [From Dispatch to Settlement](./flight-lifecycle) after completion; recognized payload, validation, and settlement still determine the final result.
+A charter is a special mission with its own demand, availability, and booking rules. Do not assume that a charter's payload or position behavior matches a scheduled operation. Read the final booking summary and [From Dispatch to Settlement](/virtual-airlines/flight-lifecycle) after completion; recognized payload, validation, and settlement still determine the final result.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="From Dispatch to Settlement" icon="route" href="/virtual-airlines/flight-lifecycle">
+    Follow a flight from quote to validated result.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/virtual-airlines/dispatch">
+    Choose an airline operation, aircraft, route, and payload.
+  </Card>
+  <Card title="Cargo Operations" icon="package" href="/virtual-airlines/cargo-operations">
+    Shipments, freight claims, and special cargo.
+  </Card>
+</CardGroup>

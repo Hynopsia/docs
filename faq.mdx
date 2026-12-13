@@ -1,0 +1,139 @@
+---
+title: "FAQ and Troubleshooting"
+sidebarTitle: "FAQ and fixes"
+description: "Quick answers to the most common FlyHub questions: tracking, recovery, locked airlines, booking limits, X-Plane, scoring and support."
+icon: "circle-help"
+---
+
+Quick answers to the questions pilots ask most. Click a question to open it.
+
+## Tracking and flights
+
+<AccordionGroup>
+  <Accordion title="FlyHub didn't track my flight" icon="radio-tower">
+    Check these in order:
+
+    1. **Did you start the flight?** You must click **Start Flight** in My Flights before you fly.
+    2. **Is your simulator connected?** MSFS connects automatically through SimConnect. X-Plane needs the FlyHub plugin installed and X-Plane restarted.
+    3. **Are you at the departure airport?** Spawn at the departure gate before starting.
+    4. **Did you choose Online?** If you chose Offline, FlyHub doesn't read telemetry and you finish the flight manually.
+
+    If X-Plane isn't connecting, reinstall the plugin from Settings and restart X-Plane. If MSFS isn't connecting, make sure MSFS is running before you start the flight in FlyHub.
+
+    More detail: [Online Tracking](/online-tracking).
+  </Accordion>
+
+  <Accordion title="My simulator crashed. How do I recover the flight?" icon="rotate-ccw">
+    1. Reopen FlyHub as soon as you can.
+    2. Go to the **Dashboard** or **My Flights**.
+    3. If recovery is available, you'll see **Recover Flight** (amber button).
+    4. Click it and follow the steps: restore your last position, match fuel (ZFW) and payload in the sim, spawn at the restored position, then continue and finish the flight normally.
+
+    <Warning>
+    Recovery points expire after about 6 hours. After that, you need to start the flight again.
+    </Warning>
+
+    Full guide: [Recovery Wizard](/recovery-wizard).
+  </Accordion>
+
+  <Accordion title="Online or Offline: what's the difference?" icon="split">
+    | Mode | How it works | XP |
+    | --- | --- | --- |
+    | **Online** | FlyHub reads telemetry from MSFS or X-Plane | Full XP |
+    | **Offline** | You enter flight time, landing quality and other details yourself | Reduced XP, based on trust and plausibility |
+
+    Use **Online** on PC with MSFS or X-Plane. Use **Offline** on console, or when you can't or don't want to use telemetry.
+
+    Full comparison: [Tracking Methods](/tracking-methods).
+  </Accordion>
+
+  <Accordion title="An aircraft tracks wrong values" icon="circle-slash">
+    Some add-on aircraft don't report data the standard way. Check [Incompatible aircraft](/incompatible-aircraft). If yours isn't listed, report it in the Discord with your simulator and aircraft.
+  </Accordion>
+</AccordionGroup>
+
+## Scoring
+
+<AccordionGroup>
+  <Accordion title="Why is my score low?" icon="star">
+    Common causes:
+
+    - **Touchdown**: the landing G-force sets your landing score. Hard landings cost points.
+    - **Lights**: beacon, strobe or nav lights off when they should be on.
+    - **Gear**: retracted too late after liftoff, or a gear-up landing.
+    - **Unstable approach**: speed, vertical speed or glideslope problems on final.
+    - **Runway**: excursion, overrun or a poor touchdown zone.
+    - **Crash or slew**: crash conditions or teleport/slew detection.
+
+    Open the flight in your logbook. Each lost point shows up as its own card with what happened and a tip for next time.
+
+    Every rule and threshold: [Scoring and XP](/scoring-xp).
+  </Accordion>
+
+  <Accordion title="Why did my butter landing lose points?" icon="feather">
+    A touchdown that is too soft (below 1.05 G) gets a small deduction, because real airline landings aim for a firm, controlled touchdown. See [Why butter landings are penalized](/scoring-xp#why-butter-landings-are-penalized).
+  </Accordion>
+</AccordionGroup>
+
+## Plans, airlines and bookings
+
+<AccordionGroup>
+  <Accordion title="I can't book an airline (it's locked)" icon="lock">
+    On the free Cadet plan you get:
+
+    - **5 weekly rotating airlines**, which change every Monday at 00:00 UTC.
+    - **1 monthly airline** that you pick yourself.
+    - Every other airline is locked (shown dimmed with a lock icon).
+
+    Use one of your rotating airlines, pick your monthly airline from the Dashboard, or upgrade to **Captain** to unlock every airline. See [Pricing and Plans](/pricing-plans).
+  </Accordion>
+
+  <Accordion title="I hit the booking limit" icon="calendar-x">
+    Cadet pilots can have up to **6 bookings** at once (upcoming plus active). Complete or cancel a flight to free a slot, or upgrade to **Captain** for the unrestricted scheduler.
+  </Accordion>
+</AccordionGroup>
+
+## Desktop app and simulators
+
+<AccordionGroup>
+  <Accordion title="X-Plane isn't connecting" icon="puzzle">
+    1. Go to **Settings → X-Plane Plugin**.
+    2. Click **Select X-Plane Directory** and choose your X-Plane 12 folder.
+    3. Click **Install Plugin** (or **Update Plugin** if it's already installed).
+    4. **Restart X-Plane.** This is required after every install or update.
+    5. Start a flight in FlyHub and confirm you're at the departure airport.
+
+    Still stuck? Confirm you're on X-Plane 12, reinstall the plugin and restart X-Plane again. More: [X-Plane plugin](/x-plane-plugin).
+  </Accordion>
+
+  <Accordion title="FlyHub won't open, or says it's already running" icon="app-window">
+    If **Close to tray** is on (**Settings → App**), clicking the X hides FlyHub in the Windows system tray near the clock instead of closing it.
+
+    - **To reopen:** click the FlyHub icon in the system tray.
+    - **To quit fully:** right-click the tray icon and choose **Quit**.
+  </Accordion>
+</AccordionGroup>
+
+## Career Mode and Virtual Airlines
+
+<CardGroup cols={2}>
+  <Card title="Career troubleshooting" icon="briefcase" href="/career-troubleshooting">
+    Locked dispatch, missing flights, applications, grounding and balance changes.
+  </Card>
+  <Card title="Virtual Airlines troubleshooting" icon="users" href="/virtual-airlines/troubleshooting">
+    Occupied aircraft, demand, rejected flights, sanctions and pending payments.
+  </Card>
+</CardGroup>
+
+## Quick tips
+
+- Keep FlyHub and your simulator open together for the whole flight.
+- Restart X-Plane after installing or updating the plugin.
+- Use the [simulator overlay](/simulator-overlay) to finish flights without leaving the sim.
+- Check the logbook detail page for a breakdown of every penalty.
+
+## Still need help?
+
+<Card title="Ask in the FlyHub Discord" icon="message-circle" href="https://discord.com/invite/87FYbV7EjZ">
+  Support from the team and the community. Include your simulator, tracking mode (online or offline), your route, what happened and what you expected. Screenshots help.
+</Card>

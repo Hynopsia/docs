@@ -1,6 +1,8 @@
 ---
 title: "Integrations"
 description: "Connect VATSIM, IVAO, and Navigraph to FlyHub."
+icon: "plug"
+sidebarTitle: "Integrations"
 ---
 
 <Frame>
@@ -9,7 +11,9 @@ description: "Connect VATSIM, IVAO, and Navigraph to FlyHub."
 
 The Integrations tab connects FlyHub to flight networks and navigation data providers.
 
+<Note>
 After changing VATSIM or IVAO IDs, click Save Changes.
+</Note>
 
 ## VATSIM integration
 
@@ -19,13 +23,21 @@ When FlyHub detects that you flew online on VATSIM with the matching CID, your f
 
 ### Add your VATSIM CID
 
-1. Open Settings.
-2. Select Integrations.
-3. Find VATSIM CID.
-4. Type your VATSIM Client ID.
-5. Click Save Changes.
+<Steps>
+  <Step title="Open Integrations">
+    Open Settings and select Integrations.
+  </Step>
+  <Step title="Enter your VATSIM Client ID">
+    Find VATSIM CID and type your VATSIM Client ID.
+  </Step>
+  <Step title="Save">
+    Click Save Changes.
+  </Step>
+</Steps>
 
+<Warning>
 Only enter the numeric ID. Do not enter your callsign.
+</Warning>
 
 ## IVAO integration
 
@@ -35,13 +47,21 @@ When FlyHub detects that you flew online on IVAO with the matching VID, your fli
 
 ### Add your IVAO VID
 
-1. Open Settings.
-2. Select Integrations.
-3. Find IVAO VID.
-4. Type your IVAO Virtual ID.
-5. Click Save Changes.
+<Steps>
+  <Step title="Open Integrations">
+    Open Settings and select Integrations.
+  </Step>
+  <Step title="Enter your IVAO Virtual ID">
+    Find IVAO VID and type your IVAO Virtual ID.
+  </Step>
+  <Step title="Save">
+    Click Save Changes.
+  </Step>
+</Steps>
 
+<Warning>
 Only enter the numeric ID. Do not enter your callsign.
+</Warning>
 
 ## Network bonus rules
 
@@ -57,28 +77,44 @@ Current Navigraph linking can show account status and available access such as F
 
 ## Link Navigraph
 
-1. Open Settings.
-2. Select Integrations.
-3. Find Navigraph.
-4. Click Link.
-5. Click Open Navigraph.
-6. Sign in on the Navigraph page.
-7. Authorize FlyHub.
-8. Return to FlyHub and wait for the status to update.
+<Steps>
+  <Step title="Find Navigraph">
+    Open Settings, select Integrations and find Navigraph.
+  </Step>
+  <Step title="Start linking">
+    Click Link, then click Open Navigraph.
+  </Step>
+  <Step title="Sign in and authorize">
+    Sign in on the Navigraph page and authorize FlyHub.
+  </Step>
+  <Step title="Return to FlyHub">
+    Return to FlyHub and wait for the status to update.
+  </Step>
+</Steps>
 
+<Tip>
 If the link status looks wrong, click the refresh button in the Navigraph section.
+</Tip>
 
 ## Sign-in tip
 
+<Tip>
 If a Google, Apple, Microsoft, or other OAuth login does not work inside FlyHub Desktop, use your Navigraph email and password instead.
 
 This is a Navigraph login-window issue, not a FlyHub account issue. Email and password login should still work.
+</Tip>
 
 ## Unlink Navigraph
 
-1. Open Settings.
-2. Select Integrations.
-3. Find Navigraph.
-4. Click Unlink.
+<Steps>
+  <Step title="Find Navigraph">
+    Open Settings, select Integrations and find Navigraph.
+  </Step>
+  <Step title="Unlink">
+    Click Unlink.
+  </Step>
+</Steps>
 
+<Warning>
 After unlinking, Navigraph-only features will stop working until you link again.
+</Warning>

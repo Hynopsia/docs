@@ -1,11 +1,20 @@
 ---
 title: "Base e localização atual na Carreira"
 description: "Entenda a base, a localização atual, as viagens e o bônus de retorno, o status na base, a realocação, o deslocamento e o jumpseat no Modo Carreira."
+icon: "map-pin"
+sidebarTitle: "Base e localização"
 ---
 
-O Modo Carreira acompanha tanto a sua base quanto a sua localização atual.
+O Modo Carreira acompanha tanto a sua base quanto a sua localização atual. Elas nem sempre são a mesma coisa.
 
-Elas nem sempre são a mesma coisa.
+<CardGroup cols={2}>
+  <Card title="Base" icon="house">
+    O aeroporto ao qual a sua companhia designa você. As viagens começam e terminam aqui.
+  </Card>
+  <Card title="Localização atual" icon="map-pin">
+    Onde o seu piloto está agora. O Despacho planeja a partir daqui.
+  </Card>
+</CardGroup>
 
 ## Base
 
@@ -39,12 +48,14 @@ O Despacho pode considerar a localização atual porque o seu piloto precisa est
 
 Você pode ter base em um aeroporto e estar localizado em outro.
 
-Exemplo:
+<Info>
+**Exemplo**
 
 - Sua base é KATL.
 - Você voa de KATL para KJFK.
 - Sua localização atual agora é KJFK, e você está em uma viagem.
 - Você pode continuar voando a partir de KJFK ou voltar para KATL para concluir a viagem e receber o seu bônus de retorno.
+</Info>
 
 Isso faz o Modo Carreira se comportar como uma escala real, e não como um simples seletor de rotas.
 
@@ -102,13 +113,17 @@ Uma etapa de MAYDAY conta como uma etapa da sua viagem, mas nunca como uma etapa
 | Você está com retorno devido e pega a carona gratuita para casa pelo Jumpseat. | Pago | Sim |
 | Você compra o seu próprio bilhete de jumpseat até a sua base. | Não pago | Não |
 
+<Warning>
 Se você comprar o seu próprio bilhete para voltar, a viagem é encerrada sem bônus e o Painel mostra **Viagem encerrada**. Para manter o bônus, voe a última etapa até a base, ou espere até estar com retorno devido para a carona gratuita.
+</Warning>
 
 ### Duração da viagem e retorno devido
 
 Uma viagem pode ter um número fixo de etapas: **8** no início. O seu [status na base](#status-na-base) e a habilidade **Commuter** (+2 etapas) a deixam mais longa.
 
+<Note>
 O limite conta **etapas, não dias**. Tempo offline não consome a sua viagem.
+</Note>
 
 Quando você voou todas as etapas, fica com **retorno devido**:
 
@@ -162,7 +177,9 @@ Uma mudança de base da companhia aparece por **6 horas de pagamento**, arredond
 | Auxílio de realocação | −25% no cargo 1, −50% no cargo 2 |
 | Mobilidade global | Grátis |
 
+<Tip>
 Mudar de base também altera a sua moradia e o seu deslocamento, então confira a prévia na Vida de piloto. Não mude a menos que isso ajude o seu plano de longo prazo.
+</Tip>
 
 ## Jumpseat
 
@@ -203,3 +220,21 @@ Para detalhes financeiros, veja [Finanças da Carreira](/pt-BR/career-finance) e
 - Procurar rotas a partir da base quando a sua localização atual é outro lugar.
 - Ignorar os requisitos de realocação em sobreaviso ou em ofertas de emprego.
 - Comprar o seu próprio bilhete de jumpseat para voltar durante uma viagem. Isso encerra a viagem sem bônus de retorno. Voe a última etapa até a base, ou espere estar com retorno devido para a carona gratuita.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Jumpseat da Carreira" icon="armchair" href="/pt-BR/career-jumpseat">
+    Reposicione-se sem voar o trecho.
+  </Card>
+  <Card title="Despacho da Carreira" icon="route" href="/pt-BR/career-dispatch">
+    Planeje voos a partir da sua localização atual.
+  </Card>
+  <Card title="Fadiga na Carreira" icon="battery-low" href="/pt-BR/career-fatigue">
+    Descanse em casa para começar mais descansado.
+  </Card>
+  <Card title="Finanças da Carreira" icon="wallet" href="/pt-BR/career-finance">
+    Despesas fora da base e preços de progressão.
+  </Card>
+</CardGroup>
+

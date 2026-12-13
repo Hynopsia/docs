@@ -1,9 +1,9 @@
 ---
 title: Virtual Airlines Calendar
 description: Plan Virtual Airlines flights on your operating calendar.
+icon: "calendar-days"
+sidebarTitle: "Calendar"
 ---
-
-# Calendar
 
 The VA Calendar shows your own Virtual Airlines roster. Use it to place eligible booked flights on operating days, review previous flights, and open the map view of your planned network.
 
@@ -22,10 +22,20 @@ Use the history controls to show the last 7 days, 30 days, 6 months, one year, o
 
 ## Schedule a flight
 
-1. Find a flight in the unscheduled list.
-2. Drag it to an operating day, or use the available date action.
-3. Review the UTC date and the route.
-4. Open My Flights when you are ready to operate it.
+<Steps>
+  <Step title="Find the flight">
+    Find a flight in the unscheduled list.
+  </Step>
+  <Step title="Place it">
+    Drag it to an operating day, or use the available date action.
+  </Step>
+  <Step title="Review">
+    Review the UTC date and the route.
+  </Step>
+  <Step title="Fly it">
+    Open My Flights when you are ready to operate it.
+  </Step>
+</Steps>
 
 You can drag a flight back to **Unscheduled** to remove its planned date. Changes are applied immediately in the calendar; if the save fails, the previous placement is restored.
 
@@ -43,3 +53,17 @@ You can drag a flight back to **Unscheduled** to remove its planned date. Change
 The calendar can be empty when you have no booked flights or no completed history in the selected range. A route may also be absent when its airport information is unavailable.
 
 If a date change fails, wait for the original position to return and try again. If the map is unavailable, continue using the calendar list and reload later. Follow the recovery instruction shown by the page.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="My Flights" icon="plane-takeoff" href="/virtual-airlines/my-flights">
+    Start, track, recover, and finish your VA flights.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/virtual-airlines/dispatch">
+    Choose an airline operation, aircraft, route, and payload.
+  </Card>
+  <Card title="From Dispatch to Settlement" icon="route" href="/virtual-airlines/flight-lifecycle">
+    Follow a flight from quote to validated result.
+  </Card>
+</CardGroup>

@@ -1,23 +1,25 @@
 ---
 title: "Horaires des vols"
 description: "Recherchez les routes officielles actuelles, réservez des vols, générez des itinéraires et proposez les routes récentes manquantes."
+icon: "calendar-search"
+sidebarTitle: "Horaires des vols"
 ---
 
 <iframe src="https://www.youtube.com/embed/2-IlgTrcdRw" title="Lecteur vidéo YouTube" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
 <iframe src="https://www.youtube.com/embed/JtnQWu_GHqM" title="Lecteur vidéo YouTube" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
-# Horaires des vols
-
 Horaires des vols est la page principale du Vol libre pour les routes officielles actuelles des compagnies aériennes.
 
 Utilisez-la pour rechercher des routes manuellement, générer un itinéraire et soumettre les routes récentes manquantes à examen.
 
-Cette page concerne le Vol libre. Le Mode Carrière dispose de son propre processus de dispatch.
+<Note>
+Cette page concerne le Vol libre. Le Mode Carrière dispose de son propre [processus de dispatch](/fr/career-dispatch).
+</Note>
 
 ## Modes
 
-Horaires des vols propose deux modes :
+Horaires des vols propose trois modes :
 
 | Mode | Utilisez-le quand |
 | --- | --- |
@@ -38,7 +40,9 @@ Les utilisateurs gratuits peuvent réserver des routes parmi :
 
 Les utilisateurs premium peuvent réserver sur toutes les compagnies officielles actives de FlyHub.
 
+<Info>
 Horaires des vols n'utilise que les compagnies de la liste officielle de FlyHub. Si vous voulez voler avec une compagnie hors liste, utilisez les [Vols manuels](/fr/manual-flights) en tant qu'utilisateur premium.
+</Info>
 
 ## Aperçu de Manual Bid
 
@@ -117,15 +121,23 @@ Lorsque des filtres d'avion sont sélectionnés, FlyHub vérifie aussi les estim
 
 ## Manual Bid étape par étape
 
-1. Ouvrez Horaires des vols.
-2. Choisissez Manual Bid.
-3. Sélectionnez les filtres de compagnie, d'avion, de départ, d'arrivée, de distance ou de durée de vol.
-4. Cliquez sur Rechercher des routes.
-5. Examinez les résultats.
-6. Cliquez sur Réserver pour la route souhaitée.
-7. Si la route propose plusieurs types d'avions, choisissez celui que vous piloterez.
-8. Confirmez la réservation.
-9. Ouvrez Mes vols lorsque vous êtes prêt à commencer.
+<Steps>
+  <Step title="Ouvrez Manual Bid">
+    Ouvrez Horaires des vols et choisissez **Manual Bid**.
+  </Step>
+  <Step title="Définissez vos filtres">
+    Sélectionnez les filtres de compagnie, d'avion, de départ, d'arrivée, de distance ou de durée de vol.
+  </Step>
+  <Step title="Recherchez des routes">
+    Cliquez sur **Rechercher des routes** et examinez les résultats.
+  </Step>
+  <Step title="Réservez une route">
+    Cliquez sur **Réserver** pour la route souhaitée. Si la route propose plusieurs types d'avions, choisissez celui que vous piloterez, puis confirmez la réservation.
+  </Step>
+  <Step title="Volez depuis Mes vols">
+    Ouvrez [Mes vols](/fr/my-flights) lorsque vous êtes prêt à commencer.
+  </Step>
+</Steps>
 
 ## Résultats de routes
 
@@ -178,7 +190,9 @@ Utilisez-les lorsque vous voulez que l'itinéraire commence ou se termine à un 
 
 Pour le routage aller-retour, saisissez l'aéroport hub.
 
+<Warning>
 Les itinéraires aller-retour exigent un nombre pair d'étapes, car chaque étape aller a besoin d'une étape retour.
+</Warning>
 
 ### Éviter les doublons aller-retour
 
@@ -234,20 +248,26 @@ Vous pouvez aussi choisir les sources de scènerie qui comptent, comme MSFS, X-P
 
 ## Scheduler étape par étape
 
-1. Ouvrez Horaires des vols.
-2. Choisissez Scheduler.
-3. Sélectionnez le nombre d'étapes.
-4. Choisissez Aléatoire, Continu ou Aller-retour.
-5. Définissez l'aéroport de départ, d'arrivée ou le hub si nécessaire.
-6. Choisissez les compagnies.
-7. Choisissez les types d'avions si vous voulez restreindre la flotte.
-8. Définissez les plages de distance et de durée de vol.
-9. Ajoutez des règles d'aéroport si nécessaire.
-10. Choisissez les préférences de scènerie si nécessaire.
-11. Cliquez sur Générer l'itinéraire.
-12. Examinez les étapes générées sur la carte et dans la liste.
-13. Sélectionnez un avion pour chaque étape qui en nécessite encore un.
-14. Cliquez sur Enregistrer dans Mes vols.
+<Steps>
+  <Step title="Ouvrez le Scheduler">
+    Ouvrez Horaires des vols et choisissez **Scheduler**.
+  </Step>
+  <Step title="Façonnez l'itinéraire">
+    Sélectionnez le nombre d'étapes et choisissez Aléatoire, Continu ou Aller-retour. Définissez l'aéroport de départ, d'arrivée ou le hub si nécessaire.
+  </Step>
+  <Step title="Choisissez compagnies et avions">
+    Choisissez les compagnies. Choisissez les types d'avions si vous voulez restreindre la flotte.
+  </Step>
+  <Step title="Définissez plages et règles">
+    Définissez les plages de distance et de durée de vol. Ajoutez des règles d'aéroport et choisissez les préférences de scènerie si nécessaire.
+  </Step>
+  <Step title="Générez et vérifiez">
+    Cliquez sur **Générer l'itinéraire** et examinez les étapes générées sur la carte et dans la liste.
+  </Step>
+  <Step title="Enregistrez dans Mes vols">
+    Sélectionnez un avion pour chaque étape qui en nécessite encore un, puis cliquez sur **Enregistrer dans Mes vols**.
+  </Step>
+</Steps>
 
 ## Enregistrer un itinéraire
 
@@ -269,29 +289,53 @@ Soumettez une suggestion dans Horaires lorsque :
 - La compagnie fait déjà partie de la liste officielle de FlyHub.
 - La route manque dans la dernière mise à jour des données.
 
-N'utilisez pas les suggestions d'Horaires pour les anciennes routes.
-
-Les anciennes routes relèvent des [Routes historiques](/fr/historical-routes).
+<Warning>
+N'utilisez pas les suggestions d'Horaires pour les anciennes routes. Les anciennes routes relèvent des [Routes historiques](/fr/historical-routes).
 
 Ne soumettez pas de suggestions d'Horaires pour des compagnies qui ne font pas partie de la liste officielle de FlyHub. Les utilisateurs premium qui veulent voler avec une compagnie hors liste doivent utiliser les [Vols manuels](/fr/manual-flights).
+</Warning>
 
 ## Proposer une route étape par étape
 
-1. Cliquez sur Proposer une route.
-2. Saisissez le code OACI de la compagnie.
-3. Saisissez le numéro de vol.
-4. Saisissez le code OACI de l'aéroport de départ.
-5. Saisissez le code OACI de l'aéroport d'arrivée.
-6. Saisissez le ou les types d'avions.
-7. Ajoutez un lien de preuve si vous en avez un.
-8. Soumettez la suggestion.
-
-Les administrateurs examinent les suggestions avant qu'elles n'apparaissent dans FlyHub.
+<Steps>
+  <Step title="Cliquez sur Proposer une route">
+    Cliquez sur **Proposer une route**.
+  </Step>
+  <Step title="Saisissez la route">
+    Saisissez le code OACI de la compagnie, le numéro de vol, ainsi que les codes OACI de départ et d'arrivée.
+  </Step>
+  <Step title="Ajoutez avion et preuve">
+    Saisissez le ou les types d'avions. Ajoutez un lien de preuve si vous en avez un.
+  </Step>
+  <Step title="Soumettez">
+    Soumettez la suggestion. Les administrateurs examinent les suggestions avant qu'elles n'apparaissent dans FlyHub.
+  </Step>
+</Steps>
 
 ## Erreurs courantes
 
+<Warning>
 - Proposer une ancienne route dans Horaires au lieu de Routes historiques.
 - Proposer une route pour une compagnie absente de la liste officielle de FlyHub.
 - Oublier de sélectionner un avion avant d'enregistrer un itinéraire généré.
 - Utiliser l'aller-retour avec un nombre impair d'étapes.
 - Exclure le même aéroport que celui saisi comme départ, arrivée ou hub.
+
+</Warning>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Weather Scout" icon="cloud-sun" href="/fr/weather-scout">
+    Trouvez des routes selon la météo en direct.
+  </Card>
+  <Card title="Mes vols" icon="list-checks" href="/fr/my-flights">
+    Démarrez les vols que vous avez réservés.
+  </Card>
+  <Card title="Routes historiques" icon="history" href="/fr/historical-routes">
+    Volez des routes qui ne sont plus exploitées.
+  </Card>
+  <Card title="Scanner de scènerie" icon="scan-search" href="/fr/scenery-scanner">
+    Privilégiez les aéroports dont vous avez la scènerie.
+  </Card>
+</CardGroup>

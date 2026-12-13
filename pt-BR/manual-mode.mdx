@@ -1,6 +1,8 @@
 ---
 title: Modo manual e offline
 description: Conclua voos da FlyHub manualmente quando a telemetria não estiver disponível ou quando voar em console.
+icon: "wifi-off"
+sidebarTitle: "Modo manual e offline"
 ---
 
 O Modo manual e offline permite concluir voos da FlyHub sem telemetria ao vivo do simulador.
@@ -18,7 +20,9 @@ Use o Modo manual e offline se:
 - Você não quer rastreamento automático para este voo.
 - Você voa em uma configuração em que o FlyHub Desktop não está disponível.
 
+<Tip>
 Se você voa no Microsoft Flight Simulator ou no X-Plane em PC e a telemetria funciona, use o [Rastreamento online](/pt-BR/online-tracking).
+</Tip>
 
 ## O que significa o modo offline
 
@@ -44,25 +48,38 @@ Você deve:
 - Relatar problemas graves com honestidade.
 - Enviar o voo após a chegada.
 
+<Note>
 O modo offline se baseia na confiança, mas a FlyHub ainda verifica se o registro parece realista.
+</Note>
 
 ## Fluxo normal de voo offline
 
-1. Reserve ou selecione um voo na FlyHub.
-2. Clique em Iniciar voo.
-3. Escolha Offline se a FlyHub pedir um método de rastreamento.
-4. A página do Voo ativo abre o rastreador de missão offline.
-5. Clique em Iniciar voo e informe o horário UTC real do preflight.
-6. Registre o pushback quando iniciar o empurrão ou o movimento em solo.
-7. Registre a decolagem quando partir.
-8. Registre os checkpoints obrigatórios durante a rota.
-9. Registre o pouso após o toque.
-10. Registre estacionado quando chegar ao portão, à posição, à plataforma ou à vaga de estacionamento.
-11. Abra o briefing depois que o check-in de estacionado for salvo.
-12. Informe os detalhes finais solicitados.
-13. Revise o multiplicador de XP e o aviso de plausibilidade, se aparecer.
-14. Envie o voo.
-15. Confira o voo salvo no seu diário de bordo.
+<Steps>
+  <Step title="Inicie o voo offline">
+    Reserve ou selecione um voo na FlyHub e clique em Iniciar voo. Escolha Offline se a FlyHub pedir um método de rastreamento. A página do Voo ativo abre o rastreador de missão offline.
+  </Step>
+  <Step title="Registre o preflight">
+    Clique em Iniciar voo e informe o horário UTC real do preflight.
+  </Step>
+  <Step title="Registre o pushback e a decolagem">
+    Registre o pushback quando iniciar o empurrão ou o movimento em solo. Registre a decolagem quando partir.
+  </Step>
+  <Step title="Registre os checkpoints">
+    Registre os checkpoints obrigatórios durante a rota.
+  </Step>
+  <Step title="Registre o pouso e o estacionamento">
+    Registre o pouso após o toque. Registre estacionado quando chegar ao portão, à posição, à plataforma ou à vaga de estacionamento.
+  </Step>
+  <Step title="Preencha o debriefing">
+    Abra o debriefing depois que o check-in de estacionado for salvo e informe os detalhes finais solicitados.
+  </Step>
+  <Step title="Revise e envie">
+    Revise o multiplicador de XP e o aviso de plausibilidade, se aparecer, e depois envie o voo.
+  </Step>
+  <Step title="Confira o diário de bordo">
+    Confira o voo salvo no seu diário de bordo.
+  </Step>
+</Steps>
 
 ## Check-ins da missão offline
 
@@ -81,7 +98,9 @@ Os check-ins obrigatórios podem incluir:
 
 A FlyHub usa esses check-ins para montar a linha do tempo do voo offline, estimar o progresso, mostrar o voo no Mapa ao vivo quando disponível e calcular a pontualidade.
 
+<Warning>
 Os check-ins precisam ser registrados em ordem. A FlyHub não aceita um horário de check-in anterior ao último check-in registrado.
+</Warning>
 
 ## Checkpoints obrigatórios da rota
 
@@ -91,7 +110,9 @@ Quando o OFP tem fixos nomeados utilizáveis na rota, a FlyHub escolhe checkpoin
 
 Registre cada checkpoint obrigatório ao chegar nele ou o mais próximo possível do horário real de cruzamento.
 
+<Note>
 Os checkpoints obrigatórios são importantes porque fazem parte da pontuação de pontualidade offline.
+</Note>
 
 ## Fixos opcionais do OFP
 
@@ -107,7 +128,9 @@ Durante o cruzeiro, o rastreador offline pode oferecer o Modo AFK em cruzeiro.
 
 O Modo AFK em cruzeiro pausa os lembretes de checkpoint e pode registrar automaticamente os fixos do OFP por navegação estimada enquanto estiver ativo.
 
+<Tip>
 Use-o quando for se ausentar durante o cruzeiro. Desative-o quando estiver pronto para continuar registrando o voo normalmente.
+</Tip>
 
 ## O que você informa no final
 
@@ -137,7 +160,9 @@ Os valores comuns de qualidade do pouso são:
 | Duro | Pouso duro. |
 | Acidente | O voo terminou em um acidente. |
 
+<Warning>
 Não escolha Perfeito em todos os voos. A FlyHub trata pontuações manuais muito altas como um sinal de alerta normal, porque pousos reais variam.
+</Warning>
 
 ## Problemas informados
 
@@ -189,7 +214,9 @@ A confiança muda após os voos offline.
 | Pouso com pontuação boa e realista | A confiança pode melhorar um pouco. |
 | Informar pousos perfeitos sempre | Não aumenta a confiança com tanta força. |
 
+<Tip>
 A melhor forma de construir confiança é enviar horários, rotas, aeronaves e resultados de pouso realistas de forma consistente.
+</Tip>
 
 ## Pontuação de plausibilidade
 
@@ -218,6 +245,7 @@ A FlyHub pode mostrar um alerta de plausibilidade antes do envio.
 
 Isso nem sempre significa que você fez algo errado. Significa que o registro merece uma segunda olhada.
 
+<Check>
 Verifique:
 
 - Você informou o tempo de voo correto?
@@ -227,6 +255,7 @@ Verifique:
 - A qualidade do pouso foi informada com honestidade?
 
 Se o alerta for causado por um erro, corrija o registro antes de enviar.
+</Check>
 
 ## Multiplicadores de XP offline
 
@@ -242,9 +271,11 @@ O multiplicador pode mudar conforme a confiança e a plausibilidade.
 | Plausibilidade questionável | Reduzido abaixo do multiplicador normal. |
 | Plausibilidade muito suspeita | Pode ser reduzido bastante. |
 
+<Info>
 A pontualidade pode somar até 20% adicionais quando o tipo de voo oferece suporte à pontuação de pontualidade.
 
 O multiplicador offline final tem um teto, para que voos offline não ultrapassem o XP de um voo online completo.
+</Info>
 
 ## Por que o XP offline é reduzido
 
@@ -305,3 +336,20 @@ Se você precisar desses recursos, use o Rastreamento online.
 - Use aeronaves realistas para a rota.
 - Corrija os alertas de plausibilidade antes de enviar.
 - Use o Rastreamento online quando a telemetria estiver disponível.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Métodos de rastreamento" icon="split" href="/pt-BR/tracking-methods">
+    Compare o rastreamento online e o offline.
+  </Card>
+  <Card title="Rastreamento online" icon="radio-tower" href="/pt-BR/online-tracking">
+    Rastreamento completo por telemetria no PC.
+  </Card>
+  <Card title="Pontuação e XP" icon="star" href="/pt-BR/scoring-xp">
+    Como os voos são pontuados.
+  </Card>
+  <Card title="Perfil e diário de bordo" icon="book-open" href="/pt-BR/profile-logbook">
+    Onde aparecem os seus voos salvos.
+  </Card>
+</CardGroup>

@@ -1,9 +1,9 @@
 ---
 title: Manutenção da companhia
 description: Opções de serviço, baias de hangar, achados, itens adiados, confiabilidade e planejador de manutenção.
+icon: "wrench"
+sidebarTitle: "Manutenção"
 ---
-
-# Gerenciar companhia: Manutenção
 
 Todo voo desgasta a sua aeronave. A manutenção é onde você decide quando, onde e quanto consertar, equilibrando tempo parado, dinheiro e confiabilidade. Nada é cobrado sem ser mostrado antes, e uma companhia que ignora a manutenção por um tempo continua voando, só que pior.
 
@@ -58,7 +58,9 @@ Se o trabalho não puder começar ainda, o serviço espera e começa sozinho ass
 | Começa depois do voo agendado | Ela está reservada ou voando. |
 | Não pode começar: … | Algo mais está no caminho, por exemplo, o hangar não é um dos seus hubs ativos. |
 
+<Note>
 Você pode cancelar um serviço agendado ou em andamento a qualquer momento. Nada é cobrado, e os achados já encontrados permanecem na aeronave.
+</Note>
 
 Quando o tempo de trabalho termina e todos os achados estão decididos, a aeronave volta ao serviço sozinha em até um minuto, ou você pode selecionar **Devolver ao serviço**. Uma companhia que não consegue pagar mantém a aeronave no hangar até conseguir.
 
@@ -188,12 +190,34 @@ Cada notificação abre a aeronave ou a visão de Manutenção. Canais do Discor
 
 ## Perguntas
 
-**Por que o preço mudou entre a reserva e o início?** O preço é recalculado quando o trabalho começa, com base na condição da aeronave naquele momento e no hub onde ela é atendida.
+<AccordionGroup>
+  <Accordion title="Por que o preço mudou entre a reserva e o início?">
+    O preço é definido de novo quando o trabalho começa, com base na condição da aeronave naquele momento e no hub onde ela é atendida.
+  </Accordion>
+  <Accordion title="Por que não consigo adiar este achado?">
+    Ele é obrigatório (uma aeronave monomotora não pode adiar uma falha de motor), está vencido ou a aeronave já carrega 3 itens adiados.
+  </Accordion>
+  <Accordion title="Por que minha aeronave não volta ao serviço?">
+    O tempo de trabalho ainda não terminou, há um achado sem decisão ou a companhia ainda não consegue pagar. A aba **Saúde** mostra qual é o caso.
+  </Accordion>
+  <Accordion title="Por que meu serviço agendado ainda está aguardando?">
+    Leia a linha de espera: todas as baias estão ocupadas, a aeronave não está no hub ou está em voo. Compre uma baia, mova a aeronave ou aguarde; o serviço começa sozinho.
+  </Accordion>
+  <Accordion title="Por que os pilotos não conseguem reservar um voo longo?">
+    Um item adiado limita a extensão da etapa. Corrija-o no próximo serviço.
+  </Accordion>
+</AccordionGroup>
 
-**Por que não posso adiar este achado?** Ele é obrigatório (uma aeronave monomotor não pode adiar falha de motor), está atrasado ou a aeronave já tem 3 itens adiados.
+## Relacionados
 
-**Por que minha aeronave não volta ao serviço?** O tempo de trabalho ainda não terminou, há um achado sem decisão ou a companhia ainda não consegue pagar. A aba **Saúde** informa qual é o caso.
-
-**Por que meu serviço agendado ainda está esperando?** Leia a linha de espera: todas as baias estão ocupadas, a aeronave não está no hub ou está em um voo. Compre uma baia, mova a aeronave ou aguarde; ele começa sozinho.
-
-**Por que os pilotos não podem reservar um voo longo?** Um item adiado limita o tamanho dos trechos. Corrija-o na próxima revisão.
+<CardGroup cols={2}>
+  <Card title="Frota da companhia" icon="plane" href="/pt-BR/virtual-airlines/manage-fleet">
+    Arrende, configure, posicione e monitore aeronaves.
+  </Card>
+  <Card title="Programas da companhia" icon="handshake" href="/pt-BR/virtual-airlines/manage-programs">
+    Programas operacionais e o teto de reputação.
+  </Card>
+  <Card title="Webhooks de companhias aéreas virtuais" icon="webhook" href="/pt-BR/virtual-airlines/webhooks">
+    Notificações no Discord sobre a atividade da companhia.
+  </Card>
+</CardGroup>

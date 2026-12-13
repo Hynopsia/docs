@@ -1,9 +1,9 @@
 ---
 title: 航空公司资料航班
 description: 查看航空公司近期及历史的虚拟航空公司航班。
+icon: "plane"
+sidebarTitle: "航班"
 ---
-
-# 航空公司资料：航班
 
 **航班**标签页是与该航空公司相关航班的只读看板。它可以用来查看航空公司的运营动态，并打开飞行员或飞行日志记录；它不会预订航班。
 
@@ -27,7 +27,7 @@ description: 查看航空公司近期及历史的虚拟航空公司航班。
 
 选择飞行员即可打开该飞行员的公开 VA 资料。如果有飞行日志链接，可以用它查看对应记录。访客无需加入航空公司即可查看此看板。
 
-此标签页没有编辑、取消、结算或预订他人运营的控件。如需为自己新建航班，请使用[签派](./dispatch)。
+此标签页没有编辑、取消、结算或预订他人运营的控件。如需为自己新建航班，请使用[签派](/zh-CN/virtual-airlines/dispatch)。
 
 ## 状态
 
@@ -37,4 +37,20 @@ description: 查看航空公司近期及历史的虚拟航空公司航班。
 
 对于群组资料页，可见的活动可能包括其运营航空公司的航班。此标签页不提供按运营航空公司拆分活动的筛选器。页面是分页的，但不会在一个视图中显示所有历史记录。
 
+<Warning>
 如果看板无法加载，请重新加载资料页并再试一次。结果页缺失不是重复提交预订的理由。
+</Warning>
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="签派" icon="send" href="/zh-CN/virtual-airlines/dispatch">
+    选择航空公司运营、飞机、航线和业载。
+  </Card>
+  <Card title="我的航班" icon="plane-takeoff" href="/zh-CN/virtual-airlines/my-flights">
+    开始、追踪、恢复并完成你的 VA 航班。
+  </Card>
+  <Card title="从签派到结算" icon="route" href="/zh-CN/virtual-airlines/flight-lifecycle">
+    跟随一趟航班从报价走到验证结果。
+  </Card>
+</CardGroup>

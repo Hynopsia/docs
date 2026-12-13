@@ -1,9 +1,9 @@
 ---
 title: Charters des Virtual Airlines
 description: Parcourez la demande de charters partagée et réservez une mission de charter Virtual Airlines.
+icon: "ticket"
+sidebarTitle: "Charters"
 ---
-
-# Charters
 
 Les charters sont des missions limitées dans le temps, créées à partir de la demande partagée des Virtual Airlines. Un charter peut vous fournir une route, une fenêtre horaire et un objectif d'exploitation que vous réservez avec un avion éligible de la compagnie.
 
@@ -23,15 +23,33 @@ Utilisez les filtres d'opération et de disponibilité pour affiner le tableau. 
 
 ## Réserver un charter
 
-1. Choisissez un charter disponible.
-2. Sélectionnez la compagnie et confirmez votre identité de pilote.
-3. Choisissez un avion éligible.
-4. Définissez la charge marchande dans la capacité et les règles de performance du charter.
-5. Choisissez un suffixe de vol alphanumérique de un à quatre caractères lorsque la question vous est posée.
-6. Vérifiez la mission et sélectionnez **Réserver**.
-7. Poursuivez l'opération depuis Mes vols.
+<Steps>
+  <Step title="Choisir un charter">
+    Choisissez un charter disponible.
+  </Step>
+  <Step title="Choisir la compagnie">
+    Sélectionnez la compagnie et confirmez votre identité de pilote.
+  </Step>
+  <Step title="Choisir un avion">
+    Choisissez un avion éligible.
+  </Step>
+  <Step title="Définir la charge">
+    Définissez la charge marchande dans la capacité et les règles de performance du charter.
+  </Step>
+  <Step title="Ajouter un suffixe de vol">
+    Choisissez un suffixe de vol alphanumérique de un à quatre caractères lorsque la question vous est posée.
+  </Step>
+  <Step title="Réserver">
+    Vérifiez la mission et sélectionnez **Réserver**.
+  </Step>
+  <Step title="Voler">
+    Poursuivez l'opération depuis Mes vols.
+  </Step>
+</Steps>
 
+<Info>
 Une réservation non démarrée est retenue pendant deux heures. La libérer avant le début du vol rend la demande au tableau. Le multiplicateur standard d'un charter est de 1,5. La demande de charters VIP est distincte des opérations VIP.
+</Info>
 
 ## Éligibilité et limites
 
@@ -39,7 +57,9 @@ Vous devez disposer d'une adhésion active à une compagnie et de l'autorisation
 
 Certaines compagnies réservent des avions aux seuls charters, parfois aux rangs supérieurs. Ils affichent un libellé **Flotte charter** et apparaissent en premier dans la liste des avions. Si votre grade est trop bas, l'avion indique le grade requis.
 
+<Note>
 Un charter ne peut pas être réservé avec une charge marchande nulle. La demande peut être reportée d'une actualisation du tableau à l'autre ; un élément disponible peut donc devenir retenu ou épuisé avant que vous ne validiez la réservation.
+</Note>
 
 ## Lorsqu'un charter est indisponible
 
@@ -48,3 +68,17 @@ La mission peut être à venir, épuisée, expirée, retenue par un autre pilote
 ## Les charters ne sont pas des routes régulières
 
 Un charter est une mission particulière, avec sa propre demande, sa propre disponibilité et ses propres règles de réservation. Ne supposez pas que la charge marchande ou le comportement de position d'un charter correspondent à une opération régulière. Lisez le récapitulatif final de réservation et [Du dispatch au règlement](/fr/virtual-airlines/flight-lifecycle) après l'achèvement du vol ; la charge reconnue, la validation et le règlement déterminent toujours le résultat final.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Du Dispatch au règlement" icon="route" href="/fr/virtual-airlines/flight-lifecycle">
+    Suivez un vol, du devis au résultat validé.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/fr/virtual-airlines/dispatch">
+    Choisissez une opération, un avion, une route et une charge.
+  </Card>
+  <Card title="Opérations cargo" icon="package" href="/fr/virtual-airlines/cargo-operations">
+    Expéditions, réclamations de fret et cargo spécial.
+  </Card>
+</CardGroup>

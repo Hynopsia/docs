@@ -1,6 +1,8 @@
 ---
 title: "Mapa en vivo"
 description: "Mira el tráfico de FlyHub en vivo, filtra vuelos e inserta un mapa de aerolínea en tu sitio web."
+icon: "radar"
+sidebarTitle: "Mapa en vivo"
 ---
 
 El Mapa en vivo muestra el tráfico activo de FlyHub en un mapa mundial.
@@ -81,7 +83,9 @@ Muestran:
 - Trayectoria cuando hay suficientes puntos.
 - Etiquetas de la ruta del OFP y de los waypoints cuando están disponibles.
 
+<Note>
 Si la telemetría deja de actualizarse, el vuelo puede desaparecer del mapa hasta que vuelva a actualizarse.
+</Note>
 
 ## Vuelos sin conexión
 
@@ -97,7 +101,9 @@ Los vuelos sin conexión pueden mostrar:
 - Distancia restante.
 - Fase actual cuando esté disponible.
 
+<Note>
 Los marcadores sin conexión se mueven de forma distinta a los de telemetría en línea porque su posición es estimada.
+</Note>
 
 ## Capas del mapa
 
@@ -161,16 +167,30 @@ Omite un filtro para incluir todos los vuelos de ese filtro. Si no configuras `t
 
 Los filtros se combinan: `airline=FHW&airport=EGLL` muestra solo los vuelos de FHW que salen o llegan a EGLL. El filtro de aerolínea coincide con el código ICAO de la aerolínea del vuelo, no con un prefijo de indicativo. El seguimiento se refiere a telemetría en línea o progreso sin conexión, no a VATSIM o IVAO.
 
-Para cambiar el tráfico que se muestra, edita la URL `src` del iframe. Estos filtros controlan la visualización del tráfico público; no dan acceso a datos privados ni requieren una clave de API.
+Para cambiar el tráfico que se muestra, edita la URL `src` del iframe.
+
+<Info>
+Estos filtros controlan qué tráfico público se muestra; no dan acceso a datos privados ni requieren una clave de API.
+</Info>
 
 El mapa se actualiza automáticamente. El enlace **FlyHub** abre el mapa en vivo completo del sitio web en una nueva pestaña.
 
 ### Un mapa vacío o una inserción que no carga
 
-- **No hay vuelos en vivo que coincidan con estos filtros:** puede que no haya vuelos activos de la aerolínea seleccionada, o que otros filtros los excluyan. Quita o amplía los parámetros de filtro en la URL del iframe.
-- **Esperar ver toda la red de rutas:** el Mapa en vivo muestra los vuelos que se están siguiendo en este momento. No muestra todas las rutas programadas cuando nadie las está volando.
-- **Inserción en blanco o recortada:** usa la URL `/embed/live-map` y aumenta la altura del elemento HTML. La página normal `/live-map` y las demás páginas de FlyHub no se pueden insertar.
-- **Tu sitio web bloquea las inserciones externas:** revisa que su configuración de inserción permita contenido de `https://flyhub.app`.
+<AccordionGroup>
+  <Accordion title="Ningún vuelo en vivo coincide con estos filtros">
+    Puede que no haya vuelos activos para la aerolínea seleccionada, o que los otros filtros los excluyan. Quita o amplía los parámetros de filtro en la URL del iframe.
+  </Accordion>
+  <Accordion title="Esperar toda la red de rutas">
+    el Mapa en vivo muestra los vuelos que se están siguiendo en este momento. No muestra todas las rutas programadas cuando nadie las está volando.
+  </Accordion>
+  <Accordion title="Inserción en blanco o recortada">
+    Usa la URL `/embed/live-map` y aumenta la altura del elemento HTML. La página normal `/live-map` y otras páginas de FlyHub no se pueden insertar.
+  </Accordion>
+  <Accordion title="Tu sitio web bloquea las inserciones externas">
+    Comprueba que su configuración de inserciones permita contenido de `https://flyhub.app`.
+  </Accordion>
+</AccordionGroup>
 
 ## Actualización
 
@@ -182,7 +202,26 @@ Si un vuelo seleccionado desaparece o deja de actualizarse, FlyHub quita la sele
 
 ## Errores comunes
 
+<Warning>
 - Esperar que los vuelos sin conexión muestren telemetría real.
 - Buscar mientras hay una tarjeta de vuelo seleccionada.
 - Dar por hecho que todo vuelo activo es público o visible.
 - Esperar que un vuelo en línea sin actualizar permanezca en el mapa para siempre.
+</Warning>
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Seguimiento en línea" icon="radio-tower" href="/es/online-tracking">
+    Cómo la telemetría pone tu vuelo en el mapa.
+  </Card>
+  <Card title="Modo manual y sin conexión" icon="pencil" href="/es/manual-mode">
+    Cómo los vuelos sin conexión estiman su progreso.
+  </Card>
+  <Card title="Vuelo activo" icon="plane" href="/es/active-flight">
+    Sigue y termina tu vuelo actual.
+  </Card>
+  <Card title="Eventos de red" icon="calendar-clock" href="/es/network-events">
+    Eventos de VATSIM e IVAO y detección de red.
+  </Card>
+</CardGroup>

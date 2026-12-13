@@ -1,6 +1,8 @@
 ---
 title: "Meine Flüge"
 description: "Verwalte deine Warteschlange im Freien Flug, starte Flüge, stelle unterbrochene Flüge wieder her, sortiere Dispatches neu und storniere Buchungen."
+icon: "list-checks"
+sidebarTitle: "Meine Flüge"
 ---
 
 Meine Flüge ist deine Dispatch-Warteschlange im Freien Flug.
@@ -56,17 +58,26 @@ Nutze Flüge finden, um die Flugpläne zu öffnen und eine Route zu buchen.
 
 ## Flug starten
 
-1. Öffne Meine Flüge.
-2. Finde die erste kommende Buchung.
-3. Klappe die Zeile bei Bedarf auf.
-4. Klicke auf Flug starten.
-5. Wähle Online oder Offline, wenn FlyHub danach fragt.
-6. Speichere optional die Wahl als Standard-Tracking-Modus.
-7. FlyHub aktiviert die Buchung und öffnet Aktiver Flug.
+<Steps>
+  <Step title="Erste kommende Buchung finden">
+    Öffne Meine Flüge und finde die erste kommende Buchung. Klappe die Zeile bei Bedarf auf.
+  </Step>
+  <Step title="Auf Flug starten klicken">
+    Klicke auf **Flug starten**.
+  </Step>
+  <Step title="Tracking-Modus wählen">
+    Wähle Online oder Offline, wenn FlyHub danach fragt. Speichere optional die Wahl als Standard-Tracking-Modus.
 
-Hast du bereits einen Standard-Tracking-Modus gespeichert, kann FlyHub diesen Modus direkt verwenden.
+    Hast du bereits einen Standard-Tracking-Modus gespeichert, kann FlyHub diesen Modus direkt verwenden.
+  </Step>
+  <Step title="In Aktiver Flug weitermachen">
+    FlyHub aktiviert die Buchung und öffnet [Aktiver Flug](/de/active-flight).
+  </Step>
+</Steps>
 
+<Tip>
 Erzeuge das SimBrief-OFP über Aktiver Flug, nachdem die Buchung geöffnet ist. Hat das Flugzeug gespeicherte SimBrief-Profile für benutzerdefinierte Airframes, fragt FlyHub vor der OFP-Erzeugung, ob Standard oder eines deiner gespeicherten Profile verwendet werden soll. Siehe [SimBrief-Profile für benutzerdefinierte Airframes](/de/simbrief-custom-profiles).
+</Tip>
 
 ## Online oder Offline starten
 
@@ -96,19 +107,31 @@ Flug wiederherstellen öffnet den Wiederherstellungs-Assistenten und versucht, d
 
 Von vorne beginnen löscht den Wiederherstellungszustand, setzt die Buchung wieder auf kommend und lässt dich neu starten.
 
+<Warning>
 Wiederherstellungs-Snapshots laufen nach einer begrenzten Zeit ab. Siehe [Wiederherstellungs-Assistent](/de/recovery-wizard).
+</Warning>
 
 ## Flüge neu sortieren
 
 Premium-Nutzer können die Warteschlange im Freien Flug neu sortieren.
 
-1. Klicke auf Neu sortieren.
-2. Ziehe die Buchungen in die gewünschte Reihenfolge.
-3. Klicke auf Speichern.
+<Steps>
+  <Step title="Auf Neu sortieren klicken">
+    Klicke auf **Neu sortieren**.
+  </Step>
+  <Step title="Buchungen ziehen">
+    Ziehe die Buchungen in die gewünschte Reihenfolge.
+  </Step>
+  <Step title="Auf Speichern klicken">
+    Klicke auf **Speichern**.
+  </Step>
+</Steps>
 
 Kostenlose Nutzer sehen beim Versuch, neu zu sortieren, möglicherweise eine Premium-Meldung.
 
+<Note>
 Manche VIP-Ketten-Buchungen müssen in ihrer Kettenreihenfolge bleiben.
+</Note>
 
 ## Alle entfernen
 
@@ -116,19 +139,29 @@ Alle entfernen löscht deine sichtbare Warteschlange im Freien Flug.
 
 Die Funktion ist nicht verfügbar, während aktives Tracking aufzeichnet.
 
+<Warning>
 Nutze sie nur, wenn du die Flüge in der Warteschlange wirklich entfernen willst.
+</Warning>
 
 ## Dispatch stornieren
 
 Nutze Dispatch stornieren, um eine einzelne Buchung zu entfernen.
 
-1. Klappe die Buchung auf.
-2. Klicke auf Dispatch stornieren.
-3. Bestätige die Stornierung.
+<Steps>
+  <Step title="Buchung aufklappen">
+    Klappe die Zeile der Buchung auf.
+  </Step>
+  <Step title="Auf Dispatch stornieren klicken">
+    Klicke auf **Dispatch stornieren**.
+  </Step>
+  <Step title="Bestätigen">
+    Bestätige die Stornierung. Die Buchung wird aus der sichtbaren Warteschlange entfernt.
+  </Step>
+</Steps>
 
-Die Buchung wird aus der sichtbaren Warteschlange entfernt.
-
+<Note>
 VIP-Ketten können erfordern, dass du die ganze Kette statt eines einzelnen Abschnitts stornierst.
+</Note>
 
 ## Buchungs-Badges
 
@@ -146,8 +179,27 @@ Badges zeigen, woher eine Buchung stammt und ob besondere Regeln gelten.
 
 ## Häufige Fehler
 
+<Warning>
 - Einen späteren Flug starten, bevor der aktuelle beendet ist.
 - Eine VIP-Kette stornieren, ohne zu bemerken, dass womöglich die ganze Kette betroffen ist.
 - Die Warteschlange leeren, obwohl du nur ein Dispatch stornieren wolltest.
 - Offline starten, obwohl du Online-Telemetrie wolltest.
 - Vergessen, vor Ablauf des Wiederherstellungsfensters wiederherzustellen.
+</Warning>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Aktiver Flug" icon="plane" href="/de/active-flight">
+    Was passiert, nachdem du eine Buchung startest.
+  </Card>
+  <Card title="Kalender" icon="calendar-days" href="/de/calendar">
+    Plane Buchungen auf bestimmte Tage.
+  </Card>
+  <Card title="Wiederherstellungs-Assistent" icon="rotate-ccw" href="/de/recovery-wizard">
+    Setze einen unterbrochenen Online-Flug fort.
+  </Card>
+  <Card title="Tracking-Methoden" icon="radio-tower" href="/de/tracking-methods">
+    Online- oder Offline-Tracking.
+  </Card>
+</CardGroup>

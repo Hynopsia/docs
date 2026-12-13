@@ -1,24 +1,31 @@
 ---
 title: "Airline verwalten: Übersicht"
 description: Nutze die Verwaltungsübersicht der Airline, um Risiken, Ressourcen und nächste Schritte im Blick zu behalten.
+icon: "layout-dashboard"
+sidebarTitle: "Management-Übersicht"
 ---
-
-# Airline verwalten: Übersicht
 
 Die Verwaltungs-**Übersicht** ist eine Kommandozentrale mit einer Zusammenfassung für eine Airline. Sie hilft berechtigten Mitarbeitenden, Risiken zu erkennen und direkt zu dem Bereich zu springen, der Aufmerksamkeit braucht. Sie ist kein Bildschirm zum Buchen von Flügen oder zum Bearbeiten.
 
 ## Übersicht öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr öffentliches Profil.
-3. Wähle **Airline verwalten**.
-4. Wähle **Übersicht** im Verwaltungsbereich.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines** und dann ihr öffentliches Profil.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Wähle **Airline verwalten**.
+  </Step>
+  <Step title="Übersicht wählen">
+    Wähle **Übersicht** im Verwaltungsbereich.
+  </Step>
+</Steps>
 
 Der Arbeitsbereich merkt sich deine letzte Airline-Auswahl. In einer Gruppe bleiben Flotte, Routen und Flüge der ausgewählten betreibenden Airline getrennt, auch wenn manche Historie oder Richtlinien gemeinsam genutzt werden.
 
 ## Was sie zeigt
 
-- **Braucht Aufmerksamkeit**: Flüge mit einer Wertung unter 7.0. Sie bleiben hier, bis eine Leitung sie unter Betrieb als geprüft markiert.
+- **Braucht Aufmerksamkeit**: Flüge der letzten 30 Tage mit einer Wertung unter 7.0. Sie bleiben hier, bis eine Leitung sie unter Betrieb als geprüft markiert.
 - **Aktive Flüge**: laufende oder wiederherstellbare Operationen.
 - **Flotte einsatzbereit**: Flugzeuge, die betriebsbereit sind und nicht wegen Wartung gesperrt sind.
 - **Offene Routen**: Routen, die gerade betrieben werden.
@@ -29,12 +36,12 @@ Der Arbeitsbereich merkt sich deine letzte Airline-Auswahl. In einer Gruppe blei
 
 Mit Finanzzugriff zeigt außerdem ein Streifen **Was die Airline bremst** den aktuellen Engpass der Airline mit einer direkten Aktion, sowie:
 
-- **Barmittel reichen für**: Bargeld geteilt durch den täglichen Ergebnisverlust der letzten 30 Tage Flugbetrieb nach Fixkosten. **Durch Fliegen gedeckt** bedeutet, dass die Airline mehr verdient als ausgibt. Das ist nicht dasselbe wie **Wenn niemand fliegt** unter Finanzen, das keine Flugeinnahmen berücksichtigt; siehe [Zwei Laufzeitangaben](./manage-finance).
+- **Barmittel reichen für**: Bargeld geteilt durch den täglichen Ergebnisverlust der letzten 30 Tage Flugbetrieb nach Fixkosten. **Durch Fliegen gedeckt** bedeutet, dass die Airline mehr verdient als ausgibt. Das ist nicht dasselbe wie **Wenn niemand fliegt** unter Finanzen, das keine Flugeinnahmen berücksichtigt; siehe [Zwei Laufzeitangaben](/de/virtual-airlines/manage-finance#zwei-laufzahlen).
 - **Gewinnschwelle**: dein Durchschnitt an Flügen pro Woche der letzten 30 Tage im Vergleich zu der Anzahl, die nötig ist, um die Fixkosten zu decken.
-- **Ruf**: von 10, mit der aktuellen Obergrenze der Airline. Siehe [Programme](./manage-programs).
+- **Ruf**: von 10, mit der aktuellen Obergrenze der Airline. Siehe [Programme](/de/virtual-airlines/manage-programs#rufobergrenze).
 - **Standby-Ersparnis**: was untätige Flugpläne, Stationen und geleaste Flugzeuge pro Tag sparen. Sie können weiterhin fliegen.
 
-Siehe [Programme](./manage-programs).
+Siehe [Programme](/de/virtual-airlines/manage-programs#nachhaltigkeit).
 
 Die Warteschlange zeigt eine kurze Liste von Problemen sowie aktuelle und anstehende Flüge. Der Gesundheitsbereich verlinkt auf Finanzen, Flotte, Netzwerk, Betrieb und Mitglieder.
 
@@ -50,8 +57,63 @@ Die Zusammenfassung ist bewusst kompakt: Sie zeigt bis zu acht Probleme und acht
 
 ## Wenn ein Bereich nicht verfügbar ist
 
+<Tip>
 Finanzwerte sind ausgeblendet, wenn du keinen Finanzzugriff hast. Ein vorübergehender Fehler kann Auswertungen ausblenden oder einen Arbeitsbereich leer wirken lassen. Nutze **Erneut versuchen** in der Übersicht oder öffne die Verwaltungsseite erneut, wenn der Arbeitsbereich weiterhin unvollständig wirkt.
+</Tip>
 
 ## Eine sinnvolle Lesereihenfolge für Leitungen
 
-Beginne mit [Wirtschaft und Ticketpreise bei virtuellen Airlines](./economy-and-pricing), um die Kasse zu verstehen. Danach folgen [Marktprüfung](./manage-market) für Nachfrage und Routenbelege, [Finanzen](./manage-finance) für das erfasste Bargeldergebnis und [Ruf und Fortschritt der Airline](./reputation-and-progress) für langfristiges Vertrauen. Diese Reihenfolge hilft dir, eine attraktiv wirkende Route von einer zu unterscheiden, die die Airline tatsächlich profitabel und zuverlässig betreiben kann.
+Beginne mit [Wirtschaft und Ticketpreise bei virtuellen Airlines](/de/virtual-airlines/economy-and-pricing), um die Kasse zu verstehen. Danach folgen [Marktprüfung](/de/virtual-airlines/manage-market) für Nachfrage und Routenbelege, [Finanzen](/de/virtual-airlines/manage-finance) für das erfasste Bargeldergebnis und [Ruf und Fortschritt der Airline](/de/virtual-airlines/reputation-and-progress) für langfristiges Vertrauen. Diese Reihenfolge hilft dir, eine attraktiv wirkende Route von einer zu unterscheiden, die die Airline tatsächlich profitabel und zuverlässig betreiben kann.
+
+## Verwaltungsbereiche
+
+<CardGroup cols={2}>
+  <Card title="Identität und Profil" icon="id-card" href="/de/virtual-airlines/manage-identity-profile">
+    Öffentliche Identität, Regeln, Aufnahme, Moderation und Betriebsstandards.
+  </Card>
+  <Card title="Netzwerk" icon="route" href="/de/virtual-airlines/manage-network">
+    Routen und Flugpläne eröffnen und verwalten.
+  </Card>
+  <Card title="Marktanalyse" icon="chart-line" href="/de/virtual-airlines/manage-market">
+    Nachfragepools, Routenzustand und Ruf.
+  </Card>
+  <Card title="Flughäfen" icon="map-pin" href="/de/virtual-airlines/manage-airports">
+    Netzwerkflughäfen und Drehkreuze.
+  </Card>
+  <Card title="Betrieb" icon="clipboard-check" href="/de/virtual-airlines/manage-operations">
+    Abgeschlossene und geschlossene Operationen prüfen.
+  </Card>
+  <Card title="Touren" icon="map" href="/de/virtual-airlines/manage-tours">
+    Die Tourbibliothek der Airline anlegen und veröffentlichen.
+  </Card>
+  <Card title="Flotte" icon="plane" href="/de/virtual-airlines/manage-fleet">
+    Flugzeuge leasen und ihren Betriebszustand steuern.
+  </Card>
+  <Card title="Wartung" icon="wrench" href="/de/virtual-airlines/manage-maintenance">
+    Serviceoptionen, Hangarplätze, Befunde und der Wartungsplaner.
+  </Card>
+  <Card title="Personal" icon="users" href="/de/virtual-airlines/manage-people">
+    Mitglieder, Bewerbungen, Teamrollen und Pilotenbeziehungen.
+  </Card>
+  <Card title="Belohnungen" icon="award" href="/de/virtual-airlines/manage-rewards">
+    Airline-Ränge, Erfolge und Flugzeugzugang.
+  </Card>
+  <Card title="Programme" icon="handshake" href="/de/virtual-airlines/manage-programs">
+    Betriebsprogramme, die Rufobergrenze und Nachhaltigkeit.
+  </Card>
+  <Card title="Gruppe" icon="network" href="/de/virtual-airlines/manage-group">
+    Gemeinsamer Gruppenkontext und Beziehungen der betreibenden Airlines.
+  </Card>
+  <Card title="Finanzen" icon="wallet" href="/de/virtual-airlines/manage-finance">
+    Kasse, Abrechnungen, wiederkehrende Verpflichtungen und Prognosen.
+  </Card>
+  <Card title="Eigentum" icon="key-round" href="/de/virtual-airlines/manage-ownership">
+    Der Tarif, Integrationen und die unumkehrbare Stilllegung.
+  </Card>
+  <Card title="Verwaltungsverlauf" icon="history" href="/de/virtual-airlines/manage-management-history">
+    Wichtige Verwaltungsaktionen und administrative Ereignisse.
+  </Card>
+  <Card title="Audit" icon="scroll-text" href="/de/virtual-airlines/manage-audit">
+    Wo du den Prüfverlauf findest.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "Scanner de cenários"
 description: "Analise os pacotes de cenários instalados no simulador e adicione manualmente aeroportos criptografados ou ausentes."
+icon: "scan-search"
+sidebarTitle: "Scanner de cenários"
 ---
 
 O Scanner de cenários analisa os pacotes de cenários instalados no seu simulador e os mostra em um mapa-múndi.
@@ -13,18 +15,28 @@ Ele é compatível com o Microsoft Flight Simulator 2020, o Microsoft Flight Sim
   ![Scenery Scanner 1](/images/scenery-scanner-1.png)
 </Frame>
 
-1. Abra o FlyHub Desktop.
-2. Vá em Configurações.
-3. Selecione Simulador.
-4. Encontre Scanner de cenários.
-5. Clique em Abrir.
+<Steps>
+  <Step title="Abra as configurações do simulador">
+    Abra o FlyHub Desktop, vá em Configurações e selecione Simulador.
+  </Step>
+  <Step title="Abra o scanner">
+    Encontre Scanner de cenários e clique em Abrir.
+  </Step>
+</Steps>
 
 ## Escaneie seus cenários
 
-1. Abra o Scanner de cenários.
-2. Clique em Escanear cenários.
-3. Aguarde a FlyHub escanear os simuladores compatíveis.
-4. Revise o mapa e as contagens de resultados.
+<Steps>
+  <Step title="Inicie a varredura">
+    Abra o Scanner de cenários e clique em Escanear cenários.
+  </Step>
+  <Step title="Aguarde">
+    Aguarde a FlyHub escanear os simuladores compatíveis.
+  </Step>
+  <Step title="Revise os resultados">
+    Revise o mapa e as contagens de resultados.
+  </Step>
+</Steps>
 
 Depois da análise, a FlyHub pode mostrar os pacotes de cenários por simulador. Você pode filtrar o mapa por Todos, MSFS 2020, MSFS 2024, X-Plane 12 ou Manual.
 
@@ -36,25 +48,40 @@ Depois da análise, a FlyHub pode mostrar os pacotes de cenários por simulador.
 
 Alguns cenários do Microsoft Flight Simulator não podem ser escaneados da mesma forma que cenários normais.
 
+<Info>
 Cenários do Marketplace e alguns pacotes de cenário padrão podem ser criptografados. Quando um pacote está criptografado, a FlyHub não consegue ler seus arquivos diretamente. Isso é normal e não significa que o cenário esteja quebrado.
+</Info>
 
 Se a FlyHub não conseguir escanear um aeroporto porque ele está criptografado ou oculto, adicione-o manualmente pelo código ICAO.
 
 ## Adicione um aeroporto manualmente
 
-1. Abra o Scanner de cenários.
-2. Clique em Adicionar.
-3. Digite o código ICAO de 4 letras, como `KJFK` ou `EGLL`.
-4. Clique em Adicionar aeroporto.
+<Steps>
+  <Step title="Clique em Adicionar">
+    Abra o Scanner de cenários e clique em Adicionar.
+  </Step>
+  <Step title="Digite o código ICAO">
+    Digite o código ICAO de 4 letras, como `KJFK` ou `EGLL`.
+  </Step>
+  <Step title="Adicione o aeroporto">
+    Clique em Adicionar aeroporto.
+  </Step>
+</Steps>
 
+<Note>
 A FlyHub salva as entradas manuais no seu computador. Elas continuam disponíveis depois que você fecha e reabre o app.
+</Note>
 
 ## Remova um aeroporto manualmente
 
-1. Abra o Scanner de cenários.
-2. Clique em Adicionar para mostrar as entradas manuais.
-3. Encontre o chip do aeroporto.
-4. Clique no X do chip.
+<Steps>
+  <Step title="Mostre as entradas manuais">
+    Abra o Scanner de cenários e clique em Adicionar para mostrar as entradas manuais.
+  </Step>
+  <Step title="Remova o aeroporto">
+    Encontre o chip do aeroporto e clique no X dele.
+  </Step>
+</Steps>
 
 ## Adicione caminhos personalizados do simulador
 
@@ -64,12 +91,20 @@ A FlyHub salva as entradas manuais no seu computador. Elas continuam disponívei
 
 Use caminhos personalizados se o seu simulador estiver instalado em uma pasta fora do padrão ou se a FlyHub não o encontrou automaticamente.
 
-1. Abra o Scanner de cenários.
-2. Clique em Caminhos.
-3. Escolha o tipo de simulador.
-4. Clique em Procurar.
-5. Selecione a pasta.
-6. Execute Escanear cenários novamente.
+<Steps>
+  <Step title="Abra Caminhos">
+    Abra o Scanner de cenários e clique em Caminhos.
+  </Step>
+  <Step title="Escolha o simulador">
+    Escolha o tipo de simulador.
+  </Step>
+  <Step title="Procure a pasta">
+    Clique em Procurar e selecione a pasta.
+  </Step>
+  <Step title="Escaneie novamente">
+    Execute Escanear cenários novamente.
+  </Step>
+</Steps>
 
 ## Qual pasta devo escolher?
 
@@ -79,18 +114,28 @@ Use caminhos personalizados se o seu simulador estiver instalado em uma pasta fo
 | MSFS 2024 | A pasta Packages que contém Community e Official. |
 | X-Plane 12 | A pasta raiz do X-Plane. |
 
+<Warning>
 No X-Plane, escolha a pasta principal do X-Plane, e não apenas `Custom Scenery`.
+</Warning>
 
 ## Remova um caminho personalizado
 
-1. Abra o Scanner de cenários.
-2. Clique em Caminhos.
-3. Encontre o caminho salvo.
-4. Clique no ícone de excluir ao lado dele.
-5. Escaneie novamente, se necessário.
+<Steps>
+  <Step title="Abra Caminhos">
+    Abra o Scanner de cenários e clique em Caminhos.
+  </Step>
+  <Step title="Exclua o caminho">
+    Encontre o caminho salvo e clique no ícone de excluir ao lado dele.
+  </Step>
+  <Step title="Escaneie de novo, se necessário">
+    Escaneie novamente, se necessário.
+  </Step>
+</Steps>
 
 ## Resultados da análise
 
 O mapa mostra os pacotes de cenário que a FlyHub conseguiu identificar e associar a aeroportos conhecidos.
 
+<Note>
 Se um pacote aparecer na análise, mas não no mapa, a FlyHub pode não ter conseguido associá-lo a uma coordenada válida de aeroporto.
+</Note>

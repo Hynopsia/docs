@@ -1,6 +1,8 @@
 ---
 title: "Scenery Scanner"
 description: "Scan simulator scenery packages and manually add encrypted or missing airports."
+icon: "scan-search"
+sidebarTitle: "Scenery Scanner"
 ---
 
 The Scenery Scanner scans your installed simulator scenery packages and shows them on a world map.
@@ -13,18 +15,28 @@ It supports Microsoft Flight Simulator 2020, Microsoft Flight Simulator 2024, an
   ![Scenery Scanner 1](/images/scenery-scanner-1.png)
 </Frame>
 
-1. Open FlyHub Desktop.
-2. Go to Settings.
-3. Select Simulator.
-4. Find Scenery Scanner.
-5. Click Open.
+<Steps>
+  <Step title="Open Simulator settings">
+    Open FlyHub Desktop, go to Settings and select Simulator.
+  </Step>
+  <Step title="Open the scanner">
+    Find Scenery Scanner and click Open.
+  </Step>
+</Steps>
 
 ## Scan your sceneries
 
-1. Open the Scenery Scanner.
-2. Click Scan Sceneries.
-3. Wait for FlyHub to scan supported simulators.
-4. Review the map and result counts.
+<Steps>
+  <Step title="Start the scan">
+    Open the Scenery Scanner and click Scan Sceneries.
+  </Step>
+  <Step title="Wait">
+    Wait for FlyHub to scan supported simulators.
+  </Step>
+  <Step title="Review the results">
+    Review the map and result counts.
+  </Step>
+</Steps>
 
 After scanning, FlyHub can show scenery packages by simulator. You can filter the map by All, MSFS 2020, MSFS 2024, X-Plane 12, or Manual.
 
@@ -36,25 +48,40 @@ After scanning, FlyHub can show scenery packages by simulator. You can filter th
 
 Some Microsoft Flight Simulator scenery cannot be scanned like normal scenery.
 
+<Info>
 Marketplace scenery and some default scenery packages can be encrypted. When a package is encrypted, FlyHub cannot read its files directly. This is normal and does not mean the scenery is broken.
+</Info>
 
 If FlyHub cannot scan an airport because it is encrypted or hidden, add it manually by ICAO code.
 
 ## Add a manual airport
 
-1. Open the Scenery Scanner.
-2. Click Add.
-3. Type the 4-letter ICAO code, such as `KJFK` or `EGLL`.
-4. Click Add Airport.
+<Steps>
+  <Step title="Click Add">
+    Open the Scenery Scanner and click Add.
+  </Step>
+  <Step title="Enter the ICAO code">
+    Type the 4-letter ICAO code, such as `KJFK` or `EGLL`.
+  </Step>
+  <Step title="Add the airport">
+    Click Add Airport.
+  </Step>
+</Steps>
 
+<Note>
 FlyHub saves manual entries on your computer. They stay available after you close and reopen the app.
+</Note>
 
 ## Remove a manual airport
 
-1. Open the Scenery Scanner.
-2. Click Add to show manual entries.
-3. Find the airport chip.
-4. Click the X on the chip.
+<Steps>
+  <Step title="Show manual entries">
+    Open the Scenery Scanner and click Add to show manual entries.
+  </Step>
+  <Step title="Remove the airport">
+    Find the airport chip and click the X on it.
+  </Step>
+</Steps>
 
 ## Add custom simulator paths
 
@@ -64,12 +91,20 @@ FlyHub saves manual entries on your computer. They stay available after you clos
 
 Use custom paths if your simulator is installed in a non-standard folder or if FlyHub did not find it automatically.
 
-1. Open the Scenery Scanner.
-2. Click Paths.
-3. Choose the simulator type.
-4. Click Browse.
-5. Select the folder.
-6. Run Scan Sceneries again.
+<Steps>
+  <Step title="Open Paths">
+    Open the Scenery Scanner and click Paths.
+  </Step>
+  <Step title="Choose the simulator">
+    Choose the simulator type.
+  </Step>
+  <Step title="Browse to the folder">
+    Click Browse and select the folder.
+  </Step>
+  <Step title="Scan again">
+    Run Scan Sceneries again.
+  </Step>
+</Steps>
 
 ## Which folder should I choose?
 
@@ -79,18 +114,28 @@ Use custom paths if your simulator is installed in a non-standard folder or if F
 | MSFS 2024 | The Packages folder that contains Community and Official. |
 | X-Plane 12 | The X-Plane root folder. |
 
+<Warning>
 For X-Plane, choose the main X-Plane folder, not only `Custom Scenery`.
+</Warning>
 
 ## Remove a custom path
 
-1. Open the Scenery Scanner.
-2. Click Paths.
-3. Find the saved path.
-4. Click the delete icon next to it.
-5. Scan again if needed.
+<Steps>
+  <Step title="Open Paths">
+    Open the Scenery Scanner and click Paths.
+  </Step>
+  <Step title="Delete the path">
+    Find the saved path and click the delete icon next to it.
+  </Step>
+  <Step title="Rescan if needed">
+    Scan again if needed.
+  </Step>
+</Steps>
 
 ## Scan results
 
 The map shows scenery packages that FlyHub could identify and match to known airports.
 
+<Note>
 If a package appears in the scan but not on the map, FlyHub may not have been able to match it to a valid airport coordinate.
+</Note>

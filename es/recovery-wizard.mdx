@@ -1,6 +1,8 @@
 ---
 title: "Asistente de recuperación"
 description: "Recupera un vuelo de FlyHub interrumpido después de una caída del simulador, un cierre de la aplicación, un corte de energía o un reinicio del PC."
+icon: "rotate-ccw"
+sidebarTitle: "Asistente de recuperación"
 ---
 
 El Asistente de recuperación te ayuda a continuar un vuelo de FlyHub después de que algo lo interrumpa.
@@ -37,13 +39,17 @@ El botón normalmente aparece después de que FlyHub detecta que el simulador o 
 
 ## Límite de tiempo para la recuperación
 
+<Warning>
 Los puntos de recuperación vencen después de unas 6 horas.
 
 Si pasaron más de 6 horas desde el último punto de recuperación guardado, FlyHub considera el vuelo abandonado. En ese caso, inicia el vuelo de nuevo desde el principio.
+</Warning>
 
 ### Vuelos de aerolíneas virtuales
 
+<Info>
 Un vuelo de VA interrumpido mantiene retenida la aeronave de la aerolínea: nadie más puede reservarla hasta que reanudes el vuelo o se cierre. Cuando se aplica un plazo de recuperación, la pantalla de Flota de tu aerolínea muestra una cuenta regresiva; después de eso, el intento se descarta y la aeronave se libera.
+</Info>
 
 ## Límites importantes
 
@@ -57,21 +63,32 @@ La recuperación normalmente requiere:
 - Que la reserva siga activa.
 - Que el punto de recuperación tenga menos de 6 horas.
 
+<Note>
 Si el vuelo nunca se inició, nunca se conectó o nunca guardó un punto de recuperación, el asistente no puede restaurarlo.
+</Note>
 
 ## Después de una caída o un corte
 
 Haz esto primero:
 
-1. Reinicia tu PC si hace falta.
-2. Abre FlyHub Desktop.
-3. Inicia sesión en la misma cuenta de FlyHub.
-4. Inicia tu simulador.
-5. Carga la misma aeronave o una equivalente cercana.
-6. Abre Panel, Mis vuelos o Vuelo activo.
-7. Haz clic en Recuperar vuelo si aparece.
+<Steps>
+  <Step title="Reinicia si hace falta">
+    Reinicia tu PC si hace falta.
+  </Step>
+  <Step title="Abre FlyHub">
+    Abre FlyHub Desktop e inicia sesión con la misma cuenta de FlyHub.
+  </Step>
+  <Step title="Inicia tu simulador">
+    Inicia tu simulador y carga la misma aeronave o una equivalente.
+  </Step>
+  <Step title="Busca Recuperar vuelo">
+    Abre el Panel, Mis vuelos o Vuelo activo. Haz clic en Recuperar vuelo si aparece.
+  </Step>
+</Steps>
 
+<Warning>
 No canceles la reserva a menos que quieras abandonar el vuelo.
+</Warning>
 
 ## Paso 1: Sincronización con el simulador
 
@@ -84,13 +101,24 @@ Verás una comparación entre:
 
 Antes de hacer clic en Siguiente:
 
-1. Asegúrate de que el simulador esté abierto.
-2. Asegúrate de que FlyHub esté conectado al simulador.
-3. Aparece cerca de la zona de la última posición conocida, si es posible.
-4. Espera hasta que Simulador actual muestre coordenadas válidas.
-5. Haz clic en Siguiente.
+<Steps>
+  <Step title="Revisa la conexión">
+    Asegúrate de que el simulador esté abierto y FlyHub conectado a él.
+  </Step>
+  <Step title="Aparece cerca">
+    Aparece cerca de la zona de la última posición conocida, si es posible.
+  </Step>
+  <Step title="Espera las coordenadas">
+    Espera hasta que Simulador actual muestre coordenadas válidas.
+  </Step>
+  <Step title="Continúa">
+    Haz clic en Siguiente.
+  </Step>
+</Steps>
 
+<Tip>
 Si el asistente dice que no hay coordenadas válidas, reconecta primero el simulador.
+</Tip>
 
 ## Paso 2: Revisión de combustible y peso
 
@@ -103,7 +131,9 @@ El asistente revisa:
 - ZFW: peso sin combustible.
 - Combustible: peso actual del combustible.
 
+<Tip>
 Ajusta el combustible y la carga de tu aeronave en el simulador o en el EFB de la aeronave hasta que los valores estén en verde.
+</Tip>
 
 ## Qué significa ZFW
 
@@ -125,7 +155,9 @@ Si el punto de recuperación guardado estaba en el aire, FlyHub permite combusti
 
 Esto se debe a que quizá necesites despegar, ascender y estabilizarte antes de que FlyHub te restaure en la posición guardada. Ese vuelo corto de preparación consume combustible, por eso el asistente permite y recomienda un margen de combustible para la recuperación.
 
+<Warning>
 Sigue la recomendación de combustible que muestra el asistente. No cargues mucho más combustible que el rango permitido.
+</Warning>
 
 ## Paso 3: Restaurar el estado
 
@@ -137,10 +169,20 @@ Lo que haces depende de dónde se guardó el vuelo interrumpido.
 
 Si el último punto de recuperación estaba en tierra:
 
-1. Carga la aeronave en un aeropuerto cercano o en una posición de estacionamiento.
-2. Asegúrate de que el simulador esté conectado.
-3. Completa la revisión de combustible y ZFW.
-4. Haz clic en Restaurar estado.
+<Steps>
+  <Step title="Carga cerca">
+    Carga la aeronave en un aeropuerto cercano o en una posición de estacionamiento.
+  </Step>
+  <Step title="Revisa la conexión">
+    Asegúrate de que el simulador esté conectado.
+  </Step>
+  <Step title="Iguala el combustible y el ZFW">
+    Completa la revisión de combustible y ZFW.
+  </Step>
+  <Step title="Restaura">
+    Haz clic en Restaurar estado.
+  </Step>
+</Steps>
 
 FlyHub restaura la posición y el estado guardados.
 
@@ -157,14 +199,27 @@ Puedes ver valores como:
 
 Antes de restaurar:
 
-1. Despega normalmente.
-2. Recoge el tren y los flaps cuando corresponda.
-3. Asciende por encima de 1,500 ft AGL.
-4. Estabiliza la aeronave.
-5. Ajusta la IAS, el rumbo, la altitud y la velocidad vertical que se muestran, si tu aeronave lo admite.
-6. Haz clic en Restaurar estado.
+<Steps>
+  <Step title="Despega">
+    Despega normalmente.
+  </Step>
+  <Step title="Limpia la configuración">
+    Recoge el tren y los flaps cuando corresponda.
+  </Step>
+  <Step title="Asciende y estabiliza">
+    Asciende por encima de 1,500 ft AGL y estabiliza la aeronave.
+  </Step>
+  <Step title="Preconfigura el piloto automático">
+    Ajusta la IAS, el rumbo, la altitud y la velocidad vertical que se muestran, si tu aeronave lo admite.
+  </Step>
+  <Step title="Restaura">
+    Haz clic en Restaurar estado.
+  </Step>
+</Steps>
 
+<Warning>
 FlyHub exige que la recuperación en vuelo se haga volando por encima de 1,500 ft AGL, con tren y flaps arriba, antes de restaurar. Así se evita restaurar desde una configuración insegura a baja altitud.
+</Warning>
 
 ### Restaurar una aproximación
 
@@ -183,7 +238,9 @@ Justo después de la restauración, la puntuación se pausa para que puedas cont
 
 Cuando termina la pausa, vuelven a aplicarse las reglas normales de puntuación.
 
+<Tip>
 Si vuelas sin autoacelerador, ajusta el empuje de crucero justo después del movimiento para que la aeronave mantenga su velocidad.
+</Tip>
 
 Sigue volando normalmente y cierra el vuelo en FlyHub después de aterrizar.
 
@@ -211,7 +268,9 @@ Asegúrate de que:
 - X-Plane no esté en pausa.
 - FlyHub Desktop esté conectado a X-Plane.
 
+<Tip>
 Si la restauración no funciona en X-Plane, actualiza el plugin de FlyHub para X-Plane desde Ajustes > Simulador y reinicia X-Plane.
+</Tip>
 
 ## Si no aparece Recuperar vuelo
 
@@ -236,26 +295,53 @@ Inicia el vuelo de nuevo desde el principio. El punto de recuperación anterior 
 
 Prueba esto:
 
-1. Revisa que hayas cargado la misma aeronave o una equivalente cercana.
-2. Configura primero la carga de pago y los pasajeros.
-3. Configura el combustible en segundo lugar.
-4. Revisa si el EFB de la aeronave usa kilogramos o libras.
-5. Espera unos segundos para que la telemetría se actualice en FlyHub.
+<Steps>
+  <Step title="Revisa la aeronave">
+    Revisa que hayas cargado la misma aeronave o una equivalente cercana.
+  </Step>
+  <Step title="Primero la carga de pago">
+    Configura primero la carga de pago y los pasajeros.
+  </Step>
+  <Step title="Después el combustible">
+    Configura el combustible en segundo lugar.
+  </Step>
+  <Step title="Revisa las unidades">
+    Revisa si el EFB de la aeronave usa kilogramos o libras.
+  </Step>
+  <Step title="Espera la telemetría">
+    Espera unos segundos para que la telemetría se actualice en FlyHub.
+  </Step>
+</Steps>
 
+<Note>
 Si el modelo de aeronave es muy diferente, igualar el ZFW puede ser difícil.
+</Note>
 
 ## Si la restauración falla
 
 Prueba esto:
 
-1. Mantén el asistente abierto.
-2. Confirma que el simulador siga conectado.
-3. Confirma que la aeronave esté cargada y no en pausa.
-4. Para la recuperación en vuelo, confirma que estás por encima de 1,500 ft AGL con tren y flaps arriba.
-5. En X-Plane, confirma que el plugin esté instalado y actualizado.
-6. Haz clic en Restaurar estado otra vez.
+<Steps>
+  <Step title="Deja el asistente abierto">
+    Mantén el asistente abierto.
+  </Step>
+  <Step title="Revisa el simulador">
+    Confirma que el simulador sigue conectado y que la aeronave está cargada y sin pausa.
+  </Step>
+  <Step title="Revisa los requisitos en el aire">
+    Para la recuperación en vuelo, confirma que estás por encima de 1,500 ft AGL con tren y flaps arriba.
+  </Step>
+  <Step title="Revisa el plugin de X-Plane">
+    En X-Plane, confirma que el plugin esté instalado y actualizado.
+  </Step>
+  <Step title="Reintenta">
+    Haz clic en Restaurar estado otra vez.
+  </Step>
+</Steps>
 
+<Warning>
 Si sigue fallando, cierra el asistente, vuelve a abrir Recuperar vuelo e inténtalo de nuevo antes de que venza la ventana de 6 horas.
+</Warning>
 
 ## Buenas prácticas
 
@@ -266,3 +352,20 @@ Si sigue fallando, cierra el asistente, vuelve a abrir Recuperar vuelo e intént
 - Usa la misma aeronave al recuperar.
 - Iguala el combustible y la carga con cuidado.
 - Después de restaurar, vuela normalmente y cierra el vuelo en FlyHub al llegar.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Seguimiento en línea" icon="radio-tower" href="/es/online-tracking">
+    La recuperación necesita instantáneas de telemetría en línea.
+  </Card>
+  <Card title="Vuelo activo" icon="gauge" href="/es/active-flight">
+    Dónde vive tu vuelo en curso.
+  </Card>
+  <Card title="Plugin de X-Plane" icon="puzzle" href="/es/x-plane-plugin">
+    Mantén el plugin al día para la recuperación en X-Plane.
+  </Card>
+  <Card title="Configuración en red" icon="network" href="/es/networked-setup">
+    Recuperación con X-Plane en otra PC.
+  </Card>
+</CardGroup>

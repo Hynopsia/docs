@@ -1,11 +1,20 @@
 ---
 title: Karriere-Basis und aktueller Standort
 description: Verstehe Basis, aktuellen Standort, Umläufe und den Heimkehrbonus, Basis-Status, Umzug, Pendeln und Jumpseat im Karrieremodus.
+icon: "map-pin"
+sidebarTitle: "Basis und Standort"
 ---
 
-Der Karrieremodus verfolgt sowohl deine Basis als auch deinen aktuellen Standort.
+Der Karrieremodus verfolgt sowohl deine Basis als auch deinen aktuellen Standort. Beides ist nicht immer dasselbe.
 
-Beides ist nicht immer dasselbe.
+<CardGroup cols={2}>
+  <Card title="Basis" icon="house">
+    Der Flughafen, dem deine Airline dich zuweist. Umläufe beginnen und enden hier.
+  </Card>
+  <Card title="Aktueller Standort" icon="map-pin">
+    Wo dein Pilot gerade ist. Der Dispatch plant von hier aus.
+  </Card>
+</CardGroup>
 
 ## Basis
 
@@ -39,12 +48,14 @@ Der Dispatch kann den aktuellen Standort berücksichtigen, weil dein Pilot physi
 
 Du kannst an einem Flughafen stationiert sein und dich an einem anderen befinden.
 
-Beispiel:
+<Info>
+**Beispiel**
 
 - Deine Basis ist KATL.
 - Du fliegst von KATL nach KJFK.
 - Dein aktueller Standort ist jetzt KJFK, und du bist auf einem Umlauf.
 - Du kannst von KJFK aus weiterfliegen oder nach Hause nach KATL fliegen, um den Umlauf zu beenden und deinen Heimkehrbonus zu kassieren.
+</Info>
 
 So verhält sich der Karrieremodus wie ein echter Dienstplan und nicht wie ein loser Routenwähler.
 
@@ -102,13 +113,17 @@ Eine MAYDAY-Etappe zählt als Etappe deines Umlaufs, aber nie als saubere Etappe
 | Du bist heimreisefällig und nimmst die kostenlose Heimfahrt über den Jumpseat. | Ausgezahlt | Ja |
 | Du kaufst dir selbst ein Jumpseat-Ticket zu deiner Basis. | Nicht ausgezahlt | Nein |
 
+<Warning>
 Kaufst du dir dein eigenes Ticket nach Hause, endet der Umlauf ohne Bonus und das Dashboard zeigt **Umlauf geschlossen**. Um den Bonus zu behalten, fliege die letzte Etappe in die Basis oder warte, bis du heimreisefällig bist, für die kostenlose Heimfahrt.
+</Warning>
 
 ### Umlauflänge und Heimreise fällig
 
 Ein Umlauf kann eine festgelegte Anzahl an Etappen umfassen: zu Beginn **8**. Dein [Basis-Status](/de/career-base-location) und die Fähigkeit **Pendler** (+2 Etappen) machen ihn länger.
 
+<Note>
 Die Grenze zählt **Etappen, nicht Tage**. Zeit offline verbraucht deinen Umlauf nicht.
+</Note>
 
 Wenn du alle Etappen geflogen bist, bist du **heimreisefällig**:
 
@@ -162,7 +177,9 @@ Ein Basiswechsel des Unternehmens wird mit **6 Stunden Gehalt** angesetzt, auf 1
 | Umzugszuschuss | −25 % bei Rang 1, −50 % bei Rang 2 |
 | Globale Mobilität | Kostenlos |
 
+<Tip>
 Ein Basiswechsel ändert auch deine Unterkunft und deinen Arbeitsweg, also prüfe die Vorschau unter Pilotenleben. Wechsle nicht, wenn es deiner langfristigen Planung nicht hilft.
+</Tip>
 
 ## Jumpseat
 
@@ -203,3 +220,20 @@ Details zu den Finanzen findest du unter [Karrierefinanzen](/de/career-finance) 
 - Nach Routen ab Basis suchen, während dein aktueller Standort woanders liegt.
 - Umzugsanforderungen bei Reserve oder Jobangeboten ignorieren.
 - Während eines Umlaufs ein eigenes Jumpseat-Ticket nach Hause kaufen. Das schließt den Umlauf ohne Heimkehrbonus. Fliege die letzte Etappe in die Basis oder warte, bis du heimreisefällig bist, für die kostenlose Heimfahrt.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Jumpseat" icon="armchair" href="/de/career-jumpseat">
+    Positioniere dich, ohne die Etappe zu fliegen.
+  </Card>
+  <Card title="Dispatch" icon="route" href="/de/career-dispatch">
+    Plane Flüge ab deinem aktuellen Standort.
+  </Card>
+  <Card title="Ermüdung" icon="battery-low" href="/de/career-fatigue">
+    Ruh dich zu Hause aus für einen frischeren Start.
+  </Card>
+  <Card title="Finanzen" icon="wallet" href="/de/career-finance">
+    Ausgaben fern der Basis und Fortschrittspreise.
+  </Card>
+</CardGroup>

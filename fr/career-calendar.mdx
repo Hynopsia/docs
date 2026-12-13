@@ -1,11 +1,11 @@
 ---
 title: Calendrier Carrière
 description: Planifiez les affectations Carrière, verrouillez votre planning, comprenez les primes de ponctualité et transférez les vols acceptés dans Mes vols Carrière.
+icon: "calendar-days"
+sidebarTitle: "Calendrier"
 ---
 
-Le Calendrier Carrière est la page de planification du planning.
-
-Une fois que le Dispatch a enregistré vos affectations, le Calendrier vous permet de les placer sur des dates et de verrouiller le planning.
+Le Calendrier Carrière est la page de planification du planning. Une fois que le Dispatch a enregistré vos affectations, le Calendrier vous permet de les placer sur des dates et de verrouiller le planning.
 
 ## À quoi sert le Calendrier
 
@@ -20,22 +20,34 @@ Utilisez le Calendrier pour :
 
 ## Déroulement habituel
 
-1. Enregistrez vos affectations depuis le Dispatch.
-2. Ouvrez le Calendrier.
-3. Faites glisser les vols en attente sur aujourd'hui ou une date future.
-4. Utilisez l'affectation automatique si vous voulez que FlyHub répartisse les vols modifiables.
-5. Assurez-vous que chaque vol requis a une date.
-6. Cliquez sur Compléter le planning.
-7. Ouvrez Mes vols.
-8. Démarrez les vols Carrière depuis Mes vols.
+<Steps>
+  <Step title="Enregistrer les affectations">
+    Enregistrez vos affectations depuis le Dispatch.
+  </Step>
+  <Step title="Ouvrir le Calendrier">
+    Ouvrez le Calendrier.
+  </Step>
+  <Step title="Placer les vols sur des dates">
+    Faites glisser les vols en attente sur aujourd'hui ou une date future. Utilisez l'**affectation automatique** si vous voulez que FlyHub répartisse les vols modifiables.
+  </Step>
+  <Step title="Vérifier chaque date">
+    Assurez-vous que chaque vol requis a une date.
+  </Step>
+  <Step title="Verrouiller le planning">
+    Cliquez sur **Compléter le planning**.
+  </Step>
+  <Step title="Voler depuis Mes vols">
+    Ouvrez Mes vols et démarrez les vols Carrière à partir de là.
+  </Step>
+</Steps>
 
 ## Verrouillage du planning
 
-Compléter le planning verrouille le plan.
+Compléter le planning verrouille le plan. Les vols verrouillés peuvent passer dans Mes vols Carrière et devenir pilotables.
 
-Les vols verrouillés peuvent passer dans Mes vols Carrière et devenir pilotables.
-
+<Warning>
 Une fois le planning verrouillé, les affectations ne peuvent pas toujours être réorganisées. Vérifiez les dates avant de confirmer.
+</Warning>
 
 ## Règles de dates
 
@@ -48,9 +60,9 @@ Une fois le planning verrouillé, les affectations ne peuvent pas toujours être
 
 Le Calendrier Carrière peut afficher une règle de prime de ponctualité.
 
-Pour toucher la prime en espèces, effectuez l'affectation à la date prévue.
-
-Voler en dehors du calendrier peut tout de même permettre de terminer le vol, mais cela peut vous faire perdre la prime de ponctualité.
+<Tip>
+Pour toucher la prime en espèces, effectuez l'affectation à la date prévue. Voler en dehors du calendrier peut tout de même permettre de terminer le vol, mais cela peut vous faire perdre la prime de ponctualité.
+</Tip>
 
 ## Erreurs courantes
 
@@ -60,3 +72,20 @@ Voler en dehors du calendrier peut tout de même permettre de terminer le vol, m
 - S'attendre à voir des affectations non verrouillées dans Mes vols.
 - Voler à la mauvaise date et perdre la prime de ponctualité.
 - Essayer de réorganiser des vols après leur verrouillage.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Dispatch" icon="route" href="/fr/career-dispatch">
+    Générez et enregistrez des affectations.
+  </Card>
+  <Card title="Mes vols Carrière" icon="plane" href="/fr/career-my-flights">
+    Démarrez vos vols Carrière verrouillés.
+  </Card>
+  <Card title="Tableau des demandes" icon="gavel" href="/fr/career-bid-board">
+    Classez les lignes de routes mensuelles.
+  </Card>
+  <Card title="Lignes de service" icon="list-ordered" href="/fr/career-duty-lines">
+    Du travail multi-étapes planifié pour vous.
+  </Card>
+</CardGroup>

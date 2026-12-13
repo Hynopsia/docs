@@ -1,9 +1,9 @@
 ---
 title: Vuelos del perfil de aerolínea
 description: Revisa los vuelos recientes e históricos de una Virtual Airline.
+icon: "plane"
+sidebarTitle: "Vuelos"
 ---
-
-# Perfil de aerolínea: Vuelos
 
 La pestaña **Vuelos** es un tablero de solo lectura con los vuelos asociados a la aerolínea. Sirve para ver la actividad de la aerolínea y abrir el registro de un piloto o de la bitácora; no reserva ningún vuelo.
 
@@ -37,4 +37,20 @@ La interfaz puede describir resultados como programado, en ruta, aterrizado, cer
 
 En un perfil de grupo, la actividad visible puede incluir vuelos de sus aerolíneas operadoras. La pestaña no ofrece filtros para separar esa actividad por aerolínea operadora. La página está paginada, pero no muestra todos los registros históricos posibles en una sola vista.
 
+<Warning>
 Si el tablero no se puede cargar, vuelve a cargar el perfil e inténtalo de nuevo. La falta de una página de resultados no es motivo para enviar una reserva duplicada.
+</Warning>
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Despacho" icon="send" href="/es/virtual-airlines/dispatch">
+    Elige una operación de la aerolínea, aeronave, ruta y carga de pago.
+  </Card>
+  <Card title="Mis vuelos" icon="plane-takeoff" href="/es/virtual-airlines/my-flights">
+    Inicia, sigue, recupera y termina tus vuelos de VA.
+  </Card>
+  <Card title="Del despacho a la liquidación" icon="route" href="/es/virtual-airlines/flight-lifecycle">
+    Sigue un vuelo desde la cotización hasta el resultado validado.
+  </Card>
+</CardGroup>

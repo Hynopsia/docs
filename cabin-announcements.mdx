@@ -1,6 +1,8 @@
 ---
 title: "Cabin Announcements"
 description: "Set up automatic cabin announcements, create custom sound packs, and control playback from the Active Flight sidebar."
+icon: "megaphone"
+sidebarTitle: "Cabin announcements"
 ---
 
 Cabin Announcements is a desktop feature that plays airline-style PA audio during a tracked flight. FlyHub watches your active flight, simulator telemetry, selected aircraft, airline code, operation type, GSX state when available, and your announcement settings to choose what to play next.
@@ -27,7 +29,9 @@ Supported audio formats:
 | `.wav` | Supported. Larger files use more disk space. |
 | `.mp3` | Supported by the desktop audio player. |
 
+<Note>
 FlyHub ignores files that are unsupported, too large, outside the selected folder, or not named with a known announcement name. Each audio file must be 50 MB or smaller.
+</Note>
 
 ## Enable Announcements
 
@@ -37,21 +41,35 @@ First, make sure Cabin Announcements is enabled in the app settings.
   ![Settings Announcements](/images/settings-announcements.png)
 </Frame>
 
-1. Open FlyHub Desktop.
-2. Start or open an active flight.
-3. Open the right sidebar on the Active Flight page.
-4. Open the Cabin Announcements panel.
-   <Frame>
-     ![Overlay 3](/images/overlay-3.png)
-   </Frame>
-5. Enable Cabin Announcements.
-   <Frame>
-     ![Overlay 4](/images/overlay-4.png)
-   </Frame>
-6. Open the Files tab and select your announcements root folder if you are using a custom pack.
-7. Open the Audio tab and choose the output device and volume.
+<Steps>
+  <Step title="Open an active flight">
+    Open FlyHub Desktop and start or open an active flight.
+  </Step>
+  <Step title="Open the Cabin Announcements panel">
+    Open the right sidebar on the Active Flight page, then open the Cabin Announcements panel.
 
+    <Frame>
+      ![Overlay 3](/images/overlay-3.png)
+    </Frame>
+  </Step>
+  <Step title="Enable Cabin Announcements">
+    Enable Cabin Announcements.
+
+    <Frame>
+      ![Overlay 4](/images/overlay-4.png)
+    </Frame>
+  </Step>
+  <Step title="Select your pack folder">
+    Open the Files tab and select your announcements root folder if you are using a custom pack.
+  </Step>
+  <Step title="Choose audio output">
+    Open the Audio tab and choose the output device and volume.
+  </Step>
+</Steps>
+
+<Info>
 If no custom folder is selected, FlyHub uses the bundled announcements folder.
+</Info>
 
 ## Overlay Use
 
@@ -59,13 +77,27 @@ Cabin Announcements can be managed from the Active Flight sidebar while you fly.
 
 Recommended workflow:
 
-1. Start the active flight in FlyHub Desktop.
-2. Open the simulator overlay if you use it for in-sim status.
-3. Keep Cabin Announcements enabled in the Active Flight sidebar.
-4. Use the sidebar to change packs, force phases, preview files, or stop playback.
-5. Use the overlay for passive monitoring during the flight.
+<Steps>
+  <Step title="Start the active flight">
+    Start the active flight in FlyHub Desktop.
+  </Step>
+  <Step title="Open the overlay">
+    Open the simulator overlay if you use it for in-sim status.
+  </Step>
+  <Step title="Keep announcements enabled">
+    Keep Cabin Announcements enabled in the Active Flight sidebar.
+  </Step>
+  <Step title="Adjust from the sidebar">
+    Use the sidebar to change packs, force phases, preview files, or stop playback.
+  </Step>
+  <Step title="Monitor from the overlay">
+    Use the overlay for passive monitoring during the flight.
+  </Step>
+</Steps>
 
+<Note>
 The overlay does not replace the announcement sidebar. The sidebar is where file scanning, device selection, manual playback, per-announcement toggles, tweaks, and GSX settings live.
+</Note>
 
 You can control basic playback from the overlay.
 
@@ -121,7 +153,9 @@ GSX does not replace the normal flight logic. It gives FlyHub stronger boarding 
 
 X-Plane does not have a GSX equivalent.
 
+<Tip>
 Some aircraft do not expose reliable light or cabin-specific datarefs. If automatic boarding does not start in X-Plane, use the manual controls in the Cabin Announcements sidebar.
+</Tip>
 
 ## Active Flight Sidebar
 
@@ -143,7 +177,9 @@ Use Status to see and control the current announcement session.
 | Waiting For | Shows why the next automatic announcement has not fired yet. |
 | Upcoming | Shows upcoming announcements and skipped items. |
 
+<Tip>
 Use manual phase controls when telemetry or aircraft-specific data is incomplete.
+</Tip>
 
 ### Audio Tab
 
@@ -263,29 +299,33 @@ Select the folder that contains the packs you want FlyHub to scan.
 
 Good selections:
 
-```text
+<CodeGroup>
+```text Announcements
 Announcements/
   PAX/
   AAL/
   UAE_Cargo/
 ```
 
-```text
+```text My FlyHub Cabin Packs
 My FlyHub Cabin Packs/
   PAX/
   VIP/
   DAL/
 ```
 
-```text
+```text Simple Pack
 Simple Pack/
   BoardingWelcome.ogg
   SafetyBriefing.ogg
 ```
+</CodeGroup>
 
 If your download follows the Fenix-style pattern `Any folder name/Announcements/AIRLINE`, select the `Announcements` folder.
 
+<Warning>
 Do not select a folder that is one level too high unless FlyHub should scan everything below it.
+</Warning>
 
 ### Recommended Layout
 
@@ -371,7 +411,9 @@ If no matching file is found, FlyHub skips that announcement.
 
 Example: a passenger Emirates flight with `UAE_PAX`, `UAE`, and `PAX` installed uses `UAE_PAX` first, then `UAE`, then `PAX`.
 
+<Note>
 Example: a cargo Emirates flight with `UAE_Cargo`, `UAE`, `PAX`, and `Cargo` installed uses `UAE_Cargo` first, then `Cargo`. It does not automatically use `UAE` or `PAX`, because those packs are assumed to contain passenger cabin language. If you really want that audio for the flight, select the pack manually.
+</Note>
 
 ### Flight Context Sources
 
@@ -635,16 +677,29 @@ Manual phase selection marks earlier announcements complete so the next automati
 
 ## Creating a Pack
 
-1. Create or choose a root folder. `Announcements` is common, but the folder can have any name.
-2. Inside it, create a folder for your pack, such as `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX`, or `UAE_Cargo`.
-3. Add files using the exact announcement names from the table above.
-4. Use `.ogg`, `.wav`, or `.mp3`.
-5. Keep each file below 50 MB.
-6. Open Active Flight \> Cabin Announcements \> Files.
-7. Select the root folder that contains your pack folders.
-8. Click Rescan.
-9. Use Preview to test files.
-10. Choose the pack in the Announcements tab or leave automatic selection enabled.
+<Steps>
+  <Step title="Create a root folder">
+    Create or choose a root folder. `Announcements` is common, but the folder can have any name.
+  </Step>
+  <Step title="Create a pack folder">
+    Inside it, create a folder for your pack, such as `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX`, or `UAE_Cargo`.
+  </Step>
+  <Step title="Add audio files">
+    Add files using the exact announcement names from the table above. Use `.ogg`, `.wav`, or `.mp3`, and keep each file below 50 MB.
+  </Step>
+  <Step title="Open the Files tab">
+    Open Active Flight \> Cabin Announcements \> Files.
+  </Step>
+  <Step title="Select the root folder and rescan">
+    Select the root folder that contains your pack folders, then click Rescan.
+  </Step>
+  <Step title="Preview your files">
+    Use Preview to test files.
+  </Step>
+  <Step title="Choose the pack">
+    Choose the pack in the Announcements tab or leave automatic selection enabled.
+  </Step>
+</Steps>
 
 For a simple personal pack, you can skip pack folders and put files directly in the selected root:
 
@@ -657,9 +712,8 @@ My Cabin Pack/
 
 For reusable packs, folders are better because FlyHub can match them automatically.
 
-Minimal useful pack:
-
-```text
+<CodeGroup>
+```text Minimal useful pack
 Announcements/
   PAX/
     BoardingWelcome.ogg
@@ -668,9 +722,7 @@ Announcements/
     DisembarkStarted.ogg
 ```
 
-Passenger airline pack:
-
-```text
+```text Passenger airline pack
 Announcements/
   AAL_PAX/
     BoardingWelcome.ogg
@@ -687,9 +739,7 @@ Announcements/
     DisembarkStarted.ogg
 ```
 
-Cargo pack:
-
-```text
+```text Cargo pack
 Announcements/
   FDX_Cargo/
     BoardingWelcome.ogg
@@ -699,6 +749,7 @@ Announcements/
     AfterLanding.ogg
     DisarmDoors.ogg
 ```
+</CodeGroup>
 
 ## Troubleshooting
 
@@ -726,3 +777,14 @@ Announcements/
 - Keep file names simple and exact.
 - Prefer `.ogg` files encoded as real Ogg/Vorbis audio.
 - Use `[mute]` intentionally when a cargo or VIP pack should suppress an event that would sound unrealistic in that operation.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Active Flight" icon="plane-takeoff" href="/active-flight">
+    The page where the Cabin Announcements sidebar lives.
+  </Card>
+  <Card title="Simulator Overlay" icon="layers" href="/simulator-overlay">
+    Quick in-sim playback controls.
+  </Card>
+</CardGroup>

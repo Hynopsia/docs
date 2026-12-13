@@ -1,6 +1,8 @@
 ---
 title: "Mis vuelos"
 description: "Administra tu cola de Vuelo Libre, inicia vuelos, recupera vuelos interrumpidos, reordena despachos y cancela reservas."
+icon: "list-checks"
+sidebarTitle: "Mis vuelos"
 ---
 
 Mis vuelos es tu cola de despachos de Vuelo Libre.
@@ -56,17 +58,26 @@ Usa Buscar vuelos para abrir Horarios y reservar una ruta.
 
 ## Iniciar un vuelo
 
-1. Abre Mis vuelos.
-2. Busca la primera reserva próxima.
-3. Expande la fila si es necesario.
-4. Haz clic en Iniciar vuelo.
-5. Elige En línea o Sin conexión si FlyHub lo pregunta.
-6. Opcionalmente, guarda la elección como tu método de seguimiento predeterminado.
-7. FlyHub activa la reserva y abre Vuelo activo.
+<Steps>
+  <Step title="Busca la primera reserva próxima">
+    Abre Mis vuelos y busca la primera reserva próxima. Expande la fila si hace falta.
+  </Step>
+  <Step title="Haz clic en Iniciar vuelo">
+    Haz clic en **Iniciar vuelo**.
+  </Step>
+  <Step title="Elige un modo de seguimiento">
+    Elige En línea o Sin conexión si FlyHub te lo pregunta. Si quieres, guarda la elección como tu modo de seguimiento predeterminado.
 
-Si ya guardaste un método de seguimiento predeterminado, FlyHub puede usar ese modo directamente.
+    Si ya guardaste un método de seguimiento predeterminado, FlyHub puede usar ese modo directamente.
+  </Step>
+  <Step title="Continúa en Vuelo activo">
+    FlyHub activa la reserva y abre [Vuelo activo](/es/active-flight).
+  </Step>
+</Steps>
 
+<Tip>
 Genera el OFP de SimBrief desde Vuelo activo después de abrir la reserva. Si la aeronave tiene perfiles personalizados de fuselaje de SimBrief guardados, FlyHub te pregunta si quieres usar Predeterminado o uno de tus perfiles guardados antes de generar el OFP. Consulta [Perfiles personalizados de SimBrief](/es/simbrief-custom-profiles).
+</Tip>
 
 ## Inicio en línea frente a sin conexión
 
@@ -96,19 +107,31 @@ Recuperar vuelo abre el Asistente de recuperación e intenta continuar el vuelo 
 
 Reiniciar desde el principio borra el estado de recuperación, devuelve la reserva a próximos y te permite empezar de nuevo desde el principio.
 
+<Warning>
 Las instantáneas de recuperación vencen después de un tiempo limitado. Consulta [Asistente de recuperación](/es/recovery-wizard).
+</Warning>
 
 ## Reordenar vuelos
 
 Los usuarios premium pueden reordenar la cola de Vuelo Libre.
 
-1. Haz clic en Reordenar.
-2. Arrastra las reservas al orden que quieras.
-3. Haz clic en Guardar.
+<Steps>
+  <Step title="Haz clic en Reordenar">
+    Haz clic en **Reordenar**.
+  </Step>
+  <Step title="Arrastra las reservas">
+    Arrastra las reservas al orden que quieras.
+  </Step>
+  <Step title="Haz clic en Guardar">
+    Haz clic en **Guardar**.
+  </Step>
+</Steps>
 
 Los usuarios gratuitos pueden ver un mensaje premium al intentar reordenar.
 
+<Note>
 Algunas reservas de cadenas VIP deben mantener su orden dentro de la cadena.
+</Note>
 
 ## Borrar todo
 
@@ -116,19 +139,29 @@ Borrar todo elimina tu cola visible de Vuelo Libre.
 
 No está disponible mientras el seguimiento activo está registrando.
 
+<Warning>
 Úsalo solo cuando estés seguro de que quieres quitar los vuelos en cola.
+</Warning>
 
 ## Cancelar despacho
 
 Usa Cancelar despacho para quitar una sola reserva.
 
-1. Expande la reserva.
-2. Haz clic en Cancelar despacho.
-3. Confirma la cancelación.
+<Steps>
+  <Step title="Expande la reserva">
+    Expande la fila de la reserva.
+  </Step>
+  <Step title="Haz clic en Cancelar despacho">
+    Haz clic en **Cancelar despacho**.
+  </Step>
+  <Step title="Confirma">
+    Confirma la cancelación. La reserva se quita de la cola visible.
+  </Step>
+</Steps>
 
-La reserva se quita de la cola visible.
-
+<Note>
 Las cadenas VIP pueden requerir cancelar la cadena completa en lugar de un solo tramo.
+</Note>
 
 ## Insignias de reserva
 
@@ -146,8 +179,27 @@ Las insignias explican de dónde viene la reserva y si tiene reglas especiales.
 
 ## Errores comunes
 
+<Warning>
 - Intentar iniciar un vuelo posterior antes de terminar el actual.
 - Cancelar una cadena VIP sin darte cuenta de que toda la cadena puede verse afectada.
 - Borrar la cola cuando solo querías cancelar un despacho.
 - Iniciar sin conexión cuando querías telemetría en línea.
 - Olvidar recuperar el vuelo antes de que venza la ventana de recuperación.
+</Warning>
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Vuelo activo" icon="plane" href="/es/active-flight">
+    Qué pasa después de iniciar una reserva.
+  </Card>
+  <Card title="Calendario" icon="calendar-days" href="/es/calendar">
+    Programa reservas en días concretos.
+  </Card>
+  <Card title="Asistente de recuperación" icon="rotate-ccw" href="/es/recovery-wizard">
+    Continúa un vuelo en línea interrumpido.
+  </Card>
+  <Card title="Métodos de seguimiento" icon="radio-tower" href="/es/tracking-methods">
+    Seguimiento en línea o sin conexión.
+  </Card>
+</CardGroup>

@@ -1,24 +1,31 @@
 ---
 title: Gérer l'aperçu de la compagnie
 description: Utilisez l'aperçu de gestion de la compagnie pour suivre les risques, les ressources et les prochaines actions.
+icon: "layout-dashboard"
+sidebarTitle: "Aperçu de la gestion"
 ---
-
-# Gérer la compagnie : Aperçu
 
 L'**Aperçu** de gestion est une synthèse de contrôle pour une compagnie. Il aide le personnel autorisé à repérer les risques et à accéder rapidement à la section qui demande une attention. Ce n'est pas un écran de réservation de vols ni de modification.
 
 ## Ouvrir l'aperçu
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil public.
-3. Sélectionnez **Gérer la compagnie**.
-4. Choisissez **Aperçu** dans l'espace de gestion.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**, puis ouvrez son profil public.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Choisir Aperçu">
+    Choisissez **Aperçu** dans l'espace de gestion.
+  </Step>
+</Steps>
 
 L'espace de travail peut retenir votre dernière sélection de compagnie. Dans un groupe, la flotte, les routes et les vols de la compagnie d'exploitation sélectionnée restent séparés, même si certains historiques ou politiques sont partagés.
 
 ## Ce qui est affiché
 
-- **À traiter** : les vols notés sous 7,0. Ils restent affichés ici jusqu'à ce qu'un responsable les marque comme examinés dans Opérations.
+- **À traiter** : les vols des 30 derniers jours notés sous 7,0. Ils restent affichés ici jusqu'à ce qu'un responsable les marque comme examinés dans Opérations.
 - **Vols actifs** : les opérations en cours ou qui peuvent être reprises.
 - **Flotte opérationnelle** : les appareils en état de voler et qui ne sont pas bloqués pour maintenance.
 - **Routes ouvertes** : les routes actuellement ouvertes à l'exploitation.
@@ -29,12 +36,12 @@ L'espace de travail peut retenir votre dernière sélection de compagnie. Dans u
 
 Avec l'accès Finances, une bande **Ce qui limite la compagnie** affiche aussi le principal goulot d'étranglement actuel, avec une action directe, ainsi que :
 
-- **La trésorerie tient** : la trésorerie divisée par le résultat quotidien des 30 derniers jours de vol, après les coûts fixes. **Couvert par les vols** signifie que la compagnie gagne plus qu'elle ne dépense. Ce n'est pas la même chose que **Si personne ne vole** dans Finances, qui ne compte aucun revenu de vol ; voir [Deux chiffres de trésorerie](./manage-finance).
+- **La trésorerie tient** : la trésorerie divisée par le résultat quotidien des 30 derniers jours de vol, après les coûts fixes. **Couvert par les vols** signifie que la compagnie gagne plus qu'elle ne dépense. Ce n'est pas la même chose que **Si personne ne vole** dans Finances, qui ne compte aucun revenu de vol ; voir [Deux chiffres de trésorerie](/fr/virtual-airlines/manage-finance#deux-indicateurs-dautonomie).
 - **Seuil de rentabilité** : votre moyenne de vols par semaine sur 30 jours, comparée au nombre nécessaire pour couvrir les coûts fixes.
-- **Réputation** : sur 10, avec le plafond actuel de la compagnie. Voir [Programmes](./manage-programs).
+- **Réputation** : sur 10, avec le plafond actuel de la compagnie. Voir [Programmes](/fr/virtual-airlines/manage-programs#plafond-de-réputation).
 - **Économies en veille** : ce que coûtent par jour les plannings, les escales et les appareils loués inactifs. Ils peuvent toujours voler.
 
-Voir [Programmes](./manage-programs).
+Voir [Programmes](/fr/virtual-airlines/manage-programs#durabilité).
 
 La file liste un nombre restreint de problèmes ainsi que les vols en cours ou à venir. Le panneau de santé renvoie vers Finances, Flotte, Réseau, Opérations et Personnes.
 
@@ -50,8 +57,63 @@ La synthèse est volontairement compacte : elle peut afficher jusqu'à huit pro
 
 ## Lorsqu'un panneau est indisponible
 
+<Tip>
 Les données financières sont masquées si vous n'avez pas l'accès Finances. Une panne temporaire peut masquer les statistiques ou donner l'impression qu'un espace de travail est vide. Utilisez **Réessayer** sur l'aperçu, ou rouvrez la page de gestion si l'espace de travail semble toujours incomplet.
+</Tip>
 
 ## Un ordre de lecture utile pour les responsables
 
-Commencez par [Économie et tarification des Virtual Airlines](./economy-and-pricing) pour comprendre la trésorerie, puis utilisez [Audit du marché](./manage-market) pour la demande et les données sur les routes, [Finances](./manage-finance) pour le résultat de trésorerie enregistré, et [Réputation et progression de la compagnie](./reputation-and-progress) pour la confiance à long terme. Cet ordre permet de distinguer une route qui paraît attrayante d'une route que la compagnie peut exploiter de façon rentable et régulière.
+Commencez par [Économie et tarification des Virtual Airlines](/fr/virtual-airlines/economy-and-pricing) pour comprendre la trésorerie, puis utilisez [Audit du marché](/fr/virtual-airlines/manage-market) pour la demande et les données sur les routes, [Finances](/fr/virtual-airlines/manage-finance) pour le résultat de trésorerie enregistré, et [Réputation et progression de la compagnie](/fr/virtual-airlines/reputation-and-progress) pour la confiance à long terme. Cet ordre permet de distinguer une route qui paraît attrayante d'une route que la compagnie peut exploiter de façon rentable et régulière.
+
+## Sections de gestion
+
+<CardGroup cols={2}>
+  <Card title="Identité et profil" icon="id-card" href="/fr/virtual-airlines/manage-identity-profile">
+    Identité publique, règles, admissions, modération et standards d'exploitation.
+  </Card>
+  <Card title="Réseau" icon="route" href="/fr/virtual-airlines/manage-network">
+    Ouvrir et gérer les routes et les horaires.
+  </Card>
+  <Card title="Audit du marché" icon="chart-line" href="/fr/virtual-airlines/manage-market">
+    Réserves de demande, santé des routes et réputation.
+  </Card>
+  <Card title="Aéroports" icon="map-pin" href="/fr/virtual-airlines/manage-airports">
+    Aéroports et hubs du réseau.
+  </Card>
+  <Card title="Opérations" icon="clipboard-check" href="/fr/virtual-airlines/manage-operations">
+    Examiner les opérations terminées et clôturées.
+  </Card>
+  <Card title="Tours" icon="map" href="/fr/virtual-airlines/manage-tours">
+    Créer et publier la bibliothèque de tours de la compagnie.
+  </Card>
+  <Card title="Flotte" icon="plane" href="/fr/virtual-airlines/manage-fleet">
+    Louer des avions et contrôler leur état opérationnel.
+  </Card>
+  <Card title="Maintenance" icon="wrench" href="/fr/virtual-airlines/manage-maintenance">
+    Options d'entretien, baies de hangar, constatations et planificateur de maintenance.
+  </Card>
+  <Card title="Personnes" icon="users" href="/fr/virtual-airlines/manage-people">
+    Membres, candidatures, rôles du personnel et relations avec les pilotes.
+  </Card>
+  <Card title="Récompenses" icon="award" href="/fr/virtual-airlines/manage-rewards">
+    Grades, succès et accès aux avions de la compagnie.
+  </Card>
+  <Card title="Programmes" icon="handshake" href="/fr/virtual-airlines/manage-programs">
+    Programmes d'exploitation, plafond de réputation et durabilité.
+  </Card>
+  <Card title="Groupe" icon="network" href="/fr/virtual-airlines/manage-group">
+    Contexte de groupe partagé et relations entre compagnies d'exploitation.
+  </Card>
+  <Card title="Finances" icon="wallet" href="/fr/virtual-airlines/manage-finance">
+    Trésorerie, règlements, engagements récurrents et prévisions.
+  </Card>
+  <Card title="Propriété" icon="key-round" href="/fr/virtual-airlines/manage-ownership">
+    Le forfait, les intégrations et la procédure de retrait irréversible.
+  </Card>
+  <Card title="Historique de gestion" icon="history" href="/fr/virtual-airlines/manage-management-history">
+    Actions de gestion importantes et événements administratifs.
+  </Card>
+  <Card title="Audit" icon="scroll-text" href="/fr/virtual-airlines/manage-audit">
+    Où trouver l'historique d'audit.
+  </Card>
+</CardGroup>

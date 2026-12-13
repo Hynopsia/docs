@@ -1,6 +1,8 @@
 ---
 title: "Meus voos da Carreira e Voo ativo"
 description: "Inicie despachos da Carreira, escolha o modo de rastreamento, conclua voos ativos e revise os resultados do diário de bordo da Carreira."
+icon: "list-checks"
+sidebarTitle: "Meus voos"
 ---
 
 Meus voos da Carreira é onde as atribuições travadas da Carreira se tornam voáveis.
@@ -11,13 +13,21 @@ O Voo ativo da Carreira é onde você inicia, acompanha, finaliza ou cancela o d
 
 As atribuições da Carreira normalmente seguem este caminho:
 
-1. O Despacho cria ou aceita o trabalho.
-2. O Despacho registra o trabalho no Calendário.
-3. O Calendário agenda as atribuições.
-4. O Calendário trava a escala.
-5. As atribuições travadas aparecem em Meus voos da Carreira.
+<Steps>
+  <Step title="Despacho">
+    O Despacho cria ou aceita o trabalho e depois o registra no Calendário.
+  </Step>
+  <Step title="Calendário">
+    O Calendário agenda as atribuições e trava a escala.
+  </Step>
+  <Step title="Meus voos">
+    As atribuições travadas aparecem em Meus voos da Carreira.
+  </Step>
+</Steps>
 
+<Tip>
 Se um voo ainda não estiver em Meus voos da Carreira, verifique primeiro o Despacho e o Calendário.
+</Tip>
 
 ## Meus voos da Carreira
 
@@ -44,19 +54,26 @@ Isso protege a escala da carreira e mantém consistentes a localização, o paga
 
 Cancelar um despacho da Carreira não é apenas remover uma reserva casual.
 
-O cancelamento da Carreira pode aplicar uma penalidade, incluindo um custo baseado nas horas do contrato.
-
-Cancele somente quando tiver certeza de que não pode voar a atribuição.
+<Warning>
+O cancelamento da Carreira pode aplicar uma penalidade, incluindo um custo baseado nas horas do contrato. Cancele somente quando tiver certeza de que não pode voar a atribuição.
+</Warning>
 
 ## Iniciando um voo da Carreira
 
-1. Abra Meus voos da Carreira.
-2. Expanda o despacho, se necessário.
-3. Revise a rota e a aeronave.
-4. Gere ou revise o OFP, se necessário.
-5. Clique em Iniciar voo.
-6. Escolha o Rastreamento online ou o Debrief offline.
-7. A FlyHub abre o Voo ativo da Carreira.
+<Steps>
+  <Step title="Abra o despacho">
+    Abra Meus voos da Carreira e expanda o despacho, se necessário.
+  </Step>
+  <Step title="Revise o voo">
+    Revise a rota e a aeronave. Gere ou revise o OFP, se necessário.
+  </Step>
+  <Step title="Inicie o voo">
+    Clique em Iniciar voo.
+  </Step>
+  <Step title="Escolha o modo de rastreamento">
+    Escolha o Rastreamento online ou o Debrief offline. A FlyHub abre o Voo ativo da Carreira.
+  </Step>
+</Steps>
 
 Se a aeronave do despacho tiver perfis personalizados de airframe salvos no SimBrief, a FlyHub pergunta se deve usar o Padrão ou um perfil salvo quando você gerar o OFP no Voo ativo da Carreira. Veja [Perfis personalizados de airframe do SimBrief](/pt-BR/simbrief-custom-profiles).
 
@@ -75,7 +92,9 @@ Ele pode mostrar:
 - Controles de rastreamento.
 - Painel de missão offline ao usar o Debrief offline.
 
+<Info>
 Se o voo estiver marcado como **Comandante checador a bordo**, esse é o seu voo de cheque em rota. O voo precisa ter mais de 9.0/10 para ser aprovado.
+</Info>
 
 Os voos da Carreira usam os sistemas compartilhados de rastreamento da FlyHub:
 
@@ -110,7 +129,9 @@ Durante o voo, registre os check-ins obrigatórios:
 - Pouso.
 - Estacionado.
 
+<Note>
 Use horários UTC. Pontos de controle obrigatórios podem afetar a pontualidade.
+</Note>
 
 Depois de registrar o estado de estacionado, abra o debrief, informe os resultados finais e envie.
 
@@ -150,3 +171,20 @@ Você pode revisar os resultados dos voos da Carreira em:
 - Iniciar muito longe do aeroporto de origem.
 - Usar a hora local em vez de UTC no Debrief offline.
 - Cancelar um despacho sem verificar a penalidade.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Calendário da Carreira" icon="calendar-days" href="/pt-BR/career-calendar">
+    Agende as atribuições e trave sua escala.
+  </Card>
+  <Card title="Despacho da Carreira" icon="route" href="/pt-BR/career-dispatch">
+    Crie e registre o trabalho que chega a Meus voos.
+  </Card>
+  <Card title="Efeitos da pontuação na Carreira" icon="star" href="/pt-BR/career-scoring-effects">
+    O que a sua nota faz com o salário, a reputação e as checagens.
+  </Card>
+  <Card title="Métodos de rastreamento" icon="radio-tower" href="/pt-BR/tracking-methods">
+    Rastreamento online ou Debrief offline.
+  </Card>
+</CardGroup>

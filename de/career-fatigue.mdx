@@ -1,6 +1,8 @@
 ---
 title: Karriere-Ermüdung
 description: Verstehe, wie sich Karriere-Ermüdung aufbaut, sich erholt und die Wertung beeinflusst.
+icon: "battery-low"
+sidebarTitle: "Ermüdung"
 ---
 
 Der Karrieremodus enthält ein Ermüdungssystem, das betriebliche Arbeitslast simulieren soll und unrealistisches Grinden bremst, während aktive Piloten trotzdem häufig fliegen können.
@@ -16,7 +18,9 @@ Das System soll fair funktionieren für:
 - Gelegenheitsnutzer.
 - Sehr aktive Nutzer.
 
+<Info>
 Ermüdungsabzüge wirken nur auf die Karrierewertung und sind auf maximal 4 Punkte begrenzt.
+</Info>
 
 ## So funktioniert Ermüdung
 
@@ -89,7 +93,9 @@ Beispiel:
 - Der abgeschlossene Flug behält den Abflugzustand, mit dem er begonnen hat.
 - Künftige Karrierewertungen können beeinflusst werden, wenn du ohne genug Ruhe weiterfliegst.
 
+<Tip>
 So bleibt die Ermüdung vorhersehbar: Der Zustand auf dem Dashboard vor dem Abflug ist der Zustand, der für die Ermüdungswertung dieses Flugs gilt.
+</Tip>
 
 ## Echtzeit und Sim-Rate
 
@@ -117,7 +123,9 @@ Ermüdung baut sich schneller auf, wenn:
 - Über mehrere aufeinanderfolgende Tage übermäßige Karriereaktivität stattfindet.
 - Du dich aus der Reserve selbst einberufst. Die erste Etappe dieses Anrufs fügt 4 zusätzliche Ermüdung hinzu.
 
+<Tip>
 Wartest du darauf, dass der Betrieb dich aus der Reserve anruft, wirkt das umgekehrt: Die erste Etappe dieses Anrufs fügt 2 weniger Ermüdung hinzu. Siehe [Karriere-Reserve](/de/career-reserve).
+</Tip>
 
 **Zu Hause ausgeruht** bringt dieselbe Entlastung. Ruhst du dich mindestens 10 Stunden an deiner Basis aus, bevor ein Abflug stattfindet, fügt dieser Flug 2 weniger Ermüdung hinzu. Das stapelt sich nicht mit einer ausgeruhten Reservemeldung, und es senkt die Ermüdung eines Flugs nie unter null. Die Ermüdungsdetails des Flugs zeigen **Zu Hause ausgeruht** als Grund. Siehe [Zu Hause ausgeruht](/de/career-base-location).
 
@@ -195,11 +203,9 @@ Diese Beispiele verwenden ungefähre Werte aus der aktuellen Ermüdungsabstimmun
 
 ### Gelegenheitspilot
 
-Szenario:
+**Szenario:** Ein 2-stündiger Karriereflug pro Tag an 3 Tagen.
 
-Ein 2-stündiger Karriereflug pro Tag an 3 Tagen.
-
-Ergebnis:
+**Ergebnis:**
 
 | Tag | Ermüdung bei Abflug | Ermüdung nach dem Flug | Abzug |
 | --- | ---: | ---: | ---: |
@@ -211,11 +217,9 @@ Die Ruhe zwischen den Tagen baut die kleine Ermüdung vollständig ab. Gelegentl
 
 ### Normaler Regionaltag
 
-Szenario:
+**Szenario:** 6 einstündige Flüge an einem Tag mit 45-Minuten-Wenden.
 
-6 einstündige Flüge an einem Tag mit 45-Minuten-Wenden.
-
-Ergebnis:
+**Ergebnis:**
 
 | Zeitpunkt am Tag | Ungefähre Ermüdung |
 | --- | ---: |
@@ -223,19 +227,15 @@ Ergebnis:
 | Nach Etappe 3 | 3,8 |
 | Nach Etappe 6 | 7,3 |
 
-Abzug:
-
-0 Punkte.
+**Abzug:** 0 Punkte.
 
 Ein voller Regionaltag sollte weiterhin machbar sein. Die Ermüdung steigt, bleibt aber unter dem Bereich mit reiner Warnung.
 
 ### Enger Regionaltag
 
-Szenario:
+**Szenario:** 8 kurze 45-Minuten-Flüge mit 25-Minuten-Wenden.
 
-8 kurze 45-Minuten-Flüge mit 25-Minuten-Wenden.
-
-Ergebnis:
+**Ergebnis:**
 
 | Zeitpunkt am Tag | Ungefähre Ermüdung |
 | --- | ---: |
@@ -244,19 +244,15 @@ Ergebnis:
 | Nach Etappe 6 | 9,1 |
 | Nach Etappe 8 | 12,2 |
 
-Abzug:
-
-0 Punkte.
+**Abzug:** 0 Punkte.
 
 Das ist ein anspruchsvoller Tag, deshalb erreicht der Pilot den Warnbereich, aber das System lässt trotzdem genug Spielraum für realistischen Kurzstreckenbetrieb.
 
 ### Starkes Grinden mit kurzen Hops
 
-Szenario:
+**Szenario:** 14 Flüge zu je 30 Minuten mit 10-Minuten-Wenden.
 
-14 Flüge zu je 30 Minuten mit 10-Minuten-Wenden.
-
-Ergebnis:
+**Ergebnis:**
 
 | Zeitpunkt in der Sitzung | Ungefähre Ermüdung |
 | --- | ---: |
@@ -265,19 +261,15 @@ Ergebnis:
 | Nach Etappe 12 | 24,6 |
 | Nach Etappe 14 | 28,8 |
 
-Abzug:
-
-Spätere Flüge erhalten Ermüdungsabzüge, die klein beginnen und bis etwa −2,3 Punkte bis zur letzten Etappe wachsen.
+**Abzug:** Spätere Flüge erhalten Ermüdungsabzüge, die klein beginnen und bis etwa −2,3 Punkte bis zur letzten Etappe wachsen.
 
 Genau dieses Muster soll die Ermüdung bremsen: viele kurze Flüge mit fast keiner Ruhe dazwischen.
 
 ### Ein Langstreckenflug pro Tag
 
-Szenario:
+**Szenario:** Ein 14-stündiger Langstreckenflug pro Tag an 5 Tagen.
 
-Ein 14-stündiger Langstreckenflug pro Tag an 5 Tagen.
-
-Ergebnis:
+**Ergebnis:**
 
 | Tag | Ruhe vor dem Flug | Ermüdung bei Abflug | Ermüdung nach dem Flug | Abzug |
 | --- | ---: | ---: | ---: | ---: |
@@ -287,19 +279,15 @@ Ergebnis:
 | 4 | 10 h | 8,0 | 19,0 | 0 |
 | 5 | 10 h | 11,0 | 22,0 | 0 |
 
-Ergebnis:
-
-Kein Ermüdungsabzug während der 5-Tage-Woche.
+**Ergebnis:** Kein Ermüdungsabzug während der 5-Tage-Woche.
 
 Der Pilot baut bis zum Wochenende klar Ermüdung auf, aber ein Langstreckenflug pro Tag bleibt spielbar. Eine normale Wochenendpause baut diese Art Ermüdung vollständig ab.
 
 ### Ein Langstreckenflug pro Tag mit Sim-Rate
 
-Szenario:
+**Szenario:** Ein geplanter 14-stündiger Langstreckenflug pro Tag bei 4-facher Sim-Rate an 5 Tagen.
 
-Ein geplanter 14-stündiger Langstreckenflug pro Tag bei 4-facher Sim-Rate an 5 Tagen.
-
-Ergebnis:
+**Ergebnis:**
 
 | Tag | Real erfasste Zeit | Ruhe bis zum nächsten Tag | Ermüdung bei Abflug | Ermüdung nach dem Flug | Abzug |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -313,11 +301,9 @@ Die Sim-Rate erhöht den Druck, weil 14 geplante Stunden in 3,5 reale Stunden ge
 
 ### Zwei Langstreckenflüge pro Tag mit Sim-Rate
 
-Szenario:
+**Szenario:** Zwei geplante 14-stündige Langstreckenflüge pro Tag bei 4-facher Sim-Rate, etwa 12 Stunden auseinander.
 
-Zwei geplante 14-stündige Langstreckenflüge pro Tag bei 4-facher Sim-Rate, etwa 12 Stunden auseinander.
-
-Ergebnis nach 7 Tagen:
+**Ergebnis nach 7 Tagen:**
 
 - Endermüdung: etwa 19,4.
 - Abzüge bei Abflügen: 0 von 14.
@@ -333,13 +319,9 @@ Der Abstand ist wichtig. Die Sim-Rate ist erlaubt, aber das Stapeln verdichteter
 
 ### Extreme Langstreckenstapelung
 
-Szenario:
+**Szenario:** Zwei 14-stündige Langstreckenflüge jeden Tag bei normaler Geschwindigkeit.
 
-Zwei 14-stündige Langstreckenflüge jeden Tag bei normaler Geschwindigkeit.
-
-Ergebnis:
-
-Das ist innerhalb eines normalen Tages nicht physisch möglich, weil es 28 reale erfasste Stunden pro Tag erfordern würde.
+**Ergebnis:** Das ist innerhalb eines normalen Tages nicht physisch möglich, weil es 28 reale erfasste Stunden pro Tag erfordern würde.
 
 Werden sie als 14 aufeinanderfolgende 14-stündige Flüge hintereinander geflogen:
 
@@ -351,7 +333,26 @@ Genau diese Art von Dienstlast soll das Ermüdungssystem zurückdrängen.
 
 ## Wichtige Hinweise
 
+<Note>
 - Ermüdung soll dich nicht vom Fliegen abhalten.
 - Das System soll weiche betriebliche Folgen erzeugen statt harter Einschränkungen.
 - Die Erholung von Ermüdung richtet sich ausschließlich nach der realen Zeit, die du abseits von Karriereflügen verbringst.
 - Das System kann sich mit der Zeit weiterentwickeln, während der Karrieremodus wächst.
+</Note>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Pilot Life und persönliche Abläufe" icon="house" href="/de/career-pilot-life">
+    Wohnung, Mahlzeiten und Arbeitsweg, die deine Erholung beeinflussen.
+  </Card>
+  <Card title="Karriere-Fähigkeiten" icon="sparkles" href="/de/career-skills">
+    Fähigkeiten für Erholung und Wohlbefinden.
+  </Card>
+  <Card title="Karriere-Reserve" icon="phone-call" href="/de/career-reserve">
+    Wie Reserveanrufe die Ermüdung der ersten Etappe ändern.
+  </Card>
+  <Card title="Wertungseffekte" icon="gauge" href="/de/career-scoring-effects">
+    Wie die Karriere deine Flugwertung anpasst.
+  </Card>
+</CardGroup>

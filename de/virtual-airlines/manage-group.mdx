@@ -1,17 +1,25 @@
 ---
 title: "Airline verwalten: Gruppe"
 description: Organisiere mehrere betreibende Airlines unter einem gemeinsamen Arbeitgeber.
+icon: "boxes"
+sidebarTitle: "Airline-Gruppe"
 ---
-
-# Airline verwalten: Gruppe
 
 Mit einer Airline-Gruppe betreibst du mehrere Airlines unter einem Arbeitgeber. Die Gruppe teilt sich Pilotenstamm, Bewerbungen, Teamrollen, Richtlinien, Flughäfen und Kasse. Jede betreibende Airline behält ihre eigene Identität, ihren ICAO-Code, ihr Rufzeichen, ihren Heimatflughafen, ihre Flotte, Routen, Flugpläne und Leistung.
 
 ## Gruppe öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Gruppe**.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Gruppe öffnen">
+    Wähle **Gruppe**.
+  </Step>
+</Steps>
 
 Die Gruppenverwaltung braucht Gruppenzugriff. Inhaber können betreibende Airlines anlegen und stilllegen. Manager können sie normalerweise anlegen, aber nur stilllegen, wenn sie die nötige Eigentümerbefugnis haben. Andere Rollen bekommen die Gruppenverwaltung standardmäßig nicht.
 
@@ -23,14 +31,30 @@ Mit **Identität verwalten** öffnest du die Identitätseinstellungen einer betr
 
 ## Betreibende Airline hinzufügen
 
-1. Wähle **Betreibende Airline hinzufügen**.
-2. Wenn dies die erste betreibende Airline ist, gib Gruppennamen, Kurznamen und Gruppenkennung ein.
-3. Gib Name, Kurzname, Kennung, ICAO-Code, Rufzeichen und Zusammenfassung der neuen Airline ein.
-4. Wähle einen Heimatflughafen aus dem gemeinsamen Flughafennetz.
-5. Warte auf die ICAO-Verfügbarkeitsprüfung und kläre eventuelle Warnungen.
-6. Prüfe die Angaben und sende das Formular ab.
+<Steps>
+  <Step title="Starten">
+    Wähle **Betreibende Airline hinzufügen**.
+  </Step>
+  <Step title="Gruppe benennen">
+    Wenn dies die erste betreibende Airline ist, gib Gruppennamen, Kurznamen und Gruppenkennung ein.
+  </Step>
+  <Step title="Airline beschreiben">
+    Gib Name, Kurzname, Kennung, ICAO-Code, Rufzeichen und Zusammenfassung der neuen Airline ein.
+  </Step>
+  <Step title="Heimatflughafen wählen">
+    Wähle einen Heimatflughafen aus dem gemeinsamen Flughafennetz.
+  </Step>
+  <Step title="ICAO-Code prüfen">
+    Warte auf die ICAO-Verfügbarkeitsprüfung und kläre eventuelle Warnungen.
+  </Step>
+  <Step title="Absenden">
+    Prüfe die Angaben und sende das Formular ab.
+  </Step>
+</Steps>
 
+<Info>
 Die Gruppe braucht mindestens **FH$100.000** Airline-Guthaben, um eine Airline hinzuzufügen, und eine Gruppe kann bis zu **16 Airlines** haben. Beide Regeln prüft der Server. Ist **Betreibende Airline hinzufügen** nicht verfügbar, sagt die Seite warum, inklusive wie viel Guthaben du hast.
+</Info>
 
 Die neue Airline braucht eine eindeutige Identität, einen gültigen dreistelligen ICAO-Code, einen gültigen Flughafen aus dem gemeinsamen Netzwerk und eine Zusammenfassung. Einige Codes, die echte Airlines darstellen, brauchen eine Genehmigung. Die Seite öffnet nach dem Anlegen nicht automatisch das Profil der neuen Airline. Lade Gruppe neu und wähle sie aus der Liste.
 
@@ -48,7 +72,9 @@ Nur der Inhaber kann eine betreibende Airline stilllegen. Lies vor der Bestätig
 - die abgeschlossene Flughistorie bleibt erhalten;
 - der gemeinsame Arbeitgeber, der Kader, die Piloten, Flughäfen, die Kasse und die Richtlinien bleiben aktiv.
 
+<Warning>
 Die Stilllegung verlangt die genaue Bestätigungsphrase und lässt sich auf der Seite nicht rückgängig machen.
+</Warning>
 
 ## Leere Zustände und Wiederherstellung
 
@@ -59,3 +85,17 @@ Lässt sich Gruppe nicht laden, lade die Seite neu oder öffne sie erneut über 
 ## Was Gruppe nicht kann
 
 Die aktuelle Seite Gruppe bietet keine Steuerung, um eine Gruppe aufzulösen, den Inhaber zu wechseln, Gruppen zusammenzulegen, die gemeinsame Kasse oder das gemeinsame Flughafennetz zu bearbeiten oder eine stillgelegte betreibende Airline wiederherzustellen. Nutze die dafür vorgesehenen Verwaltungsseiten für Funktionen, die anderswo verfügbar sind.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Pläne und Abrechnung" icon="credit-card" href="/de/virtual-airlines/billing">
+    Kostenlose Kapazität, Growth, Gruppen und Kündigung.
+  </Card>
+  <Card title="Eigentum" icon="key-round" href="/de/virtual-airlines/manage-ownership">
+    Der Airline-Plan, Integrationen und Stilllegung.
+  </Card>
+  <Card title="Identität und Profil" icon="id-card" href="/de/virtual-airlines/manage-identity-profile">
+    Identität, Branding und Regeln für Piloten.
+  </Card>
+</CardGroup>

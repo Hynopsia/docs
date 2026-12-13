@@ -1,6 +1,8 @@
 ---
 title: "Escáner de escenarios"
 description: "Escanea los paquetes de escenarios del simulador y agrega manualmente aeropuertos cifrados o que faltan."
+icon: "scan-search"
+sidebarTitle: "Escáner de escenarios"
 ---
 
 El Escáner de escenarios analiza los paquetes de escenarios instalados en tu simulador y los muestra en un mapa mundial.
@@ -13,18 +15,28 @@ Es compatible con Microsoft Flight Simulator 2020, Microsoft Flight Simulator 20
   ![Scenery Scanner 1](/images/scenery-scanner-1.png)
 </Frame>
 
-1. Abre FlyHub Desktop.
-2. Ve a Ajustes.
-3. Selecciona Simulador.
-4. Busca Escáner de escenarios.
-5. Haz clic en Abrir.
+<Steps>
+  <Step title="Abre los ajustes del simulador">
+    Abre FlyHub Desktop, ve a Ajustes y selecciona Simulador.
+  </Step>
+  <Step title="Abre el escáner">
+    Busca Escáner de escenarios y haz clic en Abrir.
+  </Step>
+</Steps>
 
 ## Escanear tus escenarios
 
-1. Abre el Escáner de escenarios.
-2. Haz clic en Escanear escenarios.
-3. Espera a que FlyHub escanee los simuladores compatibles.
-4. Revisa el mapa y los conteos de resultados.
+<Steps>
+  <Step title="Inicia el escaneo">
+    Abre el Escáner de escenarios y haz clic en Escanear escenarios.
+  </Step>
+  <Step title="Espera">
+    Espera a que FlyHub escanee los simuladores compatibles.
+  </Step>
+  <Step title="Revisa los resultados">
+    Revisa el mapa y los conteos de resultados.
+  </Step>
+</Steps>
 
 Después del escaneo, FlyHub puede mostrar los paquetes de escenarios por simulador. Puedes filtrar el mapa por Todos, MSFS 2020, MSFS 2024, X-Plane 12 o Manual.
 
@@ -36,25 +48,40 @@ Después del escaneo, FlyHub puede mostrar los paquetes de escenarios por simula
 
 Algunos escenarios de Microsoft Flight Simulator no se pueden escanear como los escenarios normales.
 
+<Info>
 Los escenarios del Marketplace y algunos paquetes de escenarios predeterminados pueden estar cifrados. Cuando un paquete está cifrado, FlyHub no puede leer sus archivos directamente. Esto es normal y no significa que el escenario esté roto.
+</Info>
 
 Si FlyHub no puede escanear un aeropuerto porque está cifrado u oculto, agrégalo manualmente con su código ICAO.
 
 ## Agregar un aeropuerto manual
 
-1. Abre el Escáner de escenarios.
-2. Haz clic en Agregar.
-3. Escribe el código ICAO de 4 letras, como `KJFK` o `EGLL`.
-4. Haz clic en Agregar aeropuerto.
+<Steps>
+  <Step title="Haz clic en Agregar">
+    Abre el Escáner de escenarios y haz clic en Agregar.
+  </Step>
+  <Step title="Introduce el código ICAO">
+    Escribe el código ICAO de 4 letras, como `KJFK` o `EGLL`.
+  </Step>
+  <Step title="Agrega el aeropuerto">
+    Haz clic en Agregar aeropuerto.
+  </Step>
+</Steps>
 
+<Note>
 FlyHub guarda las entradas manuales en tu computadora. Siguen disponibles después de cerrar y volver a abrir la aplicación.
+</Note>
 
 ## Quitar un aeropuerto manual
 
-1. Abre el Escáner de escenarios.
-2. Haz clic en Agregar para mostrar las entradas manuales.
-3. Busca la etiqueta del aeropuerto.
-4. Haz clic en la X de la etiqueta.
+<Steps>
+  <Step title="Muestra las entradas manuales">
+    Abre el Escáner de escenarios y haz clic en Agregar para ver las entradas manuales.
+  </Step>
+  <Step title="Quita el aeropuerto">
+    Busca la etiqueta del aeropuerto y haz clic en la X.
+  </Step>
+</Steps>
 
 ## Agregar rutas personalizadas del simulador
 
@@ -64,12 +91,20 @@ FlyHub guarda las entradas manuales en tu computadora. Siguen disponibles despu�
 
 Usa rutas personalizadas si tu simulador está instalado en una carpeta no estándar o si FlyHub no lo encontró automáticamente.
 
-1. Abre el Escáner de escenarios.
-2. Haz clic en Rutas.
-3. Elige el tipo de simulador.
-4. Haz clic en Examinar.
-5. Selecciona la carpeta.
-6. Ejecuta Escanear escenarios otra vez.
+<Steps>
+  <Step title="Abre Rutas">
+    Abre el Escáner de escenarios y haz clic en Rutas.
+  </Step>
+  <Step title="Elige el simulador">
+    Elige el tipo de simulador.
+  </Step>
+  <Step title="Busca la carpeta">
+    Haz clic en Examinar y selecciona la carpeta.
+  </Step>
+  <Step title="Vuelve a escanear">
+    Ejecuta Escanear escenarios otra vez.
+  </Step>
+</Steps>
 
 ## ¿Qué carpeta debo elegir?
 
@@ -79,18 +114,28 @@ Usa rutas personalizadas si tu simulador está instalado en una carpeta no está
 | MSFS 2024 | La carpeta Packages que contiene Community y Official. |
 | X-Plane 12 | La carpeta raíz de X-Plane. |
 
+<Warning>
 En X-Plane, elige la carpeta principal de X-Plane, no solo `Custom Scenery`.
+</Warning>
 
 ## Quitar una ruta personalizada
 
-1. Abre el Escáner de escenarios.
-2. Haz clic en Rutas.
-3. Busca la ruta guardada.
-4. Haz clic en el icono de eliminar junto a ella.
-5. Vuelve a escanear si hace falta.
+<Steps>
+  <Step title="Abre Rutas">
+    Abre el Escáner de escenarios y haz clic en Rutas.
+  </Step>
+  <Step title="Borra la ruta">
+    Busca la ruta guardada y haz clic en el icono de borrar que está al lado.
+  </Step>
+  <Step title="Vuelve a escanear si hace falta">
+    Vuelve a escanear si hace falta.
+  </Step>
+</Steps>
 
 ## Resultados del escaneo
 
 El mapa muestra los paquetes de escenarios que FlyHub pudo identificar y relacionar con aeropuertos conocidos.
 
+<Note>
 Si un paquete aparece en el escaneo pero no en el mapa, es posible que FlyHub no haya podido relacionarlo con una coordenada válida de aeropuerto.
+</Note>

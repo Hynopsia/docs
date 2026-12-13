@@ -1,9 +1,9 @@
 ---
 title: Vom Dispatch bis zur Abrechnung
 description: Verfolge einen Virtual-Airlines-Flug von Angebot und Buchung über Prüfung, Wiederherstellung, Wertung und Finance.
+icon: "refresh-cw"
+sidebarTitle: "Flugablauf"
 ---
-
-# Vom Dispatch bis zur Abrechnung
 
 Ein Virtual-Airlines-Flug hat einen Lebenszyklus. Die Zahl, die du bei Dispatch siehst, ist eine Prognose für eine bestimmte Chance; die Zahl in Finance ist das erfasste Ergebnis, nachdem der Flug geprüft wurde. Wenn du die Phasen kennst, verstehst du, warum ein gebuchter Flug sich noch ändern, scheitern oder anders abgerechnet werden kann als seine erste Vorschau.
 
@@ -22,7 +22,7 @@ Ein Virtual-Airlines-Flug hat einen Lebenszyklus. Die Zahl, die du bei Dispatch 
 
 ## 1. Angebot und Markthaltung
 
-Wenn du [Dispatch](./dispatch) öffnest, kombiniert FlyHub:
+Wenn du [Dispatch](/de/virtual-airlines/dispatch) öffnest, kombiniert FlyHub:
 
 - die Airline und deine Mitgliedschaft;
 - die Route oder Aktivitätsquelle;
@@ -35,7 +35,9 @@ Wenn du [Dispatch](./dispatch) öffnest, kombiniert FlyHub:
 
 Das Ergebnis ist ein Angebot: eine Momentaufnahme dessen, was der Einsatz jetzt tragen kann. Es kann die Passagieranzahl, das Frachtgewicht, Treibstoff, Zero-Fuel-Gewicht, Startgewicht und erwartete finanzielle Informationen enthalten.
 
+<Note>
 Das Halten im Markt ist vorübergehend. Wenn ein anderer Einsatz Nachfrage bindet, das Flugzeug seinen Status ändert, der wöchentliche Markt wechselt oder das Halten abläuft, kann ein aktualisiertes Angebot abweichen.
+</Note>
 
 ## 2. Die Buchung friert die wichtigen Entscheidungen ein
 
@@ -47,7 +49,7 @@ Buchungsgrenzen sind bewusst strenger als manche Angebots- oder Planervorschauen
 
 ## 3. Vorbereiten und starten
 
-Prüfe den Einsatz unter [Meine Flüge](./my-flights), bevor du startest:
+Prüfe den Einsatz unter [Meine Flüge](/de/virtual-airlines/my-flights), bevor du startest:
 
 - Airline und betreibende Airline;
 - Route und Flugzeug;
@@ -65,7 +67,9 @@ Der Flug wird gegen die Buchung bewertet. Halte Route und Flugzeug konsistent, r
 
 Zeitbeschleunigung ist eine Richtlinienentscheidung, kein Weg, Kosten zu entfernen. Wenn sie erlaubt ist, bleiben die Kosten bestehen, und positive Einnahmen und XP werden verringert. Wenn sie verboten ist, kann ein Ergebnis als ungültig behandelt werden, ohne normale Abrechnung oder XP, und das Flugzeug bleibt an seiner ursprünglichen Position.
 
+<Info>
 Betriebstage und mehrere Zeitfenster verwenden UTC. Ein Überschreiten der Mitternacht in deiner Ortszeit kann daher zu einem anderen Betriebstag gehören als dem, den dein Computer anzeigt.
+</Info>
 
 ## 5. Abschluss und erfasste Nutzlast
 
@@ -101,7 +105,7 @@ Weitere Ergebnisse können sein:
 | Geschlossen | Der Einsatz ist nicht mehr offen. Dazu gehören ein abgeschlossenes, abgelehntes, abgebrochenes, aufgegebenes oder abgelaufenes Ergebnis. |
 | MAYDAY | Ein unumkehrbarer Notfallabschluss. Er gewährt keine normale Wertung, XP, Fortschritt oder Abrechnung. |
 
-Geschlossen bedeutet nicht immer erfolgreich. Manager sollten [Betrieb](./manage-operations) und das Flugergebnis nutzen, um zu verstehen, was tatsächlich passiert ist.
+Geschlossen bedeutet nicht immer erfolgreich. Manager sollten [Betrieb](/de/virtual-airlines/manage-operations) und das Flugergebnis nutzen, um zu verstehen, was tatsächlich passiert ist.
 
 ## 7. Abrechnung
 
@@ -125,7 +129,7 @@ Ein unterbrochener Flug hält sein Flugzeug, bis der Pilot ihn fortsetzt oder de
 Ein abgelehnter Flug wirkt sich außerdem auf das Flugzeug aus:
 
 - **Absturz**: FH$1.000.000 Belastung, 10 Verschleißpunkte an jedem System und eine 24-stündige Bodensperre.
-- **Betrug**: keine Bezahlung, keine XP und kein Verschleiß; das Flugzeug bleibt dort, wo es vor dem Flug war.
+- **Regelverstoß** (zum Beispiel Slewing, Teleportation oder Zeitbeschleunigung, die die Airline nicht erlaubt): keine Bezahlung, keine XP und kein Verschleiß; das Flugzeug bleibt dort, wo es vor dem Flug war.
 - **Andere Ablehnungen**: keine Bezahlung oder XP; das Flugzeug wird dort erfasst, wo es tatsächlich gelandet ist, sofern bekannt.
 
 Normale und planmäßige Flüge bewegen das Flugzeug nach einem gültigen Abschluss in der Regel zum Ziel des Einsatzes. Freie Flüge tun dies ebenfalls, es sei denn, die Airline erlaubt Freie Flüge ohne Verlegen des Flugzeugs von überall; dann bleibt es dort geparkt, wo es war. Manche Event- und Charterabläufe behalten die gespeicherte Position entsprechend ihren Aktivitätsregeln. Die Position, die FlyHub nach der Abrechnung anzeigt, ist maßgeblich; nimm nicht manuell an, dass sich jeder Sondereinsatz wie eine planmäßige Route verhält.
@@ -141,14 +145,18 @@ Prüfe in dieser Reihenfolge:
 5. Die Abrechnungsaufschlüsselung in Finance oder im Wirtschaftsprotokoll.
 6. Ob sich der Markt oder eine wiederkehrende Gebühr nach dem ersten Angebot geändert hat.
 
+<Warning>
 Buche kein Duplikat, solange Meine Flüge oder Finance noch aktualisiert. Lade die Seite neu und nutze zuerst ihre Wiederherstellungsaktion.
+</Warning>
 
 ## Weiterlesen
 
-- [So funktionieren Virtual Airlines](./how-virtual-airlines-works)
-- [Wirtschaft und Ticketpreise der Virtual Airlines](./economy-and-pricing)
-- [Dispatch](./dispatch)
-- [Meine Flüge](./my-flights)
-- [Kalender](./calendar)
-- [Airline verwalten: Finance](./manage-finance)
-- [Airline verwalten: Betrieb](./manage-operations)
+<CardGroup cols={2}>
+  <Card title="So funktionieren Virtual Airlines" icon="book-open" href="/de/virtual-airlines/how-virtual-airlines-works" />
+  <Card title="Wirtschaft und Ticketpreise der Virtual Airlines" icon="coins" href="/de/virtual-airlines/economy-and-pricing" />
+  <Card title="Dispatch" icon="send" href="/de/virtual-airlines/dispatch" />
+  <Card title="Meine Flüge" icon="plane-takeoff" href="/de/virtual-airlines/my-flights" />
+  <Card title="Kalender" icon="calendar" href="/de/virtual-airlines/calendar" />
+  <Card title="Airline verwalten: Finanzen" icon="wallet" href="/de/virtual-airlines/manage-finance" />
+  <Card title="Airline verwalten: Betrieb" icon="clipboard-check" href="/de/virtual-airlines/manage-operations" />
+</CardGroup>

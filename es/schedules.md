@@ -1,23 +1,25 @@
 ---
 title: "Horarios"
 description: "Busca rutas oficiales actuales, reserva vuelos, genera itinerarios y sugiere rutas recientes que falten."
+icon: "calendar-search"
+sidebarTitle: "Horarios"
 ---
 
 <iframe src="https://www.youtube.com/embed/2-IlgTrcdRw" title="Reproductor de video de YouTube" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
 <iframe src="https://www.youtube.com/embed/JtnQWu_GHqM" title="Reproductor de video de YouTube" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
-# Horarios
-
 Horarios es la página principal de Vuelo Libre para las rutas oficiales actuales de las aerolíneas.
 
 Úsala para buscar rutas manualmente, generar un itinerario y enviar rutas recientes que falten en los horarios para revisión.
 
-Esta página es para el Modo Vuelo Libre. El Modo Carrera tiene su propio flujo de despacho.
+<Note>
+Esta página es para el Modo Vuelo Libre. El Modo Carrera tiene su propio [flujo de despacho](/es/career-dispatch).
+</Note>
 
 ## Modos
 
-Horarios tiene dos modos:
+Horarios tiene tres modos:
 
 | Modo | Úsalo cuando |
 | --- | --- |
@@ -38,7 +40,9 @@ Los usuarios gratuitos pueden reservar rutas de:
 
 Los usuarios premium pueden reservar de todas las aerolíneas oficiales activas de FlyHub.
 
+<Info>
 Horarios solo usa aerolíneas de la lista oficial de FlyHub. Si quieres volar con una aerolínea que no está en la lista, usa [Vuelos manuales](/es/manual-flights) como usuario premium.
+</Info>
 
 ## Resumen de Manual Bid
 
@@ -117,15 +121,23 @@ Cuando hay filtros de aeronave seleccionados, FlyHub también revisa las estimac
 
 ## Manual Bid paso a paso
 
-1. Abre Horarios.
-2. Elige Manual Bid.
-3. Selecciona los filtros de aerolínea, aeronave, salida, llegada, distancia o tiempo de vuelo.
-4. Haz clic en Buscar rutas.
-5. Revisa los resultados de rutas.
-6. Haz clic en Reservar en la ruta que quieras.
-7. Si la ruta tiene varios tipos de aeronave, elige la que vas a volar.
-8. Confirma la reserva.
-9. Abre Mis vuelos cuando estés listo para empezar.
+<Steps>
+  <Step title="Abre la Solicitud manual">
+    Abre Horarios y elige **Solicitud manual**.
+  </Step>
+  <Step title="Define tus filtros">
+    Selecciona los filtros de aerolínea, aeronave, salida, llegada, distancia o tiempo de vuelo.
+  </Step>
+  <Step title="Busca rutas">
+    Haz clic en **Buscar rutas** y revisa los resultados.
+  </Step>
+  <Step title="Reserva una ruta">
+    Haz clic en **Reservar** en la ruta que quieras. Si la ruta tiene varios tipos de aeronave, elige la que vas a volar y luego confirma la reserva.
+  </Step>
+  <Step title="Vuélalo desde Mis vuelos">
+    Abre [Mis vuelos](/es/my-flights) cuando estés listo para empezar.
+  </Step>
+</Steps>
 
 ## Resultados de rutas
 
@@ -178,7 +190,9 @@ Para el enrutamiento Continuo, puedes escribir un aeropuerto de inicio y un aero
 
 Para el enrutamiento de Ida y vuelta, escribe el aeropuerto hub.
 
+<Warning>
 Los itinerarios de ida y vuelta necesitan un número par de tramos, porque cada tramo de ida necesita un tramo de regreso.
+</Warning>
 
 ### Evitar duplicados de ida y vuelta
 
@@ -234,20 +248,26 @@ También puedes elegir qué fuentes de escenarios cuentan, como MSFS, X-Plane o 
 
 ## Scheduler paso a paso
 
-1. Abre Horarios.
-2. Elige Scheduler.
-3. Selecciona el número de tramos.
-4. Elige Aleatorio, Continuo o Ida y vuelta.
-5. Define el aeropuerto de inicio, de fin o el hub si lo necesitas.
-6. Elige las aerolíneas.
-7. Elige los tipos de aeronave si quieres limitar la flota.
-8. Define los rangos de distancia y tiempo de vuelo.
-9. Agrega reglas de aeropuertos si lo necesitas.
-10. Elige las preferencias de escenarios si lo necesitas.
-11. Haz clic en Generar itinerario.
-12. Revisa los tramos generados en el mapa y en la lista.
-13. Selecciona la aeronave de cualquier tramo que todavía necesite una.
-14. Haz clic en Guardar en Mis vuelos.
+<Steps>
+  <Step title="Abre el Programador">
+    Abre Horarios y elige **Programador**.
+  </Step>
+  <Step title="Da forma al itinerario">
+    Selecciona el número de tramos y elige Aleatorio, Continuo o Ida y vuelta. Define un aeropuerto de inicio, de fin o hub si hace falta.
+  </Step>
+  <Step title="Elige aerolíneas y aeronaves">
+    Elige las aerolíneas. Elige tipos de aeronave si quieres limitar la flota.
+  </Step>
+  <Step title="Define rangos y reglas">
+    Define los rangos de distancia y de tiempo de vuelo. Agrega reglas de aeropuertos y elige preferencias de escenario si hace falta.
+  </Step>
+  <Step title="Genera y revisa">
+    Haz clic en **Generar itinerario** y revisa los tramos generados en el mapa y en la lista.
+  </Step>
+  <Step title="Guárdalo en Mis vuelos">
+    Selecciona la aeronave de cualquier tramo que todavía la necesite y luego haz clic en **Guardar en Mis vuelos**.
+  </Step>
+</Steps>
 
 ## Guardar un itinerario
 
@@ -269,29 +289,52 @@ Envía una sugerencia de Horarios cuando:
 - La aerolínea ya forma parte de la lista oficial de FlyHub.
 - La ruta no aparece en la actualización de datos más reciente.
 
-No uses sugerencias de Horarios para rutas más antiguas.
-
-Las rutas antiguas van en [Rutas históricas](/es/historical-routes).
+<Warning>
+No uses las sugerencias de Horarios para rutas antiguas. Las rutas antiguas van en [Rutas históricas](/es/historical-routes).
 
 No envíes sugerencias de Horarios para aerolíneas que no forman parte de la lista oficial de FlyHub. Los usuarios premium que quieran volar con una aerolínea que no está en la lista deben usar [Vuelos manuales](/es/manual-flights).
+</Warning>
 
 ## Sugerir una ruta paso a paso
 
-1. Haz clic en Sugerir una ruta.
-2. Escribe el ICAO de la aerolínea.
-3. Escribe el número de vuelo.
-4. Escribe el ICAO de origen.
-5. Escribe el ICAO de destino.
-6. Escribe el tipo o los tipos de aeronave.
-7. Agrega un enlace de respaldo si tienes uno.
-8. Envía la sugerencia.
-
-Los administradores revisan las sugerencias antes de que aparezcan en FlyHub.
+<Steps>
+  <Step title="Haz clic en Sugerir una ruta">
+    Haz clic en **Sugerir una ruta**.
+  </Step>
+  <Step title="Introduce la ruta">
+    Introduce el ICAO de la aerolínea, el número de vuelo, el ICAO de origen y el ICAO de destino.
+  </Step>
+  <Step title="Agrega aeronave y prueba">
+    Introduce el tipo o los tipos de aeronave. Agrega un enlace de prueba si tienes uno.
+  </Step>
+  <Step title="Envía">
+    Envía la sugerencia. Los administradores revisan las sugerencias antes de que aparezcan en FlyHub.
+  </Step>
+</Steps>
 
 ## Errores comunes
 
+<Warning>
 - Sugerir una ruta antigua en Horarios en lugar de Rutas históricas.
 - Sugerir una ruta de una aerolínea que no está en la lista oficial de FlyHub.
 - Olvidar seleccionar la aeronave antes de guardar un itinerario generado.
 - Usar Ida y vuelta con un número impar de tramos.
 - Excluir el mismo aeropuerto que escribiste como salida, llegada o hub.
+</Warning>
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Weather Scout" icon="cloud-sun" href="/es/weather-scout">
+    Busca rutas según el tiempo en vivo.
+  </Card>
+  <Card title="Mis vuelos" icon="list-checks" href="/es/my-flights">
+    Inicia los vuelos que reservaste.
+  </Card>
+  <Card title="Rutas históricas" icon="history" href="/es/historical-routes">
+    Vuela rutas que ya no operan.
+  </Card>
+  <Card title="Escáner de escenarios" icon="scan-search" href="/es/scenery-scanner">
+    Prioriza aeropuertos para los que tienes escenario.
+  </Card>
+</CardGroup>

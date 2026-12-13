@@ -1,17 +1,25 @@
 ---
 title: Gérer les récompenses de la compagnie
 description: Configurez les grades, les succès personnalisés et l'accès aux appareils d'une Virtual Airline.
+icon: "gift"
+sidebarTitle: "Récompenses"
 ---
-
-# Gérer la compagnie : Récompenses
 
 Utilisez **Récompenses** pour configurer le système de reconnaissance de votre groupe de compagnies. Cette page de gestion se distingue de l'onglet **Tours et récompenses** du profil public : l'onglet public affiche les succès actifs de la compagnie et les tours publiés, tandis que Récompenses fournit les commandes d'administration.
 
 ## Ouvrir Récompenses
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Récompenses**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Récompenses">
+    Sélectionnez **Récompenses**.
+  </Step>
+</Steps>
 
 La gestion des récompenses nécessite l'accès aux récompenses de la compagnie. Les propriétaires, les responsables et les Opérations en disposent normalement ; les rôles personnalisés dépendent de l'accès qui leur est attribué. Les pilotes et les visiteurs du profil public peuvent consulter les informations publiées, mais ne peuvent pas modifier les paramètres de récompense.
 
@@ -30,7 +38,9 @@ L'espace de travail permet au personnel autorisé :
 - de consulter les pilotes et ce qu'il leur reste à accomplir pour leur prochain grade régulier ;
 - de rechercher et de parcourir la liste des pilotes.
 
+<Note>
 Les badges de fin de tour sont distincts des Récompenses. Un pilote obtient un badge de tour en accomplissant toutes les étapes requises d'un tour publié ; le personnel n'attribue pas les badges de tour depuis cette page. Les succès généraux de pilote affichés dans un profil personnel sont également distincts des succès de la compagnie.
+</Note>
 
 ## Configurer les grades
 
@@ -40,18 +50,36 @@ Vous pouvez aussi créer des grades honorifiques et les attribuer manuellement. 
 
 Pour modifier l'ordre des grades, faites glisser un grade dans la liste ou utilisez ses flèches haut et bas. Modifier une condition ne retire pas un grade déjà obtenu par un pilote. Supprimer un grade personnalisé le retire aux pilotes qui le détiennent et les place au grade le plus élevé restant pour lequel ils sont qualifiés. Vous pouvez verrouiller le grade d'un pilote : un pilote verrouillé ne reçoit aucune promotion automatique tant que vous ne le déverrouillez pas. Le déverrouillage recalcule son grade à partir de son dossier.
 
-Pour qu'un grade soit perçu comme une récompense, réservez-lui des appareils depuis la Flotte (**Qui peut le piloter**). L'échelle des grades affiche alors ces appareils comme débloqués par ce grade. Voir Gérer la compagnie : Flotte.
+<Tip>
+Pour qu'un grade soit perçu comme une récompense, réservez-lui des appareils depuis la Flotte (**Qui peut le piloter**). L'échelle des grades affiche alors ces appareils comme débloqués par ce grade. Voir [Gérer la compagnie : Flotte](/fr/virtual-airlines/manage-fleet).
+</Tip>
 
 ## Créer un succès personnalisé
 
-1. Choisissez **Créer un succès**.
-2. Saisissez un nom et une description.
-3. Choisissez **Automatique** ou **Manuel par le personnel**.
-4. Pour un succès automatique, définissez un seuil de vols terminés, un seuil d'heures, ou les deux.
-5. Ajoutez une image de badge approuvée si vous le souhaitez.
-6. Enregistrez le succès et laissez **Peut encore être obtenu** activé lorsqu'il est prêt pour le profil public.
+<Steps>
+  <Step title="Commencer">
+    Choisissez **Créer un succès**.
+  </Step>
+  <Step title="Le décrire">
+    Saisissez un nom et une description.
+  </Step>
+  <Step title="Choisir le type">
+    Choisissez **Automatique** ou **Manuel par le personnel**.
+  </Step>
+  <Step title="Définir les seuils">
+    Pour un succès automatique, définissez un seuil de vols terminés, un seuil d'heures, ou les deux.
+  </Step>
+  <Step title="Ajouter un badge">
+    Ajoutez une image de badge approuvée si vous le souhaitez.
+  </Step>
+  <Step title="Enregistrer">
+    Enregistrez le succès et laissez **Peut encore être obtenu** activé lorsqu'il est prêt pour le profil public.
+  </Step>
+</Steps>
 
+<Warning>
 Pour cesser d'utiliser un succès, ouvrez-le et sélectionnez **Retirer le succès**. Les pilotes ne peuvent plus l'obtenir et il disparaît de la liste ; l'historique des attributions est conservé. Le retrait est irréversible.
+</Warning>
 
 Les succès manuels ne peuvent pas utiliser de seuils automatiques. Les succès automatiques exigent au moins un seuil. Un succès actif peut apparaître dans le catalogue public **Tours et récompenses** de la compagnie, mais il n'apparaît pas dans les récompenses obtenues par un pilote tant qu'il ne lui a pas été accordé ou attribué automatiquement.
 
@@ -87,3 +115,17 @@ Si une liste ou une action échoue, utilisez **Réessayer** ou rechargez l'espac
 ## Récompenses et Tours sont différents
 
 Récompenses gère les grades, les succès de compagnie et l'accès aux appareils. **Gestion des tours** gère les tours publiés. Un badge de tour est accordé automatiquement lorsqu'un pilote termine toutes les étapes requises d'un tour auquel un badge est associé ; il n'est ni créé ni attribué depuis Récompenses.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Gérer la flotte" icon="plane" href="/fr/virtual-airlines/manage-fleet">
+    Louer, configurer, positionner et suivre les avions.
+  </Card>
+  <Card title="Gérer les tours" icon="map" href="/fr/virtual-airlines/manage-tours">
+    Créer et publier des tours en plusieurs étapes.
+  </Card>
+  <Card title="Récompenses de la compagnie" icon="award" href="/fr/virtual-airlines/airline-awards">
+    Récompenses de la compagnie et badges de tour.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: Suivi en ligne
 description: Suivez les vols FlyHub avec la télémétrie en direct de MSFS ou X-Plane.
+icon: "wifi"
+sidebarTitle: "Suivi en ligne"
 ---
 
 Le suivi en ligne est la méthode de suivi complète de FlyHub, fondée sur la télémétrie.
@@ -34,39 +36,63 @@ Vous n'avez pas besoin de saisir le résultat manuellement. FlyHub construit l'e
 | --- | --- |
 | Microsoft Flight Simulator 2020 | FlyHub Desktop et SimConnect. |
 | Microsoft Flight Simulator 2024 | FlyHub Desktop et SimConnect. |
+| Prepar3D | FlyHub Desktop et SimConnect. |
 | X-Plane 12 | FlyHub Desktop et le plugin FlyHub pour X-Plane. |
 
+<Note>
 Microsoft Flight Simulator n'a pas besoin de plugin FlyHub. Il se connecte via SimConnect.
 
 X-Plane nécessite le plugin FlyHub pour X-Plane. Voir [Plugin X-Plane](/fr/x-plane-plugin).
+</Note>
 
 ## Avant de commencer
 
 Avant de démarrer un vol suivi en ligne :
 
-1. Installez FlyHub Desktop.
-2. Ouvrez votre simulateur.
-3. Ouvrez FlyHub Desktop.
-4. Assurez-vous d'être connecté.
-5. Réservez ou sélectionnez le vol dans FlyHub.
-6. Apparaissez à l'aéroport de départ prévu.
-7. Démarrez le vol dans FlyHub avant le départ.
-8. Choisissez En ligne si FlyHub vous demande une méthode de suivi.
+<Steps>
+  <Step title="Installez FlyHub Desktop">
+    Installez FlyHub Desktop.
+  </Step>
+  <Step title="Ouvrez le simulateur et FlyHub">
+    Ouvrez votre simulateur, puis FlyHub Desktop, et assurez-vous d'être connecté.
+  </Step>
+  <Step title="Choisissez votre vol">
+    Réservez ou sélectionnez le vol dans FlyHub.
+  </Step>
+  <Step title="Apparaissez au départ">
+    Apparaissez à l'aéroport de départ prévu.
+  </Step>
+  <Step title="Démarrez le vol">
+    Démarrez le vol dans FlyHub avant le départ. Choisissez En ligne si FlyHub vous demande une méthode de suivi.
+  </Step>
+</Steps>
 
+<Warning>
 N'attendez pas la croisière pour démarrer le vol. FlyHub a besoin du début du vol pour comprendre l'opération complète.
+</Warning>
 
 ## Déroulement normal d'un vol en ligne
 
-1. Lancez le simulateur.
-2. Ouvrez FlyHub Desktop.
-3. Ouvrez votre vol réservé.
-4. Cliquez sur Démarrer le vol.
-5. Choisissez En ligne.
-6. Volez normalement.
-7. Atterrissez à destination.
-8. Roulez jusqu'à votre place.
-9. Utilisez Clôturer le vol lorsque FlyHub vous le demande.
-10. Consultez le vol enregistré dans votre carnet de vol.
+<Steps>
+  <Step title="Lancez le simulateur et FlyHub">
+    Lancez le simulateur, puis ouvrez FlyHub Desktop.
+  </Step>
+  <Step title="Démarrez votre vol réservé">
+    Ouvrez votre vol réservé, cliquez sur Démarrer le vol et choisissez En ligne.
+  </Step>
+  <Step title="Volez normalement">
+    Volez normalement.
+  </Step>
+  <Step title="Atterrissez et roulez">
+    Atterrissez à destination et roulez jusqu'à votre place.
+  </Step>
+  <Step title="Clôturez le vol">
+    Utilisez Clôturer le vol lorsque FlyHub vous le demande.
+  </Step>
+  <Step title="Consultez le résultat">
+    Consultez le vol enregistré dans votre carnet de vol.
+  </Step>
+</Steps>
 
 ## Ce que FlyHub attend pendant le suivi en ligne
 
@@ -120,7 +146,9 @@ FlyHub peut noter ou détecter :
 
 Les vols en ligne obtiennent normalement l'XP complète avant les pénalités.
 
+<Note>
 L'XP peut être réduite en cas de problèmes de notation graves, de crash, de triche ou de pénalités de vitesse de simulation.
+</Note>
 
 ## Clôturer le vol
 
@@ -130,14 +158,27 @@ Clôturez le vol après l'arrivée, et non avant l'atterrissage.
 
 Déroulement recommandé :
 
-1. Atterrissez.
-2. Quittez la piste.
-3. Roulez jusqu'au parking ou à la porte.
-4. Arrêtez l'avion.
-5. Utilisez Clôturer le vol dans FlyHub.
-6. Confirmez le résultat.
+<Steps>
+  <Step title="Atterrissez">
+    Atterrissez.
+  </Step>
+  <Step title="Quittez la piste">
+    Quittez la piste.
+  </Step>
+  <Step title="Roulez jusqu'au parking">
+    Roulez jusqu'au parking ou à la porte et arrêtez l'avion.
+  </Step>
+  <Step title="Clôturez le vol">
+    Utilisez Clôturer le vol dans FlyHub.
+  </Step>
+  <Step title="Confirmez">
+    Confirmez le résultat.
+  </Step>
+</Steps>
 
+<Warning>
 Si vous fermez d'abord le simulateur, FlyHub peut perdre la dernière télémétrie nécessaire pour terminer proprement.
+</Warning>
 
 ## Prise en charge de la récupération
 
@@ -145,7 +186,9 @@ Le suivi en ligne prend en charge les instantanés de récupération.
 
 Si votre simulateur plante, si votre PC redémarre, si FlyHub se ferme ou si l'alimentation est coupée, FlyHub peut vous proposer l'Assistant de récupération à votre retour.
 
+<Note>
 La récupération n'est disponible que si FlyHub disposait de suffisamment de télémétrie en ligne pour enregistrer des données de récupération. Les instantanés de récupération expirent après un délai limité.
+</Note>
 
 Voir l'[Assistant de récupération](/fr/recovery-wizard) pour le guide complet.
 
@@ -158,7 +201,9 @@ Lorsque FlyHub confirme votre présence sur le réseau, le vol peut recevoir :
 - Un badge réseau.
 - Un bonus d'XP de +10 %.
 
-L'identifiant VATSIM ou IVAO enregistré doit correspondre au compte que vous utilisez en ligne.
+<Tip>
+L'identifiant VATSIM ou IVAO enregistré doit correspondre au compte que vous utilisez en ligne. Voir [Intégrations](/fr/settings-integrations).
+</Tip>
 
 ## Problèmes courants du suivi en ligne
 
@@ -178,3 +223,20 @@ L'identifiant VATSIM ou IVAO enregistré doit correspondre au compte que vous ut
 - Utilisez la superposition si vous voulez les invites de clôture dans le simulateur.
 - Gardez le plugin X-Plane à jour.
 - N'utilisez le mode manuel et hors ligne que lorsque la télémétrie est indisponible ou non souhaitée.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Méthodes de suivi" icon="split" href="/fr/tracking-methods">
+    Comparez le suivi en ligne et hors ligne.
+  </Card>
+  <Card title="Mode manuel et hors ligne" icon="clipboard-pen" href="/fr/manual-mode">
+    Enregistrez des vols sans télémétrie.
+  </Card>
+  <Card title="Assistant de récupération" icon="rotate-ccw" href="/fr/recovery-wizard">
+    Reprenez un vol après un crash.
+  </Card>
+  <Card title="Score et XP" icon="star" href="/fr/scoring-xp">
+    Comment les vols sont notés.
+  </Card>
+</CardGroup>

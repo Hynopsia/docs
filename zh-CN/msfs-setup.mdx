@@ -1,6 +1,8 @@
 ---
 title: Microsoft Flight Simulator 设置
 description: 通过 SimConnect 将 FlyHub Desktop 连接到 Microsoft Flight Simulator。
+icon: "monitor"
+sidebarTitle: "MSFS 设置"
 ---
 
 FlyHub Desktop 通过 SimConnect 连接到 Microsoft Flight Simulator 2020 和 2024。
@@ -13,16 +15,29 @@ FlyHub Desktop 通过 SimConnect 连接到 Microsoft Flight Simulator 2020 和 2
 
 ## 设置
 
-1. 启动 Microsoft Flight Simulator。
-2. 载入你所预订航线的起飞机场。
-3. 打开 FlyHub Desktop。
-4. 从我的航班中开始已预订的航班。
-5. 如有提示，请选择在线遥测。
+<Steps>
+  <Step title="启动模拟器">
+    启动 Microsoft Flight Simulator。
+  </Step>
+  <Step title="载入起飞机场">
+    载入你所预订航线的起飞机场。
+  </Step>
+  <Step title="打开 FlyHub Desktop">
+    打开 FlyHub Desktop。
+  </Step>
+  <Step title="开始已预订的航班">
+    从我的航班中开始已预订的航班。
+  </Step>
+  <Step title="选择在线遥测">
+    如有提示，请选择在线遥测。
+  </Step>
+</Steps>
 
 FlyHub 应会自动检测到模拟器。
 
 ## 如果没有显示遥测数据
 
+<Check>
 请尝试以下检查：
 
 - 确认 Microsoft Flight Simulator 正在运行。
@@ -31,6 +46,8 @@ FlyHub 应会自动检测到模拟器。
 - 模拟器完全加载后，重新启动 FlyHub Desktop。
 - 除非有意为之，否则避免以离线/手动模式开始。
 
+</Check>
+
 ## 飞行期间
 
 飞行时请保持 FlyHub Desktop 运行。FlyHub 会追踪位置、速度、高度、飞行阶段、事件、接地过载以及其他评分信号。
@@ -38,3 +55,20 @@ FlyHub 应会自动检测到模拟器。
 ## 到达之后
 
 着陆、滑入，并在提示时在 FlyHub 中结束航班。结束航班会保存飞行日志条目并发放 XP。
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="在线追踪" icon="radio-tower" href="/zh-CN/online-tracking">
+    实时遥测追踪的工作原理。
+  </Card>
+  <Card title="模拟器叠加层" icon="layers" href="/zh-CN/simulator-overlay">
+    模拟器内的着陆消息和结束航班提示。
+  </Card>
+  <Card title="联网设置" icon="network" href="/zh-CN/networked-setup">
+    在不同的 PC 上运行模拟器和 FlyHub Desktop。
+  </Card>
+  <Card title="恢复向导" icon="rotate-ccw" href="/zh-CN/recovery-wizard">
+    模拟器崩溃后继续航班。
+  </Card>
+</CardGroup>

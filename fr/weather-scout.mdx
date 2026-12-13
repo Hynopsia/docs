@@ -1,6 +1,8 @@
 ---
 title: "Weather Scout"
 description: "Trouvez des routes FlyHub selon la météo METAR actuelle, les conditions VFR, les arrivées difficiles, la scènerie, les TAF et des fiches de route classées par météo."
+icon: "cloud-sun"
+sidebarTitle: "Weather Scout"
 ---
 
 Weather Scout vous aide à choisir une route FlyHub en fonction de la météo actuelle des aéroports.
@@ -47,11 +49,23 @@ Weather Scout part des routes FlyHub que vous pouvez réellement réserver, puis
 
 Par exemple :
 
-1. Vous choisissez des filtres comme la compagnie, l’avion, l’origine, la destination, la distance ou le temps de bloc.
-2. FlyHub trouve les routes réservables correspondantes.
-3. FlyHub vérifie la météo actuelle des aéroports de départ et d’arrivée.
-4. FlyHub classe ces routes selon votre profil météo, votre cible météo, les règles de conditions, votre préférence de scènerie et les filtres d’avion.
-5. Weather Scout affiche jusqu’à 10 fiches de route classées.
+<Steps>
+  <Step title="Vous choisissez des filtres">
+    Vous choisissez des filtres comme la compagnie, l’avion, l’origine, la destination, la distance ou le temps de bloc.
+  </Step>
+  <Step title="FlyHub trouve les routes réservables">
+    FlyHub trouve les routes réservables correspondantes.
+  </Step>
+  <Step title="FlyHub vérifie la météo">
+    FlyHub vérifie la météo actuelle des aéroports de départ et d’arrivée.
+  </Step>
+  <Step title="FlyHub classe les routes">
+    FlyHub classe ces routes selon votre profil météo, votre cible météo, les règles de conditions, votre préférence de scènerie et les filtres d’avion.
+  </Step>
+  <Step title="Vous obtenez des fiches classées">
+    Weather Scout affiche jusqu’à 10 fiches de route classées.
+  </Step>
+</Steps>
 
 Ainsi, la fonction reste centrée sur les vols que vous pouvez réserver, et non sur des aéroports aléatoires sans route FlyHub associée.
 
@@ -66,9 +80,11 @@ Le profil météo contrôle le style général du classement.
 | Fenêtre VFR | Vous voulez un vol plus propre. Il privilégie le VFR, une meilleure visibilité, des plafonds plus hauts, des vents plus faibles et moins de dangers. |
 | VFR au départ / Défi à l’arrivée | Vous voulez un départ propre vers une destination plus exigeante. |
 
+<Note>
 Les profils classent les résultats. Ils ne sont pas des filtres stricts.
 
 Si vous choisissez Fenêtre VFR et exigez aussi de la neige, FlyHub essaiera de trouver les routes les plus propres qui correspondent tout de même à la neige. Il peut ne rien renvoyer, car les deux objectifs se contredisent.
+</Note>
 
 ## Cible météo
 
@@ -114,7 +130,9 @@ Les règles de condition disponibles peuvent inclure :
 - Vent de travers.
 - VFR.
 
+<Warning>
 Utilisez les filtres stricts avec prudence. Ils peuvent facilement retirer toutes les routes s’ils sont combinés à un profil qui pointe dans la direction opposée.
+</Warning>
 
 Exemples :
 
@@ -158,7 +176,9 @@ Weather Scout peut utiliser les aéroports de votre [Scenery Scanner](/fr/scener
 
 Les profils météo ne tiennent pas compte de la scènerie. La scènerie est gérée uniquement par la section Préférence de scènerie.
 
+<Tip>
 Si Uniquement retire trop de routes, passez sur Préféré.
+</Tip>
 
 ## Aéroports météo en vedette
 
@@ -235,7 +255,9 @@ Weather Scout affiche des indicateurs de fiabilité comme :
 - Les avertissements de METAR périmé.
 - Le compte à rebours d’actualisation du classement.
 
+<Warning>
 Si un METAR est périmé, considérez le classement météo comme une indication, et non comme une garantie.
+</Warning>
 
 ## Aucun résultat et messages de blocage
 
@@ -287,8 +309,20 @@ Après la réservation, ouvrez [Mes vols](/fr/my-flights) pour démarrer le vol.
 
 ## Guides associés
 
-- [Horaires des vols](/fr/schedules)
-- [Routes historiques](/fr/historical-routes)
-- [VIP Ops](/fr/vip-ops)
-- [Scenery Scanner](/fr/scenery-scanner)
-- [Mes vols](/fr/my-flights)
+<CardGroup cols={2}>
+  <Card title="Horaires des vols" icon="list-filter" href="/fr/schedules">
+    Les horaires officiels actuels de FlyHub.
+  </Card>
+  <Card title="Routes historiques" icon="history" href="/fr/historical-routes">
+    Le catalogue premium de routes historiques.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/fr/vip-ops">
+    Les horaires VIP en réservation manuelle.
+  </Card>
+  <Card title="Scanner de scènerie" icon="scan" href="/fr/scenery-scanner">
+    Construisez votre liste d’aéroports de scènerie.
+  </Card>
+  <Card title="Mes vols" icon="list-checks" href="/fr/my-flights">
+    Démarrez votre vol réservé.
+  </Card>
+</CardGroup>

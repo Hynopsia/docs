@@ -1,6 +1,8 @@
 ---
 title: "Touren"
 description: "Touren durchsuchen, anmelden, Etappen buchen, Fortschritt verfolgen und themenbezogene Streckensammlungen abschließen."
+icon: "map"
+sidebarTitle: "Touren"
 ---
 
 Touren sind kuratierte Sammlungen von Flügen, die sich um ein Thema, eine Region, ein Flugzeug, eine Airline oder ein besonderes Ereignis drehen.
@@ -60,7 +62,9 @@ Tour-Karten können Folgendes zeigen:
 
 Du kannst Touren als Favoriten markieren, es sei denn, der Tour-Typ deaktiviert Favoriten.
 
+<Note>
 Monatliche Touren können nicht als Favorit markiert werden.
+</Note>
 
 ## Tour-Detailseite
 
@@ -76,11 +80,21 @@ Monatliche Touren können nicht als Favorit markiert werden.
 
 ## Anmelden
 
-1. Öffne eine aktive Tour.
-2. Klicke auf Zum Start anmelden.
-3. FlyHub startet das Tracking deines Fortschritts für diese Tour.
+<Steps>
+  <Step title="Aktive Tour öffnen">
+    Öffne eine aktive Tour.
+  </Step>
+  <Step title="Anmelden">
+    Klicke auf Zum Start anmelden.
+  </Step>
+  <Step title="Fortschritts-Tracking startet">
+    FlyHub startet das Tracking deines Fortschritts für diese Tour.
+  </Step>
+</Steps>
 
+<Note>
 Kommende und beendete Touren können nicht gestartet werden.
+</Note>
 
 Du kannst eine Tour, für die du angemeldet bist, auf der Tour-Detailseite verlassen. Wenn du austrittst, stoppt das Fortschritts-Tracking, bis du dich erneut anmeldest.
 
@@ -97,15 +111,35 @@ Abgeschlossene Etappen sind als abgeschlossen markiert.
 
 ## Eine Tour-Etappe buchen
 
-1. Öffne eine Tour.
-2. Melde dich an, wenn du noch nicht angemeldet bist.
-3. Wähle die Etappe, die du fliegen willst.
-4. Prüfe die verfügbaren Flugpläne für diese Etappe.
-5. Klicke bei dem gewünschten Flugplan auf Buchen.
-6. Wähle ein Flugzeug, wenn FlyHub danach fragt.
-7. Bestätige die Buchung.
-8. Öffne Meine Flüge.
-9. Starte und beende den Flug.
+<Steps>
+  <Step title="Tour öffnen">
+    Öffne eine Tour.
+  </Step>
+  <Step title="Anmelden">
+    Melde dich an, wenn du noch nicht angemeldet bist.
+  </Step>
+  <Step title="Etappe wählen">
+    Wähle die Etappe, die du fliegen willst.
+  </Step>
+  <Step title="Flugpläne prüfen">
+    Prüfe die verfügbaren Flugpläne für diese Etappe.
+  </Step>
+  <Step title="Flugplan buchen">
+    Klicke bei dem gewünschten Flugplan auf Buchen.
+  </Step>
+  <Step title="Flugzeug wählen">
+    Wähle ein Flugzeug, wenn FlyHub danach fragt.
+  </Step>
+  <Step title="Buchung bestätigen">
+    Bestätige die Buchung.
+  </Step>
+  <Step title="Meine Flüge öffnen">
+    Öffne [Meine Flüge](/de/my-flights).
+  </Step>
+  <Step title="Etappe fliegen">
+    Starte und beende den Flug.
+  </Step>
+</Steps>
 
 Erfolgreiche Buchungen landen in Meine Flüge.
 
@@ -113,8 +147,8 @@ Erfolgreiche Buchungen landen in Meine Flüge.
 
 Manche Touren haben besonderes Buchungsverhalten:
 
-- Historische Touren erstellen historische Buchungen.
-- VIP-Touren erstellen VIP-Tour-Buchungen.
+- Historische Touren erstellen [historische Buchungen](/de/historical-routes).
+- VIP-Touren erstellen [VIP-Tour-Buchungen](/de/vip-ops).
 - Normale Touren erstellen normale Buchungen für den Freien Flug, die mit der Tour-Etappe verknüpft sind.
 
 ## Fortschritt verfolgen
@@ -131,7 +165,26 @@ Die Detailseite kann Folgendes zeigen:
 
 ## Häufige Fehler
 
+<Warning>
 - Versuchen, eine Etappe zu buchen, bevor du dich angemeldet hast.
 - Versuchen, eine kommende oder beendete Tour zu buchen.
 - Versuchen, in einer reihenfolgegebundenen Tour Etappen zu überspringen.
 - Vergessen, dass die Buchung noch aus Meine Flüge geflogen werden muss.
+</Warning>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Meine Flüge" icon="list-checks" href="/de/my-flights">
+    Starte und beende deine gebuchten Tour-Etappen.
+  </Card>
+  <Card title="Flugpläne" icon="list-filter" href="/de/schedules">
+    Durchsuche die Flugpläne hinter jeder Etappe.
+  </Card>
+  <Card title="Historische Routen" icon="history" href="/de/historical-routes">
+    So funktionieren historische Buchungen.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/de/vip-ops">
+    Premium-Missionen vom Charter-Board und VIP-Einsätze.
+  </Card>
+</CardGroup>

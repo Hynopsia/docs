@@ -1,17 +1,25 @@
 ---
 title: "Gestionar aerolínea: Recompensas"
 description: Configura rangos de la aerolínea, logros personalizados y acceso a aeronaves para una aerolínea virtual.
+icon: "gift"
+sidebarTitle: "Recompensas"
 ---
-
-# Gestionar aerolínea: Recompensas
 
 Usa **Recompensas** para configurar el sistema de reconocimiento de tu grupo de aerolíneas. Esta página de gestión es distinta de la pestaña **Tours y premios** del perfil público: la pestaña pública muestra los logros activos de la aerolínea y los tours publicados, mientras que Recompensas ofrece los controles administrativos.
 
 ## Abrir Recompensas
 
-1. Abre una aerolínea activa desde **Aerolíneas**.
-2. Abre su perfil y selecciona **Gestionar aerolínea**.
-3. Selecciona **Recompensas**.
+<Steps>
+  <Step title="Abre la aerolínea">
+    Abre una aerolínea activa desde **Aerolíneas**.
+  </Step>
+  <Step title="Entra en la gestión">
+    Abre su perfil y selecciona **Gestionar aerolínea**.
+  </Step>
+  <Step title="Abre Recompensas">
+    Selecciona **Recompensas**.
+  </Step>
+</Steps>
 
 Gestionar recompensas requiere el acceso de recompensas de la aerolínea. Los Dueños, Gerentes y Operaciones normalmente lo reciben; los roles personalizados dependen del acceso que se les asigne. Los pilotos y los visitantes del perfil público pueden ver la información publicada, pero no pueden cambiar la configuración de recompensas.
 
@@ -30,7 +38,9 @@ El espacio de trabajo permite que el personal autorizado:
 - revise a los pilotos y lo que cada uno todavía necesita para su siguiente rango regular;
 - busque y pagine la lista de pilotos.
 
+<Note>
 Las insignias por completar tours son independientes de Recompensas. Un piloto gana la insignia de un tour al completar cada tramo requerido de un tour publicado; el personal no otorga insignias de tour desde esta página. Los logros generales de piloto que aparecen en un perfil personal también son independientes de los logros de la aerolínea.
+</Note>
 
 ## Configurar rangos
 
@@ -40,18 +50,36 @@ También puedes crear rangos honoríficos y asignarlos manualmente. Los rangos i
 
 Para cambiar el orden de los rangos, arrastra un rango en la lista o usa sus flechas de subir y bajar. Cambiar un requisito no quita un rango que el piloto ya obtuvo. Eliminar un rango personalizado lo quita de los pilotos que lo tienen y los mueve al rango más alto restante para el que califiquen. Puedes bloquear el rango de un piloto. Un piloto bloqueado no recibe ascensos automáticos hasta que lo desbloquees. Al desbloquear, su rango se recalcula a partir de su registro.
 
-Para que un rango se sienta como una recompensa, reserva aeronaves para él desde Flota (**Quién puede volarla**). La escalera de rangos mostrará entonces esas aeronaves como desbloqueadas por ese rango. Consulta Gestionar aerolínea: Flota.
+<Tip>
+Para que un rango se sienta como una recompensa, resérvale aeronaves desde Flota (**Quién puede volarla**). La escala de rangos mostrará esas aeronaves como desbloqueadas por ese rango. Consulta [Gestionar aerolínea: Flota](/es/virtual-airlines/manage-fleet).
+</Tip>
 
 ## Crear un logro personalizado
 
-1. Elige **Crear logro**.
-2. Escribe un nombre y una descripción.
-3. Elige **Automático** o **Manual por el personal**.
-4. Para un logro automático, define un umbral de vuelos completados, un umbral de horas o ambos.
-5. Agrega una imagen de insignia aprobada si lo deseas.
-6. Guarda el logro y deja activado **Todavía se puede obtener** cuando esté listo para el perfil público.
+<Steps>
+  <Step title="Empieza">
+    Elige **Crear logro**.
+  </Step>
+  <Step title="Descríbelo">
+    Escribe un nombre y una descripción.
+  </Step>
+  <Step title="Elige el tipo">
+    Elige **Automático** o **Manual por el personal**.
+  </Step>
+  <Step title="Define los umbrales">
+    Para un logro automático, define un umbral de vuelos completados, un umbral de horas o ambos.
+  </Step>
+  <Step title="Agrega una insignia">
+    Agrega una imagen de insignia aprobada si lo deseas.
+  </Step>
+  <Step title="Guarda">
+    Guarda el logro y deja activado **Todavía se puede obtener** cuando esté listo para el perfil público.
+  </Step>
+</Steps>
 
+<Warning>
 Para dejar de usar un logro, ábrelo y selecciona **Retirar logro**. Los pilotos ya no pueden obtenerlo y desaparece de la lista; el historial de otorgamientos se conserva. Retirar un logro no se puede deshacer.
+</Warning>
 
 Los logros manuales no pueden usar umbrales automáticos. Los logros automáticos necesitan al menos un umbral. Un logro activo puede aparecer en el catálogo público de **Tours y premios** de la aerolínea, pero no aparece en las recompensas obtenidas de un piloto hasta que se le otorgue o se le asigne automáticamente.
 
@@ -87,3 +115,17 @@ Si una lista o una acción falla, usa **Reintentar** o recarga el espacio de tra
 ## Recompensas y Tours son diferentes
 
 Recompensas controla los rangos, los logros de la aerolínea y el acceso a aeronaves. **Gestión de tours** controla los tours publicados. La insignia de un tour se otorga automáticamente cuando un piloto completa todos los tramos requeridos de un tour que tiene una insignia configurada; no se crea ni se otorga desde Recompensas.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Gestionar flota" icon="plane" href="/es/virtual-airlines/manage-fleet">
+    Arrienda, configura, posiciona y supervisa aeronaves.
+  </Card>
+  <Card title="Gestionar tours" icon="map" href="/es/virtual-airlines/manage-tours">
+    Crea y publica tours de varios tramos.
+  </Card>
+  <Card title="Premios" icon="award" href="/es/virtual-airlines/airline-awards">
+    Premios de la aerolínea e insignias de tours.
+  </Card>
+</CardGroup>

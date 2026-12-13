@@ -1,11 +1,11 @@
 ---
 title: Despacho de companhias aéreas virtuais
 description: Monte e reserve uma operação de companhia aérea virtual.
+icon: "clipboard-list"
+sidebarTitle: "Despacho"
 ---
 
-# Despacho
-
-Use o Despacho de VA para transformar uma oportunidade de companhia aérea, um evento, um fretamento ou um trecho de tour em um voo reservável. O Despacho guia você pelo tipo de operação, companhia aérea, rota, aeronave e carga antes de colocar o voo em [Meus voos](./my-flights).
+Use o Despacho de VA para transformar uma oportunidade de companhia aérea, um evento, um fretamento ou um trecho de tour em um voo reservável. O Despacho guia você pelo tipo de operação, companhia aérea, rota, aeronave e carga antes de colocar o voo em [Meus voos](/pt-BR/virtual-airlines/my-flights).
 
 O Despacho também é o ponto de verificação comercial antes do voo. A cotação combina demanda de mercado finita, preço e reputação da companhia, frequência do serviço, capacidade da aeronave, condição e limites de peso. Isso não é a mesma coisa que o número máximo de assentos ou o peso máximo de carga da aeronave.
 
@@ -26,15 +26,35 @@ A origem pode travar algumas escolhas. Por exemplo, um trecho de evento ou de to
 
 ## Reservar um voo
 
-1. Abra o Despacho pela navegação de VA ou a partir de um trecho de evento, fretamento ou tour.
-2. Escolha o tipo de operação.
-3. Selecione a companhia aérea, se houver mais de uma participação ativa disponível.
-4. Escolha uma rota elegível ou confirme a rota fornecida pela atividade.
-5. Selecione uma aeronave disponível, em condições de uso, posicionada corretamente e permitida para a operação.
-6. Revise a carga de passageiros ou de carga e os valores cotados.
-7. Escolha um sufixo de número de voo, quando necessário.
-8. Selecione **Reservar**.
-9. Abra Meus voos para revisar a nova operação.
+<Steps>
+  <Step title="Abra o Despacho">
+    Abra o Despacho pela navegação de VA ou a partir de um trecho de evento, fretamento ou tour.
+  </Step>
+  <Step title="Escolha o tipo de operação">
+    Escolha o tipo de operação.
+  </Step>
+  <Step title="Selecione a companhia">
+    Selecione a companhia aérea, se houver mais de uma participação ativa disponível.
+  </Step>
+  <Step title="Escolha a rota">
+    Escolha uma rota elegível ou confirme a rota fornecida pela atividade.
+  </Step>
+  <Step title="Selecione uma aeronave">
+    Selecione uma aeronave disponível, em condições de uso, posicionada corretamente e permitida para a operação.
+  </Step>
+  <Step title="Revise a carga">
+    Revise a carga de passageiros ou de carga e os valores cotados.
+  </Step>
+  <Step title="Defina o número do voo">
+    Escolha um sufixo de número de voo, quando necessário.
+  </Step>
+  <Step title="Reserve">
+    Selecione **Reservar**.
+  </Step>
+  <Step title="Confira Meus voos">
+    Abra Meus voos para revisar a nova operação.
+  </Step>
+</Steps>
 
 A cotação pode incluir passageiros, carga, pesos de carga paga, combustível, peso sem combustível e peso na decolagem. Revise o resumo final da reserva antes de sair do Despacho.
 
@@ -53,13 +73,15 @@ Para operações compatíveis, o agendador pode criar um padrão como **Aleatór
 - Você pode manter até cinco predefinições.
 - O sufixo do número de voo tem de um a quatro caracteres.
 
+<Note>
 A prévia da cotação e a reserva final podem usar limites de segurança diferentes. Considere o resultado final da reserva como o definitivo.
+</Note>
 
 ## Por que a reserva pode estar indisponível
 
 A reserva exige uma participação ativa em companhia aérea e a capacidade de voo necessária. Ela também pode ser bloqueada quando não há aeronave elegível, quando a aeronave está em manutenção ou no aeroporto errado, quando a rota está fora da rede da companhia, ou quando outra reserva ativa entra em conflito com a operação.
 
-Uma aeronave indisponível mostra o motivo real, como uma retenção por queda, um voo interrompido, manutenção vencida ou uma reserva feita por outro piloto, junto com o horário em que ela será liberada, quando a retenção terminar sozinha. Uma aeronave no aeroporto errado mostra **Estacionada em X; este voo parte de Y**. Veja [Gerenciar frota](./manage-fleet) para todos os motivos.
+Uma aeronave indisponível mostra o motivo real, como uma retenção por queda, um voo interrompido, manutenção vencida ou uma reserva feita por outro piloto, junto com o horário em que ela será liberada, quando a retenção terminar sozinha. Uma aeronave no aeroporto errado mostra **Estacionada em X; este voo parte de Y**. Veja [Gerenciar frota](/pt-BR/virtual-airlines/manage-fleet) para todos os motivos.
 
 Algumas companhias limitam quantos voos livres cada piloto pode fazer por mês. Nesse caso, o Despacho mostra quantos restam, por exemplo **Restam 3 de 5 voos livres de passageiros este mês**. Quando não restar nenhum, programados, tours, eventos, fretamentos, a Copa Semanal e os duelos continuam abertos, e a contagem é reiniciada no dia 1º (UTC). Patentes sêniores podem não ter limite.
 
@@ -67,8 +89,17 @@ Gestores podem restringir aeroportos. Um aeroporto pode estar **fechado** para p
 
 Quando a companhia permite que Voos Livres comecem em qualquer lugar sem mover a aeronave, um Voo Livre deixa a aeronave estacionada onde ela estava. Voos programados só poderão usá-la a partir desse aeroporto.
 
+<Tip>
 Use **Tentar novamente**, **Atualizar manifesto** ou **Limpar filtros** quando esses controles estiverem disponíveis. Se um voo foi reservado com sucesso, mas não aparece de imediato, abra Meus voos e recarregue a página antes de tentar reservar de novo, para não criar uma duplicata.
+</Tip>
 
 ## Como ler a cotação
 
-Leia [Economia e preço das passagens em companhias aéreas virtuais](./economy-and-pricing) para entender por que um preço menor pode atrair mais demanda, mas render menos por cliente. Leia [Do despacho à liquidação](./flight-lifecycle) para ver como esta prévia se torna uma reserva registrada e, depois, um resultado financeiro validado.
+<CardGroup cols={2}>
+  <Card title="Economia e preço das passagens em companhias aéreas virtuais" icon="coins" href="/pt-BR/virtual-airlines/economy-and-pricing">
+    Por que um preço menor pode atrair mais demanda, mas render menos por cliente.
+  </Card>
+  <Card title="Do despacho à liquidação" icon="route" href="/pt-BR/virtual-airlines/flight-lifecycle">
+    Como esta prévia vira um registro reservado e depois um resultado financeiro validado.
+  </Card>
+</CardGroup>

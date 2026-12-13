@@ -1,6 +1,8 @@
 ---
 title: "Manual Flights"
 description: "Build premium Free Flight operations with custom route, airline, aircraft, and flight number."
+icon: "pencil-line"
+sidebarTitle: "Manual flights"
 ---
 
 Manual Flights is a premium Free Flight feature.
@@ -21,25 +23,47 @@ Use Manual Flights when:
 - You want to choose from the full aircraft catalog.
 - You do not want to wait for a route to be added to Schedules.
 
+<Warning>
 Do not submit non-roster airlines through Schedules suggestions. Premium users should use Manual Flights for those operations.
+</Warning>
 
 ## Access
 
-Manual Flights requires Captain.
-
-Free users see a premium-required screen.
+<Info>
+Manual Flights requires Captain. Free users see a premium-required screen. See [Pricing and Plans](/pricing-plans).
+</Info>
 
 ## Manual Flight step-by-step
 
-1. Open Manual Flight.
-2. Select a carrier.
-3. Select origin airport.
-4. Select destination airport.
-5. Select aircraft.
-6. Set the flight number.
-7. Review the route preview.
-8. Click Book.
-9. Open My Flights to start the booking.
+<Steps>
+  <Step title="Open Manual Flight">
+    Open Manual Flight.
+  </Step>
+  <Step title="Select a carrier">
+    Select a carrier. See [Carrier selection](#carrier-selection).
+  </Step>
+  <Step title="Select the origin airport">
+    Select the origin airport.
+  </Step>
+  <Step title="Select the destination airport">
+    Select the destination airport.
+  </Step>
+  <Step title="Select the aircraft">
+    Select the aircraft.
+  </Step>
+  <Step title="Set the flight number">
+    Set the flight number.
+  </Step>
+  <Step title="Review the route preview">
+    Review the route preview.
+  </Step>
+  <Step title="Book">
+    Click Book.
+  </Step>
+  <Step title="Start it from My Flights">
+    Open [My Flights](/my-flights) to start the booking.
+  </Step>
+</Steps>
 
 ## Carrier selection
 
@@ -93,7 +117,9 @@ The preview can show:
 - Aircraft compatibility warnings.
 - Airport or route warnings.
 
+<Tip>
 Review warnings before booking.
+</Tip>
 
 ## Booking result
 
@@ -103,7 +129,9 @@ When you book a Manual Flight:
 - The booking appears in My Flights.
 - You start and complete it like other Free Flight bookings.
 
+<Note>
 Manual Flights are separate from Schedules. They do not add the airline or route to the official schedule database.
+</Note>
 
 ## Manual Flights vs route suggestions
 
@@ -120,3 +148,20 @@ Manual Flights are separate from Schedules. They do not add the airline or route
 - Forgetting that Manual Flights require premium access.
 - Selecting the wrong callsign prefix when an airline has aliases.
 - Booking before reviewing aircraft or airport warnings.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Schedules" icon="list-filter" href="/schedules">
+    Book routes from the official schedule database.
+  </Card>
+  <Card title="Historical Routes" icon="history" href="/historical-routes">
+    Fly older and retired operations.
+  </Card>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Start and manage your bookings.
+  </Card>
+  <Card title="Pricing and Plans" icon="credit-card" href="/pricing-plans">
+    See what Captain unlocks.
+  </Card>
+</CardGroup>

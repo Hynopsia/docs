@@ -1,6 +1,8 @@
 ---
 title: "Kabinendurchsagen"
 description: "Richte automatische Kabinendurchsagen ein, erstelle eigene Soundpakete und steuere die Wiedergabe über die Seitenleiste von Aktiver Flug."
+icon: "megaphone"
+sidebarTitle: "Kabinendurchsagen"
 ---
 
 Kabinendurchsagen ist eine Desktop-Funktion, die während eines verfolgten Flugs Durchsagen im Stil einer Airline abspielt. FlyHub beobachtet deinen aktiven Flug, die Simulatortelemetrie, das gewählte Flugzeug, den Airline-Code, die Betriebsart, den GSX-Status (sofern verfügbar) und deine Durchsage-Einstellungen, um zu entscheiden, was als Nächstes läuft.
@@ -27,7 +29,9 @@ Unterstützte Audioformate:
 | `.wav` | Unterstützt. Größere Dateien brauchen mehr Speicherplatz. |
 | `.mp3` | Vom Desktop-Audioplayer unterstützt. |
 
+<Note>
 FlyHub ignoriert Dateien, die nicht unterstützt werden, zu groß sind, außerhalb des gewählten Ordners liegen oder nicht nach einem bekannten Durchsagenamen benannt sind. Jede Audiodatei darf höchstens 50 MB groß sein.
+</Note>
 
 ## Durchsagen aktivieren
 
@@ -37,21 +41,35 @@ Stelle zuerst sicher, dass Kabinendurchsagen in den App-Einstellungen aktiviert 
   ![Einstellungen Durchsagen](/images/settings-announcements.png)
 </Frame>
 
-1. Öffne FlyHub Desktop.
-2. Starte oder öffne einen aktiven Flug.
-3. Öffne die rechte Seitenleiste auf der Seite Aktiver Flug.
-4. Öffne das Panel Kabinendurchsagen.
-   <Frame>
-     ![Overlay 3](/images/overlay-3.png)
-   </Frame>
-5. Aktiviere Kabinendurchsagen.
-   <Frame>
-     ![Overlay 4](/images/overlay-4.png)
-   </Frame>
-6. Öffne den Tab Dateien und wähle deinen Hauptordner für Durchsagen, wenn du ein eigenes Paket nutzt.
-7. Öffne den Tab Audio und wähle Ausgabegerät und Lautstärke.
+<Steps>
+  <Step title="Aktiven Flug öffnen">
+    Öffne FlyHub Desktop und starte oder öffne einen aktiven Flug.
+  </Step>
+  <Step title="Panel Kabinendurchsagen öffnen">
+    Öffne die rechte Seitenleiste auf der Seite Aktiver Flug und dann das Panel Kabinendurchsagen.
 
+    <Frame>
+      ![Overlay 3](/images/overlay-3.png)
+    </Frame>
+  </Step>
+  <Step title="Kabinendurchsagen aktivieren">
+    Aktiviere Kabinendurchsagen.
+
+    <Frame>
+      ![Overlay 4](/images/overlay-4.png)
+    </Frame>
+  </Step>
+  <Step title="Paketordner wählen">
+    Öffne den Tab Dateien und wähle deinen Hauptordner für Durchsagen, wenn du ein eigenes Paket nutzt.
+  </Step>
+  <Step title="Audioausgabe wählen">
+    Öffne den Tab Audio und wähle Ausgabegerät und Lautstärke.
+  </Step>
+</Steps>
+
+<Info>
 Ist kein eigener Ordner gewählt, nutzt FlyHub den mitgelieferten Durchsagen-Ordner.
+</Info>
 
 ## Overlay-Nutzung
 
@@ -59,13 +77,27 @@ Kabinendurchsagen lassen sich während des Flugs über die Seitenleiste von Akti
 
 Empfohlener Ablauf:
 
-1. Starte den aktiven Flug in FlyHub Desktop.
-2. Öffne das Simulator-Overlay, wenn du es für die Statusanzeige im Simulator nutzt.
-3. Lass Kabinendurchsagen in der Seitenleiste von Aktiver Flug aktiviert.
-4. Nutze die Seitenleiste, um Pakete zu wechseln, Phasen zu erzwingen, Dateien vorab anzuhören oder die Wiedergabe zu stoppen.
-5. Nutze das Overlay zur reinen Beobachtung während des Flugs.
+<Steps>
+  <Step title="Aktiven Flug starten">
+    Starte den aktiven Flug in FlyHub Desktop.
+  </Step>
+  <Step title="Overlay öffnen">
+    Öffne das Simulator-Overlay, wenn du es für die Statusanzeige im Simulator nutzt.
+  </Step>
+  <Step title="Durchsagen aktiviert lassen">
+    Lass Kabinendurchsagen in der Seitenleiste von Aktiver Flug aktiviert.
+  </Step>
+  <Step title="In der Seitenleiste anpassen">
+    Nutze die Seitenleiste, um Pakete zu wechseln, Phasen zu erzwingen, Dateien vorab anzuhören oder die Wiedergabe zu stoppen.
+  </Step>
+  <Step title="Im Overlay beobachten">
+    Nutze das Overlay zur reinen Beobachtung während des Flugs.
+  </Step>
+</Steps>
 
+<Note>
 Das Overlay ersetzt die Seitenleiste für Durchsagen nicht. In der Seitenleiste liegen das Scannen der Dateien, die Gerätewahl, die manuelle Wiedergabe, die Schalter je Durchsage, die Feinabstimmung und die GSX-Einstellungen.
+</Note>
 
 Die grundlegende Wiedergabe kannst du im Overlay steuern.
 
@@ -121,7 +153,9 @@ GSX ersetzt die normale Flug-Logik nicht. Es liefert FlyHub stärkere Signale f�
 
 X-Plane hat kein GSX-Äquivalent.
 
+<Tip>
 Manche Flugzeuge stellen keine verlässlichen Licht- oder kabinenspezifischen Datarefs bereit. Startet das automatische Boarding in X-Plane nicht, nutze die manuellen Steuerelemente in der Seitenleiste für Kabinendurchsagen.
+</Tip>
 
 ## Seitenleiste von Aktiver Flug
 
@@ -143,7 +177,9 @@ Nutze Status, um die aktuelle Durchsagen-Sitzung zu sehen und zu steuern.
 | Wartet auf | Zeigt, warum die nächste automatische Durchsage noch nicht ausgelöst wurde. |
 | Demnächst | Zeigt bevorstehende und übersprungene Durchsagen. |
 
+<Tip>
 Nutze die manuellen Phasen-Steuerelemente, wenn Telemetrie oder flugzeugspezifische Daten unvollständig sind.
+</Tip>
 
 ### Tab Audio
 
@@ -263,29 +299,33 @@ Wähle den Ordner, der die Pakete enthält, die FlyHub scannen soll.
 
 Gute Auswahlen:
 
-```text
+<CodeGroup>
+```text Announcements
 Announcements/
   PAX/
   AAL/
   UAE_Cargo/
 ```
 
-```text
+```text My FlyHub Cabin Packs
 My FlyHub Cabin Packs/
   PAX/
   VIP/
   DAL/
 ```
 
-```text
+```text Simple Pack
 Simple Pack/
   BoardingWelcome.ogg
   SafetyBriefing.ogg
 ```
+</CodeGroup>
 
 Wenn dein Download dem Fenix-artigen Muster `Beliebiger Ordnername/Announcements/AIRLINE` folgt, wähle den Ordner `Announcements`.
 
+<Warning>
 Wähle keinen Ordner, der eine Ebene zu hoch liegt, es sei denn, FlyHub soll alles darunter scannen.
+</Warning>
 
 ### Empfohlenes Layout
 
@@ -371,7 +411,9 @@ Wird keine passende Datei gefunden, überspringt FlyHub diese Durchsage.
 
 Beispiel: Ein Passagierflug von Emirates mit installierten `UAE_PAX`, `UAE` und `PAX` nutzt zuerst `UAE_PAX`, dann `UAE`, dann `PAX`.
 
+<Note>
 Beispiel: Ein Frachtflug von Emirates mit installierten `UAE_Cargo`, `UAE`, `PAX` und `Cargo` nutzt zuerst `UAE_Cargo`, dann `Cargo`. Er nutzt nicht automatisch `UAE` oder `PAX`, weil angenommen wird, dass diese Pakete Passagier-Kabinensprache enthalten. Willst du diese Audios trotzdem für den Flug, wähle das Paket manuell.
+</Note>
 
 ### Quellen des Flugkontexts
 
@@ -635,16 +677,29 @@ Die Auswahl einer manuellen Phase markiert frühere Durchsagen als abgeschlossen
 
 ## Ein Paket erstellen
 
-1. Erstelle oder wähle einen Hauptordner. `Announcements` ist üblich, der Ordner kann aber jeden Namen haben.
-2. Lege darin einen Ordner für dein Paket an, etwa `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX` oder `UAE_Cargo`.
-3. Füge Dateien mit den exakten Durchsagenamen aus der Tabelle oben hinzu.
-4. Nutze `.ogg`, `.wav` oder `.mp3`.
-5. Halte jede Datei unter 50 MB.
-6. Öffne Aktiver Flug \> Kabinendurchsagen \> Dateien.
-7. Wähle den Hauptordner, der deine Paketordner enthält.
-8. Klicke auf Neu scannen.
-9. Nutze Vorschau, um Dateien zu testen.
-10. Wähle das Paket im Tab Durchsagen oder lass die automatische Auswahl aktiviert.
+<Steps>
+  <Step title="Hauptordner anlegen">
+    Erstelle oder wähle einen Hauptordner. `Announcements` ist üblich, der Ordner kann aber jeden Namen haben.
+  </Step>
+  <Step title="Paketordner anlegen">
+    Lege darin einen Ordner für dein Paket an, etwa `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX` oder `UAE_Cargo`.
+  </Step>
+  <Step title="Audiodateien hinzufügen">
+    Füge Dateien mit den exakten Durchsagenamen aus der Tabelle oben hinzu. Nutze `.ogg`, `.wav` oder `.mp3` und halte jede Datei unter 50 MB.
+  </Step>
+  <Step title="Tab Dateien öffnen">
+    Öffne Aktiver Flug \> Kabinendurchsagen \> Dateien.
+  </Step>
+  <Step title="Hauptordner wählen und neu scannen">
+    Wähle den Hauptordner, der deine Paketordner enthält, und klicke dann auf Neu scannen.
+  </Step>
+  <Step title="Dateien anhören">
+    Nutze Vorschau, um Dateien zu testen.
+  </Step>
+  <Step title="Paket wählen">
+    Wähle das Paket im Tab Durchsagen oder lass die automatische Auswahl aktiviert.
+  </Step>
+</Steps>
 
 Für ein einfaches persönliches Paket kannst du die Paketordner weglassen und die Dateien direkt in den gewählten Hauptordner legen:
 
@@ -657,9 +712,8 @@ My Cabin Pack/
 
 Für wiederverwendbare Pakete sind Ordner besser, weil FlyHub sie automatisch zuordnen kann.
 
-Minimales sinnvolles Paket:
-
-```text
+<CodeGroup>
+```text Minimales sinnvolles Paket
 Announcements/
   PAX/
     BoardingWelcome.ogg
@@ -668,9 +722,7 @@ Announcements/
     DisembarkStarted.ogg
 ```
 
-Passagier-Airline-Paket:
-
-```text
+```text Passagier-Airline-Paket
 Announcements/
   AAL_PAX/
     BoardingWelcome.ogg
@@ -687,9 +739,7 @@ Announcements/
     DisembarkStarted.ogg
 ```
 
-Frachtpaket:
-
-```text
+```text Frachtpaket
 Announcements/
   FDX_Cargo/
     BoardingWelcome.ogg
@@ -699,6 +749,7 @@ Announcements/
     AfterLanding.ogg
     DisarmDoors.ogg
 ```
+</CodeGroup>
 
 ## Fehlerbehebung
 
@@ -726,3 +777,14 @@ Announcements/
 - Halte Dateinamen einfach und exakt.
 - Bevorzuge `.ogg`-Dateien, die als echtes Ogg/Vorbis-Audio kodiert sind.
 - Nutze `[mute]` bewusst, wenn ein Fracht- oder VIP-Paket ein Ereignis unterdrücken soll, das in diesem Betrieb unrealistisch klingen würde.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Aktiver Flug" icon="plane-takeoff" href="/de/active-flight">
+    Die Seite mit der Seitenleiste für Kabinendurchsagen.
+  </Card>
+  <Card title="Simulator-Overlay" icon="layers" href="/de/simulator-overlay">
+    Schnelle Wiedergabe-Steuerung im Simulator.
+  </Card>
+</CardGroup>

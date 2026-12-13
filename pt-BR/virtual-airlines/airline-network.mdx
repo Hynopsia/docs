@@ -1,9 +1,9 @@
 ---
 title: Rede do perfil da companhia
 description: Explore os aeroportos, as rotas abertas e a frota posicionada de uma companhia.
+icon: "route"
+sidebarTitle: "Rede"
 ---
-
-# Perfil da companhia: Rede
 
 A aba **Rede** é um mapa visual e somente leitura da rede operacional da companhia. Ele mostra os aeroportos que o FlyHub consegue posicionar no mapa, as conexões abertas e as aeronaves posicionadas nesses aeroportos.
 
@@ -19,14 +19,28 @@ O mapa pode marcar a **Base principal**, o **Hub** e o código curto da própria
 
 ## Explorando um aeroporto
 
-1. Pesquise por código do aeroporto, nome, município, país, matrícula da aeronave, tipo de aeronave ou nome da aeronave.
-2. Selecione uma estação na lista ou um marcador no mapa.
-3. Revise os detalhes do aeroporto, as conexões e as aeronaves posicionadas ali no momento.
-4. Selecione uma conexão para focar no aeroporto oposto.
-5. Use **Rotas** para mostrar ou ocultar as linhas de rota e **Frota** para controlar os detalhes das aeronaves no mapa.
-6. Use **Ajustar rede** para voltar à visão completa da rede.
+<Steps>
+  <Step title="Pesquise">
+    Pesquise por código do aeroporto, nome, município, país, matrícula da aeronave, tipo de aeronave ou nome da aeronave.
+  </Step>
+  <Step title="Selecione uma estação">
+    Selecione uma estação na lista ou um marcador no mapa.
+  </Step>
+  <Step title="Revise o aeroporto">
+    Revise os detalhes do aeroporto, as conexões e as aeronaves posicionadas ali no momento.
+  </Step>
+  <Step title="Siga uma conexão">
+    Selecione uma conexão para focar no aeroporto oposto.
+  </Step>
+  <Step title="Ajuste o mapa">
+    Use **Rotas** para mostrar ou ocultar as linhas de rota e **Frota** para controlar os detalhes das aeronaves no mapa.
+  </Step>
+  <Step title="Redefina a visão">
+    Use **Ajustar rede** para voltar à visão completa da rede.
+  </Step>
+</Steps>
 
-Esta aba não cria, edita, suspende, importa nem reserva rotas. Selecione o [Despacho](./dispatch) quando quiser operar um voo.
+Esta aba não cria, edita, suspende, importa nem reserva rotas. Selecione o [Despacho](/pt-BR/virtual-airlines/dispatch) quando quiser operar um voo.
 
 ## Grupos e visibilidade
 
@@ -37,3 +51,17 @@ O perfil de um grupo pode agregar rotas das companhias operadoras, usando a rede
 Se a companhia não tiver aeroportos da rede que possam ser mapeados, a página explica que os aeroportos adicionados na gestão vão aparecer aqui. Se um aeroporto não tiver aeronaves nem conexões abertas, o painel de detalhes informa isso. Se a pesquisa não encontrar nada, limpe a pesquisa.
 
 O mapa público é um resumo da rede da companhia. Se o perfil não carregar, volte para **Minhas companhias** ou recarregue a página.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Despacho de companhias aéreas virtuais" icon="send" href="/pt-BR/virtual-airlines/dispatch">
+    Escolha uma operação da companhia, aeronave, rota e carga.
+  </Card>
+  <Card title="Rede da companhia" icon="route" href="/pt-BR/virtual-airlines/manage-network">
+    Crie e gerencie os horários das rotas.
+  </Card>
+  <Card title="Visão geral do perfil da companhia" icon="building-2" href="/pt-BR/virtual-airlines/airline-overview">
+    A página pública de uma companhia.
+  </Card>
+</CardGroup>

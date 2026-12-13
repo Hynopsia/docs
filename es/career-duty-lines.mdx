@@ -1,6 +1,8 @@
 ---
 title: Líneas de servicio en Carrera
 description: Reserva de 2 a 4 vuelos conectados, sigue tu próximo paso y gana un bono al completar la línea.
+icon: "calendar-range"
+sidebarTitle: "Líneas de servicio"
 ---
 
 Una **línea de servicio** es un conjunto opcional de **2 a 4 vuelos** dentro del Despacho de Carrera. Elige una ruta que te guste, reserva todos sus vuelos juntos y vuélalos en orden. Cada vuelo terminado paga el salario normal. Completa la línea completa para ganar **un bono extra en efectivo**.
@@ -9,20 +11,38 @@ Las líneas cortas se pueden volar en una sola sesión. Las líneas más largas 
 
 ## Elige una línea
 
-1. Abre **Carrera → Despacho** y activa **Línea de servicio**.
-2. Elige **2, 3 o 4 vuelos** y **Continua** o **Regreso a la base**.
-3. Elige una aeronave que puedas volar para tu aerolínea. Agrega filtros de aeropuerto o de ruta si quieres.
-4. Elige **Cómoda** o **Ajustada**. Puedes fijar un máximo de **4, 6 u 8 horas**, o elegir **Cualquier duración** para rutas más largas.
-5. Selecciona **Generar línea de servicio**. Si no te gusta la ruta, genera otra. No se inicia nada hasta que reserves.
+<Steps>
+  <Step title="Activa Línea de servicio">
+    Abre **Carrera → Despacho** y activa **Línea de servicio**.
+  </Step>
+  <Step title="Elige la forma">
+    Elige **2, 3 o 4 vuelos** y **Continua** o **Regreso a la base**.
+  </Step>
+  <Step title="Elige una aeronave">
+    Elige una aeronave que puedas volar para tu aerolínea. Agrega filtros de aeropuerto o de ruta si quieres.
+  </Step>
+  <Step title="Define el ritmo">
+    Elige **Cómoda** o **Ajustada**. Puedes fijar un máximo de **4, 6 u 8 horas**, o elegir **Cualquier duración** para rutas más largas.
+  </Step>
+  <Step title="Genera la línea">
+    Selecciona **Generar línea de servicio**. Si no te gusta la ruta, genera otra. No se inicia nada hasta que reserves.
+  </Step>
+</Steps>
 
-El primer vuelo sale desde tu **aeropuerto actual de Carrera**. **Regreso a la base** termina la línea en tu base de Carrera. Si ya estás en tu base, la línea vuelve allí. Si estás fuera, termina en tu base, lo que además completa tu [viaje](/es/career-base-location). Cuando toca volver a casa, cada línea se planifica para terminar en tu base. Una oferta dura **10 minutos**. Revisa su ruta, sus paradas de descanso, sus horarios y su recompensa antes de seleccionar **Reservar servicio · iniciar reloj**.
+El primer vuelo sale de tu **aeropuerto actual de Carrera**. **Volver a base** termina la línea en tu base de Carrera. Si ya estás en tu base, la línea vuelve ahí. Si estás fuera, termina en tu base, lo que también cierra tu [viaje](/es/career-base-location#viajes). Cuando toca volver a base, todas las líneas se planifican para terminar en tu base.
+
+<Note>
+Una oferta dura **10 minutos**. Revisa su ruta, paradas de descanso, horarios y recompensa antes de seleccionar **Reservar servicio · iniciar reloj**.
+</Note>
 
 | Ritmo | Efectivo extra | Tiempo en tierra y margen de llegada |
 | --- | --- | --- |
 | **Cómoda** | Hasta **25%** del pago de vuelo elegible | Giros de **40 minutos** (**70** para aeronaves más grandes) y **20 minutos** al final. |
 | **Ajustada** | Hasta **30%** del pago de vuelo elegible | Giros de **30 minutos** (**55** para aeronaves más grandes) y **10 minutos** al final. |
 
+<Tip>
 El límite de tiempo es un **máximo**, no una meta. Si nada encaja, prueba con menos vuelos, otra aeronave, filtros más amplios o **Cualquier duración**.
+</Tip>
 
 ## Cuándo empieza el reloj
 
@@ -36,7 +56,11 @@ La pantalla de reserva muestra fechas y horas en UTC (Zulu). Una **~** en una pa
 
 Los tiempos de vuelo incluyen margen extra para rodaje, ruteo y cambios de viento típicos. Tu plan de SimBrief puede seguir siendo diferente: compara su **tiempo de bloque de OUT a IN** con la línea de servicio antes de empezar. La línea registra tus horas reales de empuje y de estacionamiento.
 
-Al reservar, los vuelos van directo a **Mis vuelos**. No necesitas archivarlos ni bloquearlos en el Calendario. Reservar también inicia un reloj real: cerrar FlyHub o pausar el simulador no lo detiene.
+Reservar envía los vuelos directo a **Mis vuelos**. No necesitas registrarlos ni bloquearlos en el Calendario.
+
+<Warning>
+Reservar inicia un reloj real: cerrar FlyHub o pausar el simulador no lo detiene.
+</Warning>
 
 ## Entre vuelos: giro o descanso
 
@@ -71,7 +95,11 @@ Estaciona y completa el último vuelo de la parte. Tu **ventana de regreso de 48
 
 Normalmente, descansa al menos **12 horas reales**. También debes estar **Apto para el servicio** en Carrera. Si usaste una velocidad de simulación más rápida, el descanso mínimo que se muestra después del aterrizaje puede ser más corto; el plazo de regreso de 48 horas y la verificación de Apto para el servicio siguen aplicando. Respeta el momento **más tardío** entre el fin del descanso y el momento de Apto para el servicio que aparece en **Qué hacer ahora**.
 
-Vuelve e inicia el siguiente vuelo antes de **Iniciar el siguiente vuelo antes de**. FlyHub entonces fija las horas de salida y de llegada de esa parte. Si pierdes la ventana de 48 horas, la línea termina, se eliminan los vuelos no volados, pierdes el bono y la reputación baja **0.20**. El pago por los vuelos ya terminados sigue siendo tuyo.
+Vuelve e inicia el siguiente vuelo antes de **Inicia el siguiente vuelo antes de**. FlyHub fija entonces la salida y el fin de esa parte.
+
+<Warning>
+Si te pasas de la ventana de 48 horas, la línea termina, los vuelos sin volar se eliminan, pierdes el bono y la reputación baja **0.20**. El pago de los vuelos que ya terminaste sigue siendo tuyo.
+</Warning>
 
 Las líneas de servicio de largo recorrido deben reservarse mientras estás **Apto para el servicio**, porque reservar inicia el primer reloj. Si la pantalla de reserva te pide descansar primero, revisa tu condición en Carrera y reserva una oferta nueva cuando estés listo.
 
@@ -116,12 +144,26 @@ Después de la verificación, Mis vuelos muestra el resultado, las horas UTC reg
 
 ## Si no puedes continuar
 
+<Tip>
 Usa **Terminar servicio antes** en el panel de Línea de servicio antes de perder una ventana de inicio. Libera los vuelos no volados. Conservas el pago de los vuelos completados, **sin bono de Línea de servicio y sin pérdida de reputación**. Termina o reinicia cualquier vuelo que ya esté activo antes de terminar la línea.
+</Tip>
 
 ## Guías relacionadas
 
-- [Despacho de Carrera](/es/career-dispatch): otras formas de obtener vuelos de Carrera.
-- [Mis vuelos y Vuelo activo en Carrera](/es/career-my-flights): iniciar, seguir y completar vuelos.
-- [Calendario de Carrera](/es/career-calendar): ver tu programación de Carrera.
-- [Fatiga en Carrera](/es/career-fatigue): entender Apto para el servicio y la recuperación.
-- [Modo manual y sin conexión](/es/manual-mode): volar con check-ins sin conexión.
+<CardGroup cols={2}>
+  <Card title="Despacho de Carrera" icon="clipboard-list" href="/es/career-dispatch">
+    Otras formas de conseguir vuelos de Carrera.
+  </Card>
+  <Card title="Mis vuelos y vuelo activo en Carrera" icon="plane" href="/es/career-my-flights">
+    Inicia, sigue y completa vuelos.
+  </Card>
+  <Card title="Calendario de Carrera" icon="calendar-days" href="/es/career-calendar">
+    Consulta tu horario de Carrera.
+  </Card>
+  <Card title="Fatiga en Carrera" icon="battery-low" href="/es/career-fatigue">
+    Entiende Apto para el servicio y la recuperación.
+  </Card>
+  <Card title="Modo manual y sin conexión" icon="keyboard" href="/es/manual-mode">
+    Vuela con check-ins sin conexión.
+  </Card>
+</CardGroup>

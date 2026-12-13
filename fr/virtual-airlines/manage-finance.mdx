@@ -1,17 +1,25 @@
 ---
 title: Gérer les finances de la compagnie
 description: Consulter la position de trésorerie, les résultats mensuels, les vols payés, les coûts fixes, le seuil de rentabilité et l'historique des transactions d'une compagnie virtuelle.
+icon: "landmark"
+sidebarTitle: "Finances"
 ---
-
-# Gérer la compagnie : Finances
 
 **Finances** est une vue en lecture seule de la trésorerie de votre compagnie, de ses résultats de vol, de ses engagements récurrents, de ses prévisions et de son historique de transactions. Elle ne propose aucun contrôle pour les paiements manuels, les ajustements ou les modifications de règlements.
 
 ## Ouvrir Finances
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Finances**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Finances">
+    Sélectionnez **Finances**.
+  </Step>
+</Steps>
 
 Finances est accessible aux membres actifs de la compagnie ou du groupe disposant de l'accès financier. Les propriétaires, les gestionnaires et le personnel financier y ont normalement accès. Les rôles Opérations, Flotte, Horaires, Pilotes, Réseau, Dispatcher et pilote seul n'y ont pas accès par défaut.
 
@@ -19,7 +27,7 @@ Finances est accessible aux membres actifs de la compagnie ou du groupe disposan
 
 L'en-tête affiche **Trésorerie disponible** ainsi que les **Revenus**, **Coûts** et **Net** du mois choisi, par exemple **Revenus · octobre 2026**. Le mois en cours est indiqué par **jusqu'à présent**. Choisissez un mois ou **Depuis le début** (jusqu'à 12 mois). Les valeurs sont exprimées en FH$.
 
-Lorsqu'un élément limite la compagnie, une ligne **Ce qui limite la compagnie aujourd'hui** indique de quoi il s'agit et propose un bouton vers la page qui permet de le corriger. C'est la même ligne que dans [Programmes](./manage-programs) et dans l'[Aperçu](./manage-overview) de gestion.
+Lorsqu'un élément limite la compagnie, une ligne **Ce qui limite la compagnie aujourd'hui** indique de quoi il s'agit et propose un bouton vers la page qui permet de le corriger. C'est la même ligne que dans [Programmes](/fr/virtual-airlines/manage-programs#durabilité) et dans l'[Aperçu](/fr/virtual-airlines/manage-overview) de gestion.
 
 Plus bas, **Mouvements de trésorerie** trace sur 30 jours l'argent entrant, l'argent sortant et le solde de trésorerie par jour UTC, ainsi que la destination des fonds.
 
@@ -31,11 +39,13 @@ La vue d'ensemble affiche également :
 - **La trésorerie tient**, **Coûts fixes par jour**, **Seuil de rentabilité** et les **Prévisions de trésorerie** dans le panneau latéral ;
 - ce que paie la compagnie : avions en location, stations d'aéroport, horaires, programmes et contrats de location.
 
+<Note>
 Les prévisions supposent que les 30 derniers jours de vols et les coûts fixes actuels restent identiques. Ce sont des estimations de planification, pas des revenus garantis.
+</Note>
 
 ### Chiffres communs avec Programmes
 
-Finances et [Programmes](./manage-programs) utilisent les mêmes chiffres sous les mêmes noms :
+Finances et [Programmes](/fr/virtual-airlines/manage-programs) utilisent les mêmes chiffres sous les mêmes noms :
 
 | Nom | Signification |
 | --- | --- |
@@ -60,9 +70,11 @@ Sous **Seuil de rentabilité**, Finances indique la marche à suivre : combien d
 
 Les coûts fixes correspondent à la location d'avions, aux stations et hubs d'aéroport, aux frais d'horaires et aux frais de programmes. Il n'existe aucun coût de personnel. Finances affiche ce qui est réellement facturé, après les réductions en veille, et lorsqu'un élément est en veille, il indique aussi le montant économisé et le plein tarif.
 
+<Warning>
 Ces coûts sont prélevés sur la trésorerie de la compagnie chaque nuit à **00 h 10 UTC**, même lorsque le solde est déjà négatif. Un horaire n'est facturé que les jours d'exploitation UTC. Lorsque les frais de location ou de station d'aéroport restent à facturer, la page affiche une estimation au plein tarif.
+</Warning>
 
-Tout élément inactif depuis 14 jours ou plus coûte moins cher tant qu'il ne vole pas à nouveau : les horaires et les stations d'aéroport paient 25 % (jamais l'aéroport d'attache), et les avions en location paient 40 %. Les stations d'aéroport ayant moins de 3 vols au départ ou à l'arrivée sur 30 jours paient 50 %. Elles peuvent quand même être exploitées. Voir [Tarification en veille](./manage-programs).
+Tout élément inactif depuis 14 jours ou plus coûte moins cher tant qu'il ne vole pas à nouveau : les horaires et les stations d'aéroport paient 25 % (jamais l'aéroport d'attache), et les avions en location paient 40 %. Les stations d'aéroport ayant moins de 3 vols au départ ou à l'arrivée sur 30 jours paient 50 %. Elles peuvent quand même être exploitées. Voir [Tarification en veille](/fr/virtual-airlines/manage-programs#tarification-en-veille).
 
 La maintenance réservée n'est pas un coût quotidien. Elle est payée une seule fois lorsqu'elle est effectuée, et Finances la répertorie dans les coûts fixes pour vous permettre de la planifier.
 
@@ -101,4 +113,11 @@ Si la page échoue toujours, rechargez l'espace de gestion et suivez l'instructi
 
 Finances indique où est passé l'argent de la compagnie ; elle ne détermine pas si une route est intéressante pour vous. Comparez le net de vol avec les coûts fixes par jour (locations, stations d'aéroport, frais d'horaires, frais de programmes), les ouvertures de routes et la réserve de 30 jours. Un vol rentable peut tout de même se trouver dans une compagnie qui perd de l'argent dans l'ensemble, lorsque ses engagements fixes sont trop lourds.
 
-Lisez [Économie et tarification des vols virtuels](./economy-and-pricing) avant d'interpréter un règlement, et [De la préparation au règlement](./flight-lifecycle) pour comprendre pourquoi la charge utile et le score finaux reconnus peuvent différer de l'estimation initiale du Dispatch.
+<CardGroup cols={2}>
+  <Card title="Économie et tarification" icon="coins" href="/fr/virtual-airlines/economy-and-pricing">
+    À lire avant d'interpréter un règlement.
+  </Card>
+  <Card title="Du Dispatch au règlement" icon="route" href="/fr/virtual-airlines/flight-lifecycle">
+    Pourquoi la charge utile et le score finaux reconnus peuvent différer de l'estimation initiale du Dispatch.
+  </Card>
+</CardGroup>

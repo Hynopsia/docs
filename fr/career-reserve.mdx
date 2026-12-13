@@ -1,6 +1,8 @@
 ---
 title: Réserve en Carrière
 description: Mettez-vous en réserve, attendez les Opérations ou demandez à être appelé, recevez les e-mails d'appel de réserve, et gérez les échéances et la paie de réserve.
+icon: "phone-call"
+sidebarTitle: "Service de réserve"
 ---
 
 La réserve est le service de disponibilité de la Carrière.
@@ -36,7 +38,9 @@ Vous pouvez passer en réserve pendant que des vols attendent dans Mes vols, par
 - Les Opérations ne vous appellent que pour un travail qui se termine avant votre prochain jour planifié et qui se termine à l'aéroport où décolle le premier vol de ce jour.
 - Un appel de réserve accepté passe en tête de Mes vols. Si votre planning a changé et que l'appel ne convient plus, vous ne pouvez pas l'accepter ; refusez-le et attendez le suivant.
 
+<Note>
 Les missions encore en attente dans le Calendrier gardent la réserve fermée tant que vous ne les avez pas verrouillées dans votre planning.
+</Note>
 
 ## Attendre ou demander à être appelé
 
@@ -50,7 +54,9 @@ Vous pouvez obtenir du travail de réserve de deux façons.
 - Si vous refusez l'appel, le laissez expirer, ou quittez la réserve avant d'avoir répondu, vous perdez le double de la fiabilité normale pour votre type de service.
 - Ensuite, vous ne pouvez plus vous faire appeler pendant 1 heure. Les Opérations peuvent toujours vous appeler.
 
+<Tip>
 Le bouton et le panneau de réserve affichent ces coûts avant votre choix. La demande d'appel est là pour lorsque vous voulez voler tout de suite. Si vous préférez rester réaliste, attendez simplement l'appel.
+</Tip>
 
 Voir [Fatigue en Carrière](/fr/career-fatigue) pour savoir comment la fatigue affecte votre score.
 
@@ -72,7 +78,9 @@ Les appels de réserve peuvent utiliser différents types de service :
 - Standard : préavis de réserve normal.
 - Prêt : réserve à court préavis.
 
+<Note>
 La réserve prête a la fenêtre de présentation la plus courte. Cette courte fenêtre est l'échéance pour vous présenter et commencer la mission, et non une obligation de terminer une route long-courrier dans cette même fenêtre.
+</Note>
 
 ## Échéances de réserve
 
@@ -92,9 +100,13 @@ Si vous acceptez un appel de réserve et commencez la première étape avant l'�
 
 Un vol de réserve actif ne doit pas être marqué comme manqué simplement parce que la fenêtre de présentation initiale expire pendant que vous volez encore.
 
+<Info>
 Exemple : si vous acceptez un appel de réserve Prêt avec une courte fenêtre de présentation, mais que la première étape est un vol de 12 heures, vous devez seulement commencer à l'heure. L'échéance d'achèvement de la route est prolongée selon le temps prévu pour voler sur la route acceptée.
+</Info>
 
+<Warning>
 FlyHub peut prolonger une échéance de réserve active en cours, par tranches limitées, pendant que vous volez encore, mais la prolongation est plafonnée. Un départ en retard peut malgré tout entraîner un manquement.
+</Warning>
 
 ## Paie de réserve
 
@@ -106,15 +118,26 @@ La paie de réserve est traitée par la paie de carrière. Voir [Paie et registr
 
 ## Comment passer en réserve
 
-1. Ouvrez le Mode Carrière.
-2. Allez dans Dispatch.
-3. Ouvrez Réserve.
-4. Examinez les conditions de disponibilité.
-5. Confirmez le service de réserve.
-6. Attendez l'appel des Opérations, ou choisissez **Me faire appeler maintenant**.
-7. Acceptez l'appel si la mission vous convient.
-8. Commencez avant l'échéance de présentation/début.
-9. Terminez la route avant l'échéance d'achèvement de la route.
+<Steps>
+  <Step title="Ouvrir Réserve dans le Dispatch">
+    Ouvrez le Mode Carrière, allez dans Dispatch et ouvrez Réserve.
+  </Step>
+  <Step title="Confirmer le service de réserve">
+    Examinez les conditions de disponibilité, puis confirmez le service de réserve.
+  </Step>
+  <Step title="Recevoir un appel">
+    Attendez l'appel des Opérations, ou choisissez **Me faire appeler maintenant**.
+  </Step>
+  <Step title="Accepter l'appel">
+    Acceptez l'appel si la mission vous convient.
+  </Step>
+  <Step title="Commencer à l'heure">
+    Commencez avant l'échéance de présentation/début.
+  </Step>
+  <Step title="Terminer la route">
+    Terminez la route avant l'échéance d'achèvement de la route.
+  </Step>
+</Steps>
 
 ## Ce que peuvent inclure les appels de réserve
 
@@ -182,6 +205,7 @@ La réserve ne convient pas lorsque :
 
 ## Erreurs courantes
 
+<Warning>
 - Confondre la fenêtre de réponse avec l'échéance d'achèvement.
 - Confondre la fenêtre de présentation Prêt avec le temps accordé pour terminer une route long-courrier.
 - Passer en réserve puis ignorer les notifications.
@@ -190,3 +214,21 @@ La réserve ne convient pas lorsque :
 - Demander à être appelé à répétition alors qu'on est déjà fatigué. Chaque présentation pressée ajoute de la fatigue.
 - Accepter un appel sans vérifier l'aéroport d'origine.
 - Manquer un jumpseat nécessaire avant le départ.
+</Warning>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Dispatch en Carrière" icon="radio-tower" href="/fr/career-dispatch">
+    Là où la réserve et les autres missions sont distribuées.
+  </Card>
+  <Card title="Fatigue en Carrière" icon="battery-low" href="/fr/career-fatigue">
+    Comment les présentations précipitées ou reposées changent votre fatigue.
+  </Card>
+  <Card title="Jumpseat de carrière" icon="armchair" href="/fr/career-jumpseat">
+    Rejoindre l'aéroport de départ d'un appel de réserve.
+  </Card>
+  <Card title="Paie et registre" icon="receipt" href="/fr/career-payroll-ledger">
+    Comment la paie de réserve arrive sur votre solde.
+  </Card>
+</CardGroup>

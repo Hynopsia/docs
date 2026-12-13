@@ -1,9 +1,9 @@
 ---
 title: Calendrier des Virtual Airlines
 description: Planifiez vos vols Virtual Airlines sur votre calendrier d'exploitation.
+icon: "calendar-days"
+sidebarTitle: "Calendrier"
 ---
-
-# Calendrier
 
 Le calendrier VA affiche votre propre planning Virtual Airlines. Utilisez-le pour placer les vols réservés éligibles sur des jours d'exploitation, consulter les vols précédents et ouvrir la vue carte de votre réseau prévu.
 
@@ -22,10 +22,20 @@ Utilisez les commandes d'historique pour afficher les 7 derniers jours, les 30 d
 
 ## Planifier un vol
 
-1. Trouvez un vol dans la liste des non planifiés.
-2. Faites-le glisser vers un jour d'exploitation, ou utilisez l'action de date disponible.
-3. Vérifiez la date UTC et la route.
-4. Ouvrez Mes vols lorsque vous êtes prêt à l'opérer.
+<Steps>
+  <Step title="Trouver le vol">
+    Trouvez un vol dans la liste des non planifiés.
+  </Step>
+  <Step title="Le placer">
+    Faites-le glisser vers un jour d'exploitation, ou utilisez l'action de date disponible.
+  </Step>
+  <Step title="Vérifier">
+    Vérifiez la date UTC et la route.
+  </Step>
+  <Step title="Voler">
+    Ouvrez Mes vols lorsque vous êtes prêt à l'opérer.
+  </Step>
+</Steps>
 
 Vous pouvez faire glisser un vol vers **Non planifiés** pour retirer sa date prévue. Les changements sont appliqués immédiatement dans le calendrier ; si l'enregistrement échoue, la position précédente est restaurée.
 
@@ -43,3 +53,17 @@ Vous pouvez faire glisser un vol vers **Non planifiés** pour retirer sa date pr
 Le calendrier peut être vide si vous n'avez aucun vol réservé ou aucun historique terminé sur la plage sélectionnée. Une route peut aussi être absente lorsque les informations de l'aéroport ne sont pas disponibles.
 
 Si un changement de date échoue, attendez que la position d'origine revienne, puis réessayez. Si la carte est indisponible, continuez à utiliser la liste du calendrier et rechargez plus tard. Suivez l'instruction de récupération affichée par la page.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Mes vols" icon="plane-takeoff" href="/fr/virtual-airlines/my-flights">
+    Démarrez, suivez, récupérez et terminez vos vols VA.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/fr/virtual-airlines/dispatch">
+    Choisissez une opération, un avion, une route et une charge.
+  </Card>
+  <Card title="Du Dispatch au règlement" icon="route" href="/fr/virtual-airlines/flight-lifecycle">
+    Suivez un vol, du devis au résultat validé.
+  </Card>
+</CardGroup>

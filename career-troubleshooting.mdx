@@ -1,6 +1,8 @@
 ---
 title: Career Troubleshooting
 description: Fix common Career Mode issues with Dispatch, contracts, training, offers, finance, grounding, and flights.
+icon: "wrench"
+sidebarTitle: "Troubleshooting"
 ---
 
 Use this page when Career Mode blocks an action or something looks missing.
@@ -18,7 +20,9 @@ Check for:
 - Current location issue.
 - Unresolved resignation or transfer state.
 
+<Tip>
 Read the lock message in the app first. It usually names the blocker.
+</Tip>
 
 ## I cannot generate a flight that does not end at my base
 
@@ -46,13 +50,27 @@ Career assignments usually do not go straight from Dispatch to My Flights.
 
 Check this flow:
 
-1. Dispatch generated or accepted the work.
-2. Calendar received the assignment.
-3. Calendar scheduled it.
-4. Calendar locked the roster.
-5. My Flights received the locked flight.
+<Steps>
+  <Step title="Dispatch">
+    Dispatch generated or accepted the work.
+  </Step>
+  <Step title="Calendar receives it">
+    Calendar received the assignment.
+  </Step>
+  <Step title="Calendar schedules it">
+    Calendar scheduled it.
+  </Step>
+  <Step title="Roster locked">
+    Calendar locked the roster.
+  </Step>
+  <Step title="My Flights">
+    My Flights received the locked flight.
+  </Step>
+</Steps>
 
+<Tip>
 If a step is missing, go back to that page.
+</Tip>
 
 ## I cannot apply to an airline
 
@@ -71,7 +89,9 @@ See [Career Applications and Offers](/career-applications-offers).
 
 Offers can expire.
 
+<Warning>
 Some timers begin after you open or acknowledge the offer. If the offer required an interview, training payment, or signature and the timer expired, the opportunity can close.
+</Warning>
 
 ## I cannot start training
 
@@ -93,7 +113,9 @@ Grounding can come from:
 - Compliance action.
 - Pending simulator recheck.
 
+<Tip>
 Open the notification or Career page that shows the grounding reason. It should explain the required fix.
+</Tip>
 
 ## My balance changed unexpectedly
 
@@ -125,13 +147,17 @@ Check:
 - The route aircraft family.
 - The contract you signed.
 
+<Note>
 Career aircraft access is controlled by type ratings and company fleet, not just what you own or like to fly.
+</Note>
 
 ## Offline flight score looks wrong
 
 Offline mode depends on check-ins, debrief details, timing, plausibility, and trust.
 
+<Tip>
 Make sure you completed the required check-ins and used UTC times.
+</Tip>
 
 See [Manual and Offline Mode](/manual-mode).
 
@@ -152,7 +178,9 @@ See [Online Tracking](/online-tracking).
 
 That can be expected.
 
+<Note>
 Changing employer, resigning, or being terminated can clear pending company flights because you no longer work for that airline.
+</Note>
 
 ## I do not see promotions
 
@@ -169,4 +197,21 @@ Check:
 - Compliance status.
 
 See [Career Ranks and Promotions](/career-ranks-promotions).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Career Dispatch" icon="radio-tower" href="/career-dispatch">
+    Generate work and read lock messages.
+  </Card>
+  <Card title="Career Calendar" icon="calendar-days" href="/career-calendar">
+    Schedule and lock your roster.
+  </Card>
+  <Card title="Career Compliance" icon="shield-check" href="/career-compliance">
+    Line checks, medicals, strikes and grounding.
+  </Card>
+  <Card title="FAQ and fixes" icon="circle-help" href="/faq">
+    Answers for tracking, recovery and scoring.
+  </Card>
+</CardGroup>
 

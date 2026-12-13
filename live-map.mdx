@@ -1,6 +1,8 @@
 ---
 title: "Live Map"
 description: "Watch live FlyHub traffic, filter flights, and embed an airline map on your website."
+icon: "radar"
+sidebarTitle: "Live map"
 ---
 
 Live Map shows active FlyHub traffic on a world map.
@@ -81,7 +83,9 @@ They show:
 - Trajectory when enough points exist.
 - OFP route and waypoint labels when available.
 
+<Note>
 If telemetry becomes stale, the flight may disappear from the map until it updates again.
+</Note>
 
 ## Offline flights
 
@@ -97,7 +101,9 @@ Offline flights may show:
 - Remaining distance.
 - Current phase when available.
 
+<Note>
 Offline markers move differently from online telemetry markers because the position is estimated.
+</Note>
 
 ## Map layers
 
@@ -161,16 +167,30 @@ Leave a filter out to include all flights for that filter. With no `traffic` set
 
 Filters combine: `airline=FHW&airport=EGLL` shows only FHW flights departing from or arriving at EGLL. Airline filtering matches the flight's airline ICAO, not a callsign prefix. Tracking refers to online telemetry or offline progress, not VATSIM or IVAO.
 
-To change the displayed traffic, edit the iframe's `src` URL. These filters control the display of public traffic; they do not grant access to private data or require an API key.
+To change the displayed traffic, edit the iframe's `src` URL.
+
+<Info>
+These filters control the display of public traffic; they do not grant access to private data or require an API key.
+</Info>
 
 The map refreshes automatically. The **FlyHub** link opens the full website live map in a new tab.
 
 ### An empty map or an embed that does not load
 
-- **No live flights match these filters:** there may be no active flights for the selected airline, or the other filters may exclude them. Remove or broaden the filter parameters in the iframe URL.
-- **Expecting the entire route network:** Live Map shows flights currently being tracked. It does not show every scheduled route when nobody is flying it.
-- **Blank or cropped embed:** use the `/embed/live-map` URL and increase the HTML element's height. The regular `/live-map` page and other FlyHub pages cannot be embedded.
-- **Your website blocks external embeds:** check that its embed settings allow content from `https://flyhub.app`.
+<AccordionGroup>
+  <Accordion title="No live flights match these filters">
+    There may be no active flights for the selected airline, or the other filters may exclude them. Remove or broaden the filter parameters in the iframe URL.
+  </Accordion>
+  <Accordion title="Expecting the entire route network">
+    Live Map shows flights currently being tracked. It does not show every scheduled route when nobody is flying it.
+  </Accordion>
+  <Accordion title="Blank or cropped embed">
+    Use the `/embed/live-map` URL and increase the HTML element's height. The regular `/live-map` page and other FlyHub pages cannot be embedded.
+  </Accordion>
+  <Accordion title="Your website blocks external embeds">
+    Check that its embed settings allow content from `https://flyhub.app`.
+  </Accordion>
+</AccordionGroup>
 
 ## Refresh behavior
 
@@ -182,7 +202,26 @@ If a selected flight disappears or becomes stale, FlyHub clears the selection.
 
 ## Common mistakes
 
+<Warning>
 - Expecting offline flights to show real telemetry.
 - Searching while a flight card is selected.
 - Assuming every active flight is public or visible.
 - Expecting a stale online flight to stay on the map forever.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Online Tracking" icon="radio-tower" href="/online-tracking">
+    How telemetry puts your flight on the map.
+  </Card>
+  <Card title="Manual and Offline Mode" icon="pencil" href="/manual-mode">
+    How offline flights estimate progress.
+  </Card>
+  <Card title="Active Flight" icon="plane" href="/active-flight">
+    Track and finish your current flight.
+  </Card>
+  <Card title="Network Events" icon="calendar-clock" href="/network-events">
+    VATSIM and IVAO events and network detection.
+  </Card>
+</CardGroup>

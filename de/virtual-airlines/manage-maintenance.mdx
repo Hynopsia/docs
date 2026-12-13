@@ -1,9 +1,9 @@
 ---
 title: "Airline verwalten: Wartung"
 description: Serviceoptionen, Hangarplätze, Befunde, aufgeschobene Punkte, Zuverlässigkeit und der Wartungsplaner.
+icon: "wrench"
+sidebarTitle: "Wartung"
 ---
-
-# Airline verwalten: Wartung
 
 Jeder Flug nutzt dein Flugzeug ab. Bei der Wartung entscheidest du, wann, wo und wie viel repariert wird, und wägst Ausfallzeit gegen Kosten und Zuverlässigkeit ab. Nichts wird berechnet, ohne dass es dir vorher angezeigt wird. Und eine Airline, die die Wartung eine Zeit lang ignoriert, fliegt weiter, nur eben schlechter.
 
@@ -58,7 +58,9 @@ Kann die Arbeit noch nicht beginnen, wartet der Service und startet automatisch,
 | Startet nach seinem gebuchten Flug | Es ist gebucht oder fliegt. |
 | Kann nicht starten: … | Etwas anderes steht im Weg, zum Beispiel ist der Hangar nicht eines deiner aktiven Drehkreuze. |
 
+<Note>
 Du kannst einen gebuchten oder laufenden Service jederzeit abbrechen. Es wird nichts berechnet, und bereits gefundene Befunde bleiben am Flugzeug.
+</Note>
 
 Wenn die Arbeitszeit vorbei ist und alle Befunde entschieden sind, geht das Flugzeug innerhalb einer Minute von selbst wieder in den Betrieb. Du kannst auch **Wieder in Betrieb nehmen** wählen. Kann eine Airline nicht bezahlen, bleibt das Flugzeug im Hangar, bis sie es kann.
 
@@ -119,7 +121,7 @@ Befunde funktionieren bei jedem Flugzeug gleich, von der Cessna 152 bis zur A380
 
 Sorgfältiges Fliegen zeigt sich: Ein sanft geflogenes Flugzeug findet weniger Befunde. Nach einem Service ohne Befunde hast du beim nächsten etwas mehr Glück; ein Befund setzt das zurück.
 
-Das Programm **Wartungspartner** macht Befunde seltener und günstiger zu beheben. Stufe 3 (Großwartungspartner) behebt außerdem einmal im Monat einen Befund kostenlos. Siehe [Programme](./manage-programs).
+Das Programm **Wartungspartner** macht Befunde seltener und günstiger zu beheben. Stufe 3 (Großwartungspartner) behebt außerdem einmal im Monat einen Befund kostenlos. Siehe [Programme](/de/virtual-airlines/manage-programs).
 
 ### Berichte von Piloten
 
@@ -147,7 +149,7 @@ Zuverlässigkeit ist der Anteil der Flüge deines Flugzeugs, die in ordnungsgem�
 | Geflogen mit verschlissener Kabine | ¼ eines Fluges |
 | Geflogen mit aufgeschobenen Punkten | ⅒ eines Fluges |
 
-Die Zuverlässigkeit fließt in den [Ruf](./reputation-and-progress) deiner Airline ein: Der Zuverlässigkeitswert des Rufs kann nicht höher sein als die Wartungszuverlässigkeit, und niedrige Zuverlässigkeit kürzt den Flugqualitätsanteil des Rufs (90% zuverlässig kostet 0,2 Punkte, 50% kostet 1 Punkt, höchstens 2).
+Die Zuverlässigkeit fließt in den [Ruf](/de/virtual-airlines/reputation-and-progress) deiner Airline ein: Der Zuverlässigkeitswert des Rufs kann nicht höher sein als die Wartungszuverlässigkeit, und niedrige Zuverlässigkeit kürzt den Flugqualitätsanteil des Rufs (90% zuverlässig kostet 0,2 Punkte, 50% kostet 1 Punkt, höchstens 2).
 
 ## Planungswerkzeuge
 
@@ -184,16 +186,38 @@ Verwalter mit Wartungszugriff erhalten Benachrichtigungen im Posteingang, wenn:
 - ein aufgeschobener Punkt noch 2 Flüge hat, überfällig wird oder zu etwas Größerem anwächst;
 - ein Flottenhinweis eingeht.
 
-Jede Benachrichtigung öffnet das Flugzeug oder die Ansicht Wartung. Discord-Kanäle können außerdem **Wartungsnachrichten** erhalten (Service gestartet, wieder in Betrieb, Flottenhinweise). Siehe [Webhooks](./webhooks).
+Jede Benachrichtigung öffnet das Flugzeug oder die Ansicht Wartung. Discord-Kanäle können außerdem **Wartungsnachrichten** erhalten (Service gestartet, wieder in Betrieb, Flottenhinweise). Siehe [Webhooks](/de/virtual-airlines/webhooks).
 
 ## Fragen
 
-**Warum hat sich mein Preis zwischen Buchung und Start geändert?** Der Preis wird neu festgelegt, wenn die Arbeit startet, anhand des Zustands des Flugzeugs zu diesem Zeitpunkt und des Drehkreuzes, an dem es gewartet wird.
+<AccordionGroup>
+  <Accordion title="Warum hat sich mein Preis zwischen Buchung und Start geändert?">
+    Der Preis wird neu festgelegt, wenn die Arbeit startet, anhand des Zustands des Flugzeugs zu diesem Zeitpunkt und des Drehkreuzes, an dem es gewartet wird.
+  </Accordion>
+  <Accordion title="Warum kann ich diesen Befund nicht aufschieben?">
+    Er ist Pflicht (ein einmotoriges Flugzeug kann einen Triebwerksfehler nicht aufschieben), er ist überfällig, oder das Flugzeug trägt bereits 3 aufgeschobene Punkte.
+  </Accordion>
+  <Accordion title="Warum geht mein Flugzeug nicht wieder in den Betrieb?">
+    Die Arbeitszeit ist noch nicht vorbei, ein Befund ist unentschieden, oder die Airline kann noch nicht bezahlen. Der Tab **Zustand** sagt, welcher Fall zutrifft.
+  </Accordion>
+  <Accordion title="Warum wartet mein gebuchter Service noch?">
+    Lies die Wartezeile: Alle Plätze sind belegt, das Flugzeug steht nicht am Drehkreuz, oder es ist in einem Flug. Kaufe einen Platz, verlege das Flugzeug oder warte; er startet automatisch.
+  </Accordion>
+  <Accordion title="Warum können Piloten keinen langen Flug buchen?">
+    Ein aufgeschobener Punkt begrenzt die Etappenlänge. Behebe ihn beim nächsten Service.
+  </Accordion>
+</AccordionGroup>
 
-**Warum kann ich diesen Befund nicht aufschieben?** Er ist Pflicht (ein einmotoriges Flugzeug kann einen Triebwerksfehler nicht aufschieben), er ist überfällig, oder das Flugzeug trägt bereits 3 aufgeschobene Punkte.
+## Verwandte Seiten
 
-**Warum geht mein Flugzeug nicht wieder in den Betrieb?** Die Arbeitszeit ist noch nicht vorbei, ein Befund ist unentschieden, oder die Airline kann noch nicht bezahlen. Der Tab **Zustand** sagt, welcher Fall zutrifft.
-
-**Warum wartet mein gebuchter Service noch?** Lies die Wartezeile: Alle Plätze sind belegt, das Flugzeug steht nicht am Drehkreuz, oder es ist in einem Flug. Kaufe einen Platz, verlege das Flugzeug oder warte; er startet automatisch.
-
-**Warum können Piloten keinen langen Flug buchen?** Ein aufgeschobener Punkt begrenzt die Etappenlänge. Behebe ihn beim nächsten Service.
+<CardGroup cols={2}>
+  <Card title="Flotte verwalten" icon="plane" href="/de/virtual-airlines/manage-fleet">
+    Flugzeuge leasen, konfigurieren, positionieren und überwachen.
+  </Card>
+  <Card title="Programme" icon="handshake" href="/de/virtual-airlines/manage-programs">
+    Betriebsprogramme und die Rufobergrenze.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/de/virtual-airlines/webhooks">
+    Discord-Benachrichtigungen über Airline-Aktivitäten.
+  </Card>
+</CardGroup>

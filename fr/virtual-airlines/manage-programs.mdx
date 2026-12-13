@@ -1,9 +1,9 @@
 ---
 title: Gérer les programmes de la compagnie
 description: Souscrivez des programmes d'exploitation qui rendent chaque vol plus rentable ou moins coûteux, relevez le plafond de réputation et lisez la durabilité de la compagnie d'un coup d'œil.
+icon: "sparkles"
+sidebarTitle: "Programmes"
 ---
-
-# Gérer la compagnie : Programmes
 
 Les **Programmes** sont des contrats d'exploitation que la compagnie paie chaque jour. En contrepartie, chaque vol réglé pendant qu'un contrat est en cours rapporte davantage ou coûte moins cher. Les programmes sont aussi le seul moyen de relever le plafond de réputation de la compagnie au-delà de 7.
 
@@ -11,9 +11,17 @@ La page indique aussi ce qui limite la compagnie aujourd'hui, combien de temps l
 
 ## Ouvrir Programmes
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Programmes**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Programmes">
+    Sélectionnez **Programmes**.
+  </Step>
+</Steps>
 
 Programmes suit l'accès Finances. Les propriétaires, les responsables et le personnel financier y accèdent normalement. Vous devez disposer de l'autorisation financière pour souscrire ou mettre fin à un programme.
 
@@ -29,7 +37,7 @@ La partie supérieure de la page indique si la compagnie peut honorer ses engage
 | Réputation | La réputation actuelle sur 10, son plafond et l'effet des programmes sur ce que voient les passagers. |
 | Frais de programme | Le total des frais de programme par jour et le prochain contrat à arriver à échéance. |
 
-**La trésorerie tient**, **Seuil de rentabilité**, **Coûts fixes par jour** et **Revenu net moyen par vol** sont les mêmes chiffres que dans [Finances](./manage-finance).
+**La trésorerie tient**, **Seuil de rentabilité**, **Coûts fixes par jour** et **Revenu net moyen par vol** sont les mêmes chiffres que dans [Finances](/fr/virtual-airlines/manage-finance#chiffres-communs-avec-programmes).
 
 La limite est vérifiée dans cet ordre, et la première qui s'applique est affichée :
 
@@ -44,7 +52,7 @@ La limite est vérifiée dans cet ordre, et la première qui s'applique est affi
 | Réputation | La réputation est inférieure à 4 et aucun programme n'est actif. | Souscrire un service de restauration, une formation d'équipage ou une campagne. |
 | Croissance | L'exploitation couvre ses coûts. | Réinvestir la marge dans des programmes. |
 
-La même bande apparaît dans l'[Aperçu](./manage-overview) de gestion et dans [Finances](./manage-finance). **La trésorerie tient** suppose que la compagnie continue de voler comme elle le fait. **Si personne ne vole** dans Finances correspond au pire scénario, sans aucun revenu de vol ; voir [Chiffres partagés avec Programmes](./manage-finance).
+La même bande apparaît dans l'[Aperçu](/fr/virtual-airlines/manage-overview) de gestion et dans [Finances](/fr/virtual-airlines/manage-finance). **La trésorerie tient** suppose que la compagnie continue de voler comme elle le fait. **Si personne ne vole** dans Finances correspond au pire scénario, sans aucun revenu de vol ; voir [Chiffres communs avec Programmes](/fr/virtual-airlines/manage-finance#chiffres-communs-avec-programmes).
 
 ## Panneau latéral
 
@@ -88,7 +96,7 @@ La fiabilité dans la durée.
 | 2. Programme de fiabilité | −14 % de coût d'exploitation de la cellule, −40 % de réparations non programmées | 3 appareils en exploitation |
 | 3. Partenaire de maintenance lourde | −20 % de coût d'exploitation de la cellule, −50 % de réparations non programmées | 6 appareils en exploitation, 60 vols réglés sur 90 jours |
 
-Un programme de maintenance rend aussi les [constats](./manage-maintenance) moins fréquents et moins coûteux à corriger : jusqu'à 30 % de constats en moins et 25 % moins chers au niveau 3. Le Partenaire de maintenance lourde corrige aussi gratuitement un constat par mois.
+Un programme de maintenance rend aussi les [constats](/fr/virtual-airlines/manage-maintenance#constatations) moins fréquents et moins coûteux à corriger : jusqu'à 30 % de constats en moins et 25 % moins chers au niveau 3. Le Partenaire de maintenance lourde corrige aussi gratuitement un constat par mois.
 
 ### Opérations au sol
 
@@ -133,15 +141,29 @@ Chaque niveau de restauration, d'équipage, de maintenance et d'opérations au s
 
 ## Souscrire un programme
 
-1. Sélectionnez un niveau disponible sur la feuille de route.
-2. Examinez **Ce que cela fait** et les **Conditions**.
-3. Choisissez une durée de contrat de 30, 60 ou 90 jours. Les contrats plus longs bénéficient d'une remise de 4 % pour 60 jours et de 8 % pour 90 jours.
-4. Examinez le prix par jour, les frais d'installation, le total sur la durée et la valeur estimée par mois.
-5. Sélectionnez **Souscrire et payer**.
+<Steps>
+  <Step title="Choisir un niveau">
+    Sélectionnez un niveau disponible sur la feuille de route.
+  </Step>
+  <Step title="Le vérifier">
+    Examinez **Ce que cela fait** et les **Conditions**.
+  </Step>
+  <Step title="Choisir une durée">
+    Choisissez une durée de contrat de 30, 60 ou 90 jours. Les contrats plus longs bénéficient d'une remise de 4 % pour 60 jours et de 8 % pour 90 jours.
+  </Step>
+  <Step title="Vérifier le coût">
+    Examinez le prix par jour, les frais d'installation, le total sur la durée et la valeur estimée par mois.
+  </Step>
+  <Step title="Payer">
+    Sélectionnez **Souscrire et payer**.
+  </Step>
+</Steps>
 
 Pour souscrire, la compagnie doit disposer en trésorerie des frais d'installation et de 7 jours de frais quotidiens. Si la trésorerie est insuffisante, le bouton est désactivé et la boîte de dialogue indique le montant manquant.
 
+<Warning>
 Les frais d'installation sont payés à la signature. Les frais quotidiens sont prélevés chaque nuit à 00 h 10 UTC avec les autres coûts fixes de la compagnie, même si la trésorerie passe en dessous de zéro. Un contrat commence après un court délai de un à quatre jours, indiqué dans la boîte de dialogue.
+</Warning>
 
 La boîte de dialogue estime si le programme se rentabilise au rythme de vols actuel de la compagnie. Si les frais dépassent le rendement direct, elle l'indique. Les programmes qui relèvent le plafond de réputation peuvent toutefois valoir le coup à long terme.
 
@@ -179,9 +201,11 @@ La réputation va de 0 à 10, et chaque compagnie commence à 1,0. Chaque lundi,
 | Activité | 10 % |
 | Historique | 15 % |
 
-Elle ne progresse que pendant les semaines où la compagnie vole, de +0,30 par semaine au maximum tant qu'elle est inférieure à 3, puis plus lentement à chaque palier supérieur. Elle peut baisser de 0,40 par semaine au maximum. Voir [Ce qui fait évoluer la réputation globale](./reputation-and-progress). Une réputation plus élevée signifie plus de passagers et de meilleurs tarifs.
+Elle ne progresse que pendant les semaines où la compagnie vole, de +0,30 par semaine au maximum tant qu'elle est inférieure à 3, puis plus lentement à chaque palier supérieur. Elle peut baisser de 0,40 par semaine au maximum. Voir [Ce qui fait évoluer la réputation globale](/fr/virtual-airlines/reputation-and-progress#ce-qui-fait-évoluer-la-réputation-globale). Une réputation plus élevée signifie plus de passagers et de meilleurs tarifs.
 
+<Tip>
 En bref : volez proprement, avec des vols bien notés, chaque semaine pour relever la réputation, et faites tourner des programmes de restauration, d'équipage, de maintenance ou d'opérations au sol pour relever le plafond.
+</Tip>
 
 La réputation de la compagnie ne peut monter que jusqu'à son plafond. Le plafond de base est de **7 sur 10**.
 
@@ -214,11 +238,13 @@ Utilisez-le pour suivre la progression à long terme lorsque la trésorerie est 
 
 ## Dans Finances
 
-Les frais de programme apparaissent dans [Finances](./manage-finance) sous **Frais de programme**, dans la rubrique **Coûts fixes par jour**, et dans le registre sous **Frais de programme** et **Frais d'installation des programmes**.
+Les frais de programme apparaissent dans [Finances](/fr/virtual-airlines/manage-finance) sous **Frais de programme**, dans la rubrique **Coûts fixes par jour**, et dans le registre sous **Frais de programme** et **Frais d'installation des programmes**.
 
 ## À lire ensuite
 
-- [Économie et tarification des Virtual Airlines](./economy-and-pricing)
-- [Réputation et progression de la compagnie](./reputation-and-progress)
-- [Gérer la compagnie : Finances](./manage-finance)
-- [Gérer la compagnie : Aperçu](./manage-overview)
+<CardGroup cols={2}>
+  <Card title="Économie et tarification des Virtual Airlines" icon="coins" href="/fr/virtual-airlines/economy-and-pricing" />
+  <Card title="Réputation et progression de la compagnie" icon="trending-up" href="/fr/virtual-airlines/reputation-and-progress" />
+  <Card title="Gérer la compagnie : Finances" icon="wallet" href="/fr/virtual-airlines/manage-finance" />
+  <Card title="Gérer la compagnie : Aperçu" icon="layout-dashboard" href="/fr/virtual-airlines/manage-overview" />
+</CardGroup>

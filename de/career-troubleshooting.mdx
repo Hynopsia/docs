@@ -1,6 +1,8 @@
 ---
 title: Karriere-Fehlerbehebung
 description: Behebe typische Probleme im Karrieremodus mit Dispatch, Verträgen, Training, Angeboten, Finanzen, Flugverboten und Flügen.
+icon: "wrench"
+sidebarTitle: "Fehlerbehebung"
 ---
 
 Nutze diese Seite, wenn der Karrieremodus eine Aktion blockiert oder wenn etwas fehlt.
@@ -18,7 +20,9 @@ Prüfe auf:
 - Problem mit dem aktuellen Standort.
 - Ungeklärter Status bei Kündigung oder Versetzung.
 
+<Tip>
 Lies zuerst die Sperrmeldung in der App. Sie nennt meist den Grund.
+</Tip>
 
 ## Ich kann keinen Flug erstellen, der nicht an meiner Basis endet
 
@@ -46,13 +50,27 @@ Karriereaufgaben gehen meist nicht direkt vom Dispatch zu Meine Flüge.
 
 Prüfe diesen Ablauf:
 
-1. Dispatch hat die Aufgabe erstellt oder angenommen.
-2. Der Kalender hat die Zuweisung erhalten.
-3. Der Kalender hat sie eingeplant.
-4. Der Kalender hat den Dienstplan gesperrt.
-5. Meine Flüge hat den gesperrten Flug erhalten.
+<Steps>
+  <Step title="Dispatch">
+    Dispatch hat die Aufgabe erstellt oder angenommen.
+  </Step>
+  <Step title="Kalender erhält sie">
+    Der Kalender hat die Zuweisung erhalten.
+  </Step>
+  <Step title="Kalender plant sie ein">
+    Der Kalender hat sie eingeplant.
+  </Step>
+  <Step title="Dienstplan gesperrt">
+    Der Kalender hat den Dienstplan gesperrt.
+  </Step>
+  <Step title="Meine Flüge">
+    Meine Flüge hat den gesperrten Flug erhalten.
+  </Step>
+</Steps>
 
+<Tip>
 Wenn ein Schritt fehlt, geh zurück zu dieser Seite.
+</Tip>
 
 ## Ich kann mich bei keiner Airline bewerben
 
@@ -71,7 +89,9 @@ Siehe [Karriere-Bewerbungen und Angebote](/de/career-applications-offers).
 
 Angebote können ablaufen.
 
+<Warning>
 Manche Fristen beginnen, nachdem du das Angebot geöffnet oder bestätigt hast. Wenn das Angebot ein Vorstellungsgespräch, eine Trainingszahlung oder eine Unterschrift verlangte und die Frist abgelaufen ist, kann die Möglichkeit geschlossen sein.
+</Warning>
 
 ## Ich kann das Training nicht starten
 
@@ -93,7 +113,9 @@ Ein Flugverbot kann kommen von:
 - Compliance-Maßnahme.
 - Ausstehender Simulator-Auffrischung.
 
+<Tip>
 Öffne die Benachrichtigung oder die Karriereseite, die den Grund für das Flugverbot zeigt. Dort sollte die nötige Abhilfe stehen.
+</Tip>
 
 ## Mein Kontostand hat sich unerwartet verändert
 
@@ -125,13 +147,17 @@ Prüfe:
 - Die Flugzeugfamilie der Route.
 - Den Vertrag, den du unterschrieben hast.
 
+<Note>
 Der Zugang zu Karriereflugzeugen wird durch Musterberechtigungen und die Unternehmensflotte bestimmt, nicht nur durch das, was du besitzt oder gerne fliegst.
+</Note>
 
 ## Die Offline-Flugbewertung wirkt falsch
 
 Der Offline-Modus hängt von Check-ins, Debrief-Details, Zeitpunkt, Plausibilität und Vertrauen ab.
 
+<Tip>
 Stelle sicher, dass du die nötigen Check-ins gemacht und UTC-Zeiten verwendet hast.
+</Tip>
 
 Siehe [Manueller und Offline-Modus](/de/manual-mode).
 
@@ -152,7 +178,9 @@ Siehe [Online-Tracking](/de/online-tracking).
 
 Das kann so gewollt sein.
 
+<Note>
 Ein Arbeitgeberwechsel, eine Kündigung oder eine Entlassung kann offene Firmenflüge entfernen, weil du nicht mehr für diese Airline arbeitest.
+</Note>
 
 ## Ich sehe keine Beförderungen
 
@@ -169,3 +197,20 @@ Prüfe:
 - Compliance-Status.
 
 Siehe [Karriererang und Beförderungen](/de/career-ranks-promotions).
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Karriere-Dispatch" icon="radio-tower" href="/de/career-dispatch">
+    Arbeit erzeugen und Sperrmeldungen lesen.
+  </Card>
+  <Card title="Karriere-Kalender" icon="calendar-days" href="/de/career-calendar">
+    Plane und sperre deinen Dienstplan.
+  </Card>
+  <Card title="Karriere-Regeln" icon="shield-check" href="/de/career-compliance">
+    Line Checks, ärztliche Untersuchungen, Verwarnungen und Flugverbote.
+  </Card>
+  <Card title="FAQ und Lösungen" icon="circle-help" href="/de/faq">
+    Antworten zu Tracking, Wiederherstellung und Wertung.
+  </Card>
+</CardGroup>

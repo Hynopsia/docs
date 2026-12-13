@@ -1,6 +1,8 @@
 ---
 title: "Weather Scout"
 description: "Finde FlyHub-Routen nach aktuellem METAR-Wetter, VFR-Bedingungen, anspruchsvollen Anflügen, Szenerie, TAFs und wettergerankten Routenkarten."
+icon: "cloud-sun"
+sidebarTitle: "Weather Scout"
 ---
 
 Weather Scout hilft dir, eine FlyHub-Route anhand des aktuellen Flughafenwetters auszuwählen.
@@ -47,11 +49,23 @@ Weather Scout startet bei FlyHub-Routen, die du tatsächlich buchen kannst, und 
 
 Ein Beispiel:
 
-1. Du wählst Filter wie Airline, Flugzeug, Start, Ziel, Distanz oder Blockzeit.
-2. FlyHub findet passende buchbare Routen.
-3. FlyHub prüft das aktuelle Wetter für Start- und Zielflughafen.
-4. FlyHub sortiert die Routen nach deinem Wetterprofil, dem Wetterziel, den Bedingungsregeln, der Szenerie-Präferenz und den Flugzeugfiltern.
-5. Weather Scout zeigt bis zu 10 sortierte Routenkarten an.
+<Steps>
+  <Step title="Du wählst Filter">
+    Du wählst Filter wie Airline, Flugzeug, Start, Ziel, Distanz oder Blockzeit.
+  </Step>
+  <Step title="FlyHub findet buchbare Routen">
+    FlyHub findet passende buchbare Routen.
+  </Step>
+  <Step title="FlyHub prüft das Wetter">
+    FlyHub prüft das aktuelle Wetter für Start- und Zielflughafen.
+  </Step>
+  <Step title="FlyHub sortiert die Routen">
+    FlyHub sortiert die Routen nach deinem Wetterprofil, dem Wetterziel, den Bedingungsregeln, der Szenerie-Präferenz und den Flugzeugfiltern.
+  </Step>
+  <Step title="Du bekommst sortierte Routenkarten">
+    Weather Scout zeigt bis zu 10 sortierte Routenkarten an.
+  </Step>
+</Steps>
 
 So bleibt die Funktion bei Flügen, die du buchen kannst, und nicht bei zufälligen Flughäfen ohne FlyHub-Route.
 
@@ -66,9 +80,11 @@ Das Wetterprofil bestimmt den grundsätzlichen Sortierstil.
 | VFR-Fenster | Du sauberer fliegen willst. Es bevorzugt VFR, bessere Sicht, höhere Wolkenuntergrenzen, schwächeren Wind und weniger Gefahren. |
 | VFR raus / Herausforderung rein | Du einen sauberen Abflug in ein schwierigeres Ziel willst. |
 
+<Note>
 Profile sortieren die Ergebnisse. Sie sind keine harten Filter.
 
 Wählst du VFR-Fenster und verlangst zusätzlich Schnee, versucht FlyHub die saubersten Routen zu finden, die trotzdem Schnee bieten. Das kann zu keinen Ergebnissen führen, weil sich beide Ziele widersprechen.
+</Note>
 
 ## Wetterziel
 
@@ -114,7 +130,9 @@ Verfügbare Bedingungsregeln können unter anderem sein:
 - Seitenwind.
 - VFR.
 
+<Warning>
 Setze harte Filter mit Bedacht ein. Kombiniert mit einem Profil, das in die entgegengesetzte Richtung zeigt, können sie ganz leicht alle Routen entfernen.
+</Warning>
 
 Beispiele:
 
@@ -158,7 +176,9 @@ Weather Scout kann Flughäfen aus deinem [Szenerie-Scanner](/de/scenery-scanner)
 
 Wetterprofile berücksichtigen die Szenerie nicht. Gesteuert wird sie ausschließlich im Abschnitt Szenerie-Präferenz.
 
+<Tip>
 Entfernt „Nur“ zu viele Routen, wechsle auf „Bevorzugen“.
+</Tip>
 
 ## Top-Wetterflughäfen
 
@@ -235,7 +255,9 @@ Weather Scout zeigt Vertrauenssignale wie:
 - Warnungen bei veralteten METARs.
 - Aktualisierungs-Countdown der Rangliste.
 
+<Warning>
 Ist ein METAR veraltet, betrachte die Wettersortierung als Hinweis und nicht als Garantie.
+</Warning>
 
 ## Keine Ergebnisse und Blockademeldungen
 
@@ -287,8 +309,20 @@ Nach der Buchung öffnest du [Meine Flüge](/de/my-flights), um den Flug zu star
 
 ## Verwandte Anleitungen
 
-- [Flugpläne](/de/schedules)
-- [Historische Routen](/de/historical-routes)
-- [VIP Ops](/de/vip-ops)
-- [Szenerie-Scanner](/de/scenery-scanner)
-- [Meine Flüge](/de/my-flights)
+<CardGroup cols={2}>
+  <Card title="Flugpläne" icon="list-filter" href="/de/schedules">
+    Aktuelle offizielle FlyHub-Flugpläne.
+  </Card>
+  <Card title="Historische Routen" icon="history" href="/de/historical-routes">
+    Premium-Katalog historischer Routen.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/de/vip-ops">
+    VIP-Manual-Bid-Flugpläne.
+  </Card>
+  <Card title="Szenerie-Scanner" icon="scan" href="/de/scenery-scanner">
+    Baue deine Liste mit Szenerie-Flughäfen auf.
+  </Card>
+  <Card title="Meine Flüge" icon="list-checks" href="/de/my-flights">
+    Starte deinen gebuchten Flug.
+  </Card>
+</CardGroup>

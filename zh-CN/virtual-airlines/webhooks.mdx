@@ -1,9 +1,9 @@
 ---
 title: 虚拟航空公司 Webhook
 description: 将航空公司动态通知发送到 Discord，并了解每种事件、消息内容和投递规则。
+icon: "webhook"
+sidebarTitle: "Discord Webhook"
 ---
-
-# 虚拟航空公司 Webhook
 
 虚拟航空公司 Webhook 会把选定的航空公司动态发送到 Discord 频道。它适用于运行中心、飞行员社区、管理团队，或实时的航空公司动态信息流。
 
@@ -21,19 +21,37 @@ Discord 是目前唯一支持的目标。FlyHub 会异步发送格式化的消�
 - 机队变更和航班时刻变更；
 - 已发布的航空公司公告。
 
+<Tip>
 如果你需要网站、仪表板或私有服务读取航空公司数据，请使用[虚拟航空公司 API 参考](/zh-CN/virtual-airlines/api-reference)。Webhook 是通知，不能替代 API。
+</Tip>
 
 ## 设置 Discord 目标
 
 在 FlyHub 中：
 
-1. 打开**航空公司**中的航空公司。
-2. 打开**管理航空公司**。
-3. 选择**所有权**。
-4. 打开**集成**，选择 Discord Webhook 选项。
-5. 为目标取一个能让管理者看出用途的名称，例如 `Operations room` 或 `Pilot announcements`。
-6. 粘贴 Discord Webhook URL，并选择一个或多个事件类型。
-7. 保存，然后在依赖它进行运营之前先使用**测试**。
+<Steps>
+  <Step title="打开航空公司">
+    打开**航空公司**中的航空公司。
+  </Step>
+  <Step title="进入管理">
+    打开**管理航空公司**。
+  </Step>
+  <Step title="打开所有权">
+    选择**所有权**。
+  </Step>
+  <Step title="打开集成">
+    打开**集成**，选择 Discord Webhook 选项。
+  </Step>
+  <Step title="为目标命名">
+    为目标取一个能让管理者看出用途的名称，例如 `Operations room` 或 `Pilot announcements`。
+  </Step>
+  <Step title="添加 URL 和事件">
+    粘贴 Discord Webhook URL，并选择一个或多个事件类型。
+  </Step>
+  <Step title="保存并测试">
+    保存，然后在依赖它进行运营之前先使用**测试**。
+  </Step>
+</Steps>
 
 只有拥有集成访问权限的航空公司所有者或管理者，才能创建、列出、编辑、测试、暂停、恢复或删除目标。
 
@@ -59,7 +77,9 @@ https://discordapp.com/api/webhooks/<numeric-id>/<token>
 
 FlyHub 会拒绝仿冒域名、HTTP URL、本地地址、重定向以及任意外部端点。这样可以确保通知只发送到你选定的 Discord 目标。
 
+<Warning>
 请把 Discord Webhook URL 当作密码来保管。任何拿到完整 URL 的人都可以向该 Discord 目标发消息。创建之后，FlyHub 只会向管理者显示预览，例如 `discord.com/api/webhooks/…123456`。
+</Warning>
 
 每家航空公司最多可以有 10 个处于启用或暂停状态的目标。已删除或被自动停用的目标不计入启用上限，但无法恢复；请在集成页面重新创建新的目标。
 
@@ -202,7 +222,9 @@ FlyHub 会将选定的航空公司动态映射为公开事件名称。每条普�
 
 ### 重复通知容忍
 
+<Note>
 通知并不是严格保证恰好一次的数据流。你的 Discord 工作流应当容忍偶尔出现的重复通知，并且不要仅凭收到消息就认定某次航班或成员操作已经成功；需要核实状态时，请使用事件详情和 FlyHub API。
+</Note>
 
 ## 什么算作成功发送
 
@@ -250,7 +272,7 @@ Discord 通知不提供以下功能：
 - 完整的私人账户记录；
 - 保证恰好一次的投递。
 
-如需结构化的、基于拉取的数据，请使用[虚拟航空公司 API 参考](/zh-CN/virtual-airlines/api-reference)中的六个只读资源。如需实时社区通知，请将 Discord 作为受支持的 Webhook 目标。
+如需结构化的、基于拉取的数据，请使用[虚拟航空公司 API 参考](/zh-CN/virtual-airlines/api-reference)中的只读端点。如需实时社区通知，请将 Discord 作为受支持的 Webhook 目标。
 
 ## 安全检查清单
 
@@ -261,3 +283,17 @@ Discord 通知不提供以下功能：
 - 在公开的社区频道使用之前，先在私人运营频道中测试。
 - 将 `disabled` 视为配置或投递健康问题，而不是绕过安全措施的理由。
 - 请记住，通知可能包含飞行员显示名称、航线信息、评分、机型详情和财务净结果。请根据 Discord 频道的受众来选择。
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="API 参考" icon="code" href="/zh-CN/virtual-airlines/api-reference">
+    在你自己的工具中读取航空公司数据。
+  </Card>
+  <Card title="所有权" icon="key-round" href="/zh-CN/virtual-airlines/manage-ownership">
+    航空公司套餐、集成和退役。
+  </Card>
+  <Card title="飞行员收入与竞赛" icon="trophy" href="/zh-CN/virtual-airlines/competition">
+    飞行员钱包、挑战、每周杯赛和对决。
+  </Card>
+</CardGroup>

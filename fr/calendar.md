@@ -1,13 +1,17 @@
 ---
 title: "Calendrier"
 description: "Planifiez vos réservations de vol libre sur un planning mensuel, déplacez les vols d'un jour à l'autre et consultez les cartes des routes."
+icon: "calendar-days"
+sidebarTitle: "Calendrier"
 ---
 
 Le calendrier vous permet de planifier les moments où vous voulez voler avec vos réservations de vol libre.
 
 Il affiche un planning mensuel, une file d'attente en attente, un panneau du jour sélectionné et une carte des routes.
 
-Le mode Carrière utilise un calendrier Carrière distinct et ses propres règles d'affectation.
+<Note>
+Le mode Carrière utilise un [calendrier Carrière](/fr/career-calendar) distinct et ses propres règles d'affectation.
+</Note>
 
 <Frame>
   ![Capture d'écran 2026 05 02 203009](/images/Screenshot-2026-05-02-203009.png)
@@ -67,7 +71,9 @@ Déposer un vol sur une date le planifie pour cette date.
 
 Déposer un vol dans En attente supprime la date prévue.
 
+<Info>
 FlyHub enregistre la modification après le déplacement. Si l'enregistrement échoue, le vol revient à son état précédent.
+</Info>
 
 ## Vols terminés
 
@@ -91,15 +97,39 @@ La carte s'ajuste automatiquement à la zone de routes visible.
 
 ## Planifier pas à pas
 
-1. Ouvrez le Calendrier.
-2. Trouvez un vol dans En attente.
-3. Faites-le glisser sur le jour souhaité.
-4. Attendez le message de réussite.
-5. Cliquez sur ce jour pour vérifier que le vol y figure.
-6. Ouvrez Mes vols lorsque vous êtes prêt à le démarrer.
+<Steps>
+  <Step title="Ouvrez le Calendrier">
+    Ouvrez le Calendrier.
+  </Step>
+  <Step title="Trouvez un vol en attente">
+    Trouvez le vol dans En attente.
+  </Step>
+  <Step title="Faites-le glisser sur un jour">
+    Faites-le glisser sur le jour souhaité et attendez le message de réussite.
+  </Step>
+  <Step title="Vérifiez le jour">
+    Cliquez sur ce jour pour vérifier que le vol y figure.
+  </Step>
+  <Step title="Démarrez depuis Mes vols">
+    Ouvrez [Mes vols](/fr/my-flights) lorsque vous êtes prêt à le démarrer.
+  </Step>
+</Steps>
 
 ## Erreurs courantes
 
+<Warning>
 - Essayer de faire glisser des vols terminés.
 - Oublier que le Calendrier ne planifie que la date de réservation ; vous démarrez toujours le vol depuis Mes vols.
 - Chercher des affectations Carrière dans le Calendrier du vol libre.
+</Warning>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Mes vols" icon="list-checks" href="/fr/my-flights">
+    Démarrez, reprenez et gérez les réservations que vous avez planifiées.
+  </Card>
+  <Card title="Horaires des vols" icon="search" href="/fr/schedules">
+    Trouvez et réservez de nouvelles routes à planifier.
+  </Card>
+</CardGroup>

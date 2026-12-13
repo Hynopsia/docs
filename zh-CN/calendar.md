@@ -1,13 +1,17 @@
 ---
 title: "日历"
 description: "在月度排班表上规划自由飞行预订，在日期之间移动航班，并查看航线地图。"
+icon: "calendar-days"
+sidebarTitle: "日历"
 ---
 
 日历可以让你规划自由飞行预订的飞行时间。
 
 它包括月度排班表、待排队列、所选日期面板和航线地图。
 
-职业模式使用单独的职业日历和任务分配规则。
+<Note>
+职业模式使用单独的[职业日历](/zh-CN/career-calendar)和任务分配规则。
+</Note>
 
 <Frame>
   ![截图 2026 05 02 203009](/images/Screenshot-2026-05-02-203009.png)
@@ -67,7 +71,9 @@ description: "在月度排班表上规划自由飞行预订，在日期之间移
 
 把航班放回待排，会清除其排定日期。
 
+<Info>
 移动之后，FlyHub 会保存更改。如果保存失败，航班会恢复到之前的状态。
+</Info>
 
 ## 已完成的航班
 
@@ -91,15 +97,41 @@ description: "在月度排班表上规划自由飞行预订，在日期之间移
 
 ## 分步排定航班
 
-1. 打开日历。
-2. 在待排中找到一个航班。
-3. 将它拖到你想要的那一天。
-4. 等待成功提示。
-5. 点击该日期，确认航班已列出。
-6. 准备好开始时，打开“我的航班”。
+<Steps>
+  <Step title="打开日历">
+    打开日历。
+  </Step>
+  <Step title="找到待排航班">
+    在待排中找到该航班。
+  </Step>
+  <Step title="拖到某一天">
+    将它拖到你想要的那一天，并等待成功提示。
+  </Step>
+  <Step title="确认日期">
+    点击该日期，确认航班已列出。
+  </Step>
+  <Step title="从我的航班开始">
+    准备好开始时，打开[我的航班](/zh-CN/my-flights)。
+  </Step>
+</Steps>
 
 ## 常见错误
+
+<Warning>
 
 - 试图拖动已完成的航班。
 - 忘记日历只排定预订日期，你仍需在“我的航班”中开始航班。
 - 在自由飞行日历上寻找职业任务。
+
+</Warning>
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="我的航班" icon="list-checks" href="/zh-CN/my-flights">
+    开始、继续并管理你已排定的预订。
+  </Card>
+  <Card title="航班时刻" icon="search" href="/zh-CN/schedules">
+    查找并预订新的航线来规划。
+  </Card>
+</CardGroup>

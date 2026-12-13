@@ -1,9 +1,9 @@
 ---
 title: "Airline verwalten: Flotte"
 description: Leasen, konfigurieren, positionieren, warten und überwachen einer Virtual-Airline-Flotte.
+icon: "warehouse"
+sidebarTitle: "Flotte"
 ---
-
-# Airline verwalten: Flotte
 
 Nutze **Flotte**, um die Flugzeuge einer Airline zu steuern. Der Bereich verbindet die Flottenleistung mit der Flugzeugsteuerung, Leasing, Konfiguration, Überführung, Wartung und Leasing-Rückgaben.
 
@@ -11,9 +11,17 @@ Die Verwaltungsseite Flotte unterscheidet sich vom schreibgeschützten Tab **Flo
 
 ## Flotte öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Flotte**.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Flotte öffnen">
+    Wähle **Flotte**.
+  </Step>
+</Steps>
 
 Die ausgewählte betreibende Airline bestimmt, welche Flugzeuge und Betriebsergebnisse du verwaltest. In einer Gruppe gehören Flugzeuge zu ihrer betreibenden Airline, auch wenn das Flughafennetz und die Kasse gemeinsam genutzt werden. Deine Rolle bestimmt, ob du die Flotte nur ansehen, ändern oder Leasing und Kosten verwalten darfst.
 
@@ -68,20 +76,38 @@ Ein blockiertes Flugzeug zeigt immer den Grund: eine Zeile in der Liste und die 
 | Wartung gebucht | Eine Wartung ist gebucht. Flüge, die sich mit dem Wartungsfenster überschneiden, können nicht gebucht werden. | Sie startet automatisch; **Jetzt starten**, sobald der Zeitpunkt da ist. |
 | Nur Etappen unter N h | Ein aufgeschobener Befund begrenzt die Flugdauer. | Beim nächsten Service beheben. |
 
+<Tip>
 Hat ein Status keine erfasste Ursache, sagt die Seite das. Kontaktiere den FlyHub-Support mit dem Kennzeichen.
+</Tip>
 
 ## Flugzeug leasen
 
 Wähle **Flugzeug leasen**, um aus dem verfügbaren FlyHub-Leasingkatalog zu wählen.
 
-1. Suche oder filtere den Katalog nach Hersteller oder Familie.
-2. Prüfe Heimatbasis, Typ und Betriebsinformationen des Flugzeugs.
-3. Wähle das SimBrief-Profil, wenn mehrere verfügbar sind.
-4. Lege Kennzeichen, Name, Kabine und Frachtkapazität fest.
-5. Prüfe die Tageskosten und Bedingungen.
-6. Bestätige das Leasing.
+<Steps>
+  <Step title="Flugzeug finden">
+    Suche oder filtere den Katalog nach Hersteller oder Familie.
+  </Step>
+  <Step title="Prüfen">
+    Prüfe Heimatbasis, Typ und Betriebsinformationen des Flugzeugs.
+  </Step>
+  <Step title="SimBrief-Profil wählen">
+    Wähle das SimBrief-Profil, wenn mehrere verfügbar sind.
+  </Step>
+  <Step title="Konfigurieren">
+    Lege Kennzeichen, Name, Kabine und Frachtkapazität fest.
+  </Step>
+  <Step title="Kosten prüfen">
+    Prüfe die Tageskosten und Bedingungen.
+  </Step>
+  <Step title="Bestätigen">
+    Bestätige das Leasing.
+  </Step>
+</Steps>
 
+<Warning>
 Leasing läuft rollierend. Die Tagesmiete wird bei der Unterschrift festgelegt und läuft jeden Tag weiter, bis du das Flugzeug zurückgibst. Ein Leasing endet nie von selbst. Die ersten 30 Tage sind eine Mindestlaufzeit: Eine Rückgabe danach ist kostenlos, eine Rückgabe davor kostet zusätzlich 30 Tage Miete zu der bereits gezahlten Miete. Die Flotte zeigt die Tagesmiete, das Datum, ab dem das Flugzeug frei zurückgegeben werden kann, und die Gebühr für eine vorzeitige Rückgabe.
+</Warning>
 
 Zum Unterschreiben braucht die Airline genug Guthaben für 30 Tage des neuen Leasings, 7 Tage ihrer laufenden Kosten (Leasing, Flughafen- und Drehkreuzgebühren, Flugplangebühren) und gebuchte Wartung. Der Leasing-Bildschirm zeigt diesen Betrag und deaktiviert das Unterschreiben, wenn das Guthaben nicht reicht.
 
@@ -162,7 +188,7 @@ Treibstoff an Bord bleibt zwischen den Flügen erhalten. Abgerechnet wird nur de
 
 ## Flugzeug warten
 
-Die Wartung hat eine eigene Seite: [Wartung](./manage-maintenance). Kurz gesagt:
+Die Wartung hat eine eigene Seite: [Wartung](/de/virtual-airlines/manage-maintenance). Kurz gesagt:
 
 - Öffne den Tab **Zustand** eines Flugzeugs und wähle **Service planen**, um einen **Schnellcheck** (6 h), eine **Gezielte Reparatur** (ein System), einen **Standardservice** (24 h) und einen **Großcheck** (72 h) zu vergleichen. Starte sofort oder buche eine Zeit an einem beliebigen Drehkreuz.
 - Jedes Drehkreuz hat Hangarplätze. Sind sie belegt, wartet ein gebuchter Service und startet dann automatisch.
@@ -207,10 +233,24 @@ Der Tab Flotte auf dem öffentlichen Profil ist schreibgeschützt und zeigt wom�
 
 Dispatch listet nur Flugzeuge, die für den gewählten Einsatz geeignet sind. Es prüft Einsatzzweck, Typ, Station, Verfügbarkeit, Zustand, Wartungsstatus und Routenanforderungen. Eine Wartungsüberführung im Dispatch ist ein besonderer Flug ohne Passagiere und Fracht. Sie ist nicht dasselbe wie eine administrative Verlegung in der Flotte.
 
-Die Flotte bietet keine direkte Kaufaktion, keine Ausmusterung einzelner Flugzeuge und keine Steuerung von Flugdurchführungen. Für diese Teile nutze [Dispatch](./dispatch), [Meine Flüge](./my-flights) und [Betrieb](./manage-operations).
+Die Flotte bietet keine direkte Kaufaktion, keine Ausmusterung einzelner Flugzeuge und keine Steuerung von Flugdurchführungen. Für diese Teile nutze [Dispatch](/de/virtual-airlines/dispatch), [Meine Flüge](/de/virtual-airlines/my-flights) und [Betrieb](/de/virtual-airlines/manage-operations).
 
 ## Lade-, Leer- und Wiederherstellungszustände
 
 Die Flotte kann getrennte Ladezustände für Zugriff, Flottenliste, ausgewähltes Flugzeug, Leasingkatalog, SimBrief-Profile, Bilder und Befehle anzeigen. Sie kann außerdem zeigen: kein ausgewähltes Flugzeug, keine Suchtreffer, keine abgeschlossenen Flüge, keine Kosten oder keine Wartungshistorie.
 
 Lädt die Flotte nicht, nutze **Aktualisieren** oder lade die Seite neu. Scheitert ein Befehl, nimm nicht an, dass er angewendet wurde. Öffne das Flugzeug erneut und prüfe Station, Zustand, Leasing und Verfügbarkeit. Folge für den nächsten Schritt der Meldung, die die Seite anzeigt.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Wartung" icon="wrench" href="/de/virtual-airlines/manage-maintenance">
+    Serviceoptionen, Hangarplätze und der Planer.
+  </Card>
+  <Card title="Netzwerk verwalten" icon="route" href="/de/virtual-airlines/manage-network">
+    Routenflugpläne erstellen und verwalten.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/de/virtual-airlines/dispatch">
+    Wähle Einsatzart, Flugzeug, Route und Nutzlast einer Airline.
+  </Card>
+</CardGroup>

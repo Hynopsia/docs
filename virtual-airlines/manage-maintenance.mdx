@@ -1,9 +1,9 @@
 ---
 title: Manage Airline Maintenance
 description: Service options, hangar bays, findings, deferred items, reliability, and the maintenance planner.
+icon: "wrench"
+sidebarTitle: "Maintenance"
 ---
-
-# Manage Airline: Maintenance
 
 Every flight wears your aircraft. Maintenance is where you decide when, where, and how much to fix, trading downtime against money against reliability. Nothing is charged without being shown first, and an airline that ignores maintenance for a while keeps flying, just less well.
 
@@ -58,7 +58,9 @@ If work can't start yet, the service waits and starts on its own as soon as it c
 | Starts after its booked flight | It is booked or flying. |
 | Can't start: … | Something else is in the way, for example the hangar isn't one of your active hubs. |
 
+<Note>
 You can cancel a booked or running service at any time. Nothing is charged, and any findings already found stay on the aircraft.
+</Note>
 
 When the work time is over and every finding is decided, the aircraft returns to service by itself within a minute, or you can select **Return to service**. An airline that can't pay keeps the aircraft in the hangar until it can.
 
@@ -119,7 +121,7 @@ Findings work the same way from a Cessna 152 to an A380. Each aircraft type has 
 
 Careful flying shows: an aircraft flown gently turns up fewer findings. A service with no findings makes the next one slightly luckier; a finding resets that.
 
-The **Maintenance provider** program makes findings rarer and cheaper to fix. Level 3 (Heavy maintenance partner) also fixes one finding a month for free. See [Programs](./manage-programs).
+The **Maintenance provider** program makes findings rarer and cheaper to fix. Level 3 (Heavy maintenance partner) also fixes one finding a month for free. See [Programs](/virtual-airlines/manage-programs).
 
 ### Pilot write-ups
 
@@ -147,7 +149,7 @@ Reliability is the share of flights your aircraft flew in good order over the la
 | Flown with a worn cabin | ¼ of a flight |
 | Flown with deferred items | ⅒ of a flight |
 
-Reliability feeds your airline's [reputation](./reputation-and-progress): the reputation reliability score can't be higher than maintenance reliability, and low reliability trims the flight-quality part of reputation (90% reliable costs 0.2 points, 50% costs 1 point, at most 2).
+Reliability feeds your airline's [reputation](/virtual-airlines/reputation-and-progress): the reputation reliability score can't be higher than maintenance reliability, and low reliability trims the flight-quality part of reputation (90% reliable costs 0.2 points, 50% costs 1 point, at most 2).
 
 ## Planning tools
 
@@ -184,16 +186,38 @@ Managers with maintenance access get Inbox notifications when:
 - a deferred item has 2 flights left, becomes overdue, or grows into something bigger;
 - a fleet notice arrives.
 
-Each notification opens the aircraft or the Maintenance view. Discord channels can also receive **Maintenance news** (service started, back in service, fleet notices). See [Webhooks](./webhooks).
+Each notification opens the aircraft or the Maintenance view. Discord channels can also receive **Maintenance news** (service started, back in service, fleet notices). See [Webhooks](/virtual-airlines/webhooks).
 
 ## Questions
 
-**Why did my price change between booking and start?** The price is set again when work starts, from the aircraft's condition at that moment and the hub where it is serviced.
+<AccordionGroup>
+  <Accordion title="Why did my price change between booking and start?">
+    The price is set again when work starts, from the aircraft's condition at that moment and the hub where it is serviced.
+  </Accordion>
+  <Accordion title="Why can't I defer this finding?">
+    It is required (a single-engine aircraft can't defer an engine fault), it is overdue, or the aircraft already carries 3 deferred items.
+  </Accordion>
+  <Accordion title="Why won't my aircraft return to service?">
+    The work time isn't over, a finding is undecided, or the airline can't pay yet. The **Health** tab says which.
+  </Accordion>
+  <Accordion title="Why is my booked service still waiting?">
+    Read the waiting line: all bays are busy, the aircraft isn't at the hub, or it is on a flight. Buy a bay, move the aircraft, or wait; it starts on its own.
+  </Accordion>
+  <Accordion title="Why can't pilots book a long flight?">
+    A deferred item limits leg length. Fix it at the next service.
+  </Accordion>
+</AccordionGroup>
 
-**Why can't I defer this finding?** It is required (a single-engine aircraft can't defer an engine fault), it is overdue, or the aircraft already carries 3 deferred items.
+## Related
 
-**Why won't my aircraft return to service?** The work time isn't over, a finding is undecided, or the airline can't pay yet. The **Health** tab says which.
-
-**Why is my booked service still waiting?** Read the waiting line: all bays are busy, the aircraft isn't at the hub, or it is on a flight. Buy a bay, move the aircraft, or wait; it starts on its own.
-
-**Why can't pilots book a long flight?** A deferred item limits leg length. Fix it at the next service.
+<CardGroup cols={2}>
+  <Card title="Manage Fleet" icon="plane" href="/virtual-airlines/manage-fleet">
+    Lease, configure, position, and monitor aircraft.
+  </Card>
+  <Card title="Programs" icon="handshake" href="/virtual-airlines/manage-programs">
+    Operating programs and the reputation ceiling.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/virtual-airlines/webhooks">
+    Discord notifications for airline activity.
+  </Card>
+</CardGroup>

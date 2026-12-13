@@ -1,17 +1,25 @@
 ---
 title: Manage Airline Network
 description: Create and manage route schedules for a Virtual Airline.
+icon: "route"
+sidebarTitle: "Network"
 ---
-
-# Manage Airline: Network
 
 Use **Airline management → Network** to create and manage route schedules. This is different from the public profile's **Network** tab, which is view-only.
 
 ## Open Network
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Network**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Network">
+    Select **Network**.
+  </Step>
+</Steps>
 
 In a group, choose an **Operating airline** when the selector is available. Schedules and fleet belong to the selected operating airline; airports and funds can be shared by the group.
 
@@ -49,13 +57,29 @@ Switch from **Schedules** to **Map** to see the network on a map. It shows every
 
 ## Create or edit a schedule
 
-1. Select **New schedule** or choose **Edit** on an existing schedule.
-2. Select different origin and destination airports that are active in the group's network.
-3. Choose passenger or cargo.
-4. Set the flight-number suffix and operating days. Days are UTC days.
-5. Choose aircraft types, categories, sizes, or dynamic inclusions and exclusions.
-6. Review the duration and cost estimate.
-7. Save the schedule.
+<Steps>
+  <Step title="Start">
+    Select **New schedule** or choose **Edit** on an existing schedule.
+  </Step>
+  <Step title="Pick the airports">
+    Select different origin and destination airports that are active in the group's network.
+  </Step>
+  <Step title="Choose the operation">
+    Choose passenger or cargo.
+  </Step>
+  <Step title="Set number and days">
+    Set the flight-number suffix and operating days. Days are UTC days.
+  </Step>
+  <Step title="Choose aircraft">
+    Choose aircraft types, categories, sizes, or dynamic inclusions and exclusions.
+  </Step>
+  <Step title="Review">
+    Review the duration and cost estimate.
+  </Step>
+  <Step title="Save">
+    Save the schedule.
+  </Step>
+</Steps>
 
 Two schedules can share a flight number when they fly different routes, for example an outbound and a return leg. The same flight number on the same route is only allowed once.
 
@@ -65,7 +89,7 @@ Before saving, FlyHub checks the airports, days, aircraft eligibility, airline s
 
 Passenger aircraft can serve passenger schedules, cargo aircraft can serve cargo schedules, and Combi aircraft can support both. A type marked **Other** is not usable until it has a valid classification.
 
-You can pick exact aircraft types, or a whole size or category. With a size or category, aircraft of that kind you lease later join the schedule automatically. If no active aircraft are eligible, add or configure an eligible aircraft in [Fleet](./manage-fleet) before saving.
+You can pick exact aircraft types, or a whole size or category. With a size or category, aircraft of that kind you lease later join the schedule automatically. If no active aircraft are eligible, add or configure an eligible aircraft in [Fleet](/virtual-airlines/manage-fleet) before saving.
 
 ## Route cost and lifecycle
 
@@ -80,7 +104,9 @@ Schedules are **Flying**, **Paused**, or **Retired**.
 - **Retire** stops the schedule for good and moves it to the Retired list, where its flights and earnings stay on record. It can't be undone.
 - **Delete** removes the schedule and its totals from the Network page for good. Pilots' logbooks keep the flights they already flew. Use it for schedules created by mistake; retire a schedule that has flown if you want to keep its record here.
 
+<Warning>
 Retire and Delete are both unavailable while a pilot has a booked or in-progress flight on the schedule. Wait until those flights finish or are cancelled. Upcoming flights that no pilot has booked are cancelled by either action. If you delete the last schedule on a route, the route is paused and stops charging.
+</Warning>
 
 ## Airport rules
 
@@ -99,7 +125,9 @@ Rules apply to every new booking of that airline: schedules, free flights, tours
 
 **Import** accepts FlyHub and Newsky CSV files. The page validates the complete file and shows a preview before you confirm. One flight number can fly several routes; identical repeated rows are skipped and counted in the preview. The same flight number and route with different details is reported so you can keep one. The import replaces the selected operating airline's current schedules, preserves existing reservations and completed history, and removes future unclaimed inventory from schedules being replaced. It does not change other operating airlines.
 
+<Warning>
 The import dialog validates the file before applying it. Follow the size and schedule limits shown in the dialog, and review the preview before confirming the replacement.
+</Warning>
 
 ## Limits and recovery
 
@@ -108,3 +136,17 @@ The schedule list starts with 25 rows per page and supports larger page sizes wi
 If Network is empty, use **New schedule** after configuring Airports and Fleet. If a schedule cannot be saved, check the airport pair, operating days, aircraft eligibility, permissions, available balance, and open flights. If a load or update fails, refresh the page and reopen the section. Imports, retirement, and deletion do not have an undo action.
 
 The public profile Network map cannot create or edit schedules. Use this management page for those actions.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Manage Airports" icon="map-pin" href="/virtual-airlines/manage-airports">
+    Build the airline's airport network and hubs.
+  </Card>
+  <Card title="Market audit" icon="chart-line" href="/virtual-airlines/manage-market">
+    Weekly demand, route health, and reputation.
+  </Card>
+  <Card title="Manage Fleet" icon="plane" href="/virtual-airlines/manage-fleet">
+    Lease, configure, position, and monitor aircraft.
+  </Card>
+</CardGroup>

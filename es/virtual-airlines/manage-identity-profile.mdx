@@ -1,9 +1,9 @@
 ---
 title: Identidad y perfil de la aerolínea
 description: Configura la identidad, la marca, el perfil público y las políticas para pilotos de una aerolínea.
+icon: "palette"
+sidebarTitle: "Identidad y perfil"
 ---
-
-# Gestionar aerolínea: Identidad y perfil
 
 Usa **Identidad y perfil** para mantener la identidad pública de la aerolínea, su marca, el contenido de bienvenida, los requisitos para pilotos y sus políticas operativas.
 
@@ -19,13 +19,17 @@ Puedes configurar:
 - resumen público: hasta 2,000 caracteres;
 - logo redondo y logo ancho.
 
+<Note>
 El país que se muestra en el perfil público se deriva del aeropuerto base seleccionado. No es un campo separado que se pueda editar.
+</Note>
 
 ## Marca y contenido público
 
 El perfil puede incluir un banner, un logo redondo, un logo ancho, una página de inicio publicada, requisitos para pilotos y un mensaje de bienvenida. Usa el Editor básico para el formato y los medios compatibles. El editor de HTML y CSS está disponible para la página de inicio y los requisitos cuando necesitas más control.
 
+<Info>
 Antes de publicar, FlyHub sanea el contenido y elimina scripts, formularios, manejadores y enlaces no seguros. Los enlaces válidos deben usar HTTPS o mailto, y las imágenes deben provenir de fuentes aprobadas.
+</Info>
 
 ## Guardar y publicar
 
@@ -63,7 +67,9 @@ Las reglas de vuelo y las reglas para pilotos se guardan juntas con **Publicar p
 - **Vuelos mínimos mensuales**: los pilotos por debajo de este número en un mes UTC terminado se eliminan automáticamente y pierden sus roles. Los nuevos miembros omiten su primer mes. Ingresa 0 para desactivar.
 - **Última actividad**: los pilotos sin ningún vuelo VA completado en esta cantidad de días se eliminan automáticamente y pierden sus roles. Los pilotos que nunca volaron cuentan desde que se unieron. Ingresa 0 para desactivar.
 
+<Note>
 Solo cuentan para estas reglas los vuelos VA completados. El dueño nunca se elimina automáticamente.
+</Note>
 
 ## Permisos y grupos
 
@@ -83,3 +89,17 @@ En un grupo, una aerolínea operadora conserva su propia identidad, código ICAO
 ## Si falla el guardado o la carga
 
 Revisa el formato de los campos, la disponibilidad del ICAO, la elegibilidad del aeropuerto base, el saldo, los límites de contenido y los requisitos de moderación. Vuelve a cargar la sección si permanece en estado de carga, y luego sigue la acción que muestre la página.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Personal" icon="users" href="/es/virtual-airlines/manage-people">
+    Solicitudes, plantilla y roles del equipo.
+  </Card>
+  <Card title="Gestionar aeropuertos" icon="map-pin" href="/es/virtual-airlines/manage-airports">
+    Crea la red de aeropuertos y hubs de la aerolínea.
+  </Card>
+  <Card title="Recompensas" icon="award" href="/es/virtual-airlines/manage-rewards">
+    Rangos de la aerolínea, logros y acceso a aeronaves.
+  </Card>
+</CardGroup>

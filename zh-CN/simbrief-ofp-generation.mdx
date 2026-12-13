@@ -1,6 +1,8 @@
 ---
 title: "生成 SimBrief OFP"
 description: "从我的飞行生成 OFP，并让 FlyHub 保存你的 SimBrief 飞行员 ID。"
+icon: "file-text"
+sidebarTitle: "SimBrief OFP"
 ---
 
 FlyHub 可以在“我的飞行”中生成 SimBrief OFP。
@@ -17,28 +19,43 @@ FlyHub 可以在“我的飞行”中生成 SimBrief OFP。
 
 ## 生成 OFP
 
-1. 打开 FlyHub Desktop。
-2. 进入我的飞行。
-3. 打开你想规划的飞行。
-4. 选择 SimBrief 或 OFP 生成选项。
-   <Frame>
-     ![Ofp](/images/ofp.png)
-   </Frame>
-5. SimBrief 窗口打开后，登录 SimBrief。
-   <Frame>
-     ![Screenshot 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
-   </Frame>
-   <Frame>
-     ![Screenshot 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
-   </Frame>
-   <Frame>
-     ![Screenshot 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
-   </Frame>
-6. 查看生成的计划。
-   <Frame>
-     ![Screenshot 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
-   </Frame>
-7. 流程完成后，保存或返回 FlyHub。
+<Steps>
+  <Step title="打开飞行">
+    打开 FlyHub Desktop，进入我的飞行，然后打开你想规划的飞行。
+  </Step>
+  <Step title="开始生成 OFP">
+    选择 SimBrief 或 OFP 生成选项。
+
+    <Frame>
+      ![Ofp](/images/ofp.png)
+    </Frame>
+  </Step>
+  <Step title="登录 SimBrief">
+    SimBrief 窗口打开后，登录 SimBrief。
+
+    <Frame>
+      ![Screenshot 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
+    </Frame>
+
+    <Frame>
+      ![Screenshot 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
+    </Frame>
+
+    <Frame>
+      ![Screenshot 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
+    </Frame>
+  </Step>
+  <Step title="查看计划">
+    查看生成的计划。
+
+    <Frame>
+      ![Screenshot 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
+    </Frame>
+  </Step>
+  <Step title="完成">
+    流程完成后，保存或返回 FlyHub。
+  </Step>
+</Steps>
 
 OFP 生成完成后，FlyHub 会把 OFP 数据保存到该预订中。
 
@@ -57,7 +74,9 @@ OFP 生成完成后，FlyHub 会把 OFP 数据保存到该预订中。
 | `B74D`（747-400 国内型） | `B744` |
 | `C130`（C-130 Hercules） | `C30J` |
 
+<Note>
 你的预订会保留原始的机型代码。
+</Note>
 
 如果你想改用某个已保存的配置，请选择它，这样就会使用该 SimBrief 机型的内部 ID。这对于同一机型的不同模拟器变体很有用，例如 Fenix A320 CFM、ToLiss A320 IAE、PMDG 737 各变体，或其他模拟器专用配置。
 
@@ -73,20 +92,30 @@ OFP 生成完成后，FlyHub 会把 OFP 数据保存到该预订中。
 
 如果 SimBrief 或 Navigraph 在 FlyHub Desktop 内打开了登录窗口，请使用邮箱和密码登录。
 
+<Warning>
 在桌面应用的登录窗口中，Google、Apple、Microsoft 或其他 OAuth 登录方式可能会失败。通常邮箱和密码登录可以正常使用。
 
 这是 Navigraph 登录窗口的问题，而不是 FlyHub 的问题。
+</Warning>
 
 ## 如果 OFP 生成没有关联到你的账号
 
 请尝试以下步骤：
 
-1. 打开设置。
-2. 进入通用。
-3. 检查 SimBrief 飞行员 ID。
-4. 如果为空，请重新生成 OFP，并确保在 SimBrief 流程中登录。
-5. 如有需要，手动输入你的数字 SimBrief 飞行员 ID。
-6. 点击保存更改。
+<Steps>
+  <Step title="检查你的飞行员 ID">
+    打开设置，进入通用，然后检查 SimBrief 飞行员 ID。
+  </Step>
+  <Step title="为空时重新生成">
+    如果为空，请重新生成 OFP，并确保在 SimBrief 流程中登录。
+  </Step>
+  <Step title="需要时手动输入">
+    如有需要，手动输入你的数字 SimBrief 飞行员 ID。
+  </Step>
+  <Step title="保存">
+    点击保存更改。
+  </Step>
+</Steps>
 
 ## OFP 生成使用的单位
 
@@ -97,3 +126,20 @@ FlyHub 使用你在“设置 > 通用”中设置的 SimBrief 单位。
 <Frame>
   ![Screenshot 2026 05 02 201923](/images/Screenshot-2026-05-02-201923.png)
 </Frame>
+
+## 相关内容
+
+<CardGroup cols={2}>
+  <Card title="SimBrief 自定义机型配置" icon="sliders" href="/zh-CN/simbrief-custom-profiles">
+    使用你在模拟器中的确切机型生成 OFP。
+  </Card>
+  <Card title="通用设置" icon="sliders-horizontal" href="/zh-CN/settings-general">
+    SimBrief 单位和飞行员 ID。
+  </Card>
+  <Card title="我的航班" icon="list-checks" href="/zh-CN/my-flights">
+    查找并开始你已预订的航班。
+  </Card>
+  <Card title="当前飞行" icon="gauge" href="/zh-CN/active-flight">
+    开始飞行后你会看到的内容。
+  </Card>
+</CardGroup>

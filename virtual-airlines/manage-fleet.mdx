@@ -1,9 +1,9 @@
 ---
 title: Manage Airline Fleet
 description: Lease, configure, position, maintain, and monitor a Virtual Airline fleet.
+icon: "warehouse"
+sidebarTitle: "Fleet"
 ---
-
-# Manage Airline: Fleet
 
 Use **Fleet** to control the aircraft operated by an airline. The workspace combines fleet performance with aircraft control, leasing, configuration, positioning, maintenance, and lease returns.
 
@@ -11,9 +11,17 @@ The administrative Fleet page is different from the read-only **Fleet** tab on a
 
 ## Open Fleet
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Fleet**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Fleet">
+    Select **Fleet**.
+  </Step>
+</Steps>
 
 The selected operating airline determines which aircraft and operating results you are managing. In a group, aircraft belong to their operating airline even when the airport network and treasury are shared. Your role controls whether you can view the fleet, change it, or manage leases and costs.
 
@@ -68,20 +76,38 @@ A blocked aircraft always shows its reason: one line in the list, and the full l
 | Maintenance booked | A service is booked. Flights overlapping the service window can't be booked. | It starts on its own; **Start now** once its time has come. |
 | Legs under N h only | A deferred finding limits flight length. | Fix it at the next service. |
 
+<Tip>
 If a status has no recorded cause, the page says so. Contact FlyHub support with the registration.
+</Tip>
 
 ## Lease an aircraft
 
 Select **Lease aircraft** to choose from the available FlyHub leasing catalogue.
 
-1. Search or filter the catalogue by manufacturer or family.
-2. Review the aircraft base, type, and operating information.
-3. Choose the SimBrief profile when more than one is available.
-4. Configure the registration, name, cabin, and cargo capacity.
-5. Review the daily cost and terms.
-6. Confirm the lease.
+<Steps>
+  <Step title="Find an aircraft">
+    Search or filter the catalogue by manufacturer or family.
+  </Step>
+  <Step title="Review it">
+    Review the aircraft base, type, and operating information.
+  </Step>
+  <Step title="Choose the SimBrief profile">
+    Choose the SimBrief profile when more than one is available.
+  </Step>
+  <Step title="Configure">
+    Configure the registration, name, cabin, and cargo capacity.
+  </Step>
+  <Step title="Check the cost">
+    Review the daily cost and terms.
+  </Step>
+  <Step title="Confirm">
+    Confirm the lease.
+  </Step>
+</Steps>
 
+<Warning>
 Leases are rolling. The daily rent is fixed when you sign and keeps running every day until you return the aircraft; a lease never ends on its own. The first 30 days are a minimum term: returning after that date is free, while returning before it costs an extra 30 days of rent on top of the rent already paid. Fleet shows the daily rent, the date the aircraft becomes free to return, and the early-return fee.
+</Warning>
 
 To sign, the airline needs enough cash for 30 days of the new lease plus 7 days of its current running costs (leases, airport and hub fees, schedule fees) and any booked maintenance. The lease screen shows this amount and disables signing when the balance is short.
 
@@ -162,7 +188,7 @@ Fuel on board carries over between flights. Only fuel added on top is billed. Th
 
 ## Maintain an aircraft
 
-Maintenance has its own page: [Maintenance](./manage-maintenance). In short:
+Maintenance has its own page: [Maintenance](/virtual-airlines/manage-maintenance). In short:
 
 - Open an aircraft's **Health** tab and select **Plan service** to compare a **Quick check** (6 h), **Targeted repair** (one system), **Standard service** (24 h), and **Heavy check** (72 h). Start now or book a time at any hub.
 - Each hub has hangar bays. When they are full, a booked service waits and starts on its own.
@@ -207,10 +233,24 @@ The public profile Fleet tab is read-only and may show a group-wide fleet with f
 
 Dispatch only lists aircraft that are eligible for the selected operation. It checks the aircraft purpose, type, station, availability, condition, maintenance status, and route requirements. A maintenance ferry in Dispatch is a special no-passenger/no-cargo flight; it is not the same as an administrative Fleet move.
 
-Fleet does not provide direct purchase, individual aircraft retirement, or flight-execution controls. Use [Dispatch](./dispatch), [My Flights](./my-flights), and [Operations](./manage-operations) for those parts of the experience.
+Fleet does not provide direct purchase, individual aircraft retirement, or flight-execution controls. Use [Dispatch](/virtual-airlines/dispatch), [My Flights](/virtual-airlines/my-flights), and [Operations](/virtual-airlines/manage-operations) for those parts of the experience.
 
 ## Loading, empty, and recovery states
 
 Fleet can show separate loading states for access, the fleet list, the selected aircraft, the leasing catalogue, SimBrief profiles, images, and commands. It can also show no selected aircraft, no search results, no completed flights, no costs, or no maintenance history.
 
 If Fleet cannot load, use **Refresh** or reload the page. If a command fails, do not assume it was applied: reopen the aircraft and confirm its station, condition, lease, and availability. Follow the message shown by the page for the next step.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Maintenance" icon="wrench" href="/virtual-airlines/manage-maintenance">
+    Service options, hangar bays, and the planner.
+  </Card>
+  <Card title="Manage Network" icon="route" href="/virtual-airlines/manage-network">
+    Create and manage route schedules.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/virtual-airlines/dispatch">
+    Choose an airline operation, aircraft, route, and payload.
+  </Card>
+</CardGroup>

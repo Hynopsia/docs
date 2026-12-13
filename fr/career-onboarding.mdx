@@ -1,6 +1,8 @@
 ---
 title: Intégration de carrière
 description: Créez votre pilote de carrière, choisissez la difficulté, sélectionnez une compagnie de départ, passez l'entretien, choisissez une base et signez votre premier contrat.
+icon: "user-plus"
+sidebarTitle: "Créer votre pilote"
 ---
 
 L'intégration de carrière crée le pilote de carrière et les conditions de départ de la sauvegarde sélectionnée.
@@ -13,14 +15,29 @@ Chaque nouvelle sauvegarde démarre l'intégration à zéro. Pour en créer une,
 
 Pendant l'intégration, vous :
 
-1. Créez votre pilote de carrière.
-2. Choisissez votre nationalité et votre identité de pilote.
-3. Choisissez une difficulté.
-4. Sélectionnez une offre de compagnie de départ.
-5. Choisissez un parcours de formation ou une famille d'appareils.
-6. Passez l'entretien.
-7. Choisissez une base valide.
-8. Signez le premier contrat.
+<Steps>
+  <Step title="Créer votre pilote de carrière">
+    Créez votre pilote de carrière et choisissez votre nationalité et votre identité de pilote.
+  </Step>
+  <Step title="Choisir une difficulté">
+    Voir [Difficulté](#difficulté).
+  </Step>
+  <Step title="Choisir une compagnie de départ">
+    Sélectionnez une offre de compagnie de départ. Voir [Compagnie de départ](#compagnie-de-départ).
+  </Step>
+  <Step title="Choisir un parcours de formation">
+    Choisissez un parcours de formation ou une famille d'appareils. Voir [Parcours de formation](#parcours-de-formation).
+  </Step>
+  <Step title="Passer l'entretien">
+    Voir [Entretien](#entretien).
+  </Step>
+  <Step title="Choisir une base">
+    Choisissez une base valide. Voir [Choix de la base](#choix-de-la-base).
+  </Step>
+  <Step title="Signer votre premier contrat">
+    Voir [Premier contrat](#premier-contrat).
+  </Step>
+</Steps>
 
 Après l'intégration, la sauvegarde sélectionnée dispose d'un employeur, d'une base, d'un contrat et d'un premier accès au dispatch. Son registre de carrière, ses statistiques, son passeport, ses finances, ses qualifications, ses succès, son calendrier et sa progression sont séparés de vos autres sauvegardes.
 
@@ -40,7 +57,9 @@ La difficulté affecte aussi la qualité des compagnies de départ disponibles a
 - Normal est plus équilibré.
 - Difficile démarre avec moins d'options et une progression plus stricte.
 
+<Tip>
 Choisissez la difficulté selon la pression que vous voulez. Difficile est conçu pour que l'argent, la réputation et les décisions de formation comptent davantage.
+</Tip>
 
 ## Compagnie de départ
 
@@ -69,7 +88,9 @@ Cela détermine la famille d'appareils autour de laquelle votre formation de dé
 
 L'entretien fait partie du processus d'embauche.
 
+<Warning>
 Les entretiens comportent 10 questions et disposent d'une fenêtre de 48 heures une fois ouverts.
+</Warning>
 
 Pour l'intégration de départ, l'entretien ne vous empêche normalement pas de commencer le Mode Carrière, mais le score peut influencer le niveau de salaire de l'offre.
 
@@ -91,9 +112,10 @@ Votre base détermine l'endroit où commence votre carrière et peut compter pou
 
 Le premier contrat dépend de votre état de qualification de type.
 
-Si vous détenez déjà la qualification de type de carrière sélectionnée, vous pouvez entrer comme copilote.
-
-Si vous ne détenez pas la qualification de type, vous pouvez commencer comme stagiaire copilote.
+| Votre qualification de type | Où vous pouvez commencer |
+| --- | --- |
+| Vous détenez déjà la qualification de type de carrière sélectionnée | Copilote |
+| Vous ne détenez pas la qualification de type | Stagiaire copilote |
 
 Les contrats de formation paient généralement moins qu'un emploi normal. Ils peuvent inclure une aide parrainée, comme une aide au logement, selon l'offre.
 
@@ -115,3 +137,20 @@ Une fois le premier contrat signé :
 - Ouvrir un entretien puis laisser la fenêtre expirer.
 - Choisir une base sans penser à l'endroit d'où vous voulez voler.
 - S'attendre à un dispatch complet avant que les exigences de formation ou de contrat ne soient remplies.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Sauvegardes de carrière" icon="save" href="/fr/career-saves">
+    Comment fonctionnent les emplacements de sauvegarde et le changement.
+  </Card>
+  <Card title="Tableau de bord Carrière" icon="layout-dashboard" href="/fr/career-dashboard">
+    Votre poste de commande après la signature.
+  </Card>
+  <Card title="Qualifications de type et formation" icon="graduation-cap" href="/fr/career-type-ratings-training">
+    Comment fonctionne votre premier contrat de formation.
+  </Card>
+  <Card title="Base et position" icon="map-pin" href="/fr/career-base-location">
+    Pourquoi le choix de votre base compte.
+  </Card>
+</CardGroup>

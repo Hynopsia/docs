@@ -1,6 +1,8 @@
 ---
 title: "VIP Ops"
 description: "Use FlyHub VIP Ops for charter-board missions, real-world event charters, multi-leg chains, returning clients, manual VIP bids, private tails, and VIP progression."
+icon: "gem"
+sidebarTitle: "VIP Ops"
 ---
 
 VIP Ops is a premium Free Flight feature for private charter operations.
@@ -9,9 +11,9 @@ Use it when you want client missions, charter reputation, returning clients, VIP
 
 ## Access
 
-VIP Ops requires Captain.
-
-Free users see a premium locked state.
+<Info>
+VIP Ops requires Captain. Free users see a premium locked state.
+</Info>
 
 Premium users see two main tabs:
 
@@ -87,15 +89,20 @@ Expanded details may show the mission brief, client context, passenger profile, 
 
 ## Accepting a VIP mission
 
-1. Open VIP Ops.
-2. Choose Charter Board.
-3. Review the map and mission list.
-4. Click Accept or Take on a mission.
-5. Review the Accept VIP Charter dialog.
-6. Choose an aircraft from the FlyHub aircraft catalog.
-7. Click Accept Charter.
-8. FlyHub adds the mission to My Flights.
-9. Start the flight from My Flights.
+<Steps>
+  <Step title="Open the Charter Board">
+    Open VIP Ops, choose **Charter Board**, and review the map and mission list.
+  </Step>
+  <Step title="Pick a mission">
+    Click **Accept** or **Take** on a mission and review the Accept VIP Charter dialog.
+  </Step>
+  <Step title="Choose an aircraft">
+    Choose an aircraft from the FlyHub aircraft catalog, then click **Accept Charter**. FlyHub adds the mission to My Flights.
+  </Step>
+  <Step title="Fly it">
+    Start the flight from [My Flights](/my-flights).
+  </Step>
+</Steps>
 
 ## Board lock rules
 
@@ -103,7 +110,9 @@ VIP board missions use a live-booking lock.
 
 If you already have an active board mission or chain, the board can show a lock state and block another board mission.
 
+<Note>
 Manual VIP Flights are separate from the board lock.
+</Note>
 
 ## Event charters
 
@@ -123,15 +132,25 @@ FlyHub publishes a new set of events every few days. Each event gets exactly one
 
 ### Booking an event charter
 
-1. Open VIP Ops.
-2. Choose Charter Board.
-3. Open the Events tab, or click an event route on the map.
-4. Click Choose jet on the event.
-5. Pick a FlyHub business jet operator and aircraft. You can filter the list by operator.
-6. Optionally change the aircraft you will fly. The picker suggests the selected operator's fleet first, and you can search the full aircraft catalog.
-7. Optionally enter a flight number. Leave it blank to use the operator's schedule number for the route, when it has one.
-8. Confirm with Fly with the operator.
-9. FlyHub adds the charter to My Flights.
+<Steps>
+  <Step title="Open the Events tab">
+    Open VIP Ops, choose **Charter Board**, then open the **Events** tab or click an event route on the map.
+  </Step>
+  <Step title="Click Choose jet">
+    Click **Choose jet** on the event.
+  </Step>
+  <Step title="Pick an operator and aircraft">
+    Pick a FlyHub business jet operator and aircraft. You can filter the list by operator.
+
+    Optionally change the aircraft you will fly. The picker suggests the selected operator's fleet first, and you can search the full aircraft catalog.
+  </Step>
+  <Step title="Set a flight number (optional)">
+    Optionally enter a flight number. Leave it blank to use the operator's schedule number for the route, when it has one.
+  </Step>
+  <Step title="Confirm">
+    Confirm with **Fly with** the operator. FlyHub adds the charter to My Flights.
+  </Step>
+</Steps>
 
 ### Choosing the right jet
 
@@ -174,16 +193,20 @@ They can represent route chains or seasonal event chains.
 
 ## Accepting a chain
 
-1. Open VIP Ops.
-2. Choose Charter Board.
-3. Open Multi-Leg.
-4. Review the chain route and legs.
-5. Select the chain.
-6. Click the chain accept action.
-7. Review the Queue Full Chain dialog.
-8. Choose one aircraft type for the full chain.
-9. Confirm the chain.
-10. FlyHub adds all chain legs to My Flights in order.
+<Steps>
+  <Step title="Open Multi-Leg">
+    Open VIP Ops, choose **Charter Board**, and open **Multi-Leg**.
+  </Step>
+  <Step title="Select a chain">
+    Review the chain route and legs, select the chain, and click the chain accept action.
+  </Step>
+  <Step title="Choose one aircraft type">
+    Review the Queue Full Chain dialog and choose one aircraft type for the full chain.
+  </Step>
+  <Step title="Confirm the chain">
+    Confirm the chain. FlyHub adds all chain legs to My Flights in order.
+  </Step>
+</Steps>
 
 ## Chain rules
 
@@ -210,19 +233,25 @@ Returning-client missions can represent:
 - Continuations.
 - Referral flights.
 
+<Note>
 Requests can expire, and rush requests have shorter windows.
+</Note>
 
 ## Completing VIP flights
 
 VIP flights are flown from My Flights like other Free Flight bookings.
 
-1. Accept or create a VIP booking.
-2. Open My Flights.
-3. Start the flight.
-4. Fly online or offline.
-5. Finish the flight.
-6. FlyHub saves the result.
-7. VIP progression updates if applicable.
+<Steps>
+  <Step title="Book">
+    Accept or create a VIP booking.
+  </Step>
+  <Step title="Start from My Flights">
+    Open My Flights and start the flight.
+  </Step>
+  <Step title="Fly and finish">
+    Fly online or offline, then finish the flight. FlyHub saves the result and VIP progression updates if applicable.
+  </Step>
+</Steps>
 
 VIP progression can affect:
 
@@ -233,13 +262,15 @@ VIP progression can affect:
 - Cooldowns.
 - Follow-up requests.
 
+<Tip>
 Smooth and reliable flights improve VIP relationships. Poor flights, crashes, and cancellations can reduce relationship values or create cooldowns.
+</Tip>
 
 ## Manual VIP Flight
 
 Manual VIP Flight lets premium users create VIP operations outside the live charter board.
 
-It has two modes:
+It has three modes:
 
 - Manual Bid.
 - Weather Scout.
@@ -255,16 +286,20 @@ It has two modes:
 
 Manual Bid searches VIP-bookable schedules.
 
-1. Open VIP Ops.
-2. Choose Manual VIP Flight.
-3. Choose Manual Bid.
-4. Set route, distance, operator, aircraft, or flight time filters.
-5. Click Search.
-6. Review schedule rows.
-7. Click Book.
-8. Choose a suggested aircraft or another aircraft from the catalog.
-9. Confirm the bid.
-10. Open My Flights.
+<Steps>
+  <Step title="Open Manual Bid">
+    Open VIP Ops, choose **Manual VIP Flight**, then **Manual Bid**.
+  </Step>
+  <Step title="Search">
+    Set route, distance, operator, aircraft, or flight time filters and click **Search**.
+  </Step>
+  <Step title="Book a schedule">
+    Review schedule rows and click **Book**. Choose a suggested aircraft or another aircraft from the catalog, then confirm the bid.
+  </Step>
+  <Step title="Open My Flights">
+    Open My Flights to fly it.
+  </Step>
+</Steps>
 
 Manual VIP Bid is useful when you want a schedule-based VIP operation instead of a board mission.
 
@@ -274,17 +309,23 @@ Weather Scout searches VIP manual-bid schedules by current METAR weather.
 
 Use it when you want a VIP route with a specific weather style, such as a clean VFR departure, a challenging arrival, gusts, low visibility, fog, snow, rain, thunderstorm, or a route touching scanned scenery.
 
-1. Open VIP Ops.
-2. Choose Manual VIP Flight.
-3. Choose Weather Scout.
-4. Select a Weather Profile, Weather Target, and any hard condition filters.
-5. Set VIP operators, aircraft, airports, distance, block time, or scenery preference if needed.
-6. Click Search VIP Weather Routes.
-7. Review the ranked route cards.
-8. Check the origin and arrival METAR summaries.
-9. Load TAFs if you want forecast context.
-10. Choose an aircraft and click Book.
-11. Open My Flights.
+<Steps>
+  <Step title="Open Weather Scout">
+    Open VIP Ops, choose **Manual VIP Flight**, then **Weather Scout**.
+  </Step>
+  <Step title="Set the weather you want">
+    Select a Weather Profile, Weather Target, and any hard condition filters.
+  </Step>
+  <Step title="Narrow the search">
+    Set VIP operators, aircraft, airports, distance, block time, or scenery preference if needed, then click **Search VIP Weather Routes**.
+  </Step>
+  <Step title="Review the results">
+    Review the ranked route cards and check the origin and arrival METAR summaries. Load TAFs if you want forecast context.
+  </Step>
+  <Step title="Book">
+    Choose an aircraft and click **Book**, then open My Flights.
+  </Step>
+</Steps>
 
 VIP Weather Scout books through the same VIP manual-bid booking system as Manual Bid.
 
@@ -298,16 +339,20 @@ For the full weather-based search guide, see [Weather Scout](/weather-scout).
 
 Flight Builder creates a VIP flight from scratch.
 
-1. Open VIP Ops.
-2. Choose Manual VIP Flight.
-3. Choose Flight Builder.
-4. Select VIP Airline or Private Tail mode.
-5. Choose origin and destination.
-6. Choose aircraft.
-7. Review preview warnings.
-8. Complete mode-specific fields.
-9. Create the VIP flight.
-10. Open My Flights.
+<Steps>
+  <Step title="Open Flight Builder">
+    Open VIP Ops, choose **Manual VIP Flight**, then **Flight Builder**.
+  </Step>
+  <Step title="Pick a mode">
+    Select VIP Airline or Private Tail mode.
+  </Step>
+  <Step title="Set route and aircraft">
+    Choose origin and destination, then choose the aircraft. Review preview warnings.
+  </Step>
+  <Step title="Create the flight">
+    Complete the mode-specific fields and create the VIP flight, then open My Flights.
+  </Step>
+</Steps>
 
 ## VIP Airline mode
 
@@ -372,3 +417,20 @@ Tail rules:
 - Cancelling a VIP chain when you only meant to stop one leg.
 - Forgetting that VIP flights still start from My Flights.
 - Using Manual VIP Flight when you wanted a normal Manual Flight.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Manual Flights" icon="pencil-line" href="/manual-flights">
+    Custom premium routes outside VIP Ops.
+  </Card>
+  <Card title="Weather Scout" icon="cloud-sun" href="/weather-scout">
+    The full weather-based search guide.
+  </Card>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Where every VIP booking is started.
+  </Card>
+  <Card title="Pricing and Plans" icon="credit-card" href="/pricing-plans">
+    What Captain includes.
+  </Card>
+</CardGroup>

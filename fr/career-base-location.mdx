@@ -1,11 +1,20 @@
 ---
 title: Base et position actuelle en Carrière
 description: Comprenez la base, la position actuelle, les trajets et la prime de retour, le statut de base, le déménagement, les déplacements domicile-travail et le jumpseat en mode Carrière.
+icon: "map-pin"
+sidebarTitle: "Base et position"
 ---
 
-Le mode Carrière suit à la fois votre base et votre position actuelle.
+Le mode Carrière suit à la fois votre base et votre position actuelle. Ce ne sont pas toujours les mêmes choses.
 
-Ce ne sont pas toujours les mêmes choses.
+<CardGroup cols={2}>
+  <Card title="Base" icon="house">
+    L'aéroport auquel votre compagnie vous affecte. Les trajets commencent et se terminent ici.
+  </Card>
+  <Card title="Position actuelle" icon="map-pin">
+    L'endroit où se trouve votre pilote en ce moment. Le dispatch planifie à partir d'ici.
+  </Card>
+</CardGroup>
 
 ## Base
 
@@ -39,12 +48,14 @@ Le dispatch peut tenir compte de la position actuelle, car votre pilote doit êt
 
 Vous pouvez être basé sur un aéroport et vous trouver sur un autre.
 
-Exemple :
+<Info>
+**Exemple**
 
 - Votre base est KATL.
 - Vous volez de KATL vers KJFK.
 - Votre position actuelle est maintenant KJFK, et vous êtes en trajet.
 - Vous pouvez continuer à voler depuis KJFK, ou rentrer à KATL pour terminer le trajet et toucher votre prime de retour.
+</Info>
 
 Cela fait fonctionner le mode Carrière comme un vrai planning de ligne, et non comme un simple sélecteur de routes.
 
@@ -102,13 +113,17 @@ Une étape MAYDAY compte comme une étape de votre trajet, mais jamais comme une
 | Vous êtes dû à la base et prenez le trajet gratuit depuis le Jumpseat. | Versée | Oui |
 | Vous achetez votre propre billet jumpseat jusqu'à votre base. | Non versée | Non |
 
+<Warning>
 Si vous achetez votre propre billet pour rentrer, le trajet se clôt sans prime et le tableau de bord affiche **Trajet clos**. Pour conserver la prime, effectuez la dernière étape jusqu'à la base, ou attendez d'être dû à la base pour le trajet gratuit.
+</Warning>
 
 ### Durée du trajet et retour dû
 
 Un trajet peut comporter un nombre fixe d'étapes : **8** au départ. Votre statut à la base et la compétence **Navetteur** (+2 étapes) le rallongent.
 
+<Note>
 La limite compte les **étapes, et non les jours**. Le temps hors ligne ne consomme pas votre trajet.
+</Note>
 
 Lorsque vous avez effectué toutes les étapes, vous êtes **dû à la base** :
 
@@ -162,7 +177,9 @@ Un changement de base de compagnie est affiché à **6 heures de salaire**, arro
 | Indemnité de déménagement | −25 % au grade 1, −50 % au grade 2 |
 | Mobilité mondiale | Gratuit |
 
+<Tip>
 Changer de base modifie aussi votre logement et votre trajet domicile-travail. Vérifiez l'aperçu dans la Vie de pilote. Ne changez pas de base sauf si cela sert votre plan à long terme.
+</Tip>
 
 ## Jumpseat
 
@@ -203,3 +220,20 @@ Pour les détails financiers, consultez [Finances Carrière](/fr/career-finance)
 - Chercher des routes au départ de la base alors que votre position actuelle est ailleurs.
 - Ignorer les exigences de déménagement pour la réserve ou les offres d'emploi.
 - Acheter votre propre billet de retour pendant un trajet. Cela clôt le trajet sans prime de retour. Effectuez la dernière étape jusqu'à la base, ou attendez d'être dû à la base pour le trajet gratuit.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Jumpseat" icon="armchair" href="/fr/career-jumpseat">
+    Repositionnez-vous sans effectuer l'étape.
+  </Card>
+  <Card title="Dispatch" icon="route" href="/fr/career-dispatch">
+    Planifiez vos vols depuis votre position actuelle.
+  </Card>
+  <Card title="Fatigue" icon="battery-low" href="/fr/career-fatigue">
+    Reposez-vous à la maison pour repartir en forme.
+  </Card>
+  <Card title="Finances" icon="wallet" href="/fr/career-finance">
+    Frais hors base et prix de progression.
+  </Card>
+</CardGroup>

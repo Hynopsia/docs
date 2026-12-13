@@ -1,6 +1,8 @@
 ---
 title: Career-Onboarding
 description: Erstelle deinen Career-Piloten, wähle den Schwierigkeitsgrad, suche eine Starter-Airline aus, absolviere das Interview, wähle eine Basis und unterschreibe deinen ersten Vertrag.
+icon: "user-plus"
+sidebarTitle: "Pilot erstellen"
 ---
 
 Das Career-Onboarding erstellt den Career-Piloten und die Startbedingungen für den gewählten Spielstand.
@@ -13,14 +15,29 @@ Jeder neue Spielstand beginnt das Onboarding bei null. Zum Erstellen öffnest du
 
 Im Onboarding:
 
-1. Erstellst du deinen Career-Piloten.
-2. Wählst du Nationalität und Pilotenidentität.
-3. Wählst du einen Schwierigkeitsgrad.
-4. Wählst du ein Starter-Angebot einer Airline.
-5. Wählst du einen Ausbildungsweg oder eine Flugzeugfamilie.
-6. Absolvierst du das Interview.
-7. Wählst du eine gültige Basis.
-8. Unterschreibst du den ersten Vertrag.
+<Steps>
+  <Step title="Career-Piloten erstellen">
+    Erstelle deinen Career-Piloten und wähle Nationalität und Pilotenidentität.
+  </Step>
+  <Step title="Schwierigkeitsgrad wählen">
+    Siehe [Schwierigkeitsgrad](#schwierigkeitsgrad).
+  </Step>
+  <Step title="Starter-Airline wählen">
+    Wähle ein Starter-Angebot einer Airline. Siehe [Starter-Airline](#starter-airline).
+  </Step>
+  <Step title="Ausbildungsweg wählen">
+    Wähle einen Ausbildungsweg oder eine Flugzeugfamilie. Siehe [Ausbildungsweg](#ausbildungsweg).
+  </Step>
+  <Step title="Interview absolvieren">
+    Siehe [Interview](#interview).
+  </Step>
+  <Step title="Basis wählen">
+    Wähle eine gültige Basis. Siehe [Basisauswahl](#basisauswahl).
+  </Step>
+  <Step title="Ersten Vertrag unterschreiben">
+    Siehe [Erster Vertrag](#erster-vertrag).
+  </Step>
+</Steps>
 
 Nach dem Onboarding hat der gewählte Spielstand einen Arbeitgeber, eine Basis, einen Vertrag und einen ersten Weg in den Dispatch. Sein Career-Logbuch, seine Statistiken, sein Passport, seine Finanzen, Bewertungen, Erfolge, sein Kalender und sein Fortschritt sind von deinen anderen Spielständen getrennt.
 
@@ -40,7 +57,9 @@ Der Schwierigkeitsgrad beeinflusst auch die Qualität der Starter-Airlines am An
 - Normal ist ausgewogener.
 - Schwer startet mit weniger Optionen und strengerem Fortschritt.
 
+<Tip>
 Wähle den Schwierigkeitsgrad nach dem Druck, den du willst. Schwer ist dafür gedacht, dass Geld-, Reputations- und Trainingsentscheidungen stärker zählen.
+</Tip>
 
 ## Starter-Airline
 
@@ -69,7 +88,9 @@ Er legt fest, um welche Flugzeugfamilie sich dein Starttraining dreht. Hast du d
 
 Das Interview ist Teil des Einstellungsverfahrens.
 
+<Warning>
 Interviews haben 10 Fragen und ein Zeitfenster von 48 Stunden, sobald sie geöffnet sind.
+</Warning>
 
 Beim Starter-Onboarding hindert dich das Interview normalerweise nicht daran, den Karrieremodus zu starten. Die Punktzahl kann aber die Gehaltsstufe des Angebots beeinflussen.
 
@@ -91,9 +112,10 @@ Deine Basis bestimmt, wo deine Karriere beginnt, und kann für Dispatch, Pendeln
 
 Der erste Vertrag hängt von deinem Status bei der Musterberechtigung ab.
 
-Hast du die gewählte Career-Musterberechtigung bereits, kannst du als First Officer einsteigen.
-
-Hast du die Musterberechtigung nicht, kannst du als FO-Auszubildender beginnen.
+| Deine Musterberechtigung | Wo du einsteigen kannst |
+| --- | --- |
+| Du hast die gewählte Career-Musterberechtigung bereits | First Officer |
+| Du hast die Musterberechtigung nicht | FO-Auszubildender |
 
 Ausbildungsverträge zahlen meist weniger als eine normale Anstellung. Je nach Angebot können sie gesponserte Unterstützung enthalten, etwa bei der Wohnung.
 
@@ -115,3 +137,20 @@ Nach der Unterschrift des ersten Vertrags gilt:
 - Ein Interview öffnen und das Zeitfenster ablaufen lassen.
 - Eine Basis wählen, ohne zu überlegen, von wo du fliegen willst.
 - Vollen Dispatch erwarten, bevor die Anforderungen an Training oder Vertrag erfüllt sind.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Career-Spielstände" icon="save" href="/de/career-saves">
+    Wie Plätze und Wechsel zwischen Spielständen funktionieren.
+  </Card>
+  <Card title="Karriere-Dashboard" icon="layout-dashboard" href="/de/career-dashboard">
+    Deine Kommandozentrale nach der Unterschrift.
+  </Card>
+  <Card title="Musterberechtigungen und Training" icon="graduation-cap" href="/de/career-type-ratings-training">
+    So funktioniert dein erster Ausbildungsvertrag.
+  </Card>
+  <Card title="Basis und Standort" icon="map-pin" href="/de/career-base-location">
+    Warum deine Basiswahl zählt.
+  </Card>
+</CardGroup>

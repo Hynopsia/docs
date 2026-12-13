@@ -1,9 +1,9 @@
 ---
 title: 航空公司资料概览
 description: 阅读航空公司的公开虚拟航空公司资料，并找到其主要信息。
+icon: "eye"
+sidebarTitle: "概览"
 ---
-
-# 航空公司资料：概览
 
 航空公司资料是虚拟航空公司面向公众的主页。你可以从**航空公司**、仪表板的任务分配，或航空公司目录（查找航空公司）中打开它。
 
@@ -17,7 +17,15 @@ description: 阅读航空公司的公开虚拟航空公司资料，并找到其�
 - 你的角色，例如成员或访客；
 - 航空公司已发布的主页或简介。
 
-使用资料页的各个标签页，可以查看[航班](./airline-flights)、[机队](./airline-fleet)、[飞行员](./airline-pilots)、[航线网络](./airline-network)以及[巡游与奖项](./airline-tours)。
+使用资料页的各个标签页，可以查看：
+
+<CardGroup cols={3}>
+  <Card title="航班" icon="plane" href="/zh-CN/virtual-airlines/airline-flights" />
+  <Card title="机队" icon="plane-takeoff" href="/zh-CN/virtual-airlines/airline-fleet" />
+  <Card title="飞行员" icon="users" href="/zh-CN/virtual-airlines/airline-pilots" />
+  <Card title="航线网络" icon="route" href="/zh-CN/virtual-airlines/airline-network" />
+  <Card title="巡游与奖项" icon="map" href="/zh-CN/virtual-airlines/airline-tours" />
+</CardGroup>
 
 ## 资料页操作
 
@@ -34,4 +42,20 @@ description: 阅读航空公司的公开虚拟航空公司资料，并找到其�
 
 ## 资料页不可用时
 
+<Tip>
 如果资料页的某个支持性区域无法加载，整个页面都可能失败。请返回**我的航空公司**或重新加载页面。次要区域缺失并不一定意味着航空公司已关闭或更改了成员规则。
+</Tip>
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="查找航空公司" icon="search" href="/zh-CN/virtual-airlines/find-airlines">
+    搜索目录并申请加入航空公司。
+  </Card>
+  <Card title="我的航空公司" icon="building-2" href="/zh-CN/virtual-airlines/airlines">
+    你的成员资格以及你管理的航空公司。
+  </Card>
+  <Card title="虚拟航空工作原理" icon="book-open" href="/zh-CN/virtual-airlines/how-virtual-airlines-works">
+    飞行员与管理者的完整游戏循环。
+  </Card>
+</CardGroup>

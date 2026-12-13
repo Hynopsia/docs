@@ -1,65 +1,85 @@
 ---
 title: "Primeiros passos"
+sidebarTitle: "Seu primeiro voo"
 description: "Configure o FlyHub, reserve sua primeira rota e conclua seu primeiro voo."
+icon: "rocket"
 ---
 
-Este guia percorre o fluxo normal do primeiro voo para um novo piloto do FlyHub.
+Este guia percorre o seu primeiro voo no FlyHub, do cadastro ao diário de bordo.
 
-Esta página é para o Modo Voo Livre. Se você quer uma progressão de piloto estruturada, leia primeiro [Modos de jogo](/pt-BR/game-modes) e [Modo Carreira](/pt-BR/career-mode).
+<Note>
+Esta página é sobre o Modo Voo Livre. Se você quer uma carreira de piloto estruturada, leia primeiro [Modos de jogo](/pt-BR/game-modes) e [Modo Carreira](/pt-BR/career-mode).
+</Note>
 
-## Crie sua conta
+<Steps>
+  <Step title="Crie sua conta">
+    Abra o FlyHub e crie uma conta. Seu perfil de piloto começa no rank Cadet e passa a registrar XP, voos, distância e desempenho de pouso.
 
-<Frame>
-  ![Captura de tela 2026 05 02 192514](/images/Screenshot-2026-05-02-192514.png)
-</Frame>
+    <Frame>
+      ![Captura de tela 2026 05 02 192514](/images/Screenshot-2026-05-02-192514.png)
+    </Frame>
+  </Step>
 
-Abra o FlyHub e crie uma conta. Seu perfil de piloto começa no cargo de Cadet e passa a registrar XP, voos, distância e desempenho de pouso.
+  <Step title="Escolha seu modo de rastreamento">
+    Escolha o modo que corresponde à sua configuração de simulador:
 
-## Escolha seu modo de rastreamento
+    | Configuração | Use este modo |
+    | --- | --- |
+    | PC com Microsoft Flight Simulator | Telemetria online |
+    | PC com X-Plane 12 | Telemetria online após instalar o plugin |
+    | Xbox ou PlayStation | Manual/offline |
+    | PC sem telemetria | Manual/offline |
 
-Escolha o modo que corresponde à sua configuração de simulador:
+    <Frame>
+      ![Método de rastreamento](/images/tracking-method.png)
+    </Frame>
 
-Para a comparação completa, veja [Métodos de rastreamento](/pt-BR/tracking-methods).
+    Para a comparação completa, veja [Métodos de rastreamento](/pt-BR/tracking-methods).
+  </Step>
 
-| Configuração | Use este modo |
-| --- | --- |
-| PC com Microsoft Flight Simulator | Telemetria online |
-| PC com X-Plane 12 | Telemetria online após instalar o plugin |
-| Xbox ou PlayStation | Manual/offline |
-| PC sem telemetria | Manual/offline |
+  <Step title="Instale o app desktop">
+    O app desktop é recomendado para pilotos de PC porque conecta o FlyHub ao simulador. O Microsoft Flight Simulator usa o SimConnect. O X-Plane usa o plugin do FlyHub.
 
-<Frame>
-  ![Método de rastreamento](/images/tracking-method.png)
-</Frame>
+    Pilotos de console podem pular esta etapa e concluir os voos manualmente. Veja [Instalação do app desktop](/pt-BR/installing-desktop).
+  </Step>
 
-## Instale o app desktop
+  <Step title="Reserve um voo">
+    1. Abra [Horários](/pt-BR/schedules) ou [Meus voos](/pt-BR/my-flights).
+    2. Escolha uma rota.
+    3. Escolha uma aeronave, se for solicitado.
+    4. Reserve o voo.
+    5. Confirme que ele aparece em Meus voos.
 
-O app desktop é recomendado para pilotos de PC porque conecta o FlyHub ao simulador. O Microsoft Flight Simulator usa o SimConnect. O X-Plane usa o plugin do FlyHub.
+    <Frame>
+      ![Meus voos](/images/my-flights.png)
+    </Frame>
+  </Step>
 
-Pilotos de console ainda podem usar o FlyHub com a conclusão manual/offline.
+  <Step title="Inicie antes da partida">
+    Inicie o voo no FlyHub antes de decolar. Para a telemetria online, nasça no aeroporto de partida e mantenha o FlyHub aberto durante o voo.
+  </Step>
 
-## Reserve um voo
-
-1. Abra Horários ou Meus voos.
-2. Escolha uma rota.
-3. Escolha uma aeronave, se for solicitado.
-4. Reserve o voo.
-5. Confirme que ele aparece em Meus voos
-   <Frame>
-     ![Meus voos](/images/my-flights.png)
-   </Frame>
-
-## Inicie antes da partida
-
-Inicie o voo no FlyHub antes de decolar. Para a telemetria online, nasça no aeroporto de partida e mantenha o FlyHub aberto durante o voo.
-
-## Finalize depois da chegada
-
-Depois do pouso e da taxiada até o pátio, feche o voo no FlyHub. O FlyHub salva a entrada no diário de bordo, calcula sua pontuação e concede XP.
+  <Step title="Finalize depois da chegada">
+    Depois do pouso e do táxi até o pátio, feche o voo no FlyHub. O FlyHub salva a entrada no diário de bordo, calcula sua pontuação e concede XP. Veja [Pontuação e XP](/pt-BR/scoring-xp).
+  </Step>
+</Steps>
 
 ## Erros comuns no primeiro voo
 
+<Warning>
 - Iniciar o voo no simulador, mas esquecer de iniciar a reserva no FlyHub.
 - Instalar o plugin do X-Plane sem reiniciar o X-Plane.
 - Fechar o simulador antes de fechar o voo no FlyHub.
 - Usar o modo offline quando a intenção era a telemetria online.
+</Warning>
+
+## Próximos passos
+
+<CardGroup cols={2}>
+  <Card title="Gere um OFP do SimBrief" icon="file-text" href="/pt-BR/simbrief-ofp-generation">
+    Planeje combustível e carga para a sua reserva.
+  </Card>
+  <Card title="Experimente o Modo Carreira" icon="briefcase" href="/pt-BR/career-mode">
+    Seja contratado, voe uma escala e construa sua carreira de piloto.
+  </Card>
+</CardGroup>

@@ -1,15 +1,19 @@
 ---
 title: "Profil und Logbuch"
 description: "Verstehe dein Profil im Freien Flug, XP, Karrierestatistiken, Reisepass, Typenberechtigungen, Erfolge, angeheftete Badges und Flugeinträge."
+icon: "book-open"
+sidebarTitle: "Profil und Logbuch"
 ---
 
 Dein Profil im Freien Flug ist deine Pilotenakte.
 
 Nutze es, um deine XP, deinen Rang, Statistiken, Badges, Typenberechtigungen, Erfolge, deinen Reisepass und jeden abgeschlossenen Logbucheintrag im Freien Flug zu prüfen.
 
+<Note>
 Der Karrieremodus hat für jeden Karrierestand ein eigenes Profil und Logbuch. Diese Seite erklärt das normale Profil im Freien Flug.
 
 Zur Auswahl des Spielstands und dazu, wie Karriereprofile, Statistiken, Reisepass, Ratings und Erfolge getrennt bleiben, siehe [Karriere-Spielstände](/de/career-saves) und [Karriereprofil](/de/career-profile).
+</Note>
 
 <Frame>
   ![Screenshot 2026 05 02 205444](/images/Screenshot-2026-05-02-205444.png)
@@ -68,7 +72,9 @@ Details zur Wertung findest du unter [Wertung und XP](/de/scoring-xp).
 
 Der Tab Statistiken ist eine Analyseseite für den Freien Flug.
 
+<Info>
 Er ist nicht der Fortschritt im Karrieremodus. Er ist eine detaillierte Statistikansicht deiner Flughistorie im Freien Flug.
+</Info>
 
 Statistiken können Folgendes zeigen:
 
@@ -147,11 +153,11 @@ Anforderungen können sein:
 - Mindestwertung in den letzten 10 Flügen.
 - Durchschnittliche Wertung in den letzten 30 Flügen.
 
-Ist eine Berechtigung als Training markiert, hast du den Fortschritt begonnen, sie aber noch nicht erworben.
-
-Ist eine Berechtigung als aktuell markiert, ist sie erworben und gültig.
-
-Ist eine Berechtigung als abgelaufen markiert, war sie früher erworben. Du brauchst aber einen weiteren aktuellen qualifizierenden Flug, um die Gültigkeit wiederherzustellen.
+| Status | Bedeutung |
+| --- | --- |
+| Training | Du hast den Fortschritt begonnen, sie aber noch nicht erworben. |
+| Aktuell | Sie ist erworben und gültig. |
+| Abgelaufen | Sie war früher erworben, aber du brauchst einen weiteren aktuellen qualifizierenden Flug, um die Gültigkeit wiederherzustellen. |
 
 ## Typenberechtigungs-Badges anheften
 
@@ -159,12 +165,21 @@ Du kannst erworbene Typenberechtigungen in deinem Profil anheften.
 
 So heftest du eine Typenberechtigung an:
 
-1. Öffne dein Profil.
-2. Klicke auf **Typenberechtigungen**.
-3. Finde eine erworbene Typenberechtigung.
-4. Klicke auf **Anheften**.
+<Steps>
+  <Step title="Typenberechtigungen öffnen">
+    Öffne dein Profil und klicke auf **Typenberechtigungen**.
+  </Step>
+  <Step title="Erworbene Berechtigung finden">
+    Finde eine erworbene Typenberechtigung.
+  </Step>
+  <Step title="Auf Anheften klicken">
+    Klicke auf **Anheften**.
+  </Step>
+</Steps>
 
+<Info>
 Du kannst bis zu 8 Typenberechtigungen anheften.
+</Info>
 
 Angeheftete Typenberechtigungen erscheinen in der Profil-Übersicht, damit andere Piloten schnell sehen, welche Flugzeuge du zeigen willst.
 
@@ -199,10 +214,17 @@ Du kannst abgeschlossene Erfolgs-Badges in deinem Profil anheften.
 
 So heftest du einen Erfolg an:
 
-1. Öffne dein Profil.
-2. Klicke auf **Erfolge**.
-3. Finde ein abgeschlossenes Badge.
-4. Klicke auf **Anheften**.
+<Steps>
+  <Step title="Erfolge öffnen">
+    Öffne dein Profil und klicke auf **Erfolge**.
+  </Step>
+  <Step title="Abgeschlossenes Badge finden">
+    Finde ein abgeschlossenes Badge.
+  </Step>
+  <Step title="Auf Anheften klicken">
+    Klicke auf **Anheften**.
+  </Step>
+</Steps>
 
 Angeheftete Erfolgs-Badges erscheinen in der Profil-Übersicht.
 
@@ -245,11 +267,17 @@ Beispiele für Badges:
 
 So prüfst du einen abgeschlossenen Flug:
 
-1. Öffne dein Profil.
-2. Scrolle zum Logbuch.
-3. Klicke auf den Flugeintrag, den du prüfen willst.
-
-Die Flugdetailseite öffnet sich.
+<Steps>
+  <Step title="Profil öffnen">
+    Öffne dein Profil.
+  </Step>
+  <Step title="Zum Logbuch scrollen">
+    Scrolle zum Bereich Logbuch.
+  </Step>
+  <Step title="Flugeintrag anklicken">
+    Klicke auf den Flugeintrag, den du prüfen willst. Die Flugdetailseite öffnet sich.
+  </Step>
+</Steps>
 
 ## Flugdetailseite
 
@@ -313,12 +341,15 @@ Bei Online-Flügen kann er Folgendes zeigen:
 - Diagramm der Landeanalyse.
 - Aufgezeichneten Telemetrie-Kontext.
 
+<Note>
 Offline-Flügen fehlt die vollständige Telemetrie, weil FlyHub keine Live-Simulatordaten empfangen hat. Sie können trotzdem Offline-Wertungsinformationen, zeitbasierte Check-in-Daten und die Daten der abschließenden Nachbesprechung zeigen, wenn verfügbar.
+</Note>
 
 ## Logbucheinträge löschen
 
 Du kannst deine eigenen Logbucheinträge im Freien Flug löschen.
 
+<Warning>
 Wichtige Regeln:
 
 - Du kannst bis zu 5 Einträge pro Monat löschen.
@@ -327,6 +358,7 @@ Wichtige Regeln:
 - Das Löschen kann vom Nutzer nicht rückgängig gemacht werden.
 
 Lösche mit Bedacht.
+</Warning>
 
 ## Häufige Fragen
 
@@ -349,3 +381,20 @@ Eine Typenberechtigung kann ablaufen, wenn du diese Berechtigung nicht kürzlich
 ### Warum werden meine Badges nicht im Hauptprofil angezeigt?
 
 Öffne Erfolge oder Typenberechtigungen und hefte die Badges an, die du anzeigen willst.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Bewertung und XP" icon="star" href="/de/scoring-xp">
+    Wie Wertung und XP jedes Flugs berechnet werden.
+  </Card>
+  <Card title="Bestenliste" icon="trophy" href="/de/leaderboard">
+    Vergleiche deine Statistiken im Freien Flug mit anderen Piloten.
+  </Card>
+  <Card title="Touren" icon="map" href="/de/tours">
+    Verdiene Tour-Badges für deine Erfolge.
+  </Card>
+  <Card title="Karriereprofil" icon="id-card" href="/de/career-profile">
+    Deine separate Akte im Karrieremodus.
+  </Card>
+</CardGroup>

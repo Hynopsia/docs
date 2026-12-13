@@ -1,6 +1,8 @@
 ---
 title: Career Duty Lines
 description: Book 2–4 connected flights, follow your next step, and earn a bonus for completing the line.
+icon: "calendar-range"
+sidebarTitle: "Duty lines"
 ---
 
 A **Duty Line** is an optional set of **2–4 flights** in Career Dispatch. Choose a route you like, book all its flights together, and fly them in order. Each finished flight earns normal pay. Complete the full line to earn **one extra cash bonus**.
@@ -9,20 +11,38 @@ Short lines can be flown in one sitting. Longer lines show where to take a rest 
 
 ## Pick a line
 
-1. Open **Career → Dispatch** and switch on **Duty Line**.
-2. Choose **2, 3, or 4 flights** and **Continuous** or **Return to base**.
-3. Pick an aircraft you can fly for your airline. Add airport or route filters if you want.
-4. Choose **Comfortable** or **Tight**. You can set a **4-, 6-, or 8-hour maximum**, or choose **Any length** for longer routes.
-5. Select **Generate duty line**. If you dislike the route, generate another. Nothing starts until you book.
+<Steps>
+  <Step title="Switch on Duty Line">
+    Open **Career → Dispatch** and switch on **Duty Line**.
+  </Step>
+  <Step title="Choose the shape">
+    Choose **2, 3, or 4 flights** and **Continuous** or **Return to base**.
+  </Step>
+  <Step title="Pick an aircraft">
+    Pick an aircraft you can fly for your airline. Add airport or route filters if you want.
+  </Step>
+  <Step title="Set the pace">
+    Choose **Comfortable** or **Tight**. You can set a **4-, 6-, or 8-hour maximum**, or choose **Any length** for longer routes.
+  </Step>
+  <Step title="Generate the line">
+    Select **Generate duty line**. If you dislike the route, generate another. Nothing starts until you book.
+  </Step>
+</Steps>
 
-The first flight leaves from your **current Career airport**. **Return to base** ends the line at your Career base. If you are already at your base, the line comes back there. If you are away, it ends at your base, which also finishes your [trip](/career-base-location#trips). When you are due home, every line is planned to end at your base. An offer lasts **10 minutes**. Review its route, rest stops, times, and reward before selecting **Book duty · start clock**.
+The first flight leaves from your **current Career airport**. **Return to base** ends the line at your Career base. If you are already at your base, the line comes back there. If you are away, it ends at your base, which also finishes your [trip](/career-base-location#trips). When you are due home, every line is planned to end at your base.
+
+<Note>
+An offer lasts **10 minutes**. Review its route, rest stops, times, and reward before selecting **Book duty · start clock**.
+</Note>
 
 | Pace | Extra cash | Ground time and finish buffer |
 | --- | --- | --- |
 | **Comfortable** | Up to **25%** of eligible flight pay | **40-minute** turns (**70** for larger aircraft) and **20 minutes** at the finish. |
 | **Tight** | Up to **30%** of eligible flight pay | **30-minute** turns (**55** for larger aircraft) and **10 minutes** at the finish. |
 
+<Tip>
 The time limit is a **maximum**, not a target. If nothing fits, try fewer flights, another aircraft, wider filters, or **Any length**.
+</Tip>
 
 ## When the clock starts
 
@@ -36,7 +56,11 @@ The booking screen shows UTC (Zulu) dates and times. A **~** on a later part mea
 
 Flight times include extra room for taxi, routing, and typical wind changes. Your SimBrief plan may still differ; compare its **OUT-to-IN block time** with the Duty Line before you start. The line records your actual pushback and parked times.
 
-Booking sends the flights straight to **My Flights**. You do not need to file or lock them in Calendar. Booking also starts a real clock: closing FlyHub or pausing the simulator does not pause it.
+Booking sends the flights straight to **My Flights**. You do not need to file or lock them in Calendar.
+
+<Warning>
+Booking starts a real clock: closing FlyHub or pausing the simulator does not pause it.
+</Warning>
 
 ## Between flights: turn or rest?
 
@@ -71,7 +95,11 @@ Park and complete the last flight of the part. Your **48-hour return window** st
 
 Normally, rest at least **12 real hours**. You must also be **Fit for Duty** in Career. If you used faster sim speed, the minimum rest shown after landing may be shorter; the 48-hour return deadline and Fit for Duty check still apply. Follow the **later** of the rest-end time and Fit for Duty time shown in **What now**.
 
-Come back and start the next flight before **Start next flight by**. FlyHub then sets that part's departure and finish times. If you miss the 48-hour window, the line ends, the unflown flights are removed, the bonus is lost, and reputation falls **0.20**. Pay for flights already finished stays yours.
+Come back and start the next flight before **Start next flight by**. FlyHub then sets that part's departure and finish times.
+
+<Warning>
+If you miss the 48-hour window, the line ends, the unflown flights are removed, the bonus is lost, and reputation falls **0.20**. Pay for flights already finished stays yours.
+</Warning>
 
 Long-haul Duty Lines must be booked while you are **Fit for Duty**, because booking starts the first clock. If the booking screen asks you to rest first, check your Career condition and book a fresh offer when ready.
 
@@ -116,12 +144,26 @@ After verification, My Flights shows the result, recorded UTC times, bonus, and 
 
 ## If you cannot continue
 
+<Tip>
 Use **End duty early** in the Duty Line panel before missing a start window. It releases the unflown flights. You keep pay for completed flights, with **no Duty Line bonus and no reputation loss**. Finish or reset any flight already active before ending the line.
+</Tip>
 
 ## Related guides
 
-- [Career Dispatch](/career-dispatch) — other ways to get Career flights.
-- [Career My Flights and Active Flight](/career-my-flights) — start, track, and complete flights.
-- [Career Calendar](/career-calendar) — see your Career schedule.
-- [Career Fatigue](/career-fatigue) — understand Fit for Duty and recovery.
-- [Manual and Offline Mode](/manual-mode) — fly with offline check-ins.
+<CardGroup cols={2}>
+  <Card title="Career Dispatch" icon="clipboard-list" href="/career-dispatch">
+    Other ways to get Career flights.
+  </Card>
+  <Card title="Career My Flights and Active Flight" icon="plane" href="/career-my-flights">
+    Start, track, and complete flights.
+  </Card>
+  <Card title="Career Calendar" icon="calendar-days" href="/career-calendar">
+    See your Career schedule.
+  </Card>
+  <Card title="Career Fatigue" icon="battery-low" href="/career-fatigue">
+    Understand Fit for Duty and recovery.
+  </Card>
+  <Card title="Manual and Offline Mode" icon="keyboard" href="/manual-mode">
+    Fly with offline check-ins.
+  </Card>
+</CardGroup>

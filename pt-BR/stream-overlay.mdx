@@ -1,6 +1,8 @@
 ---
 title: "Overlay de transmissão"
 description: "Configure o overlay de fonte de navegador do FlyHub para OBS, Streamlabs e transmissão com dois PCs."
+icon: "cast"
+sidebarTitle: "Overlay de transmissão"
 ---
 
 O Overlay de transmissão cria um overlay local de fonte de navegador para softwares de transmissão, como OBS ou Streamlabs.
@@ -9,11 +11,23 @@ Use-o quando quiser que seus espectadores vejam os dados de voo do FlyHub na tra
 
 ## Abrir as configurações do Overlay de transmissão
 
-1. Abra o FlyHub Desktop.
-2. Vá em Configurações.
-3. Selecione Simulador.
-4. Encontre Overlay de transmissão.
-5. Clique em Configurar.
+<Steps>
+  <Step title="Abra o FlyHub Desktop">
+    Abra o FlyHub Desktop.
+  </Step>
+  <Step title="Vá em Configurações">
+    Vá em Configurações.
+  </Step>
+  <Step title="Selecione Simulador">
+    Selecione Simulador.
+  </Step>
+  <Step title="Encontre Overlay de transmissão">
+    Encontre Overlay de transmissão.
+  </Step>
+  <Step title="Clique em Configurar">
+    Clique em Configurar.
+  </Step>
+</Steps>
 
 ## Iniciar o overlay
 
@@ -21,30 +35,68 @@ Use-o quando quiser que seus espectadores vejam os dados de voo do FlyHub na tra
   ![Imagem](/images/image.png)
 </Frame>
 
-1. Abra as configurações do Overlay de transmissão.
-2. Ligue Executar overlay agora.
-3. Aguarde a URL da fonte de navegador aparecer.
-4. Copie a URL da fonte de navegador.
+<Steps>
+  <Step title="Abra as configurações do Overlay de transmissão">
+    Abra as configurações do Overlay de transmissão.
+  </Step>
+  <Step title="Ligue Executar overlay agora">
+    Ligue Executar overlay agora.
+  </Step>
+  <Step title="Aguarde a URL">
+    Aguarde a URL da fonte de navegador aparecer.
+  </Step>
+  <Step title="Copie a URL da fonte de navegador">
+    Copie a URL da fonte de navegador.
+  </Step>
+</Steps>
 
+<Info>
 A URL local padrão do overlay usa a porta `41987`.
+</Info>
 
 ## Adicionar ao OBS
 
-1. Abra o OBS.
-2. Adicione uma nova fonte de Navegador.
-3. Cole a URL da fonte de navegador do FlyHub.
-4. Defina a largura e a altura desejadas.
-5. Salve a fonte.
+<Steps>
+  <Step title="Abra o OBS">
+    Abra o OBS.
+  </Step>
+  <Step title="Adicione uma fonte de Navegador">
+    Adicione uma nova fonte de Navegador.
+  </Step>
+  <Step title="Cole a URL">
+    Cole a URL da fonte de navegador do FlyHub.
+  </Step>
+  <Step title="Defina o tamanho">
+    Defina a largura e a altura desejadas.
+  </Step>
+  <Step title="Salve a fonte">
+    Salve a fonte.
+  </Step>
+</Steps>
 
+<Note>
 Se o OBS estiver no mesmo PC que o FlyHub, use a URL da fonte de navegador.
+</Note>
 
 ## Adicionar ao Streamlabs
 
-1. Abra o Streamlabs.
-2. Adicione uma Fonte de navegador.
-3. Cole a URL da fonte de navegador do FlyHub.
-4. Defina o tamanho da fonte.
-5. Salve a fonte.
+<Steps>
+  <Step title="Abra o Streamlabs">
+    Abra o Streamlabs.
+  </Step>
+  <Step title="Adicione uma Fonte de navegador">
+    Adicione uma Fonte de navegador.
+  </Step>
+  <Step title="Cole a URL">
+    Cole a URL da fonte de navegador do FlyHub.
+  </Step>
+  <Step title="Defina o tamanho">
+    Defina o tamanho da fonte.
+  </Step>
+  <Step title="Salve a fonte">
+    Salve a fonte.
+  </Step>
+</Steps>
 
 ## Iniciar com o FlyHub
 
@@ -61,18 +113,32 @@ Isso é útil se você transmite com frequência e não quer iniciar o overlay m
 <Frame>
 </Frame>
 
+<Note>
 Use o acesso Dual PC / LAN somente quando o seu software de transmissão rodar em outro computador na mesma rede privada.
+</Note>
 
 <Frame>
   ![Overlay de tema](/images/theme-overlay.png)
 </Frame>
 
-1. Ligue Executar overlay agora.
-2. Ligue o acesso Dual PC / LAN.
-3. Copie a URL do PC de transmissão.
-4. Cole essa URL no OBS ou no Streamlabs do PC de transmissão.
+<Steps>
+  <Step title="Ligue Executar overlay agora">
+    Ligue Executar overlay agora.
+  </Step>
+  <Step title="Ligue o acesso Dual PC / LAN">
+    Ligue o acesso Dual PC / LAN.
+  </Step>
+  <Step title="Copie a URL do PC de transmissão">
+    Copie a URL do PC de transmissão.
+  </Step>
+  <Step title="Cole no PC de transmissão">
+    Cole essa URL no OBS ou no Streamlabs do PC de transmissão.
+  </Step>
+</Steps>
 
+<Tip>
 Se o FlyHub disser que nenhum endereço de LAN privado foi encontrado, confirme que os dois PCs estão na mesma rede privada.
+</Tip>
 
 ## Gerar uma nova URL da LAN
 
@@ -80,16 +146,30 @@ Se você usa o acesso Dual PC / LAN, o FlyHub cria um token de acesso na URL.
 
 Clique em Gerar nova para criar uma nova URL. Depois de gerar, atualize a fonte de navegador no PC de transmissão.
 
+<Tip>
 Use Gerar nova se você compartilhou a URL sem querer ou quer invalidar uma URL antiga do PC de transmissão.
+</Tip>
 
 ## Alterar a porta local
 
+<Warning>
 Altere a Porta local somente se outro app já estiver usando a porta padrão do overlay.
+</Warning>
 
-1. Digite um número de porta entre 1024 e 65535.
-2. Clique em Aplicar.
-3. Copie a nova URL da fonte de navegador.
-4. Atualize o OBS ou o Streamlabs.
+<Steps>
+  <Step title="Digite uma porta">
+    Digite um número de porta entre 1024 e 65535.
+  </Step>
+  <Step title="Clique em Aplicar">
+    Clique em Aplicar.
+  </Step>
+  <Step title="Copie a nova URL">
+    Copie a nova URL da fonte de navegador.
+  </Step>
+  <Step title="Atualize o OBS ou o Streamlabs">
+    Atualize o OBS ou o Streamlabs.
+  </Step>
+</Steps>
 
 ## Escolher um tema
 
@@ -111,7 +191,9 @@ A configuração de Tema muda a aparência do overlay.
   ![Cores personalizadas](/images/custom-colors.png)
 </Frame>
 
+<Note>
 As cores personalizadas só se aplicam quando o Tema está definido como Personalizado.
+</Note>
 
 Você pode alterar:
 
@@ -128,13 +210,21 @@ Clique em Redefinir personalizado se quiser voltar às cores personalizadas padr
 
 O CSS personalizado permite que usuários avançados alterem o estilo do overlay para o OBS.
 
-1. Defina o Tema como Personalizado.
-2. Edite a caixa de CSS personalizado.
-3. O FlyHub salva as alterações automaticamente neste PC.
+<Steps>
+  <Step title="Defina o Tema como Personalizado">
+    Defina o Tema como Personalizado.
+  </Step>
+  <Step title="Edite a caixa de CSS personalizado">
+    Edite a caixa de CSS personalizado.
+  </Step>
+  <Step title="As alterações são salvas automaticamente">
+    O FlyHub salva as alterações automaticamente neste PC.
+  </Step>
+</Steps>
 
 Use Ver padrão para inspecionar o CSS padrão. Use Exemplo para inserir um exemplo inicial de CSS.
 
-Exemplo de CSS personalizado\>
+Exemplo de CSS personalizado:
 
 <Frame>
   ![CSS personalizado do overlay](/images/overlay-custom-css.png)
@@ -300,20 +390,46 @@ Esses valores são atualizados enquanto o FlyHub recebe os dados do voo.
 
 ## Adicionar uma camada de dados
 
-1. Abra o Designer de layout.
-2. Clique em Dados.
-3. Selecione a nova camada.
-4. Escolha a variável do simulador / campo de dados.
-5. Ajuste posição, tamanho, fonte, cor e sufixo.
+<Steps>
+  <Step title="Abra o Designer de layout">
+    Abra o Designer de layout.
+  </Step>
+  <Step title="Clique em Dados">
+    Clique em Dados.
+  </Step>
+  <Step title="Selecione a nova camada">
+    Selecione a nova camada.
+  </Step>
+  <Step title="Escolha o campo de dados">
+    Escolha a variável do simulador / campo de dados.
+  </Step>
+  <Step title="Ajuste a camada">
+    Ajuste posição, tamanho, fonte, cor e sufixo.
+  </Step>
+</Steps>
 
 ## Adicionar uma imagem
 
-1. Abra o Designer de layout.
-2. Clique em Imagem.
-3. Selecione a camada de imagem.
-4. Clique em Importar imagem.
-5. Escolha um PNG, JPEG, WEBP ou GIF.
-6. Ajuste o encaixe, o tamanho e a posição.
+<Steps>
+  <Step title="Abra o Designer de layout">
+    Abra o Designer de layout.
+  </Step>
+  <Step title="Clique em Imagem">
+    Clique em Imagem.
+  </Step>
+  <Step title="Selecione a camada de imagem">
+    Selecione a camada de imagem.
+  </Step>
+  <Step title="Clique em Importar imagem">
+    Clique em Importar imagem.
+  </Step>
+  <Step title="Escolha um arquivo">
+    Escolha um PNG, JPEG, WEBP ou GIF.
+  </Step>
+  <Step title="Ajuste a camada">
+    Ajuste o encaixe, o tamanho e a posição.
+  </Step>
+</Steps>
 
 As imagens importadas são salvas para o overlay de transmissão local.
 
@@ -323,7 +439,9 @@ As imagens importadas são salvas para o overlay de transmissão local.
 
 ## Aplicar as alterações
 
+<Tip>
 Clique em Aplicar depois de alterar as configurações principais do overlay. Algumas alterações do designer e do estilo são enviadas automaticamente, mas Aplicar é a forma mais segura de garantir que o servidor do overlay tenha a configuração mais recente.
+</Tip>
 
 ## Status ao vivo
 
@@ -335,4 +453,23 @@ O painel Status ao vivo mostra:
 - Se os dados do voo estão sendo recebidos.
 - Qualquer erro do overlay.
 
+<Tip>
 Se aparecer Aguardando dados do voo, inicie ou retome um voo do FlyHub.
+</Tip>
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configurações do simulador" icon="monitor" href="/pt-BR/settings-simulator">
+    Onde o Overlay de transmissão é configurado.
+  </Card>
+  <Card title="Overlay do simulador" icon="layers" href="/pt-BR/simulator-overlay">
+    O overlay do FlyHub dentro do simulador.
+  </Card>
+  <Card title="Voo ativo" icon="plane" href="/pt-BR/active-flight">
+    Os dados de voo que o overlay mostra.
+  </Card>
+  <Card title="Rastreamento online" icon="radio-tower" href="/pt-BR/online-tracking">
+    Como o FlyHub recebe os dados de voo.
+  </Card>
+</CardGroup>

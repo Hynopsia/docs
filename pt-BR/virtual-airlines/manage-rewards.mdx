@@ -1,17 +1,25 @@
 ---
 title: Recompensas da companhia
 description: Configure postos da companhia, conquistas personalizadas e acesso às aeronaves para uma companhia aérea virtual.
+icon: "gift"
+sidebarTitle: "Recompensas"
 ---
-
-# Gerenciar companhia: Recompensas
 
 Use **Recompensas** para configurar o sistema de reconhecimento do seu grupo de companhias. Esta página de gestão é diferente da aba **Tours e prêmios** do perfil público: a aba pública exibe as conquistas ativas da companhia e os tours publicados, enquanto Recompensas oferece os controles administrativos.
 
 ## Abrir Recompensas
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil dela e selecione **Gerenciar companhia**.
-3. Selecione **Recompensas**.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra o perfil dela e selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra Recompensas">
+    Selecione **Recompensas**.
+  </Step>
+</Steps>
 
 A gestão de Recompensas exige o acesso de recompensas da companhia. Proprietários, Gerentes e Operações normalmente o recebem; papéis personalizados dependem do acesso atribuído. Pilotos e visitantes do perfil público podem ver as informações publicadas, mas não podem alterar as configurações de recompensa.
 
@@ -30,7 +38,9 @@ O espaço de trabalho permite que a equipe autorizada:
 - revise os pilotos e o que cada um ainda precisa para o próximo posto regular;
 - pesquise e navegue pela lista de pilotos.
 
+<Note>
 Os distintivos de conclusão de tour são separados de Recompensas. Um piloto ganha o distintivo de um tour ao concluir todas as etapas obrigatórias de um tour publicado; a equipe não concede distintivos de tour por esta página. As conquistas gerais de piloto mostradas em um perfil pessoal também são separadas das conquistas da companhia.
+</Note>
 
 ## Configurar postos
 
@@ -40,18 +50,36 @@ Você também pode criar postos honorários e atribuí-los manualmente. Postos p
 
 Para mudar a ordem dos postos, arraste um posto na lista ou use as setas para cima e para baixo. Alterar um requisito não remove um posto que o piloto já conquistou. Excluir um posto personalizado o remove dos pilotos que o possuem e os move para o posto mais alto restante para o qual se qualificam. Você pode bloquear o posto de um piloto. Um piloto bloqueado não recebe promoções automáticas até que você o desbloqueie. Ao desbloquear, o posto é recalculado a partir do registro dele.
 
-Para fazer um posto parecer uma recompensa, reserve aeronaves para ele pela Frota (**Quem pode voar**). A escada de postos passa então a mostrar essas aeronaves como desbloqueadas por aquele posto. Veja Gerenciar companhia: Frota.
+<Tip>
+Para fazer um posto parecer uma recompensa, reserve aeronaves para ele pela Frota (**Quem pode voar**). A escada de postos passa então a mostrar essas aeronaves como desbloqueadas por aquele posto. Veja [Gerenciar companhia: Frota](/pt-BR/virtual-airlines/manage-fleet).
+</Tip>
 
 ## Criar uma conquista personalizada
 
-1. Escolha **Criar conquista**.
-2. Informe um nome e uma descrição.
-3. Escolha **Automática** ou **Manual pela equipe**.
-4. Para uma conquista automática, defina um limite de voos concluídos, um limite de horas ou ambos.
-5. Adicione uma imagem de distintivo aprovada, se desejar.
-6. Salve a conquista e deixe **Ainda pode ser conquistada** ligado quando ela estiver pronta para o perfil público.
+<Steps>
+  <Step title="Comece">
+    Escolha **Criar conquista**.
+  </Step>
+  <Step title="Descreva">
+    Informe um nome e uma descrição.
+  </Step>
+  <Step title="Escolha o tipo">
+    Escolha **Automática** ou **Manual pela equipe**.
+  </Step>
+  <Step title="Defina os limites">
+    Para uma conquista automática, defina um limite de voos concluídos, um limite de horas ou ambos.
+  </Step>
+  <Step title="Adicione um distintivo">
+    Adicione uma imagem de distintivo aprovada, se quiser.
+  </Step>
+  <Step title="Salve">
+    Salve a conquista e deixe **Ainda pode ser conquistada** ativado quando ela estiver pronta para o perfil público.
+  </Step>
+</Steps>
 
+<Warning>
 Para parar de usar uma conquista, abra-a e selecione **Aposentar conquista**. Os pilotos não podem mais conquistá-la e ela sai da lista; o histórico de concessões é mantido. Aposentar não pode ser desfeito.
+</Warning>
 
 Conquistas manuais não podem usar limites automáticos. Conquistas automáticas precisam de pelo menos um limite. Uma conquista ativa pode aparecer no catálogo público **Tours e prêmios** da companhia, mas não aparece nas recompensas conquistadas de um piloto até ser concedida ou atribuída automaticamente.
 
@@ -87,3 +115,17 @@ Se uma lista ou uma ação falhar, use **Tentar novamente** ou recarregue o espa
 ## Recompensas e Tours são diferentes
 
 Recompensas controla os postos, as conquistas da companhia e o acesso às aeronaves. A **Gestão de tours** controla os tours publicados. Um distintivo de tour é concedido automaticamente quando um piloto conclui todas as etapas obrigatórias de um tour com distintivo configurado; ele não é criado nem atribuído a partir de Recompensas.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Frota da companhia" icon="plane" href="/pt-BR/virtual-airlines/manage-fleet">
+    Arrende, configure, posicione e monitore aeronaves.
+  </Card>
+  <Card title="Tours da companhia" icon="map" href="/pt-BR/virtual-airlines/manage-tours">
+    Crie e publique tours de várias etapas.
+  </Card>
+  <Card title="Prêmios do perfil da companhia" icon="award" href="/pt-BR/virtual-airlines/airline-awards">
+    Prêmios da companhia e distintivos de tour.
+  </Card>
+</CardGroup>

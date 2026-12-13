@@ -1,6 +1,8 @@
 ---
 title: "Stream-Overlay"
 description: "Richte das FlyHub-Browserquellen-Overlay für OBS, Streamlabs und Streaming mit zwei PCs ein."
+icon: "cast"
+sidebarTitle: "Stream-Overlay"
 ---
 
 Das Stream-Overlay erstellt ein lokales Browserquellen-Overlay für Streaming-Software wie OBS oder Streamlabs.
@@ -9,11 +11,23 @@ Nutze es, wenn deine Zuschauer FlyHub-Flugdaten im Stream sehen sollen.
 
 ## Stream-Overlay-Einstellungen öffnen
 
-1. Öffne FlyHub Desktop.
-2. Gehe zu Einstellungen.
-3. Wähle Simulator.
-4. Suche Stream-Overlay.
-5. Klicke auf Konfigurieren.
+<Steps>
+  <Step title="FlyHub Desktop öffnen">
+    Öffne FlyHub Desktop.
+  </Step>
+  <Step title="Zu Einstellungen gehen">
+    Gehe zu Einstellungen.
+  </Step>
+  <Step title="Simulator wählen">
+    Wähle Simulator.
+  </Step>
+  <Step title="Stream-Overlay suchen">
+    Suche Stream-Overlay.
+  </Step>
+  <Step title="Auf Konfigurieren klicken">
+    Klicke auf Konfigurieren.
+  </Step>
+</Steps>
 
 ## Overlay starten
 
@@ -21,30 +35,68 @@ Nutze es, wenn deine Zuschauer FlyHub-Flugdaten im Stream sehen sollen.
   ![Bild](/images/image.png)
 </Frame>
 
-1. Öffne die Einstellungen des Stream-Overlays.
-2. Schalte Overlay jetzt ausführen ein.
-3. Warte, bis die Browserquellen-URL erscheint.
-4. Kopiere die Browserquellen-URL.
+<Steps>
+  <Step title="Stream-Overlay-Einstellungen öffnen">
+    Öffne die Einstellungen des Stream-Overlays.
+  </Step>
+  <Step title="Overlay jetzt ausführen einschalten">
+    Schalte Overlay jetzt ausführen ein.
+  </Step>
+  <Step title="Auf die URL warten">
+    Warte, bis die Browserquellen-URL erscheint.
+  </Step>
+  <Step title="Browserquellen-URL kopieren">
+    Kopiere die Browserquellen-URL.
+  </Step>
+</Steps>
 
+<Info>
 Die standardmäßige lokale Overlay-URL nutzt Port `41987`.
+</Info>
 
 ## In OBS hinzufügen
 
-1. Öffne OBS.
-2. Füge eine neue Browserquelle hinzu.
-3. Füge die Browserquellen-URL aus FlyHub ein.
-4. Lege Breite und Höhe fest, die du willst.
-5. Speichere die Quelle.
+<Steps>
+  <Step title="OBS öffnen">
+    Öffne OBS.
+  </Step>
+  <Step title="Browserquelle hinzufügen">
+    Füge eine neue Browserquelle hinzu.
+  </Step>
+  <Step title="URL einfügen">
+    Füge die Browserquellen-URL aus FlyHub ein.
+  </Step>
+  <Step title="Größe festlegen">
+    Lege Breite und Höhe fest, die du willst.
+  </Step>
+  <Step title="Quelle speichern">
+    Speichere die Quelle.
+  </Step>
+</Steps>
 
+<Note>
 Ist OBS auf demselben PC wie FlyHub, verwende die Browserquellen-URL.
+</Note>
 
 ## In Streamlabs hinzufügen
 
-1. Öffne Streamlabs.
-2. Füge eine Browserquelle hinzu.
-3. Füge die Browserquellen-URL aus FlyHub ein.
-4. Lege die Quellgröße fest.
-5. Speichere die Quelle.
+<Steps>
+  <Step title="Streamlabs öffnen">
+    Öffne Streamlabs.
+  </Step>
+  <Step title="Browserquelle hinzufügen">
+    Füge eine Browserquelle hinzu.
+  </Step>
+  <Step title="URL einfügen">
+    Füge die Browserquellen-URL aus FlyHub ein.
+  </Step>
+  <Step title="Größe festlegen">
+    Lege die Quellgröße fest.
+  </Step>
+  <Step title="Quelle speichern">
+    Speichere die Quelle.
+  </Step>
+</Steps>
 
 ## Mit FlyHub starten
 
@@ -61,18 +113,32 @@ Das ist praktisch, wenn du oft streamst und das Overlay nicht jedes Mal manuell 
 <Frame>
 </Frame>
 
+<Note>
 Nutze Dual-PC- / LAN-Zugriff nur, wenn deine Streaming-Software auf einem anderen Computer im selben privaten Netzwerk läuft.
+</Note>
 
 <Frame>
   ![Theme-Overlay](/images/theme-overlay.png)
 </Frame>
 
-1. Schalte Overlay jetzt ausführen ein.
-2. Schalte Dual-PC- / LAN-Zugriff ein.
-3. Kopiere die Streaming-PC-URL.
-4. Füge diese URL in OBS oder Streamlabs auf dem Streaming-PC ein.
+<Steps>
+  <Step title="Overlay jetzt ausführen einschalten">
+    Schalte Overlay jetzt ausführen ein.
+  </Step>
+  <Step title="Dual-PC- / LAN-Zugriff einschalten">
+    Schalte Dual-PC- / LAN-Zugriff ein.
+  </Step>
+  <Step title="Streaming-PC-URL kopieren">
+    Kopiere die Streaming-PC-URL.
+  </Step>
+  <Step title="Auf dem Streaming-PC einfügen">
+    Füge diese URL in OBS oder Streamlabs auf dem Streaming-PC ein.
+  </Step>
+</Steps>
 
+<Tip>
 Meldet FlyHub, dass keine private LAN-Adresse gefunden wurde, stelle sicher, dass beide PCs im selben privaten Netzwerk sind.
+</Tip>
 
 ## LAN-URL erneuern
 
@@ -80,16 +146,30 @@ Nutzt du Dual-PC- / LAN-Zugriff, erstellt FlyHub ein Zugriffstoken in der URL.
 
 Klicke auf Erneuern, um eine neue URL zu erstellen. Aktualisiere danach die Browserquelle auf dem Streaming-PC.
 
+<Tip>
 Nutze Erneuern, wenn du die URL versehentlich geteilt hast oder eine alte URL für den Streaming-PC ungültig machen willst.
+</Tip>
 
 ## Lokalen Port ändern
 
+<Warning>
 Ändere den lokalen Port nur, wenn bereits eine andere App den Standard-Port des Overlays nutzt.
+</Warning>
 
-1. Gib eine Portnummer zwischen 1024 und 65535 ein.
-2. Klicke auf Übernehmen.
-3. Kopiere die neue Browserquellen-URL.
-4. Aktualisiere OBS oder Streamlabs.
+<Steps>
+  <Step title="Port eingeben">
+    Gib eine Portnummer zwischen 1024 und 65535 ein.
+  </Step>
+  <Step title="Auf Übernehmen klicken">
+    Klicke auf Übernehmen.
+  </Step>
+  <Step title="Neue URL kopieren">
+    Kopiere die neue Browserquellen-URL.
+  </Step>
+  <Step title="OBS oder Streamlabs aktualisieren">
+    Aktualisiere OBS oder Streamlabs.
+  </Step>
+</Steps>
 
 ## Design wählen
 
@@ -111,7 +191,9 @@ Die Einstellung Design ändert das Aussehen des Overlays.
   ![Eigene Farben](/images/custom-colors.png)
 </Frame>
 
+<Note>
 Eigene Farben gelten nur, wenn Design auf Eigen steht.
+</Note>
 
 Du kannst ändern:
 
@@ -128,13 +210,21 @@ Klicke auf Eigene Farben zurücksetzen, wenn du zu den Standardfarben zurückkeh
 
 Eigenes CSS erlaubt fortgeschrittenen Nutzern, den Stil des Overlays für OBS zu ändern.
 
-1. Stelle Design auf Eigen.
-2. Bearbeite das Feld Eigenes CSS.
-3. FlyHub speichert Änderungen automatisch auf diesem PC.
+<Steps>
+  <Step title="Design auf Eigen stellen">
+    Stelle Design auf Eigen.
+  </Step>
+  <Step title="Feld Eigenes CSS bearbeiten">
+    Bearbeite das Feld Eigenes CSS.
+  </Step>
+  <Step title="Automatisch gespeichert">
+    FlyHub speichert Änderungen automatisch auf diesem PC.
+  </Step>
+</Steps>
 
 Nutze Standard anzeigen, um das Standard-CSS anzusehen. Nutze Beispiel, um ein CSS-Startbeispiel einzufügen.
 
-Beispiel für eigenes CSS\>
+Beispiel für eigenes CSS:
 
 <Frame>
   ![Overlay Eigenes CSS](/images/overlay-custom-css.png)
@@ -300,20 +390,46 @@ Diese Werte aktualisieren sich, während FlyHub Flugdaten empfängt.
 
 ## Datenebene hinzufügen
 
-1. Öffne den Layout-Designer.
-2. Klicke auf Daten.
-3. Wähle die neue Ebene aus.
-4. Wähle die Sim-Variable bzw. das Datenfeld.
-5. Passe Position, Größe, Schrift, Farbe und Suffix an.
+<Steps>
+  <Step title="Layout-Designer öffnen">
+    Öffne den Layout-Designer.
+  </Step>
+  <Step title="Auf Daten klicken">
+    Klicke auf Daten.
+  </Step>
+  <Step title="Neue Ebene auswählen">
+    Wähle die neue Ebene aus.
+  </Step>
+  <Step title="Datenfeld wählen">
+    Wähle die Sim-Variable bzw. das Datenfeld.
+  </Step>
+  <Step title="Ebene anpassen">
+    Passe Position, Größe, Schrift, Farbe und Suffix an.
+  </Step>
+</Steps>
 
 ## Bild hinzufügen
 
-1. Öffne den Layout-Designer.
-2. Klicke auf Bild.
-3. Wähle die Bildebene aus.
-4. Klicke auf Bild importieren.
-5. Wähle ein PNG, JPEG, WEBP oder GIF.
-6. Passe Einpassung, Größe und Position an.
+<Steps>
+  <Step title="Layout-Designer öffnen">
+    Öffne den Layout-Designer.
+  </Step>
+  <Step title="Auf Bild klicken">
+    Klicke auf Bild.
+  </Step>
+  <Step title="Bildebene auswählen">
+    Wähle die Bildebene aus.
+  </Step>
+  <Step title="Auf Bild importieren klicken">
+    Klicke auf Bild importieren.
+  </Step>
+  <Step title="Datei wählen">
+    Wähle ein PNG, JPEG, WEBP oder GIF.
+  </Step>
+  <Step title="Ebene anpassen">
+    Passe Einpassung, Größe und Position an.
+  </Step>
+</Steps>
 
 Importierte Bilder werden für das lokale Stream-Overlay gespeichert.
 
@@ -323,7 +439,9 @@ Importierte Bilder werden für das lokale Stream-Overlay gespeichert.
 
 ## Änderungen anwenden
 
+<Tip>
 Klicke auf Anwenden, nachdem du die wichtigsten Overlay-Einstellungen geändert hast. Manche Änderungen im Designer und beim Stil werden automatisch übertragen, aber Anwenden ist der sicherste Weg, damit der Overlay-Server die neueste Konfiguration hat.
+</Tip>
 
 ## Live-Status
 
@@ -335,4 +453,23 @@ Das Panel Live-Status zeigt:
 - Ob Flugdaten empfangen werden.
 - Ob ein Overlay-Fehler vorliegt.
 
+<Tip>
 Steht dort „Warte auf Flugdaten“, starte oder setze einen FlyHub-Flug fort.
+</Tip>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Simulator-Einstellungen" icon="monitor" href="/de/settings-simulator">
+    Hier konfigurierst du das Stream-Overlay.
+  </Card>
+  <Card title="Simulator-Overlay" icon="layers" href="/de/simulator-overlay">
+    Das FlyHub-Overlay im Simulator.
+  </Card>
+  <Card title="Aktiver Flug" icon="plane" href="/de/active-flight">
+    Die Flugdaten, die das Overlay zeigt.
+  </Card>
+  <Card title="Online-Tracking" icon="radio-tower" href="/de/online-tracking">
+    So empfängt FlyHub Flugdaten.
+  </Card>
+</CardGroup>

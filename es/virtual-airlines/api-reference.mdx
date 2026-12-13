@@ -1,9 +1,9 @@
 ---
 title: Referencia de la API de Aerolíneas Virtuales
 description: Conecta el sitio web de una aerolínea, un panel o una herramienta privada a la API de solo lectura de Aerolíneas Virtuales.
+icon: "plug"
+sidebarTitle: "Referencia de la API"
 ---
-
-# Referencia de la API de Aerolíneas Virtuales
 
 Esta página es para los dueños y gerentes de aerolíneas, y para quienes construyen el sitio web, el panel, la página de plantilla o la herramienta privada de una aerolínea.
 
@@ -11,15 +11,31 @@ La API de Aerolíneas Virtuales permite que una integración aprobada lea inform
 
 La API está diseñada para ser comprensible y segura de integrar. Cada clave de API pertenece a exactamente una aerolínea, cada clave tiene alcances explícitos de solo lectura, los resultados de las listas están paginados y las respuestas contienen solo los identificadores necesarios para una integración.
 
-Los enlaces de endpoints de abajo abren ejemplos de solicitud interactivos y referencias de campos de respuesta. Usa una clave con solo los alcances que necesita tu integración y nunca pegues credenciales en una página pública.
+Los enlaces de endpoints de abajo abren ejemplos interactivos de solicitudes y referencias de los campos de respuesta.
+
+<Warning>
+Usa una clave solo con los permisos que necesita tu integración y nunca pegues credenciales en una página pública.
+</Warning>
 
 ## Empieza aquí
 
-1. El dueño de la aerolínea abre **Administrar aerolínea → Propiedad → Integraciones**.
-2. Crea una clave de API con un nombre descriptivo, el conjunto más pequeño de alcances que necesita la integración y una caducidad opcional.
-3. Copia el secreto de inmediato. FlyHub lo muestra solo una vez.
-4. Guárdalo en tu sitio web o en el servidor de tu servicio. Nunca lo pongas en JavaScript del navegador, en un repositorio público, en un embed ni en un mensaje de Discord.
-5. Llama al endpoint público con la clave en el encabezado `Authorization`.
+<Steps>
+  <Step title="Abre Integraciones">
+    El dueño de la aerolínea abre **Administrar aerolínea → Propiedad → Integraciones**.
+  </Step>
+  <Step title="Crea una clave">
+    Crea una clave de API con un nombre descriptivo, el conjunto más pequeño de alcances que necesita la integración y una caducidad opcional.
+  </Step>
+  <Step title="Copia el secreto">
+    Copia el secreto de inmediato. FlyHub lo muestra solo una vez.
+  </Step>
+  <Step title="Guárdalo en el servidor">
+    Guárdalo en tu sitio web o en el servidor de tu servicio. Nunca lo pongas en JavaScript del navegador, en un repositorio público, en un embed ni en un mensaje de Discord.
+  </Step>
+  <Step title="Llama a la API">
+    Llama al endpoint público con la clave en el encabezado `Authorization`.
+  </Step>
+</Steps>
 
 La base pública de la API es:
 
@@ -41,7 +57,9 @@ curl --fail-with-body \
   "https://flyhub.app/api/v1/va/airline"
 ```
 
+<Warning>
 La variable `${FHVA_API_KEY}` debe existir solo en el entorno del servidor de tu integración. Una página que se muestra en el navegador debe llamar a tu servidor, y tu servidor debe llamar a FlyHub.
+</Warning>
 
 ## Solo lectura por diseño
 
@@ -55,9 +73,11 @@ Envía la clave como credencial de tipo bearer:
 Authorization: Bearer fhva_live_<public-part>_<secret-part>
 ```
 
+<Warning>
 Las claves de API de FlyHub empiezan con `fhva_live_`. Trata el valor completo como un secreto.
 
 El secreto se devuelve solo en la respuesta exitosa que crea la clave. Si se pierde, crea una clave de reemplazo y revoca la anterior.
+</Warning>
 
 La aerolínea se deriva de la clave. No existe un parámetro de consulta `airlineId`, y quien llama no puede usar una clave emitida para una aerolínea para leer otra.
 
@@ -87,7 +107,11 @@ Da a una clave solo los alcances que necesita. Los alcances no pueden escribir e
 | `statistics:read` | `statistics`, `insights` | Totales agregados de la aerolínea, pilotos, flota, horarios, contribución y confiabilidad; actividad mensual, principales aeropuertos, rutas y aeronaves, y desgloses de red, simulador y aterrizaje. |
 | `finance:read` | `finance`, además de `economics` en `flights`, `profit` en `routes` y el pilar de rentabilidad en `reputation` | Ingresos, costos, resultado neto, margen, desgloses de ingresos y costos, resultados diarios o mensuales, efectivo actual y un estado de resultados por aerolínea en un grupo; con `flights:read` también, los ingresos, costos, resultado neto y desglose línea por línea de cada vuelo. Opcional: concédelo solo si quieres que tus finanzas sean públicas. |
 
-Los nombres de alcance disponibles se muestran en la pantalla de integraciones de Propiedad. Una clave puede tener uno o más alcances, hasta los siete. Ninguna clave obtiene `finance:read` salvo que un dueño lo marque al crearla.
+Los nombres de permisos disponibles aparecen en la pantalla de integración de Propiedad. Una clave puede tener uno o más permisos, hasta los siete.
+
+<Note>
+Ninguna clave recibe `finance:read` a menos que un propietario lo marque al crear la clave.
+</Note>
 
 ## Parámetros comunes de la solicitud
 
@@ -731,7 +755,11 @@ La API pública no ofrece:
 - cambios de propiedad ni retiro de aerolíneas;
 - webhooks personalizados genéricos, reproducción de eventos, historial de entregas o un endpoint de firma de webhooks.
 
-Usa las pantallas propias de FlyHub para esas acciones. La siguiente página, [Webhooks de Aerolíneas Virtuales](/es/virtual-airlines/webhooks), documenta la integración de notificaciones de Discord compatible.
+Usa las pantallas de FlyHub para esas acciones. La página siguiente, Webhooks de Virtual Airlines, documenta la integración de notificaciones de Discord compatible.
+
+<Card title="Webhooks de Virtual Airlines" icon="webhook" href="/es/virtual-airlines/webhooks" horizontal>
+  La integración de notificaciones de Discord compatible.
+</Card>
 
 ## Lista de verificación de integración
 

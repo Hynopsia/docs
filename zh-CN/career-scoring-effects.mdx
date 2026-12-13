@@ -1,6 +1,8 @@
 ---
 title: 职业评分影响
 description: 了解飞行评分如何影响培训、声望、航线检查、警告、疲劳和职业进展。
+icon: "target"
+sidebarTitle: "评分影响"
 ---
 
 职业模式将 FlyHub 的飞行评分作为进展的一部分。
@@ -30,7 +32,9 @@ description: 了解飞行评分如何影响培训、声望、航线检查、警�
 
 如果你的培训平均分低于合同要求，你可能会在培训项目中不及格。
 
+<Tip>
 开始之前，请务必先查看合同。入门难度和合同类型都可能改变所需的平均分。
+</Tip>
 
 见[职业机型等级与培训](/zh-CN/career-type-ratings-training)。
 
@@ -46,7 +50,9 @@ description: 了解飞行评分如何影响培训、声望、航线检查、警�
 
 航线检查比普通航班更严格。
 
+<Note>
 航线检查的分数必须高于 9.0/10 才算通过。
+</Note>
 
 检查机长会在每 20 个职业航班后随行一次。如果该次随行成绩不达标，检查机长会免费在你的下一个航班上再次随行。第二次未通过会让你停飞，直到你支付模拟机复查费用。见[职业合规](/zh-CN/career-compliance)。
 
@@ -58,7 +64,9 @@ description: 了解飞行评分如何影响培训、声望、航线检查、警�
 
 疲劳扣分只影响职业评分，且上限为 4 分。FlyHub 不会施加单独的硬性航班数量惩罚；近期航班的影响通过疲劳分数本身体现。
 
+<Warning>
 这可能会损害培训、航线检查、每周绩效和声望。当检查机长将随行你的下一个航班时，请先休息。
+</Warning>
 
 关于示例和恢复细节，见[职业疲劳](/zh-CN/career-fatigue)。
 
@@ -78,7 +86,8 @@ FlyHub 会将 SimBrief OFP 中计划的 OUT 时间，与 FlyHub 检测到的实�
 
 示例：
 
-```text
+<CodeGroup>
+```text 准点
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -86,7 +95,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text 晚出发
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -94,15 +103,18 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text 早出发
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
+<Tip>
 这意味着你应该在飞行前生成或导入 OFP，检查计划的 OUT 时间，并尽量在接近该时间时开始飞行。
+</Tip>
 
 关于完整的运行合规评分说明（包括 OFP 权重、燃油、备份油量和滑行检查），见[评分与 XP](/zh-CN/scoring-xp)。
 
@@ -147,3 +159,20 @@ Penalty: 0.05 points
 - 时间数据。
 - 飞行事件。
 - 职业影响。
+
+## 相关内容
+
+<CardGroup cols={2}>
+  <Card title="评分与 XP" icon="star" href="/zh-CN/scoring-xp">
+    完整的航班评分指南。
+  </Card>
+  <Card title="职业声望" icon="star" href="/zh-CN/career-reputation">
+    准确的声望门槛与扣分。
+  </Card>
+  <Card title="职业合规" icon="shield-check" href="/zh-CN/career-compliance">
+    每周审核、警告与航线检查。
+  </Card>
+  <Card title="职业疲劳" icon="battery-low" href="/zh-CN/career-fatigue">
+    疲劳如何降低你的职业评分。
+  </Card>
+</CardGroup>

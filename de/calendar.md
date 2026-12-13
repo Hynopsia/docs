@@ -1,13 +1,17 @@
 ---
 title: "Kalender"
 description: "Plane deine Freier-Flug-Buchungen in einem Monatsdienstplan, verschiebe Flüge zwischen Tagen und sieh dir Routenkarten an."
+icon: "calendar-days"
+sidebarTitle: "Kalender"
 ---
 
 Mit dem Kalender planst du, wann du deine Freier-Flug-Buchungen fliegst.
 
 Er zeigt einen Monatsdienstplan, die Warteschlange für ausstehende Flüge, das Panel des ausgewählten Tages und die Routenkarte.
 
-Der Karrieremodus nutzt einen eigenen Karrierekalender mit eigenen Zuweisungsregeln.
+<Note>
+Der Karrieremodus nutzt einen eigenen [Karrierekalender](/de/career-calendar) mit eigenen Zuweisungsregeln.
+</Note>
 
 <Frame>
   ![Screenshot 2026 05 02 203009](/images/Screenshot-2026-05-02-203009.png)
@@ -67,7 +71,9 @@ Wenn du einen Flug auf ein Datum ablegst, wird er für dieses Datum geplant.
 
 Wenn du einen Flug nach Ausstehend ablegst, wird das geplante Datum entfernt.
 
+<Info>
 FlyHub speichert die Änderung nach dem Verschieben. Schlägt das Speichern fehl, kehrt der Flug in seinen vorherigen Zustand zurück.
+</Info>
 
 ## Abgeschlossene Flüge
 
@@ -91,15 +97,39 @@ Die Karte passt sich automatisch an den sichtbaren Routenbereich an.
 
 ## Schritt für Schritt planen
 
-1. Öffne den Kalender.
-2. Suche einen Flug unter Ausstehend.
-3. Ziehe ihn auf den gewünschten Tag.
-4. Warte auf die Erfolgsmeldung.
-5. Klicke auf den Tag, um zu bestätigen, dass der Flug dort aufgelistet ist.
-6. Öffne Meine Flüge, wenn du bereit bist, ihn zu starten.
+<Steps>
+  <Step title="Kalender öffnen">
+    Öffne den Kalender.
+  </Step>
+  <Step title="Ausstehenden Flug suchen">
+    Suche den Flug unter Ausstehend.
+  </Step>
+  <Step title="Auf einen Tag ziehen">
+    Ziehe ihn auf den gewünschten Tag und warte auf die Erfolgsmeldung.
+  </Step>
+  <Step title="Tag prüfen">
+    Klicke auf den Tag, um zu bestätigen, dass der Flug dort aufgelistet ist.
+  </Step>
+  <Step title="Unter Meine Flüge starten">
+    Öffne [Meine Flüge](/de/my-flights), wenn du bereit bist, ihn zu starten.
+  </Step>
+</Steps>
 
 ## Häufige Fehler
 
+<Warning>
 - Versuchen, abgeschlossene Flüge zu ziehen.
 - Vergessen, dass der Kalender nur das Buchungsdatum plant. Gestartet wird der Flug trotzdem unter Meine Flüge.
 - Im Freier-Flug-Kalender nach Karrierezuweisungen suchen.
+</Warning>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Meine Flüge" icon="list-checks" href="/de/my-flights">
+    Starte, setze fort und verwalte die geplanten Buchungen.
+  </Card>
+  <Card title="Flugpläne" icon="search" href="/de/schedules">
+    Finde und buche neue Strecken zum Planen.
+  </Card>
+</CardGroup>

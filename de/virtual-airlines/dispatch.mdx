@@ -1,11 +1,11 @@
 ---
 title: Virtual-Airlines-Dispatch
 description: Plane und buche einen Virtual-Airlines-Einsatz.
+icon: "clipboard-list"
+sidebarTitle: "Dispatch"
 ---
 
-# Dispatch
-
-Nutze VA-Dispatch, um eine Airline-Chance, ein Event, einen Charter oder einen Tour-Abschnitt in einen buchbaren Flug zu verwandeln. Dispatch führt dich durch Einsatzart, Airline, Route, Flugzeug und Nutzlast, bevor der Flug unter [Meine Flüge](./my-flights) abgelegt wird.
+Nutze VA-Dispatch, um eine Airline-Chance, ein Event, einen Charter oder einen Tour-Abschnitt in einen buchbaren Flug zu verwandeln. Dispatch führt dich durch Einsatzart, Airline, Route, Flugzeug und Nutzlast, bevor der Flug unter [Meine Flüge](/de/virtual-airlines/my-flights) abgelegt wird.
 
 Dispatch ist außerdem die kommerzielle Kontrollstation vor dem Flug. Das Angebot kombiniert begrenzte Marktnachfrage, Preis und Reputation der Airline, Flugfrequenz, Flugzeugkapazität, Zustand und Gewichtsgrenzen. Es ist nicht dasselbe wie die maximale Sitzzahl oder das maximale Frachtgewicht des Flugzeugs.
 
@@ -26,15 +26,35 @@ Die Quelle kann einige Auswahlmöglichkeiten sperren. Zum Beispiel kann ein Even
 
 ## Einen Flug buchen
 
-1. Öffne Dispatch über die VA-Navigation oder aus einem Event, Charter oder Tour-Abschnitt.
-2. Wähle die Einsatzart.
-3. Wähle die Airline, falls mehr als eine aktive Mitgliedschaft verfügbar ist.
-4. Wähle eine geeignete Route oder bestätige die Route, die von der Aktivität vorgegeben wird.
-5. Wähle ein Flugzeug, das verfügbar, betriebsbereit, richtig positioniert und für den Einsatz zugelassen ist.
-6. Prüfe Passagier- bzw. Frachtnutzlast und die angebotenen Werte.
-7. Wähle bei Bedarf ein Suffix für die Flugnummer.
-8. Wähle **Buchen**.
-9. Öffne Meine Flüge, um den neuen Einsatz zu prüfen.
+<Steps>
+  <Step title="Dispatch öffnen">
+    Öffne Dispatch über die VA-Navigation oder aus einem Event, Charter oder Tour-Abschnitt.
+  </Step>
+  <Step title="Einsatzart wählen">
+    Wähle die Einsatzart.
+  </Step>
+  <Step title="Airline wählen">
+    Wähle die Airline, falls mehr als eine aktive Mitgliedschaft verfügbar ist.
+  </Step>
+  <Step title="Route wählen">
+    Wähle eine geeignete Route oder bestätige die Route, die von der Aktivität vorgegeben wird.
+  </Step>
+  <Step title="Flugzeug wählen">
+    Wähle ein Flugzeug, das verfügbar, betriebsbereit, richtig positioniert und für den Einsatz zugelassen ist.
+  </Step>
+  <Step title="Nutzlast prüfen">
+    Prüfe Passagier- bzw. Frachtnutzlast und die angebotenen Werte.
+  </Step>
+  <Step title="Flugnummer festlegen">
+    Wähle bei Bedarf ein Suffix für die Flugnummer.
+  </Step>
+  <Step title="Buchen">
+    Wähle **Buchen**.
+  </Step>
+  <Step title="Meine Flüge prüfen">
+    Öffne Meine Flüge, um den neuen Einsatz zu prüfen.
+  </Step>
+</Steps>
 
 Das Angebot kann Passagiere, Fracht, Nutzlastgewichte, Treibstoff, Zero-Fuel-Gewicht und Startgewicht enthalten. Prüfe die endgültige Buchungsübersicht, bevor du Dispatch verlässt.
 
@@ -53,13 +73,15 @@ Für unterstützte Einsätze kann der Planer ein Muster erstellen, etwa **Zufäl
 - Du kannst bis zu fünf Voreinstellungen speichern.
 - Ein Suffix der Flugnummer ist auf ein bis vier Zeichen begrenzt.
 
+<Note>
 Die Angebotsvorschau und die endgültige Reservierung können unterschiedliche Sicherheitsgrenzen verwenden. Betrachte das endgültige Buchungsergebnis als maßgeblich.
+</Note>
 
 ## Warum eine Buchung nicht möglich ist
 
 Für eine Buchung brauchst du eine aktive Airline-Mitgliedschaft und die nötige Flugberechtigung. Sie kann außerdem blockiert sein, wenn kein geeignetes Flugzeug verfügbar ist, das Flugzeug in Wartung ist oder am falschen Flughafen steht, die Route außerhalb des Airline-Netzwerks liegt oder eine andere aktive Buchung mit dem Einsatz kollidiert.
 
-Ein nicht verfügbares Flugzeug zeigt den tatsächlichen Grund an, etwa eine Absturzsperre, einen unterbrochenen Flug, fällige Wartung oder eine Buchung durch einen anderen Piloten, zusammen mit der Zeit, zu der es wieder frei wird, sobald die Sperre von selbst endet. Ein Flugzeug am falschen Flughafen zeigt **Geparkt in X; dieser Flug startet in Y**. Siehe [Flotte verwalten](./manage-fleet) für alle Gründe.
+Ein nicht verfügbares Flugzeug zeigt den tatsächlichen Grund an, etwa eine Absturzsperre, einen unterbrochenen Flug, fällige Wartung oder eine Buchung durch einen anderen Piloten, zusammen mit der Zeit, zu der es wieder frei wird, sobald die Sperre von selbst endet. Ein Flugzeug am falschen Flughafen zeigt **Geparkt in X; dieser Flug startet in Y**. Siehe [Flotte verwalten](/de/virtual-airlines/manage-fleet#warum-ein-flugzeug-nicht-fliegen-kann) für alle Gründe.
 
 Manche Airlines begrenzen, wie viele Freie Flüge jeder Pilot pro Monat fliegen darf. Dispatch zeigt dann, wie viele dir noch bleiben, zum Beispiel **Noch 3 von 5 Passagier-Freien-Flügen in diesem Monat**. Wenn keine mehr übrig sind, bleiben Pläne, Touren, Events, Charter, der Weekly Cup und Duelle weiterhin offen, und der Zähler wird am 1. (UTC) zurückgesetzt. Hohe Ränge haben unter Umständen kein Limit.
 
@@ -67,8 +89,17 @@ Manager können Flughäfen einschränken. Ein Flughafen kann für Abflüge, Ank�
 
 Wenn die Airline Freie Flüge ohne Verlegen des Flugzeugs von überall starten lässt, bleibt das Flugzeug bei einem Freien Flug dort geparkt, wo es war. Planmäßige Flüge können es dann nur noch von diesem Flughafen aus nutzen.
 
+<Tip>
 Nutze **Erneut versuchen**, **Manifest aktualisieren** oder **Filter zurücksetzen**, wenn diese Bedienelemente angeboten werden. Wenn ein Flug erfolgreich gebucht wurde, aber nicht sofort erscheint, öffne Meine Flüge und lade die Seite neu, bevor du versuchst, erneut zu buchen.
+</Tip>
 
 ## So liest du das Angebot
 
-Lies [Wirtschaft und Ticketpreise der Virtual Airlines](./economy-and-pricing), um zu verstehen, warum ein niedriger Preis mehr Nachfrage anziehen, aber pro Kunde weniger einbringen kann. Lies [Vom Dispatch bis zur Abrechnung](./flight-lifecycle), um zu sehen, wie diese Vorschau zu einem gebuchten Snapshot und danach zu einem geprüften finanziellen Ergebnis wird.
+<CardGroup cols={2}>
+  <Card title="Wirtschaft und Ticketpreise" icon="coins" href="/de/virtual-airlines/economy-and-pricing">
+    Warum ein niedriger Preis mehr Nachfrage anziehen, aber pro Kunde weniger einbringen kann.
+  </Card>
+  <Card title="Vom Dispatch bis zur Abrechnung" icon="route" href="/de/virtual-airlines/flight-lifecycle">
+    Wie diese Vorschau zu einem gebuchten Snapshot und danach zu einem geprüften finanziellen Ergebnis wird.
+  </Card>
+</CardGroup>

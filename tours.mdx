@@ -1,6 +1,8 @@
 ---
 title: "Tours"
 description: "Browse tours, enroll, book tour legs, track progress, and complete themed route collections."
+icon: "map"
+sidebarTitle: "Tours"
 ---
 
 Tours are curated sets of flights built around a theme, region, aircraft, airline, or special event.
@@ -60,7 +62,9 @@ Tour cards can show:
 
 You can favorite tours unless the tour type disables favorites.
 
+<Note>
 Monthly tours cannot be favorited.
+</Note>
 
 ## Tour detail page
 
@@ -76,11 +80,21 @@ Open a tour to see:
 
 ## Enrolling
 
-1. Open an active tour.
-2. Click Enroll to Start.
-3. FlyHub starts tracking your progress for that tour.
+<Steps>
+  <Step title="Open an active tour">
+    Open an active tour.
+  </Step>
+  <Step title="Enroll">
+    Click Enroll to Start.
+  </Step>
+  <Step title="Progress tracking starts">
+    FlyHub starts tracking your progress for that tour.
+  </Step>
+</Steps>
 
+<Note>
 Upcoming and ended tours cannot be started.
+</Note>
 
 You can leave an enrolled tour from the tour detail page. If you leave, progress tracking stops until you enroll again.
 
@@ -97,15 +111,35 @@ Completed legs are marked complete.
 
 ## Booking a tour leg
 
-1. Open a tour.
-2. Enroll if you are not already enrolled.
-3. Select the leg you want to fly.
-4. Review available schedules for that leg.
-5. Click Book on the schedule you want.
-6. Choose aircraft if FlyHub asks.
-7. Confirm the booking.
-8. Open My Flights.
-9. Start and complete the flight.
+<Steps>
+  <Step title="Open a tour">
+    Open a tour.
+  </Step>
+  <Step title="Enroll">
+    Enroll if you are not already enrolled.
+  </Step>
+  <Step title="Select a leg">
+    Select the leg you want to fly.
+  </Step>
+  <Step title="Review schedules">
+    Review available schedules for that leg.
+  </Step>
+  <Step title="Book a schedule">
+    Click Book on the schedule you want.
+  </Step>
+  <Step title="Choose an aircraft">
+    Choose aircraft if FlyHub asks.
+  </Step>
+  <Step title="Confirm the booking">
+    Confirm the booking.
+  </Step>
+  <Step title="Open My Flights">
+    Open [My Flights](/my-flights).
+  </Step>
+  <Step title="Fly the leg">
+    Start and complete the flight.
+  </Step>
+</Steps>
 
 Successful bookings go into My Flights.
 
@@ -113,8 +147,8 @@ Successful bookings go into My Flights.
 
 Some tours use special booking behavior:
 
-- Historical tours create historical bookings.
-- VIP tours create VIP tour bookings.
+- Historical tours create [historical bookings](/historical-routes).
+- VIP tours create [VIP tour bookings](/vip-ops).
 - Normal tours create normal Free Flight bookings tied to the tour leg.
 
 ## Tracking progress
@@ -131,7 +165,26 @@ The detail page can show:
 
 ## Common mistakes
 
+<Warning>
 - Trying to book a leg before enrolling.
 - Trying to book an upcoming or ended tour.
 - Trying to skip ahead in a sequence-locked tour.
 - Forgetting that the booking still needs to be flown from My Flights.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="My Flights" icon="list-checks" href="/my-flights">
+    Start and complete your booked tour legs.
+  </Card>
+  <Card title="Schedules" icon="list-filter" href="/schedules">
+    Browse the schedules behind each leg.
+  </Card>
+  <Card title="Historical Routes" icon="history" href="/historical-routes">
+    How historical bookings work.
+  </Card>
+  <Card title="VIP Ops" icon="gem" href="/vip-ops">
+    Premium charter-board missions and VIP operations.
+  </Card>
+</CardGroup>

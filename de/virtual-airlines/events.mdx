@@ -1,9 +1,9 @@
 ---
 title: Virtual-Airlines-Events
 description: Finde Online-Flugevents und buche einen passenden Virtual-Airlines-Einsatz.
+icon: "party-popper"
+sidebarTitle: "Events"
 ---
-
-# Events
 
 Die VA-Eventseite listet kommende VATSIM- und IVAO-Events auf und hilft dir, eine Eventroute in einen Virtual-Airlines-Flug zu verwandeln.
 
@@ -13,13 +13,23 @@ Events werden für die nächsten sieben Tage angezeigt. Wähle ein Event aus, um
 
 ## Einen Event-Flug buchen
 
-1. Öffne die Eventdetails.
-2. Wähle eine Routenabsicht.
-3. Wähle **Weiter zu VA-Dispatch**.
-4. Bestätige Einsatzart und Airline.
-5. Wähle ein geeignetes Flugzeug und die Nutzlast.
-6. Prüfe Route und Eventkontext.
-7. Wähle **Buchen** und fahre unter Meine Flüge fort.
+<Steps>
+  <Step title="Event öffnen">
+    Öffne die Eventdetails und wähle eine Routenabsicht.
+  </Step>
+  <Step title="Weiter zum Dispatch">
+    Wähle **Weiter zu VA-Dispatch** und bestätige dann Einsatzart und Airline.
+  </Step>
+  <Step title="Flugzeug und Nutzlast wählen">
+    Wähle ein geeignetes Flugzeug und die Nutzlast.
+  </Step>
+  <Step title="Prüfen">
+    Prüfe Route und Eventkontext.
+  </Step>
+  <Step title="Buchen">
+    Wähle **Buchen** und fahre unter Meine Flüge fort.
+  </Step>
+</Steps>
 
 Das Event liefert oder sperrt die Route, damit der resultierende Flug mit der Aktivität verbunden bleibt. Eine Event-Reservierung enthält normalerweise einen Freien-Flug-Abschnitt.
 
@@ -27,7 +37,9 @@ Das Event liefert oder sperrt die Route, damit der resultierende Flug mit der Ak
 
 Du brauchst eine Virtual-Airlines-Mitgliedschaft sowie eine Airline und ein Flugzeug, die die gewählte Route fliegen können. Das Reservierungsfenster öffnet eine Stunde vor dem Event und schließt drei Stunden nach dessen Ende. Eine Routenabsicht zwischen Flughäfen kann bis zu 16 Flughäfen umfassen.
 
+<Note>
 Wenn ein Event bereits abgeschlossen wurde oder seine Anbieterdaten nicht verfügbar sind, können manche Routenabsichten nicht gebucht werden. Lies den aktuellen Eventstatus, den die Seite anzeigt.
+</Note>
 
 ## Leere und Fehlerzustände
 
@@ -35,4 +47,13 @@ In den nächsten sieben Tagen gibt es möglicherweise keine Events, oder ein Eve
 
 ## Eventwirtschaft und Ergebnisse
 
-Ein Event kann Route, Zeitplan, Flugzeug oder Nutzlast sperren. Behandle sein Dispatch-Angebot als die eventspezifische Gelegenheit, nutze dann [Vom Dispatch bis zur Abrechnung](./flight-lifecycle), um die Prüfung zu verstehen, und [Wirtschaft und Ticketpreise der Virtual Airlines](./economy-and-pricing), um zu verstehen, welche Nutzlast tatsächlich Einnahmen bringt.
+Ein Event kann Route, Zeitplan, Flugzeug oder Nutzlast sperren. Behandle sein Dispatch-Angebot als die eventspezifische Gelegenheit, nutze dann Vom Dispatch bis zur Abrechnung, um die Prüfung zu verstehen, und Wirtschaft und Ticketpreise der Virtual Airlines, um zu verstehen, welche Nutzlast tatsächlich Einnahmen bringt.
+
+<CardGroup cols={2}>
+  <Card title="Vom Dispatch bis zur Abrechnung" icon="route" href="/de/virtual-airlines/flight-lifecycle">
+    So funktioniert die Prüfung.
+  </Card>
+  <Card title="Wirtschaft und Ticketpreise" icon="coins" href="/de/virtual-airlines/economy-and-pricing">
+    Welche Nutzlast tatsächlich Einnahmen bringt.
+  </Card>
+</CardGroup>

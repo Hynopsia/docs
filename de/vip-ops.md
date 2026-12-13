@@ -1,6 +1,8 @@
 ---
 title: "VIP Ops"
 description: "Nutze FlyHub VIP Ops für Charter-Board-Missionen, Charter zu echten Events, mehrteilige Ketten, wiederkehrende Kunden, manuelle VIP-Gebote, Privatflugzeuge und VIP-Fortschritt."
+icon: "gem"
+sidebarTitle: "VIP Ops"
 ---
 
 VIP Ops ist eine Premium-Funktion im Freien Flug für private Charter-Operationen.
@@ -9,9 +11,9 @@ Nutze sie, wenn du Kundenmissionen, Charter-Reputation, wiederkehrende Kunden, V
 
 ## Zugriff
 
-VIP Ops erfordert Captain.
-
-Free-Nutzer sehen einen gesperrten Premium-Bereich.
+<Info>
+VIP Ops erfordert Captain. Free-Nutzer sehen einen gesperrten Premium-Bereich.
+</Info>
 
 Premium-Nutzer sehen zwei Haupt-Tabs:
 
@@ -87,15 +89,20 @@ Ausgeklappte Details können das Missionsbriefing, den Kundenkontext, das Passag
 
 ## VIP-Mission annehmen
 
-1. Öffne VIP Ops.
-2. Wähle Charter-Board.
-3. Prüfe die Karte und die Missionsliste.
-4. Klicke bei einer Mission auf Annehmen oder Übernehmen.
-5. Prüfe den Dialog VIP-Charter annehmen.
-6. Wähle ein Flugzeug aus dem FlyHub-Flugzeugkatalog.
-7. Klicke auf Charter annehmen.
-8. FlyHub fügt die Mission zu Meine Flüge hinzu.
-9. Starte den Flug in Meine Flüge.
+<Steps>
+  <Step title="Charter-Board öffnen">
+    Öffne VIP Ops, wähle **Charter-Board** und prüfe die Karte und die Missionsliste.
+  </Step>
+  <Step title="Mission auswählen">
+    Klicke bei einer Mission auf **Annehmen** oder **Übernehmen** und prüfe den Dialog VIP-Charter annehmen.
+  </Step>
+  <Step title="Flugzeug wählen">
+    Wähle ein Flugzeug aus dem FlyHub-Flugzeugkatalog und klicke auf **Charter annehmen**. FlyHub fügt die Mission zu Meine Flüge hinzu.
+  </Step>
+  <Step title="Fliegen">
+    Starte den Flug in [Meine Flüge](/de/my-flights).
+  </Step>
+</Steps>
 
 ## Sperrregeln des Boards
 
@@ -103,7 +110,9 @@ VIP-Board-Missionen nutzen eine Sperre für laufende Buchungen.
 
 Wenn du bereits eine aktive Board-Mission oder Kette hast, kann das Board einen Sperrstatus anzeigen und eine weitere Board-Mission blockieren.
 
+<Note>
 Manuelle VIP-Flüge sind von dieser Board-Sperre getrennt.
+</Note>
 
 ## Event-Charter
 
@@ -123,15 +132,25 @@ FlyHub veröffentlicht alle paar Tage neue Events. Jedes Event bekommt genau ein
 
 ### Event-Charter buchen
 
-1. Öffne VIP Ops.
-2. Wähle Charter-Board.
-3. Öffne den Tab Events oder klicke auf eine Event-Route auf der Karte.
-4. Klicke beim Event auf Jet wählen.
-5. Wähle einen FlyHub-Business-Jet-Operator und ein Flugzeug. Du kannst die Liste nach Operator filtern.
-6. Ändere optional das Flugzeug, mit dem du fliegst. Die Auswahl schlägt zuerst die Flotte des gewählten Operators vor, und du kannst den gesamten Flugzeugkatalog durchsuchen.
-7. Gib optional eine Flugnummer ein. Lässt du das Feld leer, wird die Fahrplannummer des Operators für die Route verwendet, sofern es eine gibt.
-8. Bestätige mit Mit dem Operator fliegen.
-9. FlyHub fügt den Charter zu Meine Flüge hinzu.
+<Steps>
+  <Step title="Tab Events öffnen">
+    Öffne VIP Ops, wähle **Charter-Board** und öffne dann den Tab **Events** oder klicke auf eine Event-Route auf der Karte.
+  </Step>
+  <Step title="Auf Jet wählen klicken">
+    Klicke beim Event auf **Jet wählen**.
+  </Step>
+  <Step title="Operator und Flugzeug wählen">
+    Wähle einen FlyHub-Business-Jet-Operator und ein Flugzeug. Du kannst die Liste nach Operator filtern.
+
+    Ändere optional das Flugzeug, mit dem du fliegst. Die Auswahl schlägt zuerst die Flotte des gewählten Operators vor, und du kannst den gesamten Flugzeugkatalog durchsuchen.
+  </Step>
+  <Step title="Flugnummer festlegen (optional)">
+    Gib optional eine Flugnummer ein. Lässt du das Feld leer, wird die Fahrplannummer des Operators für die Route verwendet, sofern es eine gibt.
+  </Step>
+  <Step title="Bestätigen">
+    Bestätige mit **Mit dem Operator fliegen**. FlyHub fügt den Charter zu Meine Flüge hinzu.
+  </Step>
+</Steps>
 
 ### Den passenden Jet wählen
 
@@ -174,16 +193,20 @@ Sie können Routenketten oder saisonale Event-Ketten darstellen.
 
 ## Kette annehmen
 
-1. Öffne VIP Ops.
-2. Wähle Charter-Board.
-3. Öffne Multi-Leg.
-4. Prüfe die Route und die Etappen der Kette.
-5. Wähle die Kette aus.
-6. Klicke auf die Aktion zum Annehmen der Kette.
-7. Prüfe den Dialog Komplette Kette einreihen.
-8. Wähle einen Flugzeugtyp für die ganze Kette.
-9. Bestätige die Kette.
-10. FlyHub fügt alle Etappen der Kette in der richtigen Reihenfolge zu Meine Flüge hinzu.
+<Steps>
+  <Step title="Multi-Leg öffnen">
+    Öffne VIP Ops, wähle **Charter-Board** und öffne **Multi-Leg**.
+  </Step>
+  <Step title="Kette auswählen">
+    Prüfe die Route und die Etappen der Kette, wähle die Kette aus und klicke auf die Aktion zum Annehmen der Kette.
+  </Step>
+  <Step title="Einen Flugzeugtyp wählen">
+    Prüfe den Dialog Komplette Kette einreihen und wähle einen Flugzeugtyp für die ganze Kette.
+  </Step>
+  <Step title="Kette bestätigen">
+    Bestätige die Kette. FlyHub fügt alle Etappen der Kette in der richtigen Reihenfolge zu Meine Flüge hinzu.
+  </Step>
+</Steps>
 
 ## Kettenregeln
 
@@ -210,19 +233,25 @@ Missionen für wiederkehrende Kunden können darstellen:
 - Anschlussflüge.
 - Empfehlungsflüge.
 
+<Note>
 Anfragen können ablaufen, und Rush-Anfragen haben kürzere Fristen.
+</Note>
 
 ## VIP-Flüge abschließen
 
 VIP-Flüge fliegst du aus Meine Flüge, genau wie andere Buchungen im Freien Flug.
 
-1. Nimm eine VIP-Buchung an oder erstelle sie.
-2. Öffne Meine Flüge.
-3. Starte den Flug.
-4. Fliege online oder offline.
-5. Beende den Flug.
-6. FlyHub speichert das Ergebnis.
-7. Der VIP-Fortschritt wird aktualisiert, falls zutreffend.
+<Steps>
+  <Step title="Buchen">
+    Nimm eine VIP-Buchung an oder erstelle sie.
+  </Step>
+  <Step title="Über Meine Flüge starten">
+    Öffne Meine Flüge und starte den Flug.
+  </Step>
+  <Step title="Fliegen und beenden">
+    Fliege online oder offline und beende dann den Flug. FlyHub speichert das Ergebnis, und der VIP-Fortschritt wird aktualisiert, falls zutreffend.
+  </Step>
+</Steps>
 
 Der VIP-Fortschritt kann beeinflussen:
 
@@ -233,13 +262,15 @@ Der VIP-Fortschritt kann beeinflussen:
 - Abklingzeiten.
 - Folgeanfragen.
 
+<Tip>
 Saubere und zuverlässige Flüge verbessern die VIP-Beziehungen. Schlechte Flüge, Abstürze und Stornierungen können diese Werte senken oder Abklingzeiten auslösen.
+</Tip>
 
 ## Manueller VIP-Flug
 
 Mit dem manuellen VIP-Flug erstellen Premium-Nutzer VIP-Operationen außerhalb des Live-Charter-Boards.
 
-Er hat zwei Modi:
+Er hat drei Modi:
 
 - Manual Bid.
 - Weather Scout.
@@ -255,16 +286,20 @@ Er hat zwei Modi:
 
 Manual Bid sucht nach Fahrplänen, die sich als VIP buchen lassen.
 
-1. Öffne VIP Ops.
-2. Wähle Manueller VIP-Flug.
-3. Wähle Manual Bid.
-4. Setze Filter für Route, Distanz, Operator, Flugzeug oder Flugzeit.
-5. Klicke auf Suchen.
-6. Prüfe die Fahrplanzeilen.
-7. Klicke auf Buchen.
-8. Wähle ein vorgeschlagenes Flugzeug oder ein anderes aus dem Katalog.
-9. Bestätige das Gebot.
-10. Öffne Meine Flüge.
+<Steps>
+  <Step title="Manual Bid öffnen">
+    Öffne VIP Ops, wähle **Manueller VIP-Flug** und dann **Manual Bid**.
+  </Step>
+  <Step title="Suchen">
+    Setze Filter für Route, Distanz, Operator, Flugzeug oder Flugzeit und klicke auf **Suchen**.
+  </Step>
+  <Step title="Fahrplan buchen">
+    Prüfe die Fahrplanzeilen und klicke auf **Buchen**. Wähle ein vorgeschlagenes Flugzeug oder ein anderes aus dem Katalog und bestätige dann das Gebot.
+  </Step>
+  <Step title="Meine Flüge öffnen">
+    Öffne Meine Flüge, um den Flug zu fliegen.
+  </Step>
+</Steps>
 
 Manual Bid ist nützlich, wenn du eine fahrplanbasierte VIP-Operation willst statt einer Board-Mission.
 
@@ -274,17 +309,23 @@ Weather Scout sucht VIP-Manual-Bid-Fahrpläne anhand des aktuellen METAR-Wetters
 
 Nutze ihn, wenn du eine VIP-Route mit einem bestimmten Wetterstil willst, etwa einen sauberen VFR-Start, eine anspruchsvolle Landung, Böen, schlechte Sicht, Nebel, Schnee, Regen, Gewitter oder eine Route, die gescannte Szenerie berührt.
 
-1. Öffne VIP Ops.
-2. Wähle Manueller VIP-Flug.
-3. Wähle Weather Scout.
-4. Wähle ein Wetterprofil, ein Wetterziel und gegebenenfalls harte Bedingungsfilter.
-5. Lege bei Bedarf VIP-Operatoren, Flugzeuge, Flughäfen, Distanz, Blockzeit oder Szenerie-Präferenz fest.
-6. Klicke auf VIP-Wetterrouten suchen.
-7. Prüfe die gerankten Routenkarten.
-8. Prüfe die METAR-Zusammenfassungen von Start und Ziel.
-9. Lade TAFs, wenn du Vorhersagekontext willst.
-10. Wähle ein Flugzeug und klicke auf Buchen.
-11. Öffne Meine Flüge.
+<Steps>
+  <Step title="Weather Scout öffnen">
+    Öffne VIP Ops, wähle **Manueller VIP-Flug** und dann **Weather Scout**.
+  </Step>
+  <Step title="Gewünschtes Wetter festlegen">
+    Wähle ein Wetterprofil, ein Wetterziel und gegebenenfalls harte Bedingungsfilter.
+  </Step>
+  <Step title="Suche eingrenzen">
+    Lege bei Bedarf VIP-Operatoren, Flugzeuge, Flughäfen, Distanz, Blockzeit oder Szenerie-Präferenz fest und klicke dann auf **VIP-Wetterrouten suchen**.
+  </Step>
+  <Step title="Ergebnisse prüfen">
+    Prüfe die gerankten Routenkarten und die METAR-Zusammenfassungen von Start und Ziel. Lade TAFs, wenn du Vorhersagekontext willst.
+  </Step>
+  <Step title="Buchen">
+    Wähle ein Flugzeug, klicke auf **Buchen** und öffne dann Meine Flüge.
+  </Step>
+</Steps>
 
 Weather Scout bucht über dasselbe VIP-Manual-Bid-Buchungssystem wie Manual Bid.
 
@@ -298,16 +339,20 @@ Die vollständige Anleitung zur wetterbasierten Suche findest du unter [Weather 
 
 Der Flight Builder erstellt einen VIP-Flug von Grund auf.
 
-1. Öffne VIP Ops.
-2. Wähle Manueller VIP-Flug.
-3. Wähle Flight Builder.
-4. Wähle den Modus VIP Airline oder Private Tail.
-5. Wähle Start und Ziel.
-6. Wähle das Flugzeug.
-7. Prüfe die Warnungen in der Vorschau.
-8. Fülle die modusspezifischen Felder aus.
-9. Erstelle den VIP-Flug.
-10. Öffne Meine Flüge.
+<Steps>
+  <Step title="Flight Builder öffnen">
+    Öffne VIP Ops, wähle **Manueller VIP-Flug** und dann **Flight Builder**.
+  </Step>
+  <Step title="Modus wählen">
+    Wähle den Modus VIP Airline oder Private Tail.
+  </Step>
+  <Step title="Route und Flugzeug festlegen">
+    Wähle Start und Ziel und dann das Flugzeug. Prüfe die Warnungen in der Vorschau.
+  </Step>
+  <Step title="Flug erstellen">
+    Fülle die modusspezifischen Felder aus, erstelle den VIP-Flug und öffne dann Meine Flüge.
+  </Step>
+</Steps>
 
 ## Modus VIP Airline
 
@@ -372,3 +417,20 @@ Regeln für Tails:
 - Eine VIP-Kette abbrechen, obwohl du nur eine Etappe stoppen wolltest.
 - Vergessen, dass VIP-Flüge trotzdem aus Meine Flüge gestartet werden.
 - Den manuellen VIP-Flug nutzen, obwohl du einen normalen manuellen Flug wolltest.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Manuelle Flüge" icon="pencil-line" href="/de/manual-flights">
+    Eigene Premium-Strecken außerhalb von VIP Ops.
+  </Card>
+  <Card title="Weather Scout" icon="cloud-sun" href="/de/weather-scout">
+    Die komplette Anleitung zur wetterbasierten Suche.
+  </Card>
+  <Card title="Meine Flüge" icon="list-checks" href="/de/my-flights">
+    Hier startest du jede VIP-Buchung.
+  </Card>
+  <Card title="Preise und Tarife" icon="credit-card" href="/de/pricing-plans">
+    Was Captain enthält.
+  </Card>
+</CardGroup>

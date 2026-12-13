@@ -1,17 +1,25 @@
 ---
 title: Manage Airline Group
 description: Organize a group of operating airlines under one shared employer.
+icon: "boxes"
+sidebarTitle: "Airline group"
 ---
-
-# Manage Airline: Group
 
 An airline group lets you operate multiple airlines under one employer. The group shares its pilot roster, applications, staff roles, policies, airports, and treasury. Each operating airline keeps its own identity, ICAO code, callsign, home airport, fleet, routes, schedules, and performance.
 
 ## Open Group
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Group**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Group">
+    Select **Group**.
+  </Step>
+</Steps>
 
 Group management requires group access. Owners can create and retire operating airlines. Managers can normally create them but cannot retire one unless they have the required ownership authority. Other roles do not receive group management by default.
 
@@ -23,14 +31,30 @@ Use **Manage identity** to open an operating airline's identity settings. A grou
 
 ## Add an operating airline
 
-1. Select **Add operating airline**.
-2. If this is the first operating airline, enter the group name, short name, and group identifier.
-3. Enter the new airline's name, short name, identifier, ICAO code, callsign, and summary.
-4. Choose a home airport from the shared airport network.
-5. Wait for the ICAO availability check and resolve any warning.
-6. Review the details and submit the form.
+<Steps>
+  <Step title="Start">
+    Select **Add operating airline**.
+  </Step>
+  <Step title="Name the group">
+    If this is the first operating airline, enter the group name, short name, and group identifier.
+  </Step>
+  <Step title="Describe the airline">
+    Enter the new airline's name, short name, identifier, ICAO code, callsign, and summary.
+  </Step>
+  <Step title="Pick a home airport">
+    Choose a home airport from the shared airport network.
+  </Step>
+  <Step title="Check the ICAO code">
+    Wait for the ICAO availability check and resolve any warning.
+  </Step>
+  <Step title="Submit">
+    Review the details and submit the form.
+  </Step>
+</Steps>
 
+<Info>
 The group needs at least **FH$100,000** in airline cash to add an airline, and a group can have up to **16 airlines**. Both rules are checked by the server, and when **Add operating airline** is unavailable the page says why, including how much cash you have.
+</Info>
 
 The new airline needs a unique identity, a valid three-character ICAO code, a valid shared-network airport, and a summary. Some codes that represent real airlines may require approval. The page does not automatically open the new airline's profile after creation; reload Group and select it from the list.
 
@@ -48,7 +72,9 @@ Only the owner can retire an operating airline. Before confirming, read the impa
 - completed flight history remains available;
 - the shared employer, roster, pilots, airports, treasury, and policies remain active.
 
+<Warning>
 Retirement requires the exact confirmation phrase and cannot be undone from the page.
+</Warning>
 
 ## Empty states and recovery
 
@@ -59,3 +85,17 @@ If Group cannot load, reload the page or enter it again from Manage airline. A t
 ## What Group does not do
 
 The current Group page does not provide controls to dissolve a group, transfer ownership, merge groups, edit the shared treasury, edit the shared airport network, or restore a retired operating airline. Use the dedicated management pages for the capabilities that are available elsewhere.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Plans and billing" icon="credit-card" href="/virtual-airlines/billing">
+    Free capacity, Growth, groups, and cancellation.
+  </Card>
+  <Card title="Ownership" icon="key-round" href="/virtual-airlines/manage-ownership">
+    The airline plan, integrations, and retirement.
+  </Card>
+  <Card title="Identity and Profile" icon="id-card" href="/virtual-airlines/manage-identity-profile">
+    Identity, branding, and pilot-facing policies.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "Vuelos manuales"
 description: "Crea operaciones premium de Vuelo Libre con ruta, aerolínea, aeronave y número de vuelo personalizados."
+icon: "pencil-line"
+sidebarTitle: "Vuelos manuales"
 ---
 
 Los vuelos manuales son una función premium de Vuelo Libre.
@@ -21,25 +23,47 @@ Usa los vuelos manuales cuando:
 - Quieres elegir entre todo el catálogo de aeronaves.
 - No quieres esperar a que una ruta se agregue a Horarios.
 
+<Warning>
 No envíes aerolíneas fuera de la lista mediante las sugerencias de Horarios. Los usuarios premium deben usar los vuelos manuales para esas operaciones.
+</Warning>
 
 ## Acceso
 
-Los vuelos manuales requieren Captain.
-
-Los usuarios gratuitos ven una pantalla que indica que se requiere premium.
+<Info>
+Vuelos manuales requiere Captain. Los usuarios gratuitos ven una pantalla que pide premium. Consulta [Precios y planes](/es/pricing-plans).
+</Info>
 
 ## Paso a paso del vuelo manual
 
-1. Abre Vuelo manual.
-2. Selecciona una aerolínea.
-3. Selecciona el aeropuerto de origen.
-4. Selecciona el aeropuerto de destino.
-5. Selecciona la aeronave.
-6. Define el número de vuelo.
-7. Revisa la vista previa de la ruta.
-8. Haz clic en Reservar.
-9. Abre Mis vuelos para iniciar la reserva.
+<Steps>
+  <Step title="Abre Vuelo manual">
+    Abre Vuelo manual.
+  </Step>
+  <Step title="Selecciona una aerolínea">
+    Selecciona una aerolínea. Consulta [Selección de aerolínea](#selección-de-aerolínea).
+  </Step>
+  <Step title="Selecciona el aeropuerto de origen">
+    Selecciona el aeropuerto de origen.
+  </Step>
+  <Step title="Selecciona el aeropuerto de destino">
+    Selecciona el aeropuerto de destino.
+  </Step>
+  <Step title="Selecciona la aeronave">
+    Selecciona la aeronave.
+  </Step>
+  <Step title="Define el número de vuelo">
+    Define el número de vuelo.
+  </Step>
+  <Step title="Revisa la vista previa de la ruta">
+    Revisa la vista previa de la ruta.
+  </Step>
+  <Step title="Reserva">
+    Haz clic en Reservar.
+  </Step>
+  <Step title="Inícialo desde Mis vuelos">
+    Abre [Mis vuelos](/es/my-flights) para iniciar la reserva.
+  </Step>
+</Steps>
 
 ## Selección de aerolínea
 
@@ -93,7 +117,9 @@ La vista previa puede mostrar:
 - Advertencias de compatibilidad de la aeronave.
 - Advertencias de aeropuerto o de ruta.
 
+<Tip>
 Revisa las advertencias antes de reservar.
+</Tip>
 
 ## Resultado de la reserva
 
@@ -103,7 +129,9 @@ Cuando reservas un vuelo manual:
 - La reserva aparece en Mis vuelos.
 - La inicias y completas igual que las demás reservas de Vuelo Libre.
 
+<Note>
 Los vuelos manuales son independientes de Horarios. No agregan la aerolínea ni la ruta a la base de datos oficial de horarios.
+</Note>
 
 ## Vuelos manuales frente a sugerencias de ruta
 
@@ -120,3 +148,20 @@ Los vuelos manuales son independientes de Horarios. No agregan la aerolínea ni 
 - Olvidar que los vuelos manuales requieren acceso premium.
 - Elegir el prefijo de indicativo equivocado cuando una aerolínea tiene alias.
 - Reservar antes de revisar las advertencias de aeronave o de aeropuerto.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Horarios" icon="list-filter" href="/es/schedules">
+    Reserva rutas de la base de datos oficial de horarios.
+  </Card>
+  <Card title="Rutas históricas" icon="history" href="/es/historical-routes">
+    Vuela operaciones antiguas y retiradas.
+  </Card>
+  <Card title="Mis vuelos" icon="list-checks" href="/es/my-flights">
+    Inicia y gestiona tus reservas.
+  </Card>
+  <Card title="Precios y planes" icon="credit-card" href="/es/pricing-plans">
+    Mira lo que desbloquea Captain.
+  </Card>
+</CardGroup>

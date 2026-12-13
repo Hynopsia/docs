@@ -1,6 +1,8 @@
 ---
 title: "Wiederherstellungs-Assistent"
 description: "Stelle einen unterbrochenen FlyHub-Flug nach einem Simulatorabsturz, App-Absturz, Stromausfall oder PC-Neustart wieder her."
+icon: "rotate-ccw"
+sidebarTitle: "Wiederherstellung"
 ---
 
 Der Wiederherstellungs-Assistent hilft dir, einen FlyHub-Flug fortzusetzen, nachdem er unterbrochen wurde.
@@ -37,13 +39,17 @@ Die Schaltfläche erscheint meist, nachdem FlyHub erkannt hat, dass Simulator od
 
 ## Zeitlimit für die Wiederherstellung
 
+<Warning>
 Wiederherstellungspunkte laufen nach etwa 6 Stunden ab.
 
 Sind seit dem letzten gespeicherten Wiederherstellungspunkt mehr als 6 Stunden vergangen, behandelt FlyHub den Flug als aufgegeben. Starte den Flug dann von vorne.
+</Warning>
 
 ### VA-Flüge
 
+<Info>
 Ein unterbrochener VA-Flug hält das Flugzeug der Airline reserviert. Niemand anderes kann es buchen, bis du den Flug fortsetzt oder er abgeschlossen ist. Gilt eine Wiederherstellungsfrist, zeigt der Flottenbildschirm deiner Airline einen Countdown. Danach wird der Versuch verworfen und das Flugzeug freigegeben.
+</Info>
 
 ## Wichtige Grenzen
 
@@ -57,21 +63,32 @@ Sie braucht meist:
 - Die Buchung ist noch aktiv.
 - Der Wiederherstellungspunkt ist weniger als 6 Stunden alt.
 
+<Note>
 Wurde der Flug nie gestartet, war er nie verbunden oder wurde nie ein Wiederherstellungspunkt gespeichert, kann der Assistent ihn nicht wiederherstellen.
+</Note>
 
 ## Nach einem Absturz oder Stromausfall
 
 Mach zuerst Folgendes:
 
-1. Starte deinen PC neu, falls nötig.
-2. Öffne FlyHub Desktop.
-3. Melde dich mit demselben FlyHub-Konto an.
-4. Starte deinen Simulator.
-5. Lade dasselbe Flugzeug oder ein sehr ähnliches.
-6. Öffne Dashboard, Meine Flüge oder Aktiver Flug.
-7. Klicke auf Flug wiederherstellen, falls er erscheint.
+<Steps>
+  <Step title="Bei Bedarf neu starten">
+    Starte deinen PC neu, falls nötig.
+  </Step>
+  <Step title="FlyHub öffnen">
+    Öffne FlyHub Desktop und melde dich mit demselben FlyHub-Konto an.
+  </Step>
+  <Step title="Simulator starten">
+    Starte deinen Simulator und lade dasselbe Flugzeug oder ein sehr ähnliches.
+  </Step>
+  <Step title="Flug wiederherstellen finden">
+    Öffne Dashboard, Meine Flüge oder Aktiver Flug. Klicke auf Flug wiederherstellen, falls er erscheint.
+  </Step>
+</Steps>
 
+<Warning>
 Storniere die Buchung nicht, außer du willst den Flug aufgeben.
+</Warning>
 
 ## Schritt 1: Simulator-Synchronisation
 
@@ -84,13 +101,24 @@ Du siehst einen Vergleich zwischen:
 
 Bevor du auf Weiter klickst:
 
-1. Stelle sicher, dass der Simulator geöffnet ist.
-2. Stelle sicher, dass FlyHub mit dem Simulator verbunden ist.
-3. Spawne nach Möglichkeit nahe am letzten bekannten Bereich.
-4. Warte, bis Aktueller Sim gültige Koordinaten zeigt.
-5. Klicke auf Weiter.
+<Steps>
+  <Step title="Verbindung prüfen">
+    Stelle sicher, dass der Simulator geöffnet und FlyHub mit ihm verbunden ist.
+  </Step>
+  <Step title="In der Nähe spawnen">
+    Spawne nach Möglichkeit nahe am letzten bekannten Bereich.
+  </Step>
+  <Step title="Auf Koordinaten warten">
+    Warte, bis Aktueller Sim gültige Koordinaten zeigt.
+  </Step>
+  <Step title="Weiter">
+    Klicke auf Weiter.
+  </Step>
+</Steps>
 
+<Tip>
 Meldet der Assistent, dass keine gültigen Koordinaten vorliegen, verbinde zuerst den Simulator neu.
+</Tip>
 
 ## Schritt 2: Kraftstoff- und Gewichtsprüfung
 
@@ -103,7 +131,9 @@ Der Assistent prüft:
 - ZFW: Zero Fuel Weight.
 - Fuel: aktuelles Kraftstoffgewicht.
 
+<Tip>
 Stelle Kraftstoff und Beladung im Simulator oder im EFB des Flugzeugs ein, bis die Werte grün sind.
+</Tip>
 
 ## Was ZFW bedeutet
 
@@ -125,7 +155,9 @@ Lag der gespeicherte Wiederherstellungspunkt in der Luft, erlaubt FlyHub zusätz
 
 Das liegt daran, dass du vor der Wiederherstellung an die gespeicherte Position möglicherweise starten, steigen und dich stabilisieren musst. Dieser kurze Vorbereitungsflug verbraucht Kraftstoff. Deshalb erlaubt und empfiehlt der Assistent einen Kraftstoffpuffer.
 
+<Warning>
 Folge der Kraftstoffempfehlung im Assistenten. Lade nicht deutlich mehr Kraftstoff als den erlaubten Bereich.
+</Warning>
 
 ## Schritt 3: Zustand wiederherstellen
 
@@ -137,10 +169,20 @@ Was du tust, hängt davon ab, wo der unterbrochene Flug gespeichert wurde.
 
 Lag der letzte Wiederherstellungspunkt am Boden:
 
-1. Lade das Flugzeug an einem nahen Flughafen oder an einer Parkposition.
-2. Stelle sicher, dass der Simulator verbunden ist.
-3. Schließe die Kraftstoff- und ZFW-Prüfung ab.
-4. Klicke auf Zustand wiederherstellen.
+<Steps>
+  <Step title="In der Nähe laden">
+    Lade das Flugzeug an einem nahen Flughafen oder an einer Parkposition.
+  </Step>
+  <Step title="Verbindung prüfen">
+    Stelle sicher, dass der Simulator verbunden ist.
+  </Step>
+  <Step title="Kraftstoff und ZFW anpassen">
+    Schließe die Kraftstoff- und ZFW-Prüfung ab.
+  </Step>
+  <Step title="Wiederherstellen">
+    Klicke auf Zustand wiederherstellen.
+  </Step>
+</Steps>
 
 FlyHub stellt die gespeicherte Position und den Zustand wieder her.
 
@@ -157,14 +199,27 @@ Du siehst möglicherweise Werte wie:
 
 Vor der Wiederherstellung:
 
-1. Starte normal.
-2. Fahre Fahrwerk und Klappen ein, wenn passend.
-3. Steige über 1.500 ft AGL.
-4. Stabilisiere das Flugzeug.
-5. Stelle die angezeigte IAS, den Kurs, die Höhe und die Vertikalgeschwindigkeit ein, wenn dein Flugzeug das unterstützt.
-6. Klicke auf Zustand wiederherstellen.
+<Steps>
+  <Step title="Starten">
+    Starte normal.
+  </Step>
+  <Step title="Flugzeug clean machen">
+    Fahre Fahrwerk und Klappen ein, wenn passend.
+  </Step>
+  <Step title="Steigen und stabilisieren">
+    Steige über 1.500 ft AGL und stabilisiere das Flugzeug.
+  </Step>
+  <Step title="Autopilot voreinstellen">
+    Stelle die angezeigte IAS, den Kurs, die Höhe und die Vertikalgeschwindigkeit ein, wenn dein Flugzeug das unterstützt.
+  </Step>
+  <Step title="Wiederherstellen">
+    Klicke auf Zustand wiederherstellen.
+  </Step>
+</Steps>
 
+<Warning>
 FlyHub verlangt, dass die Wiederherstellung in der Luft über 1.500 ft AGL erfolgt, mit eingefahrenem Fahrwerk und eingefahrenen Klappen, bevor wiederhergestellt wird. So vermeidet FlyHub eine Wiederherstellung aus einer unsicheren, niedrigen Ausgangslage.
+</Warning>
 
 ### Einen Anflug wiederherstellen
 
@@ -183,7 +238,9 @@ Direkt nach der Wiederherstellung pausiert die Wertung, damit du das Flugzeug un
 
 Endet die Pause, gelten wieder die normalen Wertungsregeln.
 
+<Tip>
 Fliegst du ohne Autothrottle, stelle direkt nach dem Versetzen den Reiseschub ein, damit das Flugzeug seine Geschwindigkeit hält.
+</Tip>
 
 Fliege normal weiter und schließe den Flug nach der Landung in FlyHub ab.
 
@@ -211,7 +268,9 @@ Stelle sicher:
 - X-Plane ist nicht pausiert.
 - FlyHub Desktop ist mit X-Plane verbunden.
 
+<Tip>
 Funktioniert die Wiederherstellung in X-Plane nicht, aktualisiere das FlyHub-X-Plane-Plugin unter Einstellungen > Simulator und starte X-Plane neu.
+</Tip>
 
 ## Wenn Flug wiederherstellen nicht erscheint
 
@@ -236,26 +295,53 @@ Starte den Flug von vorne. Der alte Wiederherstellungspunkt kann nicht mehr verw
 
 Versuche Folgendes:
 
-1. Prüfe, ob du dasselbe Flugzeug oder ein sehr ähnliches geladen hast.
-2. Stelle zuerst Beladung und Passagiere ein.
-3. Stelle den Kraftstoff danach ein.
-4. Prüfe, ob das EFB des Flugzeugs mit Kilogramm oder Pfund arbeitet.
-5. Warte einige Sekunden, bis die Telemetrie in FlyHub aktualisiert ist.
+<Steps>
+  <Step title="Flugzeug prüfen">
+    Prüfe, ob du dasselbe Flugzeug oder ein sehr ähnliches geladen hast.
+  </Step>
+  <Step title="Zuerst die Beladung">
+    Stelle zuerst Beladung und Passagiere ein.
+  </Step>
+  <Step title="Danach den Kraftstoff">
+    Stelle den Kraftstoff danach ein.
+  </Step>
+  <Step title="Einheiten prüfen">
+    Prüfe, ob das EFB des Flugzeugs mit Kilogramm oder Pfund arbeitet.
+  </Step>
+  <Step title="Auf Telemetrie warten">
+    Warte einige Sekunden, bis die Telemetrie in FlyHub aktualisiert ist.
+  </Step>
+</Steps>
 
+<Note>
 Weicht das Flugzeugmodell stark ab, kann es schwierig sein, das ZFW zu treffen.
+</Note>
 
 ## Wenn die Wiederherstellung fehlschlägt
 
 Versuche Folgendes:
 
-1. Lass den Assistenten geöffnet.
-2. Prüfe, ob der Simulator noch verbunden ist.
-3. Prüfe, ob das Flugzeug geladen und nicht pausiert ist.
-4. Bei einer Wiederherstellung in der Luft prüfe, ob du über 1.500 ft AGL mit eingefahrenem Fahrwerk und eingefahrenen Klappen bist.
-5. Bei X-Plane prüfe, ob das Plugin installiert und aktuell ist.
-6. Klicke erneut auf Zustand wiederherstellen.
+<Steps>
+  <Step title="Assistent geöffnet lassen">
+    Lass den Assistenten geöffnet.
+  </Step>
+  <Step title="Simulator prüfen">
+    Prüfe, ob der Simulator noch verbunden und das Flugzeug geladen und nicht pausiert ist.
+  </Step>
+  <Step title="Bedingungen in der Luft prüfen">
+    Bei einer Wiederherstellung in der Luft prüfe, ob du über 1.500 ft AGL mit eingefahrenem Fahrwerk und eingefahrenen Klappen bist.
+  </Step>
+  <Step title="X-Plane-Plugin prüfen">
+    Bei X-Plane prüfe, ob das Plugin installiert und aktuell ist.
+  </Step>
+  <Step title="Erneut versuchen">
+    Klicke erneut auf Zustand wiederherstellen.
+  </Step>
+</Steps>
 
+<Warning>
 Hilft das nicht, schließe den Assistenten, öffne Flug wiederherstellen erneut und versuche es noch einmal, bevor das 6-Stunden-Fenster abläuft.
+</Warning>
 
 ## Empfehlungen
 
@@ -266,3 +352,20 @@ Hilft das nicht, schließe den Assistenten, öffne Flug wiederherstellen erneut 
 - Nutze für die Wiederherstellung dasselbe Flugzeug.
 - Passe Kraftstoff und Beladung sorgfältig an.
 - Fliege nach der Wiederherstellung normal weiter und schließe den Flug nach der Ankunft in FlyHub ab.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Online-Tracking" icon="radio-tower" href="/de/online-tracking">
+    Die Wiederherstellung braucht Online-Telemetrie-Snapshots.
+  </Card>
+  <Card title="Aktiver Flug" icon="gauge" href="/de/active-flight">
+    Hier läuft dein Flug, solange er unterwegs ist.
+  </Card>
+  <Card title="X-Plane-Plugin" icon="puzzle" href="/de/x-plane-plugin">
+    Halte das Plugin für die Wiederherstellung in X-Plane aktuell.
+  </Card>
+  <Card title="Netzwerk-Setup" icon="network" href="/de/networked-setup">
+    Wiederherstellung mit X-Plane auf einem anderen PC.
+  </Card>
+</CardGroup>

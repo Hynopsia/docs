@@ -1,9 +1,9 @@
 ---
 title: Airline Profile Fleet
 description: Browse the aircraft currently associated with a Virtual Airline.
+icon: "warehouse"
+sidebarTitle: "Fleet"
 ---
-
-# Airline Profile: Fleet
 
 The **Fleet** tab is a public, read-only view of the airline's active aircraft. It helps pilots understand what an airline operates and where its aircraft are positioned.
 
@@ -24,10 +24,26 @@ The list shows up to 30 aircraft per page. Group profiles can include the group'
 
 Open an aircraft to see its photo or fallback image, registration, name, type, operator, hours, cycles, completed flights, station, purpose, condition, status, ownership, and a short list of recent flights.
 
+<Note>
 Only aircraft that are not retired or closed are included in this public view. The profile does not provide actions to edit, transfer, retire, lease, or maintain an aircraft.
+</Note>
 
 ## Empty states and refresh
 
 Anyone can browse this public view without joining the airline or having fleet-management permission. If no aircraft match the filters, clear them or try a broader search. If the list cannot load, reload the profile.
 
 The public profile is a summary for browsing. For the complete operational picture, use the airline's management Fleet page when you have access.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Manage Fleet" icon="plane" href="/virtual-airlines/manage-fleet">
+    Lease, configure, position, and monitor aircraft.
+  </Card>
+  <Card title="Airline profile overview" icon="building-2" href="/virtual-airlines/airline-overview">
+    The public home of an airline.
+  </Card>
+  <Card title="Dispatch" icon="send" href="/virtual-airlines/dispatch">
+    Choose an airline operation, aircraft, route, and payload.
+  </Card>
+</CardGroup>

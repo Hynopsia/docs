@@ -1,17 +1,25 @@
 ---
 title: Manage Airline Rewards
 description: Configure airline ranks, custom achievements, and aircraft access for a Virtual Airline.
+icon: "gift"
+sidebarTitle: "Rewards"
 ---
-
-# Manage Airline: Rewards
 
 Use **Rewards** to configure the recognition system for your airline group. This management page is different from the public profile's **Tours & Awards** tab: the public tab displays active airline achievements and published tours, while Rewards provides the administrative controls.
 
 ## Open Rewards
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Rewards**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Rewards">
+    Select **Rewards**.
+  </Step>
+</Steps>
 
 Rewards management requires the airline's rewards access. Owners, Managers, and Operations normally receive it; custom roles depend on their assigned access. Pilots and public-profile visitors can view published information but cannot change the reward settings.
 
@@ -30,7 +38,9 @@ The workspace can let authorized staff:
 - review pilots and what each still needs for their next regular rank;
 - search and page through the pilot list.
 
+<Note>
 Tour-completion badges are separate from Rewards. A pilot earns a tour badge by completing every required leg of a published tour; staff do not award tour badges from this page. General pilot achievements shown in a personal profile are also separate from airline achievements.
+</Note>
 
 ## Configure ranks
 
@@ -40,18 +50,36 @@ You can also create honorary ranks and assign them manually. Built-in ranks such
 
 To change the order of ranks, drag a rank in the list or use its up and down arrows. Changing a requirement does not remove a rank a pilot has already earned. Deleting a custom rank removes it from the pilots who hold it and moves them to the highest remaining rank they qualify for. You can lock a pilot's rank. A locked pilot gets no automatic promotions until you unlock it. Unlocking recalculates their rank from their record.
 
-To make a rank feel like a reward, reserve aircraft for it from Fleet (**Who can fly it**). The rank ladder then shows those aircraft as unlocked by that rank. See Manage Airline: Fleet.
+<Tip>
+To make a rank feel like a reward, reserve aircraft for it from Fleet (**Who can fly it**). The rank ladder then shows those aircraft as unlocked by that rank. See [Manage Airline: Fleet](/virtual-airlines/manage-fleet).
+</Tip>
 
 ## Create a custom achievement
 
-1. Choose **Create achievement**.
-2. Enter a name and description.
-3. Choose **Automatic** or **Manual by staff**.
-4. For an automatic achievement, set a completed-flight threshold, an hours threshold, or both.
-5. Add an approved badge image when desired.
-6. Save the achievement and leave **Can still be earned** on when it is ready for the public profile.
+<Steps>
+  <Step title="Start">
+    Choose **Create achievement**.
+  </Step>
+  <Step title="Describe it">
+    Enter a name and description.
+  </Step>
+  <Step title="Choose the type">
+    Choose **Automatic** or **Manual by staff**.
+  </Step>
+  <Step title="Set thresholds">
+    For an automatic achievement, set a completed-flight threshold, an hours threshold, or both.
+  </Step>
+  <Step title="Add a badge">
+    Add an approved badge image when desired.
+  </Step>
+  <Step title="Save">
+    Save the achievement and leave **Can still be earned** on when it is ready for the public profile.
+  </Step>
+</Steps>
 
+<Warning>
 To stop using an achievement, open it and select **Retire achievement**. Pilots can no longer earn it and it leaves the list; award history is kept. Retiring cannot be undone.
+</Warning>
 
 Manual achievements cannot use automatic thresholds. Automatic achievements need at least one threshold. An active achievement can appear in the airline's public **Tours & Awards** catalog, but it does not appear in a pilot's earned rewards until it is granted or automatically awarded.
 
@@ -87,3 +115,17 @@ If a list or action fails, use **Retry** or reload the workspace. Confirm that t
 ## Rewards and Tours are different
 
 Rewards controls ranks, airline achievements, and aircraft access. **Tour management** controls published tours. A tour badge is granted automatically after a pilot completes all required legs of a tour with a badge configured; it is not created or awarded from Rewards.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Manage Fleet" icon="plane" href="/virtual-airlines/manage-fleet">
+    Lease, configure, position, and monitor aircraft.
+  </Card>
+  <Card title="Manage Tours" icon="map" href="/virtual-airlines/manage-tours">
+    Create and publish multi-leg tours.
+  </Card>
+  <Card title="Awards" icon="award" href="/virtual-airlines/airline-awards">
+    Airline awards and tour badges.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "Intégrations"
 description: "Connectez VATSIM, IVAO et Navigraph à FlyHub."
+icon: "plug"
+sidebarTitle: "Intégrations"
 ---
 
 <Frame>
@@ -9,7 +11,9 @@ description: "Connectez VATSIM, IVAO et Navigraph à FlyHub."
 
 L'onglet Intégrations connecte FlyHub aux réseaux de vol et aux fournisseurs de données de navigation.
 
+<Note>
 Après avoir modifié vos identifiants VATSIM ou IVAO, cliquez sur Enregistrer les modifications.
+</Note>
 
 ## Intégration VATSIM
 
@@ -19,13 +23,21 @@ Lorsque FlyHub détecte que vous avez piloté en ligne sur VATSIM avec le CID co
 
 ### Ajouter votre CID VATSIM
 
-1. Ouvrez les Paramètres.
-2. Sélectionnez Intégrations.
-3. Repérez VATSIM CID.
-4. Saisissez votre identifiant client VATSIM.
-5. Cliquez sur Enregistrer les modifications.
+<Steps>
+  <Step title="Ouvrez Intégrations">
+    Ouvrez les Paramètres et sélectionnez Intégrations.
+  </Step>
+  <Step title="Saisissez votre identifiant client VATSIM">
+    Repérez VATSIM CID et saisissez votre identifiant client VATSIM.
+  </Step>
+  <Step title="Enregistrez">
+    Cliquez sur Enregistrer les modifications.
+  </Step>
+</Steps>
 
+<Warning>
 Saisissez uniquement l'identifiant numérique. N'indiquez pas votre indicatif.
+</Warning>
 
 ## Intégration IVAO
 
@@ -35,13 +47,21 @@ Lorsque FlyHub détecte que vous avez piloté en ligne sur IVAO avec le VID corr
 
 ### Ajouter votre VID IVAO
 
-1. Ouvrez les Paramètres.
-2. Sélectionnez Intégrations.
-3. Repérez IVAO VID.
-4. Saisissez votre identifiant virtuel IVAO.
-5. Cliquez sur Enregistrer les modifications.
+<Steps>
+  <Step title="Ouvrez Intégrations">
+    Ouvrez les Paramètres et sélectionnez Intégrations.
+  </Step>
+  <Step title="Saisissez votre identifiant virtuel IVAO">
+    Repérez IVAO VID et saisissez votre identifiant virtuel IVAO.
+  </Step>
+  <Step title="Enregistrez">
+    Cliquez sur Enregistrer les modifications.
+  </Step>
+</Steps>
 
+<Warning>
 Saisissez uniquement l'identifiant numérique. N'indiquez pas votre indicatif.
+</Warning>
 
 ## Règles du bonus réseau
 
@@ -57,28 +77,44 @@ La liaison actuelle avec Navigraph peut afficher l'état du compte et les accès
 
 ## Lier Navigraph
 
-1. Ouvrez les Paramètres.
-2. Sélectionnez Intégrations.
-3. Repérez Navigraph.
-4. Cliquez sur Lier.
-5. Cliquez sur Ouvrir Navigraph.
-6. Connectez-vous sur la page Navigraph.
-7. Autorisez FlyHub.
-8. Revenez dans FlyHub et attendez la mise à jour de l'état.
+<Steps>
+  <Step title="Repérez Navigraph">
+    Ouvrez les Paramètres, sélectionnez Intégrations et repérez Navigraph.
+  </Step>
+  <Step title="Lancez la liaison">
+    Cliquez sur Lier, puis sur Ouvrir Navigraph.
+  </Step>
+  <Step title="Connectez-vous et autorisez">
+    Connectez-vous sur la page Navigraph et autorisez FlyHub.
+  </Step>
+  <Step title="Revenez dans FlyHub">
+    Revenez dans FlyHub et attendez la mise à jour de l'état.
+  </Step>
+</Steps>
 
+<Tip>
 Si l'état de la liaison semble incorrect, cliquez sur le bouton d'actualisation dans la section Navigraph.
+</Tip>
 
 ## Conseil de connexion
 
+<Tip>
 Si une connexion OAuth avec Google, Apple, Microsoft ou un autre service ne fonctionne pas dans FlyHub Desktop, utilisez plutôt votre e-mail et votre mot de passe Navigraph.
 
 Il s'agit d'un problème de la fenêtre de connexion Navigraph, et non d'un problème de compte FlyHub. La connexion par e-mail et mot de passe devrait fonctionner.
+</Tip>
 
 ## Délier Navigraph
 
-1. Ouvrez les Paramètres.
-2. Sélectionnez Intégrations.
-3. Repérez Navigraph.
-4. Cliquez sur Délier.
+<Steps>
+  <Step title="Repérez Navigraph">
+    Ouvrez les Paramètres, sélectionnez Intégrations et repérez Navigraph.
+  </Step>
+  <Step title="Déliez">
+    Cliquez sur Délier.
+  </Step>
+</Steps>
 
+<Warning>
 Après la dissociation, les fonctionnalités réservées à Navigraph cesseront de fonctionner jusqu'à ce que vous les liiez à nouveau.
+</Warning>

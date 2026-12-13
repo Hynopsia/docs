@@ -1,17 +1,25 @@
 ---
 title: "Airline verwalten: Eigentum"
 description: Verwalte den Airline-Tarif, Website-Verbindungen, Discord-Benachrichtigungen und die endgültige Stilllegung.
+icon: "key-round"
+sidebarTitle: "Eigentum"
 ---
-
-# Airline verwalten: Eigentum
 
 **Eigentum** ist der Verwaltungsbereich für den Airline-Tarif, Website-Verbindungen, Discord-Benachrichtigungen und die endgültige Stilllegung. Tarif- und Stilllegungsfunktionen sind nur für den Inhaber vorgesehen. Verbindungen und Benachrichtigungen stehen Inhabern und Managern mit dem nötigen Integrationszugriff zur Verfügung. Diese Seite dient nicht zur Übertragung des Eigentums und nicht zur Verwaltung von Piloten.
 
 ## Eigentum öffnen
 
-1. Öffne eine aktive Airline unter **Airlines**.
-2. Öffne ihr Profil und wähle **Airline verwalten**.
-3. Wähle **Eigentum**.
+<Steps>
+  <Step title="Airline öffnen">
+    Öffne eine aktive Airline unter **Airlines**.
+  </Step>
+  <Step title="Verwaltung öffnen">
+    Öffne ihr Profil und wähle **Airline verwalten**.
+  </Step>
+  <Step title="Eigentum öffnen">
+    Wähle **Eigentum**.
+  </Step>
+</Steps>
 
 Nur der aktuelle Inhaber kann den Tarif verwalten oder die Airline stilllegen. Inhaber und Manager mit Integrationszugriff können Website-Verbindungen und Discord-Benachrichtigungen verwalten. Der Gründer ist die Person, die die Airline ursprünglich angelegt hat. FlyHub bietet keine Selbstbedienung für die Übertragung des Eigentums, kein System mit Mit-Inhabern und keine Aktion zur Wiederherstellung des Eigentums.
 
@@ -37,7 +45,9 @@ Nutze die Aktion auf der Seite, um den monatlichen Tarif zu starten. Die Zahlung
 
 Das Abrechnungsportal kann eine Aktualisierung der Zahlungsmethode und weitere Kontoeinstellungen bieten. Innerhalb von Eigentum gibt es unter Umständen keine eigene Schaltfläche zum Kündigen. Gehört der Tarif einem anderen Zahler, kontaktiere den FlyHub-Support. Das ist ein Problem des Abrechnungskontos und keine Übertragung des Eigentums.
 
+<Warning>
 Wird der Tarifstatus nicht sofort aktualisiert, warte, bis die Bestätigung abgeschlossen ist, und lade Eigentum neu. Starte keinen weiteren Bezahlvorgang, solange schon einer läuft.
+</Warning>
 
 ## Website-Verbindungen
 
@@ -51,9 +61,13 @@ Website-Verbindungen erlauben einer freigegebenen externen Seite, ausgewählte I
 - das Geheimnis einmalig kopieren;
 - einen Schlüssel widerrufen.
 
-Du kannst bis zu 10 aktive Schlüssel haben. Jeder Schlüssel kann 5.000 Zeilen pro Stunde lesen, und alle Schlüssel einer Airline teilen sich eine Obergrenze von 15.000 Zeilen pro Stunde. Mehr Schlüssel erhöhen die lesbare Menge also nicht. Das Geheimnis wird nur einmal angezeigt. Speichere es, bevor du den Dialog schließt. Bewahre es auf dem Server deiner Website auf, niemals im Browsercode, in öffentlichem Quellcode oder auf Discord. Ein widerrufener Schlüssel stoppt sofort, lässt sich unter Eigentum nicht wiederherstellen und funktioniert nicht für eine geschlossene Airline.
+Du kannst bis zu 10 aktive Schlüssel haben. Jeder Schlüssel kann 5.000 Zeilen pro Stunde lesen, und alle Schlüssel einer Airline teilen sich eine Obergrenze von 15.000 Zeilen pro Stunde. Mehr Schlüssel erhöhen die lesbare Menge also nicht.
 
-Den vollständigen Endpunktkatalog, die Antwortstrukturen, Bereiche, Seitenregeln und das sichere Muster zum Austauschen von Schlüsseln findest du unter [Virtuelle Airlines API-Referenz](./api-reference). Details zu Discord-Ereignistypen, Nutzlasten, Wiederholungen und Fehlersuche stehen unter [Virtuelle Airlines Webhooks](./webhooks).
+<Warning>
+Das Geheimnis wird nur einmal angezeigt. Speichere es, bevor du den Dialog schließt. Bewahre es auf dem Server deiner Website auf, niemals im Browsercode, in öffentlichem Quellcode oder auf Discord. Ein widerrufener Schlüssel stoppt sofort, lässt sich unter Eigentum nicht wiederherstellen und funktioniert nicht für eine geschlossene Airline.
+</Warning>
+
+Den vollständigen Endpunktkatalog, die Antwortstrukturen, Bereiche, Seitenregeln und das sichere Muster zum Austauschen von Schlüsseln findest du unter [Virtuelle Airlines API-Referenz](/de/virtual-airlines/api-reference). Details zu Discord-Ereignistypen, Nutzlasten, Wiederholungen und Fehlersuche stehen unter [Virtuelle Airlines Webhooks](/de/virtual-airlines/webhooks).
 
 ## Discord-Benachrichtigungen
 
@@ -71,7 +85,11 @@ Das Entfernen eines Ziels stoppt künftige Zustellungen und lässt sich nicht r�
 
 ## Airline endgültig stilllegen
 
-Die Stilllegung ist in FlyHub nicht umkehrbar. Lies die vollständige Auswirkungsübersicht, bevor du fortfährst. Je nachdem, ob du eine unabhängige oder eine betreibende Airline stilllegst, kann die Übersicht Folgendes enthalten:
+<Warning>
+Die Stilllegung ist in FlyHub nicht umkehrbar. Lies die vollständige Auswirkungsübersicht, bevor du fortfährst.
+</Warning>
+
+Je nachdem, ob du eine unabhängige oder eine betreibende Airline stilllegst, kann die Übersicht Folgendes enthalten:
 
 - Routen und Flugpläne, die geschlossen werden;
 - geleaste Flugzeuge, die zurückgegeben werden;
@@ -110,4 +128,21 @@ Wenn Abrechnung, eine Integration oder eine Auswirkungsübersicht nicht geladen 
 
 ## Kündigung und erhaltene Datensätze
 
-Überfällige Zahlungen haben sieben Tage Kulanz. Eine geplante Kündigung behält den Schutz bis zum wirksamen Ende. Bei 20 oder weniger aktiven Mitgliedern bleibt der kostenlose Tarif verfügbar. Über 20 ohne Deckung wird jede Airline der Gruppe gesperrt, und neue Buchungen und Aufnahmen sind blockiert. Bestehende Mitglieder, offene Bewerbungen, Guthaben, Ruf, Historie und angenommene Buchungen bleiben nach ihren normalen Regeln bestehen. Lies [die vollständige Abrechnungsanleitung](./billing), bevor du den Tarif änderst.
+Überfällige Zahlungen haben sieben Tage Kulanz. Eine geplante Kündigung behält den Schutz bis zum wirksamen Ende. Bei 20 oder weniger aktiven Mitgliedern bleibt der kostenlose Tarif verfügbar. Über 20 ohne Deckung wird jede Airline der Gruppe gesperrt, und neue Buchungen und Aufnahmen sind blockiert. Bestehende Mitglieder, offene Bewerbungen, Guthaben, Ruf, Historie und angenommene Buchungen bleiben nach ihren normalen Regeln bestehen. Lies [die vollständige Abrechnungsanleitung](/de/virtual-airlines/billing), bevor du den Tarif änderst.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Pläne und Abrechnung" icon="credit-card" href="/de/virtual-airlines/billing">
+    Kostenlose Kapazität, Growth, Gruppen und Kündigung.
+  </Card>
+  <Card title="API-Referenz" icon="code" href="/de/virtual-airlines/api-reference">
+    Lies Airline-Daten mit deinen eigenen Tools.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/de/virtual-airlines/webhooks">
+    Discord-Benachrichtigungen über Airline-Aktivitäten.
+  </Card>
+  <Card title="Gruppe" icon="network" href="/de/virtual-airlines/manage-group">
+    Betreibende Airlines unter einem gemeinsamen Arbeitgeber.
+  </Card>
+</CardGroup>

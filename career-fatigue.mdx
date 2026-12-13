@@ -1,6 +1,8 @@
 ---
 title: Career Fatigue
 description: Understand how Career fatigue builds, recovers, and affects scoring.
+icon: "battery-low"
+sidebarTitle: "Fatigue"
 ---
 
 Career Mode includes a fatigue system designed to simulate operational workload and discourage unrealistic grinding while still allowing active pilots to fly frequently.
@@ -16,7 +18,9 @@ The system is designed to work fairly for:
 - Casual users.
 - Highly active users.
 
+<Info>
 Fatigue penalties only affect Career scoring and are capped at a maximum of 4 points.
+</Info>
 
 ## How fatigue works
 
@@ -89,7 +93,9 @@ Example:
 - That completed flight keeps the departure condition it started with.
 - Future Career scoring can be affected if you continue flying without enough rest.
 
+<Tip>
 This keeps fatigue predictable: the dashboard condition you see before departure is the condition used for that flight's fatigue scoring.
+</Tip>
 
 ## Real time and sim rate
 
@@ -117,7 +123,9 @@ Fatigue builds more quickly when:
 - Excessive Career activity happens over multiple consecutive days.
 - You call yourself in from reserve. The first leg of that call adds 4 extra fatigue.
 
+<Tip>
 Waiting for Operations to call you on reserve works the other way: the first leg of that call adds 2 less fatigue. See [Career Reserve](/career-reserve).
+</Tip>
 
 **Rested at home** gives the same relief. If you rest at least 10 hours at your base before a departure, that flight adds 2 less fatigue. It does not stack with a rested reserve report, and it never takes a flight's fatigue below zero. The flight's fatigue details show **Rested at home** as the reason. See [Rested at home](/career-base-location#rested-at-home).
 
@@ -195,11 +203,9 @@ These examples use approximate values from the current fatigue tuning. The exact
 
 ### Casual pilot
 
-Scenario:
+**Scenario:** One 2-hour Career flight per day for 3 days.
 
-One 2-hour Career flight per day for 3 days.
-
-Result:
+**Result:**
 
 | Day | Departure fatigue | Post-flight fatigue | Penalty |
 | --- | ---: | ---: | ---: |
@@ -211,11 +217,9 @@ The rest between days fully clears the small amount of fatigue. Casual flying is
 
 ### Normal regional day
 
-Scenario:
+**Scenario:** 6 one-hour flights in one day with 45-minute turns.
 
-6 one-hour flights in one day with 45-minute turns.
-
-Result:
+**Result:**
 
 | Point in day | Approx. fatigue |
 | --- | ---: |
@@ -223,19 +227,15 @@ Result:
 | After leg 3 | 3.8 |
 | After leg 6 | 7.3 |
 
-Penalty:
-
-0 points.
+**Penalty:** 0 points.
 
 A busy regional day should still be viable. Fatigue rises, but it stays below the warning-only range.
 
 ### Tight regional day
 
-Scenario:
+**Scenario:** 8 short 45-minute flights with 25-minute turns.
 
-8 short 45-minute flights with 25-minute turns.
-
-Result:
+**Result:**
 
 | Point in day | Approx. fatigue |
 | --- | ---: |
@@ -244,19 +244,15 @@ Result:
 | After leg 6 | 9.1 |
 | After leg 8 | 12.2 |
 
-Penalty:
-
-0 points.
+**Penalty:** 0 points.
 
 This is a demanding day, so the pilot reaches the warning range, but the system still gives enough room for realistic short-haul operations.
 
 ### Heavy short-hop grinding
 
-Scenario:
+**Scenario:** 14 thirty-minute flights with 10-minute turns.
 
-14 thirty-minute flights with 10-minute turns.
-
-Result:
+**Result:**
 
 | Point in session | Approx. fatigue |
 | --- | ---: |
@@ -265,19 +261,15 @@ Result:
 | After leg 12 | 24.6 |
 | After leg 14 | 28.8 |
 
-Penalty:
-
-Later flights receive fatigue deductions that start small and grow to about -2.3 points by the last leg.
+**Penalty:** Later flights receive fatigue deductions that start small and grow to about -2.3 points by the last leg.
 
 This is the kind of pattern fatigue is meant to discourage: many short flights with almost no rest between them.
 
 ### One long-haul per day
 
-Scenario:
+**Scenario:** One 14-hour long-haul per day for 5 days.
 
-One 14-hour long-haul per day for 5 days.
-
-Result:
+**Result:**
 
 | Day | Rest before flight | Departure fatigue | Post-flight fatigue | Penalty |
 | --- | ---: | ---: | ---: | ---: |
@@ -287,19 +279,15 @@ Result:
 | 4 | 10h | 8.0 | 19.0 | 0 |
 | 5 | 10h | 11.0 | 22.0 | 0 |
 
-Result:
-
-No fatigue deduction during the 5-day week.
+**Result:** No fatigue deduction during the 5-day week.
 
 The pilot is clearly building fatigue by the end of the week, but one long-haul per day remains playable. A normal weekend break fully clears this kind of fatigue.
 
 ### One sim-rate long-haul per day
 
-Scenario:
+**Scenario:** One 14-hour scheduled long-haul per day at 4x sim rate for 5 days.
 
-One 14-hour scheduled long-haul per day at 4x sim rate for 5 days.
-
-Result:
+**Result:**
 
 | Day | Real tracked time | Rest before next day | Departure fatigue | Post-flight fatigue | Penalty |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -313,11 +301,9 @@ Sim rate does add pressure because 14 scheduled hours are compressed into 3.5 re
 
 ### Two sim-rate long-hauls per day
 
-Scenario:
+**Scenario:** Two 14-hour scheduled long-hauls per day at 4x sim rate, spaced roughly 12 hours apart.
 
-Two 14-hour scheduled long-hauls per day at 4x sim rate, spaced roughly 12 hours apart.
-
-Result after 7 days:
+**Result after 7 days:**
 
 - Final fatigue: about 19.4.
 - Penalized departures: 0 out of 14.
@@ -333,13 +319,9 @@ Spacing matters. Sim rate is allowed, but stacking compressed long-haul duty wit
 
 ### Extreme long-haul stacking
 
-Scenario:
+**Scenario:** Two 14-hour long-hauls every day at normal speed.
 
-Two 14-hour long-hauls every day at normal speed.
-
-Result:
-
-This is not physically possible inside a normal day because it requires 28 real tracked hours per day.
+**Result:** This is not physically possible inside a normal day because it requires 28 real tracked hours per day.
 
 If flown back-to-back as 14 consecutive 14-hour flights:
 
@@ -351,7 +333,26 @@ This is the type of workload the fatigue system is designed to push back against
 
 ## Important notes
 
+<Note>
 - Fatigue is not intended to block users from flying.
 - The system is designed to create soft operational consequences rather than hard restrictions.
 - Fatigue recovery is entirely based on real-world time away from Career flights.
 - The system may continue evolving over time as Career Mode expands.
+</Note>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Pilot Life and Personal Operations" icon="house" href="/career-pilot-life">
+    Housing, meals, and commute choices that affect recovery.
+  </Card>
+  <Card title="Career Skills" icon="sparkles" href="/career-skills">
+    Recovery and wellbeing skills.
+  </Card>
+  <Card title="Career Reserve" icon="phone-call" href="/career-reserve">
+    How reserve calls change first-leg fatigue.
+  </Card>
+  <Card title="Scoring effects" icon="gauge" href="/career-scoring-effects">
+    How Career adjusts your flight score.
+  </Card>
+</CardGroup>

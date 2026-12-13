@@ -1,0 +1,139 @@
+---
+title: "FAQ und Fehlerbehebung"
+sidebarTitle: "FAQ und Lösungen"
+description: "Schnelle Antworten auf die häufigsten FlyHub-Fragen: Tracking, Wiederherstellung, gesperrte Airlines, Buchungslimits, X-Plane, Bewertung und Support."
+icon: "circle-help"
+---
+
+Schnelle Antworten auf die Fragen, die Piloten am häufigsten stellen. Klick auf eine Frage, um sie zu öffnen.
+
+## Tracking und Flüge
+
+<AccordionGroup>
+  <Accordion title="FlyHub hat meinen Flug nicht getrackt" icon="radio-tower">
+    Prüfe diese Punkte der Reihe nach:
+
+    1. **Hast du den Flug gestartet?** Du musst vor dem Fliegen in Meine Flüge auf **Flug starten** klicken.
+    2. **Ist dein Simulator verbunden?** MSFS verbindet sich automatisch über SimConnect. X-Plane braucht das installierte FlyHub-Plugin und einen Neustart von X-Plane.
+    3. **Bist du am Abflughafen?** Spawne vor dem Start am Abfluggate.
+    4. **Hast du Online gewählt?** Wenn du Offline gewählt hast, liest FlyHub keine Telemetrie und du beendest den Flug manuell.
+
+    Wenn X-Plane sich nicht verbindet, installiere das Plugin in den Einstellungen neu und starte X-Plane neu. Wenn MSFS sich nicht verbindet, achte darauf, dass MSFS läuft, bevor du den Flug in FlyHub startest.
+
+    Mehr dazu: [Online-Tracking](/de/online-tracking).
+  </Accordion>
+
+  <Accordion title="Mein Simulator ist abgestürzt. Wie stelle ich den Flug wieder her?" icon="rotate-ccw">
+    1. Öffne FlyHub so schnell wie möglich wieder.
+    2. Geh zum **Dashboard** oder zu **Meine Flüge**.
+    3. Wenn eine Wiederherstellung möglich ist, siehst du **Flug wiederherstellen** (bernsteinfarbener Button).
+    4. Klick darauf und folge den Schritten: letzte Position wiederherstellen, Kraftstoff (ZFW) und Nutzlast im Sim abgleichen, an der wiederhergestellten Position spawnen, dann weiterfliegen und den Flug normal beenden.
+
+    <Warning>
+    Wiederherstellungspunkte laufen nach etwa 6 Stunden ab. Danach musst du den Flug neu starten.
+    </Warning>
+
+    Komplette Anleitung: [Wiederherstellungs-Assistent](/de/recovery-wizard).
+  </Accordion>
+
+  <Accordion title="Online oder Offline: Was ist der Unterschied?" icon="split">
+    | Modus | So funktioniert es | XP |
+    | --- | --- | --- |
+    | **Online** | FlyHub liest Telemetrie aus MSFS oder X-Plane | Volle XP |
+    | **Offline** | Du gibst Flugzeit, Landequalität und andere Details selbst ein | Reduzierte XP, abhängig von Vertrauen und Plausibilität |
+
+    Nutze **Online** am PC mit MSFS oder X-Plane. Nutze **Offline** auf der Konsole oder wenn du keine Telemetrie nutzen kannst oder willst.
+
+    Vollständiger Vergleich: [Tracking-Methoden](/de/tracking-methods).
+  </Accordion>
+
+  <Accordion title="Ein Flugzeug trackt falsche Werte" icon="circle-slash">
+    Manche Add-on-Flugzeuge melden ihre Daten nicht auf dem Standardweg. Schau unter [Inkompatible Flugzeuge](/de/incompatible-aircraft) nach. Wenn deins nicht dabei ist, melde es im Discord mit deinem Simulator und Flugzeug.
+  </Accordion>
+</AccordionGroup>
+
+## Bewertung
+
+<AccordionGroup>
+  <Accordion title="Warum ist meine Wertung niedrig?" icon="star">
+    Häufige Ursachen:
+
+    - **Aufsetzen**: Die G-Kraft bei der Landung bestimmt deine Landewertung. Harte Landungen kosten Punkte.
+    - **Lichter**: Beacon, Strobe oder Navigationslichter aus, obwohl sie an sein sollten.
+    - **Fahrwerk**: Zu spät nach dem Abheben eingefahren oder Landung mit eingefahrenem Fahrwerk.
+    - **Instabiler Anflug**: Probleme mit Geschwindigkeit, Vertikalgeschwindigkeit oder Gleitweg im Endanflug.
+    - **Piste**: Verlassen der Piste, Überrollen oder schlechte Aufsetzzone.
+    - **Absturz oder Slew**: Absturzbedingungen oder erkannter Teleport/Slew.
+
+    Öffne den Flug in deinem Flugbuch. Jeder verlorene Punkt erscheint als eigene Karte mit dem, was passiert ist, und einem Tipp fürs nächste Mal.
+
+    Alle Regeln und Grenzwerte: [Bewertung und XP](/de/scoring-xp).
+  </Accordion>
+
+  <Accordion title="Warum hat meine Butter-Landung Punkte gekostet?" icon="feather">
+    Ein zu weiches Aufsetzen (unter 1,05 G) gibt einen kleinen Abzug, weil echte Airline-Landungen auf ein festes, kontrolliertes Aufsetzen zielen. Siehe [Warum Butter-Landungen bestraft werden](/de/scoring-xp#warum-butter-landungen-bestraft-werden).
+  </Accordion>
+</AccordionGroup>
+
+## Tarife, Airlines und Buchungen
+
+<AccordionGroup>
+  <Accordion title="Ich kann eine Airline nicht buchen (sie ist gesperrt)" icon="lock">
+    Im kostenlosen Cadet-Tarif bekommst du:
+
+    - **5 wöchentlich wechselnde Airlines**, die jeden Montag um 00:00 UTC wechseln.
+    - **1 monatliche Airline**, die du selbst wählst.
+    - Alle anderen Airlines sind gesperrt (ausgegraut mit Schlosssymbol).
+
+    Nutze eine deiner wechselnden Airlines, wähle deine monatliche Airline im Dashboard oder upgrade auf **Captain**, um alle Airlines freizuschalten. Siehe [Preise und Tarife](/de/pricing-plans).
+  </Accordion>
+
+  <Accordion title="Ich habe das Buchungslimit erreicht" icon="calendar-x">
+    Cadet-Piloten können bis zu **6 Buchungen** gleichzeitig haben (anstehend plus aktiv). Schließe einen Flug ab oder storniere ihn, um einen Platz freizumachen, oder upgrade auf **Captain** für den unbegrenzten Planer.
+  </Accordion>
+</AccordionGroup>
+
+## Desktop-App und Simulatoren
+
+<AccordionGroup>
+  <Accordion title="X-Plane verbindet sich nicht" icon="puzzle">
+    1. Geh zu **Einstellungen → X-Plane-Plugin**.
+    2. Klick auf **X-Plane-Verzeichnis auswählen** und wähle deinen X-Plane-12-Ordner.
+    3. Klick auf **Plugin installieren** (oder **Plugin aktualisieren**, wenn es schon installiert ist).
+    4. **Starte X-Plane neu.** Das ist nach jeder Installation oder Aktualisierung nötig.
+    5. Starte einen Flug in FlyHub und prüfe, ob du am Abflughafen bist.
+
+    Klappt es immer noch nicht? Prüfe, ob du X-Plane 12 nutzt, installiere das Plugin neu und starte X-Plane noch einmal neu. Mehr: [X-Plane-Plugin](/de/x-plane-plugin).
+  </Accordion>
+
+  <Accordion title="FlyHub öffnet sich nicht oder meldet, dass es schon läuft" icon="app-window">
+    Wenn **In Infobereich schließen** aktiv ist (**Einstellungen → App**), versteckt ein Klick auf das X FlyHub im Windows-Infobereich neben der Uhr, statt es zu schließen.
+
+    - **Zum Öffnen:** Klick auf das FlyHub-Symbol im Infobereich.
+    - **Zum vollständigen Beenden:** Rechtsklick auf das Symbol im Infobereich und **Beenden** wählen.
+  </Accordion>
+</AccordionGroup>
+
+## Karrieremodus und virtuelle Airlines
+
+<CardGroup cols={2}>
+  <Card title="Career-Fehlerbehebung" icon="briefcase" href="/de/career-troubleshooting">
+    Gesperrter Dispatch, fehlende Flüge, Bewerbungen, Grounding und Änderungen am Kontostand.
+  </Card>
+  <Card title="Fehlerbehebung für virtuelle Airlines" icon="users" href="/de/virtual-airlines/troubleshooting">
+    Belegte Flugzeuge, Nachfrage, abgelehnte Flüge, Sanktionen und ausstehende Zahlungen.
+  </Card>
+</CardGroup>
+
+## Schnelle Tipps
+
+- Lass FlyHub und deinen Simulator den ganzen Flug über zusammen geöffnet.
+- Starte X-Plane nach der Installation oder Aktualisierung des Plugins neu.
+- Nutze das [Simulator-Overlay](/de/simulator-overlay), um Flüge zu beenden, ohne den Sim zu verlassen.
+- Schau auf der Detailseite im Flugbuch nach, dort ist jeder Abzug aufgeschlüsselt.
+
+## Brauchst du noch Hilfe?
+
+<Card title="Frag im FlyHub-Discord" icon="message-circle" href="https://discord.com/invite/87FYbV7EjZ">
+  Support vom Team und der Community. Gib deinen Simulator, den Tracking-Modus (online oder offline), deine Route, was passiert ist und was du erwartet hast an. Screenshots helfen.
+</Card>

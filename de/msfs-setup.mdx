@@ -1,6 +1,8 @@
 ---
 title: "Microsoft Flight Simulator einrichten"
 description: "Verbinde FlyHub Desktop über SimConnect mit Microsoft Flight Simulator."
+icon: "monitor"
+sidebarTitle: "MSFS einrichten"
 ---
 
 FlyHub Desktop verbindet sich über SimConnect mit Microsoft Flight Simulator 2020 und 2024.
@@ -13,16 +15,29 @@ FlyHub Desktop verbindet sich über SimConnect mit Microsoft Flight Simulator 20
 
 ## Einrichtung
 
-1. Starte Microsoft Flight Simulator.
-2. Lade den Abflughafen deiner gebuchten Route.
-3. Öffne FlyHub Desktop.
-4. Starte den gebuchten Flug über Meine Flüge.
-5. Wähle Online-Telemetrie, wenn du dazu aufgefordert wirst.
+<Steps>
+  <Step title="Simulator starten">
+    Starte Microsoft Flight Simulator.
+  </Step>
+  <Step title="Am Abflughafen laden">
+    Lade den Abflughafen deiner gebuchten Route.
+  </Step>
+  <Step title="FlyHub Desktop öffnen">
+    Öffne FlyHub Desktop.
+  </Step>
+  <Step title="Gebuchten Flug starten">
+    Starte den gebuchten Flug über Meine Flüge.
+  </Step>
+  <Step title="Online-Telemetrie wählen">
+    Wähle Online-Telemetrie, wenn du dazu aufgefordert wirst.
+  </Step>
+</Steps>
 
 FlyHub sollte den Simulator automatisch erkennen.
 
 ## Wenn keine Telemetrie erscheint
 
+<Check>
 Prüfe Folgendes:
 
 - Microsoft Flight Simulator läuft.
@@ -30,6 +45,7 @@ Prüfe Folgendes:
 - Du bist am gebuchten Abflughafen gespawnt.
 - Starte FlyHub Desktop neu, nachdem der Simulator vollständig geladen ist.
 - Starte nicht im Offline-/manuellen Modus, außer das ist so gewollt.
+</Check>
 
 ## Während des Flugs
 
@@ -38,3 +54,20 @@ Lass FlyHub Desktop während des Flugs laufen. FlyHub verfolgt Position, Geschwi
 ## Nach der Ankunft
 
 Lande, rolle ein und schließe den Flug in FlyHub ab, wenn du dazu aufgefordert wirst. Der Abschluss speichert den Logbucheintrag und vergibt XP.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Online-Tracking" icon="radio-tower" href="/de/online-tracking">
+    So funktioniert das Live-Telemetrie-Tracking.
+  </Card>
+  <Card title="Simulator-Overlay" icon="layers" href="/de/simulator-overlay">
+    Landenachrichten und Hinweise zum Abschließen des Flugs im Sim.
+  </Card>
+  <Card title="Netzwerk-Setup" icon="network" href="/de/networked-setup">
+    Simulator und FlyHub Desktop auf verschiedenen PCs betreiben.
+  </Card>
+  <Card title="Wiederherstellungs-Assistent" icon="rotate-ccw" href="/de/recovery-wizard">
+    Einen Flug nach einem Simulator-Absturz fortsetzen.
+  </Card>
+</CardGroup>

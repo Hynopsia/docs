@@ -1,17 +1,25 @@
 ---
 title: Gérer l'audit du marché de la compagnie
 description: Consulter la demande hebdomadaire, la santé des routes et la réputation d'une compagnie virtuelle.
+icon: "chart-column"
+sidebarTitle: "Audit du marché"
 ---
-
-# Gérer la compagnie : Audit du marché
 
 L'espace de gestion sépare le **Réseau** de l'**Audit du marché**. Le Réseau gère les horaires des routes ; l'Audit du marché vous aide à comprendre la demande de passagers et de fret, la santé des routes, la pression sur les aéroports et la réputation. L'Audit du marché est une vue d'analyse en lecture seule.
 
 ## Ouvrir l'audit du marché
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Audit du marché**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir l'audit du marché">
+    Sélectionnez **Audit du marché**.
+  </Step>
+</Steps>
 
 L'audit du marché est accessible aux membres actifs de la compagnie disposant de la visibilité sur la gestion du réseau. Les chiffres de contribution financière ne sont affichés que si votre rôle dispose également de l'accès financier.
 
@@ -47,7 +55,9 @@ Sélectionnez une route pour voir son statut, la raison exprimée en chiffres, u
 | **Sur la bonne voie** | Rien dans les chiffres n'appelle un changement. | Aucune. |
 | **Pas encore volé** | La route n'a aucun chiffre hebdomadaire. | Effectuez un vol sur cette route. |
 
+<Note>
 Un statut n'est qu'une indication ; il ne modifie pas une route, ne change pas un horaire et ne réserve pas la demande automatiquement.
+</Note>
 
 ### Demande dans les aéroports
 
@@ -59,13 +69,13 @@ Chaque bassin s'ouvre progressivement au cours de la semaine : 3/7 le lundi, un 
 - **Réservé** : ce que toutes les compagnies ont réservé cette semaine ;
 - **Ouvert maintenant** : ce qui peut encore être réservé aujourd'hui.
 
-Voir [Libération quotidienne](./economy-and-pricing) pour un exemple.
+Voir [Libération quotidienne](/fr/virtual-airlines/economy-and-pricing#publication-quotidienne) pour un exemple.
 
 Utilisez la recherche d'aéroports pour trouver un aéroport par code, nom ou ville. La page peut afficher un graphique radial et un tableau directionnel pour l'aéroport sélectionné.
 
 ### Réputation
 
-La vue de réputation peut afficher la réputation globale sur 10, les périodes récentes et son évolution dans le temps. La réputation évolue chaque lundi vers une cible construite à partir de la qualité des vols (40 %), de la fiabilité (20 %), de la marge bénéficiaire sur 90 jours (15 %), de l'activité (10 %) et des antécédents (15 %), et ne progresse que les semaines où la compagnie vole. Une réputation plus élevée signifie de meilleurs tarifs. Voir [Plafond de réputation](./manage-programs).
+La vue de réputation peut afficher la réputation globale sur 10, les périodes récentes et son évolution dans le temps. La réputation évolue chaque lundi vers une cible construite à partir de la qualité des vols (40 %), de la fiabilité (20 %), de la marge bénéficiaire sur 90 jours (15 %), de l'activité (10 %) et des antécédents (15 %), et ne progresse que les semaines où la compagnie vole. Une réputation plus élevée signifie de meilleurs tarifs. Voir [Plafond de réputation](/fr/virtual-airlines/manage-programs#plafond-de-réputation).
 
 La fiabilité, les opérations, l'expérience passagers et la force de la communauté sont des indicateurs secondaires sur une échelle de 0 à 100. Ils ne modifient pas le score de réputation. Si aucun historique de réputation n'existe, la vue l'indique.
 
@@ -80,7 +90,7 @@ Utilisez les commandes de la vue actuelle pour :
 - rechercher des aéroports ;
 - ouvrir le détail d'une route ou d'un aéroport.
 
-L'audit du marché n'ouvre ni ne ferme de routes, ne fixe pas de prix, ne réserve pas de demande et ne suspend aucun vol. Utilisez le [Réseau](./manage-network) pour les modifications d'horaires et [Finances](./manage-finance) pour le grand livre financier.
+L'audit du marché n'ouvre ni ne ferme de routes, ne fixe pas de prix, ne réserve pas de demande et ne suspend aucun vol. Utilisez le [Réseau](/fr/virtual-airlines/manage-network) pour les modifications d'horaires et [Finances](/fr/virtual-airlines/manage-finance) pour le grand livre financier.
 
 ## Marché hebdomadaire et groupes
 
@@ -104,4 +114,11 @@ Si l'audit du marché ne peut pas se charger, sélectionnez **Réessayer** ou re
 
 La demande est limitée et directionnelle. Un aéroport à forte demande peut tout de même abriter une route peu performante si le prix, la fréquence, la taille de l'avion, son état ou la réputation de la compagnie ne correspondent pas aux clients disponibles. Utilisez l'audit pour trouver la raison, puis effectuez les modifications dans le Réseau, la Flotte, les Aéroports ou la politique d'exploitation.
 
-[Économie et tarification des vols virtuels](./economy-and-pricing) explique l'entonnoir de la demande et les compromis de prix. [Réputation et progression de la compagnie](./reputation-and-progress) explique pourquoi la réputation modifie la tolérance tarifaire et la demande sans devenir un multiplicateur direct de trésorerie.
+<CardGroup cols={2}>
+  <Card title="Économie et tarification" icon="coins" href="/fr/virtual-airlines/economy-and-pricing">
+    L'entonnoir de la demande et les compromis de prix.
+  </Card>
+  <Card title="Réputation et progression" icon="trending-up" href="/fr/virtual-airlines/reputation-and-progress">
+    Pourquoi la réputation modifie la tolérance tarifaire et la demande sans devenir un multiplicateur direct de trésorerie.
+  </Card>
+</CardGroup>

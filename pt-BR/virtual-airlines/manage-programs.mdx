@@ -1,9 +1,9 @@
 ---
 title: Programas da companhia
 description: Contrate programas operacionais que fazem cada voo render mais ou custar menos, elevem o teto de reputação e acompanhem a sustentabilidade da companhia de relance.
+icon: "sparkles"
+sidebarTitle: "Programas"
 ---
-
-# Gerenciar companhia: Programas
 
 Os **Programas** são contratos operacionais que a companhia paga todos os dias. Em troca, cada voo acertado enquanto um contrato está vigente rende mais ou custa menos. Os programas também são a única forma de elevar o teto de reputação da companhia acima de 7.
 
@@ -11,9 +11,17 @@ A página também mostra o que está limitando a companhia hoje, por quanto temp
 
 ## Abrir Programas
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil dela e selecione **Gerenciar companhia**.
-3. Selecione **Programas**.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra o perfil dela e selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra Programas">
+    Selecione **Programas**.
+  </Step>
+</Steps>
 
 Programas segue o acesso financeiro. Proprietários, Gerentes e a equipe financeira normalmente a veem. Você precisa de permissão financeira para contratar ou encerrar um programa.
 
@@ -133,15 +141,29 @@ Todo nível de serviço de bordo, tripulação, manutenção e operações em so
 
 ## Contratar um programa
 
-1. Selecione um nível disponível no roteiro.
-2. Revise **O que faz** e **Requisitos**.
-3. Escolha uma duração de contrato de 30, 60 ou 90 dias. Contratos mais longos têm desconto de 4% para 60 dias e de 8% para 90 dias.
-4. Revise o preço por dia, a taxa de configuração, o total do período e o valor estimado por mês.
-5. Selecione **Contratar e pagar**.
+<Steps>
+  <Step title="Escolha um nível">
+    Selecione um nível disponível no roteiro.
+  </Step>
+  <Step title="Confira">
+    Revise **O que faz** e **Requisitos**.
+  </Step>
+  <Step title="Escolha a duração">
+    Escolha uma duração de contrato de 30, 60 ou 90 dias. Contratos mais longos têm desconto de 4% para 60 dias e de 8% para 90 dias.
+  </Step>
+  <Step title="Revise o custo">
+    Revise o preço por dia, a taxa de configuração, o total no período e o valor estimado por mês.
+  </Step>
+  <Step title="Pague">
+    Selecione **Contratar e pagar**.
+  </Step>
+</Steps>
 
 Para contratar, a companhia precisa da taxa de configuração mais 7 dias da taxa diária em caixa. Se o caixa não bastar, o botão fica desabilitado e a janela informa quanto falta.
 
+<Warning>
 A taxa de configuração é paga ao assinar. A taxa diária é cobrada todas as noites às 00:10 UTC, junto com os outros custos fixos da companhia, mesmo que o caixa fique abaixo de zero. Um contrato começa após um curto prazo de um a quatro dias, mostrado na janela.
+</Warning>
 
 A janela estima se o programa se paga com os voos atuais da companhia. Se a taxa superar o retorno direto, ela informa isso. Programas que elevam o teto de reputação ainda podem valer a pena no longo prazo.
 
@@ -181,7 +203,9 @@ A reputação vai de 0 a 10, e toda companhia começa em 1,0. Toda segunda-feira
 
 Ela só sobe em semanas em que a companhia voa, em até +0,30 por semana enquanto estiver abaixo de 3, e mais devagar em cada faixa acima disso. Pode cair até 0,40 por semana. Veja [O que move a reputação geral](/pt-BR/virtual-airlines/reputation-and-progress). Reputação mais alta significa mais passageiros e tarifas melhores.
 
+<Tip>
 Resumindo: voe com voos bem avaliados e limpos toda semana para elevar a reputação, e mantenha programas de serviço de bordo, tripulação, manutenção ou operações em solo para elevar o teto.
+</Tip>
 
 A reputação da companhia só pode subir até o seu teto (o limite). O teto base é **7 em 10**.
 
@@ -218,7 +242,9 @@ As taxas de programa aparecem no [Financeiro](/pt-BR/virtual-airlines/manage-fin
 
 ## Leia em seguida
 
-- [Economia e precificação de passagens das Companhias aéreas virtuais](/pt-BR/virtual-airlines/economy-and-pricing)
-- [Reputação e progressão da companhia aérea](/pt-BR/virtual-airlines/reputation-and-progress)
-- [Gerenciar companhia: Financeiro](/pt-BR/virtual-airlines/manage-finance)
-- [Gerenciar companhia: Visão geral](/pt-BR/virtual-airlines/manage-overview)
+<CardGroup cols={2}>
+  <Card title="Economia e preço das passagens em companhias aéreas virtuais" icon="coins" href="/pt-BR/virtual-airlines/economy-and-pricing" />
+  <Card title="Reputação e progressão da companhia" icon="trending-up" href="/pt-BR/virtual-airlines/reputation-and-progress" />
+  <Card title="Financeiro da companhia" icon="wallet" href="/pt-BR/virtual-airlines/manage-finance" />
+  <Card title="Visão geral da companhia" icon="layout-dashboard" href="/pt-BR/virtual-airlines/manage-overview" />
+</CardGroup>

@@ -1,17 +1,25 @@
 ---
 title: Gérer la propriété de la compagnie
 description: Gérez le forfait de la compagnie, les connexions de site, les notifications Discord et le retrait définitif.
+icon: "key-round"
+sidebarTitle: "Propriété"
 ---
-
-# Gérer la compagnie : Propriété
 
 **Propriété** est l'espace de gestion du forfait de la compagnie, des connexions de site, des notifications Discord et du retrait définitif. Les contrôles du forfait et du retrait sont réservés au propriétaire. Les contrôles des connexions et des notifications sont accessibles aux propriétaires et aux responsables disposant de l'accès Intégrations requis. Cette page ne permet ni de transférer la propriété ni de gérer les pilotes.
 
 ## Ouvrir Propriété
 
-1. Ouvrez une compagnie active depuis **Compagnies**.
-2. Ouvrez son profil et sélectionnez **Gérer la compagnie**.
-3. Sélectionnez **Propriété**.
+<Steps>
+  <Step title="Ouvrir la compagnie">
+    Ouvrez une compagnie active depuis **Compagnies**.
+  </Step>
+  <Step title="Accéder à la gestion">
+    Ouvrez son profil et sélectionnez **Gérer la compagnie**.
+  </Step>
+  <Step title="Ouvrir Propriété">
+    Sélectionnez **Propriété**.
+  </Step>
+</Steps>
 
 Seul le propriétaire actuel peut gérer le forfait ou retirer la compagnie. Les propriétaires et les responsables disposant de l'accès Intégrations peuvent gérer les connexions de site et les notifications Discord. Le fondateur est la personne qui a créé la compagnie à l'origine. FlyHub ne propose pas de transfert de propriété en libre-service, de système de copropriétaires ni d'action de récupération de propriété.
 
@@ -37,7 +45,9 @@ Utilisez l'action proposée sur la page pour souscrire au forfait mensuel. Le pa
 
 Le portail de facturation permet de mettre à jour le moyen de paiement et d'accéder à d'autres contrôles du compte. Propriété n'affiche pas forcément de bouton d'annulation distinct. Si le forfait appartient à un autre payeur, contactez le support FlyHub. Il s'agit d'un problème de compte de facturation, et non d'un transfert de propriété.
 
+<Warning>
 Si le statut du forfait ne se met pas à jour immédiatement, attendez la fin de la confirmation, puis rechargez Propriété. Ne lancez pas un autre passage en caisse tant qu'un paiement est déjà en attente.
+</Warning>
 
 ## Connexions de site
 
@@ -51,9 +61,13 @@ Les connexions de site permettent à un site externe approuvé de lire certaines
 - copier le secret une seule fois ;
 - révoquer une clé.
 
-Vous pouvez avoir jusqu'à 10 clés actives. Chaque clé peut lire 5 000 lignes par heure, et toutes les clés d'une même compagnie partagent un plafond de 15 000 lignes par heure. Ajouter des clés n'augmente donc pas la quantité de données que la compagnie peut lire. Le secret n'est affiché qu'une seule fois : enregistrez-le avant de fermer la boîte de dialogue. Conservez-le sur le serveur de votre site, jamais dans le code du navigateur, dans un code source public ou sur Discord. Une clé révoquée cesse de fonctionner immédiatement, ne peut pas être restaurée depuis Propriété et ne fonctionne plus pour une compagnie fermée.
+Vous pouvez avoir jusqu'à 10 clés actives. Chaque clé peut lire 5 000 lignes par heure, et toutes les clés d'une même compagnie partagent un plafond de 15 000 lignes par heure. Ajouter des clés n'augmente donc pas la quantité de données que la compagnie peut lire.
 
-Pour le catalogue complet des points d'accès, la structure des réponses, les périmètres, les règles de pagination et la procédure sûre de rotation des clés, voir [Référence de l'API Virtual Airlines](./api-reference). Pour les types d'événements Discord, les charges utiles, les nouvelles tentatives et le dépannage, voir [Webhooks des Virtual Airlines](./webhooks).
+<Warning>
+Le secret n'est affiché qu'une seule fois : enregistrez-le avant de fermer la boîte de dialogue. Conservez-le sur le serveur de votre site, jamais dans le code du navigateur, dans un code source public ou sur Discord. Une clé révoquée cesse de fonctionner immédiatement, ne peut pas être restaurée depuis Propriété et ne fonctionne plus pour une compagnie fermée.
+</Warning>
+
+Pour le catalogue complet des points d'accès, la structure des réponses, les périmètres, les règles de pagination et la procédure sûre de rotation des clés, voir [Référence de l'API Virtual Airlines](/fr/virtual-airlines/api-reference). Pour les types d'événements Discord, les charges utiles, les nouvelles tentatives et le dépannage, voir [Webhooks des Virtual Airlines](/fr/virtual-airlines/webhooks).
 
 ## Notifications Discord
 
@@ -71,7 +85,11 @@ Supprimer une destination arrête les envois futurs, et cette action est irréve
 
 ## Retirer définitivement une compagnie
 
-Le retrait est irréversible depuis FlyHub. Lisez l'intégralité du résumé d'impact avant de continuer. Selon que vous retirez une compagnie indépendante ou une compagnie d'exploitation, le résumé peut inclure :
+<Warning>
+Le retrait est irréversible depuis FlyHub. Lisez l'intégralité du résumé d'impact avant de continuer.
+</Warning>
+
+Selon que vous retirez une compagnie indépendante ou une compagnie d'exploitation, le résumé peut inclure :
 
 - les routes et plannings qui seront fermés ;
 - les appareils loués qui seront restitués ;
@@ -110,4 +128,21 @@ Si la facturation, une intégration ou le résumé de retrait ne se charge pas, 
 
 ## Annulation et enregistrements conservés
 
-Les paiements en retard bénéficient de sept jours de grâce. Une annulation programmée conserve la couverture jusqu'à sa date de fin effective. Avec 20 membres actifs ou moins, le forfait gratuit reste disponible. Au-delà de 20 sans couverture, toutes les compagnies du groupe sont suspendues et les nouvelles réservations et admissions sont bloquées. Les membres existants, les candidatures en attente, les soldes, la réputation, l'historique et les réservations acceptées restent soumis à leurs règles habituelles. Consultez [le guide complet de facturation](./billing) avant de modifier le forfait.
+Les paiements en retard bénéficient de sept jours de grâce. Une annulation programmée conserve la couverture jusqu'à sa date de fin effective. Avec 20 membres actifs ou moins, le forfait gratuit reste disponible. Au-delà de 20 sans couverture, toutes les compagnies du groupe sont suspendues et les nouvelles réservations et admissions sont bloquées. Les membres existants, les candidatures en attente, les soldes, la réputation, l'historique et les réservations acceptées restent soumis à leurs règles habituelles. Consultez [le guide complet de facturation](/fr/virtual-airlines/billing) avant de modifier le forfait.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Forfaits et facturation" icon="credit-card" href="/fr/virtual-airlines/billing">
+    Capacité gratuite, Growth, groupes et résiliation.
+  </Card>
+  <Card title="Référence API" icon="code" href="/fr/virtual-airlines/api-reference">
+    Lire les données de la compagnie depuis vos propres outils.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/fr/virtual-airlines/webhooks">
+    Notifications Discord sur l'activité de la compagnie.
+  </Card>
+  <Card title="Groupe" icon="network" href="/fr/virtual-airlines/manage-group">
+    Des compagnies d'exploitation sous un même employeur partagé.
+  </Card>
+</CardGroup>

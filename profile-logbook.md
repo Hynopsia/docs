@@ -1,15 +1,19 @@
 ---
 title: "Profile and Logbook"
 description: "Understand the Free Flight profile, XP, career stats, passport, type ratings, achievements, pinned badges, and flight entries."
+icon: "book-open"
+sidebarTitle: "Profile and logbook"
 ---
 
 Your Free Flight profile is your pilot record.
 
 Use it to review your XP, rank, stats, badges, type ratings, achievements, passport, and every completed Free Flight logbook entry.
 
+<Note>
 Career Mode has a separate profile and logbook for each Career save. This page explains the normal Free Flight profile.
 
 For save selection and the way Career profiles, stats, Passport, ratings, and achievements stay separate, see [Career Saves](/career-saves) and [Career Profile](/career-profile).
+</Note>
 
 <Frame>
   ![Screenshot 2026 05 02 205444](/images/Screenshot-2026-05-02-205444.png)
@@ -68,7 +72,9 @@ For scoring details, see [Scoring and XP](/scoring-xp).
 
 The Career Stats tab is a Free Flight analytics page.
 
+<Info>
 It is not Career Mode progression. It is a deep statistics view for your Free Flight history.
+</Info>
 
 Career Stats can show:
 
@@ -147,11 +153,11 @@ Requirements can include:
 - Minimum score in the last 10 flights.
 - Average score in the last 30 flights.
 
-If a rating is marked training, you have started progress but have not earned it yet.
-
-If a rating is marked current, it is earned and still valid.
-
-If a rating is marked expired, it was earned before, but you need another recent qualifying flight to restore currency.
+| Status | Meaning |
+| --- | --- |
+| Training | You have started progress but have not earned it yet. |
+| Current | It is earned and still valid. |
+| Expired | It was earned before, but you need another recent qualifying flight to restore currency. |
 
 ## Pinning type rating badges
 
@@ -159,12 +165,21 @@ You can pin earned type ratings to your profile.
 
 To pin a type rating:
 
-1. Open your Profile.
-2. Click **Type Ratings**.
-3. Find an earned type rating.
-4. Click **Pin**.
+<Steps>
+  <Step title="Open Type Ratings">
+    Open your Profile and click **Type Ratings**.
+  </Step>
+  <Step title="Find an earned rating">
+    Find an earned type rating.
+  </Step>
+  <Step title="Click Pin">
+    Click **Pin**.
+  </Step>
+</Steps>
 
+<Info>
 You can pin up to 8 type ratings.
+</Info>
 
 Pinned type ratings appear on the profile overview so other pilots can quickly see the aircraft you want to show.
 
@@ -199,10 +214,17 @@ You can pin completed achievement badges to your profile.
 
 To pin an achievement:
 
-1. Open your Profile.
-2. Click **Achievements**.
-3. Find a completed badge.
-4. Click **Pin**.
+<Steps>
+  <Step title="Open Achievements">
+    Open your Profile and click **Achievements**.
+  </Step>
+  <Step title="Find a completed badge">
+    Find a completed badge.
+  </Step>
+  <Step title="Click Pin">
+    Click **Pin**.
+  </Step>
+</Steps>
 
 Pinned achievement badges appear on the profile overview.
 
@@ -245,11 +267,17 @@ Examples of badges include:
 
 To inspect one completed flight:
 
-1. Open your Profile.
-2. Scroll to Logbook.
-3. Click the flight entry you want to review.
-
-The flight detail page opens.
+<Steps>
+  <Step title="Open your Profile">
+    Open your Profile.
+  </Step>
+  <Step title="Scroll to Logbook">
+    Scroll to the Logbook section.
+  </Step>
+  <Step title="Click a flight entry">
+    Click the flight entry you want to review. The flight detail page opens.
+  </Step>
+</Steps>
 
 ## Flight detail page
 
@@ -313,12 +341,15 @@ For online flights, this can show:
 - Landing analysis graph.
 - Recorded telemetry context.
 
+<Note>
 Offline flights do not have full telemetry because FlyHub did not receive live simulator data. They can still show offline scoring information, check-in based timing, and the final debrief data when available.
+</Note>
 
 ## Deleting logbook entries
 
 You can delete your own Free Flight logbook entries.
 
+<Warning>
 Important rules:
 
 - You can delete up to 5 entries per month.
@@ -327,6 +358,7 @@ Important rules:
 - Deletion cannot be undone by the user.
 
 Use deletion carefully.
+</Warning>
 
 ## Common questions
 
@@ -349,3 +381,20 @@ A type rating can expire when you have not flown that rating recently. Fly anoth
 ### Why are my badges not showing on the main profile?
 
 Open Achievements or Type Ratings and pin the badges you want to display.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Scoring and XP" icon="star" href="/scoring-xp">
+    How each flight's score and XP are calculated.
+  </Card>
+  <Card title="Leaderboard" icon="trophy" href="/leaderboard">
+    Compare your Free Flight stats with other pilots.
+  </Card>
+  <Card title="Tours" icon="map" href="/tours">
+    Earn tour badges for Achievements.
+  </Card>
+  <Card title="Career Profile" icon="id-card" href="/career-profile">
+    Your separate Career Mode record.
+  </Card>
+</CardGroup>

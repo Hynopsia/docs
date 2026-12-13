@@ -1,6 +1,8 @@
 ---
 title: "SimBrief 自定义机型配置"
 description: "创建 SimBrief 自定义机型，在 FlyHub 中保存其内部 ID，并在生成 OFP 时选择正确的配置。"
+icon: "sliders"
+sidebarTitle: "SimBrief 机型"
 ---
 
 SimBrief 自定义机型配置可以让 FlyHub 按照你在模拟器中使用的确切飞机设置来生成 OFP。
@@ -15,19 +17,31 @@ SimBrief 自定义机型配置可以让 FlyHub 按照你在模拟器中使用的
 | A320 | ToLiss A320 IAE | `90588_1780582170413` |
 | B38M | iFly 737 MAX 8 | `90588_1714947818386` |
 
+<Note>
 FlyHub 仍然会把预订的飞机保留为普通的机型 ICAO。自定义配置只改变 FlyHub 在生成 OFP 时发送给 SimBrief 的内容。
+</Note>
 
 ## 这如何融入 FlyHub 的流程
 
 无论是在自由飞行还是职业模式中，流程都是相同的：
 
-1. 预订或接收一次飞行。
-2. 打开我的飞行。
-3. 开始飞行，打开当前飞行。
-4. 在当前飞行中点击生成 OFP。
-5. 如果你为该机型保存过一个或多个配置，FlyHub 会询问你要使用哪一个。
-6. 选择默认或你已保存的某个配置。
-7. FlyHub 会把所选的机型值发送给 SimBrief，并将生成的 OFP 保存到该次飞行。
+<Steps>
+  <Step title="获取一次飞行">
+    预订或接收一次飞行。
+  </Step>
+  <Step title="开始飞行">
+    打开我的飞行，然后开始飞行，打开当前飞行。
+  </Step>
+  <Step title="生成 OFP">
+    在当前飞行中点击生成 OFP。
+  </Step>
+  <Step title="选择配置">
+    如果你为该机型保存过一个或多个配置，FlyHub 会询问你要使用哪一个。选择默认或你已保存的某个配置。
+  </Step>
+  <Step title="FlyHub 发送给 SimBrief">
+    FlyHub 会把所选的机型值发送给 SimBrief，并将生成的 OFP 保存到该次飞行。
+  </Step>
+</Steps>
 
 只有当 FlyHub 在当前飞行上找到了该机型的已保存配置时，才会出现配置选择器。
 
@@ -46,13 +60,23 @@ FlyHub 仍然会把预订的飞机保留为普通的机型 ICAO。自定义配�
 
 FlyHub 不会自动创建或读取你的私有 SimBrief 机型。你需要先在 SimBrief 中创建机型，然后把它的内部 ID 复制到 FlyHub 中。
 
-1. 打开 [SimBrief 机型](https://dispatch.simbrief.com/airframes)。
-2. 使用你的 Navigraph/SimBrief 账号登录。
-3. 创建新机型，或编辑现有机型。
-4. 在 SimBrief 中设置飞机详情，例如基础类型、ICAO 代码、发动机类型、注册号、布局、单位和备注。
-5. 点击保存机型。
-6. 在 SimBrief 机型编辑器顶部附近找到内部 ID。
-7. 复制内部 ID。
+<Steps>
+  <Step title="打开 SimBrief 机型">
+    打开 [SimBrief 机型](https://dispatch.simbrief.com/airframes)，并使用你的 Navigraph/SimBrief 账号登录。
+  </Step>
+  <Step title="创建或编辑机型">
+    创建新机型，或编辑现有机型。
+  </Step>
+  <Step title="设置飞机详情">
+    在 SimBrief 中设置飞机详情，例如基础类型、ICAO 代码、发动机类型、注册号、布局、单位和备注。
+  </Step>
+  <Step title="保存机型">
+    点击保存机型。
+  </Step>
+  <Step title="复制内部 ID">
+    在 SimBrief 机型编辑器顶部附近找到内部 ID，然后复制它。
+  </Step>
+</Steps>
 
 内部 ID 的格式如下：
 
@@ -60,19 +84,31 @@ FlyHub 不会自动创建或读取你的私有 SimBrief 机型。你需要先在
 90588_1780596614666
 ```
 
+<Warning>
 不要把机型 ICAO、注册号或机身编号复制到 FlyHub 的内部 ID 字段中。FlyHub 需要的是 SimBrief 内部 ID。
+</Warning>
 
 ## 在 FlyHub 中保存配置
 
 从 SimBrief 复制内部 ID 之后：
 
-1. 打开 FlyHub Desktop。
-2. 打开设置。
-3. 选择 SimBrief 配置。
-4. 选择机型 ICAO，例如 `A320`、`B738` 或 `B38M`。
-5. 输入一个便于你识别模拟器机型的配置名称。
-6. 粘贴 SimBrief 内部 ID。
-7. 保存配置。
+<Steps>
+  <Step title="打开 SimBrief 配置">
+    打开 FlyHub Desktop，打开设置，然后选择 SimBrief 配置。
+  </Step>
+  <Step title="选择机型">
+    选择机型 ICAO，例如 `A320`、`B738` 或 `B38M`。
+  </Step>
+  <Step title="为配置命名">
+    输入一个便于你识别模拟器机型的配置名称。
+  </Step>
+  <Step title="粘贴内部 ID">
+    粘贴 SimBrief 内部 ID。
+  </Step>
+  <Step title="保存">
+    保存配置。
+  </Step>
+</Steps>
 
 好的配置名称应简短且具体：
 
@@ -82,7 +118,9 @@ FlyHub 不会自动创建或读取你的私有 SimBrief 机型。你需要先在
 - PMDG 737-800 BW
 - iFly B38M MAX
 
+<Info>
 每个机型 ICAO 最多可以保存 20 个配置。
+</Info>
 
 ## 在生成 OFP 时选择配置
 
@@ -99,11 +137,15 @@ FlyHub 不会自动创建或读取你的私有 SimBrief 机型。你需要先在
 
 自定义机型配置是精确匹配的。
 
+<Note>
 例如，`A320` 配置只会出现在 `A320` 飞行中。它不会自动出现在 `A20N`、`A321` 或其他相近机型家族的飞行中。
+</Note>
 
 你之后在 SimBrief 中做的修改会立即生效。如果你在 SimBrief 中编辑了机型，之后使用该内部 ID 生成的 FlyHub OFP 都会采用更新后的机型。
 
+<Warning>
 如果你在 SimBrief 中删除了该机型，之后使用已保存的内部 ID 生成 OFP 可能会因“未知机型”错误而失败。如果出现这种情况，请删除或更新对应的 FlyHub 配置。
+</Warning>
 
 ## 故障排除
 
@@ -127,3 +169,14 @@ FlyHub 不会自动创建或读取你的私有 SimBrief 机型。你需要先在
 在开始追踪之前，请重新生成或导入一份新的 OFP。
 
 OFP 生成之后，计划、燃油、航线数据以及特定机型的 SimBrief 输出都会与该选择绑定。
+
+## 相关内容
+
+<CardGroup cols={2}>
+  <Card title="生成 SimBrief OFP" icon="file-text" href="/zh-CN/simbrief-ofp-generation">
+    完整的 OFP 生成流程。
+  </Card>
+  <Card title="设置" icon="settings" href="/zh-CN/settings">
+    SimBrief 配置所在的位置。
+  </Card>
+</CardGroup>

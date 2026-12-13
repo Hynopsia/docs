@@ -1,6 +1,8 @@
 ---
 title: Dépannage Carrière
 description: Résolvez les problèmes courants du Mode Carrière liés au dispatch, aux contrats, à la formation, aux offres, aux finances, aux interdictions de vol et aux vols.
+icon: "wrench"
+sidebarTitle: "Dépannage"
 ---
 
 Utilisez cette page lorsque le Mode Carrière bloque une action ou qu’un élément semble manquer.
@@ -18,7 +20,9 @@ Vérifiez :
 - Problème de position actuelle.
 - Démission ou mutation non résolue.
 
+<Tip>
 Lisez d’abord le message de verrouillage dans l’application. Il indique généralement le blocage.
+</Tip>
 
 ## Je ne peux pas générer un vol qui ne se termine pas à ma base
 
@@ -46,13 +50,27 @@ Les affectations Carrière ne passent généralement pas directement du Dispatch
 
 Vérifiez ce déroulement :
 
-1. Le Dispatch a généré ou accepté le travail.
-2. Le Calendrier a reçu l’affectation.
-3. Le Calendrier l’a planifiée.
-4. Le Calendrier a verrouillé le planning.
-5. Mes vols a reçu le vol verrouillé.
+<Steps>
+  <Step title="Dispatch">
+    Le Dispatch a généré ou accepté le travail.
+  </Step>
+  <Step title="Le Calendrier le reçoit">
+    Le Calendrier a reçu l’affectation.
+  </Step>
+  <Step title="Le Calendrier le planifie">
+    Le Calendrier l’a planifiée.
+  </Step>
+  <Step title="Planning verrouillé">
+    Le Calendrier a verrouillé le planning.
+  </Step>
+  <Step title="Mes vols">
+    Mes vols a reçu le vol verrouillé.
+  </Step>
+</Steps>
 
+<Tip>
 Si une étape manque, retournez à la page correspondante.
+</Tip>
 
 ## Je ne peux pas postuler auprès d’une compagnie
 
@@ -71,7 +89,9 @@ Consultez [Candidatures et offres Carrière](/fr/career-applications-offers).
 
 Les offres peuvent expirer.
 
+<Warning>
 Certains délais commencent après que vous avez ouvert ou accusé réception de l’offre. Si l’offre exigeait un entretien, un paiement de formation ou une signature et que le délai a expiré, l’opportunité peut se fermer.
+</Warning>
 
 ## Je ne peux pas commencer la formation
 
@@ -93,7 +113,9 @@ L’interdiction peut provenir de :
 - Mesure de conformité.
 - Nouveau contrôle sur simulateur en attente.
 
+<Tip>
 Ouvrez la notification ou la page Carrière qui indique le motif de l’interdiction. Elle devrait expliquer la correction nécessaire.
+</Tip>
 
 ## Mon solde a changé de façon inattendue
 
@@ -125,13 +147,17 @@ Vérifiez :
 - La famille d’appareils de la route.
 - Le contrat que vous avez signé.
 
+<Note>
 L’accès aux appareils en Carrière dépend des qualifications de type et de la flotte de la compagnie, pas uniquement de ce que vous possédez ou aimez voler.
+</Note>
 
 ## Le score d’un vol hors ligne semble incorrect
 
 Le mode hors ligne dépend des points de contrôle, des détails du debriefing, du timing, de la vraisemblance et de la confiance.
 
+<Tip>
 Assurez-vous d’avoir effectué les points de contrôle requis et utilisé les heures UTC.
+</Tip>
 
 Consultez [Mode manuel et hors ligne](/fr/manual-mode).
 
@@ -152,7 +178,9 @@ Consultez [Suivi en ligne](/fr/online-tracking).
 
 Cela peut être normal.
 
+<Note>
 Changer d’employeur, démissionner ou être licencié peut effacer les vols d’entreprise en attente, car vous ne travaillez plus pour cette compagnie.
+</Note>
 
 ## Je ne vois pas les promotions
 
@@ -169,3 +197,20 @@ Vérifiez :
 - Le statut de conformité.
 
 Consultez [Rangs et promotions Carrière](/fr/career-ranks-promotions).
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Dispatch en Carrière" icon="radio-tower" href="/fr/career-dispatch">
+    Générez du travail et lisez les messages de verrouillage.
+  </Card>
+  <Card title="Calendrier Carrière" icon="calendar-days" href="/fr/career-calendar">
+    Planifiez et verrouillez votre planning.
+  </Card>
+  <Card title="Conformité en Carrière" icon="shield-check" href="/fr/career-compliance">
+    Contrôles en ligne, visites médicales, avertissements et interdictions de vol.
+  </Card>
+  <Card title="FAQ et solutions" icon="circle-help" href="/fr/faq">
+    Réponses sur le suivi, la récupération et la notation.
+  </Card>
+</CardGroup>

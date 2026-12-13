@@ -1,6 +1,8 @@
 ---
 title: Rastreamento online
 description: Acompanhe voos da FlyHub com telemetria ao vivo do simulador, do MSFS ou do X-Plane.
+icon: "wifi"
+sidebarTitle: "Rastreamento online"
 ---
 
 O Rastreamento online é o método completo de telemetria da FlyHub.
@@ -34,39 +36,63 @@ Você não precisa informar o resultado manualmente. A FlyHub monta o registro d
 | --- | --- |
 | Microsoft Flight Simulator 2020 | FlyHub Desktop e SimConnect. |
 | Microsoft Flight Simulator 2024 | FlyHub Desktop e SimConnect. |
+| Prepar3D | FlyHub Desktop e SimConnect. |
 | X-Plane 12 | FlyHub Desktop e o plugin da FlyHub para o X-Plane. |
 
+<Note>
 O Microsoft Flight Simulator não precisa de plugin da FlyHub para o simulador. Ele se conecta pelo SimConnect.
 
 O X-Plane precisa do plugin da FlyHub para o X-Plane. Veja [Plugin do X-Plane](/pt-BR/x-plane-plugin).
+</Note>
 
 ## Antes de começar
 
 Antes de iniciar um voo rastreado online:
 
-1. Instale o FlyHub Desktop.
-2. Abra o seu simulador.
-3. Abra o FlyHub Desktop.
-4. Confirme que você está conectado.
-5. Reserve ou selecione o voo na FlyHub.
-6. Apareça no aeroporto de partida correto.
-7. Inicie o voo na FlyHub antes da partida.
-8. Escolha Online se a FlyHub pedir um método de rastreamento.
+<Steps>
+  <Step title="Instale o FlyHub Desktop">
+    Instale o FlyHub Desktop.
+  </Step>
+  <Step title="Abra o simulador e o FlyHub">
+    Abra o seu simulador, depois abra o FlyHub Desktop e confirme que você está conectado.
+  </Step>
+  <Step title="Escolha o seu voo">
+    Reserve ou selecione o voo na FlyHub.
+  </Step>
+  <Step title="Apareça na partida">
+    Apareça no aeroporto de partida correto.
+  </Step>
+  <Step title="Inicie o voo">
+    Inicie o voo na FlyHub antes da partida. Escolha Online se a FlyHub pedir um método de rastreamento.
+  </Step>
+</Steps>
 
+<Warning>
 Não espere até o cruzeiro para iniciar o voo. A FlyHub precisa do início do voo para entender toda a operação.
+</Warning>
 
 ## Fluxo normal de voo online
 
-1. Inicie o simulador.
-2. Abra o FlyHub Desktop.
-3. Abra o voo reservado.
-4. Clique em Iniciar voo.
-5. Escolha Online.
-6. Voe normalmente.
-7. Pouse no destino.
-8. Taxie até o pátio.
-9. Use Encerrar voo quando a FlyHub solicitar.
-10. Revise o voo salvo no seu diário de bordo.
+<Steps>
+  <Step title="Inicie o simulador e o FlyHub">
+    Inicie o simulador e depois abra o FlyHub Desktop.
+  </Step>
+  <Step title="Inicie o voo reservado">
+    Abra o voo reservado, clique em Iniciar voo e escolha Online.
+  </Step>
+  <Step title="Voe normalmente">
+    Voe normalmente.
+  </Step>
+  <Step title="Pouse e taxie até o pátio">
+    Pouse no destino e taxie até o pátio.
+  </Step>
+  <Step title="Encerre o voo">
+    Use Encerrar voo quando a FlyHub solicitar.
+  </Step>
+  <Step title="Revise o resultado">
+    Revise o voo salvo no seu diário de bordo.
+  </Step>
+</Steps>
 
 ## O que a FlyHub espera durante o rastreamento online
 
@@ -120,7 +146,9 @@ A FlyHub pode pontuar ou detectar:
 
 Voos online normalmente ganham XP total antes de quaisquer penalidades.
 
+<Note>
 O XP pode ser reduzido por problemas graves de pontuação, acidentes, trapaças ou penalidades de velocidade de simulação.
+</Note>
 
 ## Encerrando o voo
 
@@ -130,14 +158,27 @@ Encerre o voo após a chegada, não antes do pouso.
 
 Fluxo recomendado:
 
-1. Pouse.
-2. Saia da pista.
-3. Taxie até a vaga de estacionamento ou o portão.
-4. Pare a aeronave.
-5. Use Encerrar voo na FlyHub.
-6. Confirme o resultado.
+<Steps>
+  <Step title="Pouse">
+    Pouse.
+  </Step>
+  <Step title="Saia da pista">
+    Saia da pista.
+  </Step>
+  <Step title="Taxie até o estacionamento">
+    Taxie até a vaga de estacionamento ou o portão e pare a aeronave.
+  </Step>
+  <Step title="Encerre o voo">
+    Use Encerrar voo na FlyHub.
+  </Step>
+  <Step title="Confirme">
+    Confirme o resultado.
+  </Step>
+</Steps>
 
+<Warning>
 Se você fechar o simulador antes, a FlyHub pode perder a telemetria final de que precisa para terminar o voo corretamente.
+</Warning>
 
 ## Suporte à recuperação
 
@@ -145,7 +186,9 @@ O Rastreamento online oferece suporte a snapshots de recuperação.
 
 Se o simulador travar, o PC reiniciar, a FlyHub fechar ou a energia cair, a FlyHub pode oferecer o Assistente de recuperação quando você voltar.
 
+<Note>
 A recuperação só está disponível quando a FlyHub teve telemetria online suficiente para salvar os dados de recuperação. Os snapshots de recuperação expiram após um tempo limitado.
+</Note>
 
 Veja o [Assistente de recuperação](/pt-BR/recovery-wizard) para o guia completo.
 
@@ -158,7 +201,9 @@ Quando a FlyHub confirma a presença na rede, o voo pode receber:
 - Um selo de rede.
 - Um bônus de XP de +10%.
 
-O ID salvo no VATSIM ou na IVAO precisa corresponder à conta que você usa online.
+<Tip>
+O ID salvo no VATSIM ou na IVAO precisa corresponder à conta que você usa online. Veja [Integrações](/pt-BR/settings-integrations).
+</Tip>
 
 ## Problemas comuns no rastreamento online
 
@@ -178,3 +223,20 @@ O ID salvo no VATSIM ou na IVAO precisa corresponder à conta que você usa onli
 - Use o overlay se quiser solicitações de encerrar voo dentro do simulador.
 - Mantenha o plugin do X-Plane atualizado.
 - Use o Modo manual e offline apenas quando a telemetria não estiver disponível ou não for a intenção.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Métodos de rastreamento" icon="split" href="/pt-BR/tracking-methods">
+    Compare o rastreamento online e o offline.
+  </Card>
+  <Card title="Modo manual e offline" icon="clipboard-pen" href="/pt-BR/manual-mode">
+    Registre voos sem telemetria.
+  </Card>
+  <Card title="Assistente de recuperação" icon="rotate-ccw" href="/pt-BR/recovery-wizard">
+    Retome um voo depois de um travamento.
+  </Card>
+  <Card title="Pontuação e XP" icon="star" href="/pt-BR/scoring-xp">
+    Como os voos são pontuados.
+  </Card>
+</CardGroup>

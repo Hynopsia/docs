@@ -1,6 +1,8 @@
 ---
 title: "实时地图"
 description: "观看 FlyHub 实时航班、筛选航班，并将航空公司地图嵌入你的网站。"
+icon: "radar"
+sidebarTitle: "实时地图"
 ---
 
 实时地图会在世界地图上显示 FlyHub 上正在进行的航班。
@@ -81,7 +83,9 @@ description: "观看 FlyHub 实时航班、筛选航班，并将航空公司地�
 - 数据点足够时的飞行轨迹。
 - 可用时的 OFP 航路和航路点标签。
 
+<Note>
 如果遥测数据过期，航班可能会从地图上消失，直到数据再次更新。
+</Note>
 
 ## 离线航班
 
@@ -97,7 +101,9 @@ description: "观看 FlyHub 实时航班、筛选航班，并将航空公司地�
 - 剩余距离。
 - 可用时的当前阶段。
 
+<Note>
 由于位置是估算的，离线标记的移动方式与在线遥测标记不同。
+</Note>
 
 ## 地图图层
 
@@ -161,16 +167,30 @@ description: "观看 FlyHub 实时航班、筛选航班，并将航空公司地�
 
 筛选条件可以叠加：`airline=FHW&airport=EGLL` 只显示在 EGLL 起飞或降落的 FHW 航班。航空公司筛选匹配的是航班的航空公司 ICAO，而不是呼号前缀。追踪指的是在线遥测或离线进度，与 VATSIM 或 IVAO 无关。
 
-要更改显示的航班，请编辑 iframe 的 `src` 链接。这些筛选条件只控制公开航班的显示；它们不会授予私人数据的访问权限，也不需要 API 密钥。
+要更改显示的航班，请编辑 iframe 的 `src` 链接。
+
+<Info>
+这些筛选条件只控制公开航班的显示；它们不会授予私人数据的访问权限，也不需要 API 密钥。
+</Info>
 
 地图会自动刷新。**FlyHub** 链接会在新标签页中打开完整网站的实时地图。
 
 ### 地图为空或嵌入内容无法加载
 
-- **没有符合这些筛选条件的实时航班：** 所选航空公司可能当前没有活动航班，或其他筛选条件把它们排除了。请在 iframe 链接中删除或放宽筛选参数。
-- **期望看到完整航线网络：** 实时地图只显示当前正在追踪的航班。没有人飞行的已排定航线不会显示。
-- **嵌入内容空白或被裁切：** 请使用 `/embed/live-map` 链接，并增加 HTML 元素的高度。普通的 `/live-map` 页面和其他 FlyHub 页面无法嵌入。
-- **你的网站禁止外部嵌入：** 请检查其嵌入设置是否允许来自 `https://flyhub.app` 的内容。
+<AccordionGroup>
+  <Accordion title="没有符合这些筛选条件的实时航班">
+    所选航空公司可能当前没有活动航班，或其他筛选条件把它们排除了。请在 iframe 链接中删除或放宽筛选参数。
+  </Accordion>
+  <Accordion title="期望看到完整航线网络">
+    实时地图只显示当前正在追踪的航班。没有人飞行的已排定航线不会显示。
+  </Accordion>
+  <Accordion title="嵌入内容空白或被裁切">
+    请使用 `/embed/live-map` 链接，并增加 HTML 元素的高度。普通的 `/live-map` 页面和其他 FlyHub 页面无法嵌入。
+  </Accordion>
+  <Accordion title="你的网站禁止外部嵌入">
+    请检查其嵌入设置是否允许来自 `https://flyhub.app` 的内容。
+  </Accordion>
+</AccordionGroup>
 
 ## 刷新机制
 
@@ -182,7 +202,28 @@ description: "观看 FlyHub 实时航班、筛选航班，并将航空公司地�
 
 ## 常见错误
 
+<Warning>
+
 - 期望离线航班显示真实遥测数据。
 - 选中航班卡片时进行搜索。
 - 以为每个活动航班都是公开或可见的。
 - 期望过期的在线航班永久留在地图上。
+
+</Warning>
+
+## 相关页面
+
+<CardGroup cols={2}>
+  <Card title="在线追踪" icon="radio-tower" href="/zh-CN/online-tracking">
+    遥测如何让你的航班出现在地图上。
+  </Card>
+  <Card title="手动与离线模式" icon="pencil" href="/zh-CN/manual-mode">
+    离线航班如何估算进度。
+  </Card>
+  <Card title="当前飞行" icon="plane" href="/zh-CN/active-flight">
+    追踪并完成你的当前航班。
+  </Card>
+  <Card title="联飞活动" icon="calendar-clock" href="/zh-CN/network-events">
+    VATSIM 和 IVAO 活动以及网络检测。
+  </Card>
+</CardGroup>

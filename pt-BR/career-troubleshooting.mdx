@@ -1,6 +1,8 @@
 ---
 title: Solução de problemas na Carreira
 description: Resolva problemas comuns do Modo Carreira com Despacho, contratos, treinamento, ofertas, finanças, impedimentos de voo e voos.
+icon: "wrench"
+sidebarTitle: "Solução de problemas"
 ---
 
 Use esta página quando o Modo Carreira bloquear uma ação ou quando algo parecer ter desaparecido.
@@ -18,7 +20,9 @@ Verifique:
 - Problema com a localização atual.
 - Estado de demissão ou transferência não resolvido.
 
+<Tip>
 Leia primeiro a mensagem de bloqueio no app. Ela geralmente indica qual é o problema.
+</Tip>
 
 ## Não consigo gerar um voo que não termine na minha base
 
@@ -46,13 +50,27 @@ As atribuições de Carreira geralmente não passam direto do Despacho para Meus
 
 Confira este fluxo:
 
-1. O Despacho gerou ou aceitou o trabalho.
-2. O Calendário recebeu a atribuição.
-3. O Calendário agendou a atribuição.
-4. O Calendário travou a escala.
-5. Meus voos recebeu o voo travado.
+<Steps>
+  <Step title="Despacho">
+    O Despacho gerou ou aceitou o trabalho.
+  </Step>
+  <Step title="O Calendário recebe">
+    O Calendário recebeu a atribuição.
+  </Step>
+  <Step title="O Calendário agenda">
+    O Calendário agendou a atribuição.
+  </Step>
+  <Step title="Escala travada">
+    O Calendário travou a escala.
+  </Step>
+  <Step title="Meus voos">
+    Meus voos recebeu o voo travado.
+  </Step>
+</Steps>
 
+<Tip>
 Se uma etapa estiver faltando, volte para aquela página.
+</Tip>
 
 ## Não consigo me candidatar a uma companhia aérea
 
@@ -71,7 +89,9 @@ Veja [Candidaturas e ofertas na Carreira](/pt-BR/career-applications-offers).
 
 As ofertas podem expirar.
 
+<Warning>
 Alguns prazos começam depois que você abre ou confirma a oferta. Se a oferta exigia entrevista, pagamento de treinamento ou assinatura, e o prazo venceu, a oportunidade pode ter sido encerrada.
+</Warning>
 
 ## Não consigo começar o treinamento
 
@@ -93,7 +113,9 @@ O impedimento pode vir de:
 - Ação de conformidade.
 - Recheque de simulador pendente.
 
+<Tip>
 Abra a notificação ou a página da Carreira que mostra o motivo do impedimento. Ela deve explicar a correção necessária.
+</Tip>
 
 ## Meu saldo mudou de forma inesperada
 
@@ -125,13 +147,17 @@ Verifique:
 - A família de aeronave da rota.
 - O contrato que você assinou.
 
+<Note>
 O acesso a aeronaves na Carreira é controlado pelas habilitações de tipo e pela frota da empresa, não apenas pelo que você tem ou gosta de voar.
+</Note>
 
 ## A pontuação de um voo offline parece errada
 
 O modo offline depende de check-ins, detalhes do briefing, tempos, plausibilidade e confiança.
 
+<Tip>
 Confirme que você fez os check-ins exigidos e usou horários em UTC.
+</Tip>
 
 Veja [Modo manual e offline](/pt-BR/manual-mode).
 
@@ -152,7 +178,9 @@ Veja [Rastreamento online](/pt-BR/online-tracking).
 
 Isso pode ser esperado.
 
+<Note>
 Trocar de empregador, pedir demissão ou ser desligado pode limpar os voos pendentes da empresa, porque você não trabalha mais para aquela companhia.
+</Note>
 
 ## Não vejo promoções
 
@@ -169,3 +197,21 @@ Verifique:
 - Situação de conformidade.
 
 Veja [Cargos e promoções na Carreira](/pt-BR/career-ranks-promotions).
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Despacho da Carreira" icon="radio-tower" href="/pt-BR/career-dispatch">
+    Gere trabalho e entenda as mensagens de bloqueio.
+  </Card>
+  <Card title="Calendário da Carreira" icon="calendar-days" href="/pt-BR/career-calendar">
+    Agende e trave sua escala.
+  </Card>
+  <Card title="Conformidade na Carreira" icon="shield-check" href="/pt-BR/career-compliance">
+    Checagens em rota, exames médicos, advertências e suspensão.
+  </Card>
+  <Card title="FAQ e solução de problemas" icon="circle-help" href="/pt-BR/faq">
+    Respostas sobre rastreamento, recuperação e pontuação.
+  </Card>
+</CardGroup>
+

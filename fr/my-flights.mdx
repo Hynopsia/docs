@@ -1,6 +1,8 @@
 ---
 title: "Mes vols"
 description: "Gérez votre file de vol libre, démarrez les vols, récupérez les vols interrompus, réorganisez les dispatchs et annulez les réservations."
+icon: "list-checks"
+sidebarTitle: "Mes vols"
 ---
 
 Mes vols est votre file de dispatch du Vol libre.
@@ -56,17 +58,26 @@ Utilisez Trouver des vols pour ouvrir les Horaires et réserver une route.
 
 ## Démarrer un vol
 
-1. Ouvrez Mes vols.
-2. Repérez la première réservation à venir.
-3. Développez la ligne si nécessaire.
-4. Cliquez sur Démarrer le vol.
-5. Choisissez En ligne ou Hors ligne si FlyHub vous le demande.
-6. Vous pouvez enregistrer ce choix comme mode de suivi par défaut.
-7. FlyHub active la réservation et ouvre Vol actif.
+<Steps>
+  <Step title="Repérez la première réservation à venir">
+    Ouvrez Mes vols et repérez la première réservation à venir. Développez la ligne si nécessaire.
+  </Step>
+  <Step title="Cliquez sur Démarrer le vol">
+    Cliquez sur **Démarrer le vol**.
+  </Step>
+  <Step title="Choisissez un mode de suivi">
+    Choisissez En ligne ou Hors ligne si FlyHub vous le demande. Vous pouvez enregistrer ce choix comme mode de suivi par défaut.
 
-Si vous avez déjà enregistré un mode de suivi par défaut, FlyHub peut l'utiliser directement.
+    Si vous avez déjà enregistré un mode de suivi par défaut, FlyHub peut l'utiliser directement.
+  </Step>
+  <Step title="Continuez dans Vol actif">
+    FlyHub active la réservation et ouvre [Vol actif](/fr/active-flight).
+  </Step>
+</Steps>
 
+<Tip>
 Générez le plan de vol SimBrief (OFP) depuis Vol actif une fois la réservation ouverte. Si l'avion dispose de profils d'avion personnalisés SimBrief enregistrés, FlyHub vous demande si vous voulez utiliser le profil par défaut ou l'un de vos profils enregistrés avant de générer le plan de vol. Voir [Profils d'avion personnalisés SimBrief](/fr/simbrief-custom-profiles).
+</Tip>
 
 ## Vol en ligne ou hors ligne
 
@@ -96,19 +107,31 @@ Récupérer le vol ouvre l'Assistant de récupération et tente de poursuivre le
 
 Recommencer depuis le début efface l'état de récupération, remet la réservation dans les vols à venir et vous permet de repartir du début.
 
+<Warning>
 Les instantanés de récupération expirent après un délai limité. Voir [Assistant de récupération](/fr/recovery-wizard).
+</Warning>
 
 ## Réorganiser les vols
 
 Les utilisateurs premium peuvent réorganiser la file du Vol libre.
 
-1. Cliquez sur Réorganiser.
-2. Glissez les réservations dans l'ordre souhaité.
-3. Cliquez sur Enregistrer.
+<Steps>
+  <Step title="Cliquez sur Réorganiser">
+    Cliquez sur **Réorganiser**.
+  </Step>
+  <Step title="Glissez les réservations">
+    Glissez les réservations dans l'ordre souhaité.
+  </Step>
+  <Step title="Cliquez sur Enregistrer">
+    Cliquez sur **Enregistrer**.
+  </Step>
+</Steps>
 
 Les utilisateurs gratuits peuvent voir un message premium lorsqu'ils essaient de réorganiser la file.
 
+<Note>
 Certaines réservations en chaîne VIP doivent rester dans l'ordre de leur chaîne.
+</Note>
 
 ## Tout effacer
 
@@ -116,19 +139,29 @@ Tout effacer supprime votre file de Vol libre visible.
 
 Cette option n'est pas disponible pendant que le suivi actif enregistre.
 
+<Warning>
 Utilisez-la uniquement si vous êtes certain de vouloir retirer les vols en file.
+</Warning>
 
 ## Annuler un dispatch
 
 Utilisez Annuler le dispatch pour retirer une seule réservation.
 
-1. Développez la réservation.
-2. Cliquez sur Annuler le dispatch.
-3. Confirmez l'annulation.
+<Steps>
+  <Step title="Développez la réservation">
+    Développez la ligne de la réservation.
+  </Step>
+  <Step title="Cliquez sur Annuler le dispatch">
+    Cliquez sur **Annuler le dispatch**.
+  </Step>
+  <Step title="Confirmez">
+    Confirmez l'annulation. La réservation est retirée de la file visible.
+  </Step>
+</Steps>
 
-La réservation est retirée de la file visible.
-
+<Note>
 Les chaînes VIP peuvent nécessiter d'annuler toute la chaîne plutôt qu'une seule étape.
+</Note>
 
 ## Badges des réservations
 
@@ -146,8 +179,27 @@ Les badges indiquent d'où vient la réservation et si elle possède des règles
 
 ## Erreurs courantes
 
+<Warning>
 - Essayer de démarrer un vol ultérieur avant d'avoir terminé le vol en cours.
 - Annuler une chaîne VIP sans réaliser que toute la chaîne peut être touchée.
 - Vider la file alors que vous vouliez annuler un seul dispatch.
 - Démarrer en hors ligne alors que vous vouliez la télémétrie en ligne.
 - Oublier de récupérer le vol avant la fin de la fenêtre de récupération.
+</Warning>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Vol actif" icon="plane" href="/fr/active-flight">
+    Ce qui se passe une fois la réservation démarrée.
+  </Card>
+  <Card title="Calendrier" icon="calendar-days" href="/fr/calendar">
+    Planifiez vos réservations sur des jours précis.
+  </Card>
+  <Card title="Assistant de récupération" icon="rotate-ccw" href="/fr/recovery-wizard">
+    Poursuivez un vol en ligne interrompu.
+  </Card>
+  <Card title="Méthodes de suivi" icon="radio-tower" href="/fr/tracking-methods">
+    Suivi en ligne ou hors ligne.
+  </Card>
+</CardGroup>

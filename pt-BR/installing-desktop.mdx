@@ -1,6 +1,8 @@
 ---
 title: "Instalando o app desktop"
 description: "Instale o FlyHub Desktop para telemetria do simulador, suporte a overlay e recuperação de voos."
+icon: "monitor-down"
+sidebarTitle: "Instalar o app desktop"
 ---
 
 O FlyHub Desktop é o app companheiro recomendado para pilotos de PC. Ele roda ao lado do simulador e cuida da telemetria, do rastreamento de voos ativos, dos avisos de overlay e dos snapshots de recuperação.
@@ -10,22 +12,34 @@ O FlyHub Desktop é o app companheiro recomendado para pilotos de PC. Ele roda a
 Instale o FlyHub Desktop se você usa:
 
 - Microsoft Flight Simulator 2020 ou 2024 no PC.
+- Prepar3D no PC.
 - X-Plane 12 no PC.
 - O overlay dentro do simulador.
 - Rastreamento automático de voos.
 - Recuperação de queda para voos ativos.
 
+<Info>
 Pilotos de console podem usar o FlyHub sem a telemetria do desktop, concluindo os voos manualmente.
+</Info>
 
 ## Onde baixar
 
 Baixe o FlyHub Desktop pela sua conta do FlyHub.
 
-1. Acesse [flyhub.app](https://flyhub.app).
-2. Entre na sua conta do FlyHub.
-3. Abra o Painel.
-4. Baixe o FlyHub Desktop no Painel.
-5. Instale-o no mesmo PC onde você roda o seu simulador.
+<Steps>
+  <Step title="Acesse flyhub.app">
+    Acesse [flyhub.app](https://flyhub.app).
+  </Step>
+  <Step title="Entre na sua conta">
+    Entre na sua conta do FlyHub.
+  </Step>
+  <Step title="Abra o Painel">
+    Abra o Painel e baixe o FlyHub Desktop por lá.
+  </Step>
+  <Step title="Instale">
+    Instale-o no mesmo PC onde você roda o seu simulador.
+  </Step>
+</Steps>
 
 Você também pode baixar o FlyHub pelo Flightsim.to:
 
@@ -45,22 +59,42 @@ Quando há uma atualização disponível, o app a baixa e a aplica para você. M
 
 O Microsoft Flight Simulator se conecta pelo SimConnect. Nenhum plugin separado do simulador é necessário.
 
-1. Inicie o Microsoft Flight Simulator.
-2. Abra o FlyHub Desktop.
-3. Reserve e inicie um voo no FlyHub.
-4. Nasça no aeroporto de partida.
-5. Mantenha o FlyHub aberto durante o voo.
+<Steps>
+  <Step title="Inicie o simulador">
+    Inicie o Microsoft Flight Simulator.
+  </Step>
+  <Step title="Abra o FlyHub Desktop">
+    Abra o FlyHub Desktop.
+  </Step>
+  <Step title="Reserve e inicie um voo">
+    Reserve e inicie um voo no FlyHub.
+  </Step>
+  <Step title="Nasça no aeroporto de partida">
+    Nasça no aeroporto de partida.
+  </Step>
+  <Step title="Mantenha o FlyHub aberto">
+    Mantenha o FlyHub aberto durante o voo.
+  </Step>
+</Steps>
 
 ## X-Plane
 
 O X-Plane requer o plugin do FlyHub.
 
-1. Abra o FlyHub Desktop.
-2. Vá em Configurações.
-3. Encontre a seção Plugin do X-Plane.
-4. Selecione a pasta do seu X-Plane.
-5. Instale ou atualize o plugin.
-6. Reinicie o X-Plane.
+<Steps>
+  <Step title="Abra as Configurações">
+    Abra o FlyHub Desktop e vá em Configurações.
+  </Step>
+  <Step title="Encontre a seção Plugin do X-Plane">
+    Encontre a seção Plugin do X-Plane e selecione a pasta do seu X-Plane.
+  </Step>
+  <Step title="Instale o plugin">
+    Instale ou atualize o plugin.
+  </Step>
+  <Step title="Reinicie o X-Plane">
+    Reinicie o X-Plane.
+  </Step>
+</Steps>
 
 Veja o [Plugin do X-Plane](/pt-BR/x-plane-plugin) para o guia completo de configuração e solução de problemas.
 
@@ -70,4 +104,25 @@ O app desktop pode mostrar um overlay enquanto você voa. O overlay pode exibir 
 
 ## Snapshots de recuperação
 
+<Warning>
 Se o seu simulador travar durante um voo online, o FlyHub pode oferecer a recuperação por tempo limitado. Reabra o FlyHub rapidamente e procure por Recuperar voo no Painel ou em Meus voos.
+</Warning>
+
+Veja o [Assistente de recuperação](/pt-BR/recovery-wizard) para o fluxo completo de recuperação.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Métodos de rastreamento" icon="radio-tower" href="/pt-BR/tracking-methods">
+    Escolha entre telemetria online e rastreamento manual.
+  </Card>
+  <Card title="Configuração do Microsoft Flight Simulator" icon="monitor" href="/pt-BR/msfs-setup">
+    Conecte o FlyHub Desktop ao Microsoft Flight Simulator.
+  </Card>
+  <Card title="Plugin do X-Plane" icon="plug" href="/pt-BR/x-plane-plugin">
+    Instale o plugin do X-Plane e resolva problemas.
+  </Card>
+  <Card title="Primeiros passos" icon="rocket" href="/pt-BR/getting-started">
+    Reserve e voe o seu primeiro voo no FlyHub.
+  </Card>
+</CardGroup>

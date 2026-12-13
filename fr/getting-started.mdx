@@ -1,65 +1,85 @@
 ---
 title: "Premiers pas"
+sidebarTitle: "Votre premier vol"
 description: "Configurez FlyHub, réservez votre première route et terminez votre premier vol."
+icon: "rocket"
 ---
 
-Ce guide présente le déroulement habituel du premier vol pour un nouveau pilote FlyHub.
+Ce guide vous accompagne pendant votre premier vol FlyHub, de l’inscription jusqu’au carnet de vol.
 
-Cette page concerne le Mode Vol libre. Si vous souhaitez une progression structurée de pilote, lisez d’abord [Modes de jeu](/fr/game-modes) et [Mode Carrière](/fr/career-mode).
+<Note>
+Cette page concerne le Mode Vol libre. Si vous souhaitez une carrière de pilote structurée, lisez d’abord [Modes de jeu](/fr/game-modes) et [Mode Carrière](/fr/career-mode).
+</Note>
 
-## Créer votre compte
+<Steps>
+  <Step title="Créez votre compte">
+    Ouvrez FlyHub et créez un compte. Votre profil de pilote commence au rang Cadet et enregistre l’XP, les vols, la distance et les performances à l’atterrissage.
 
-<Frame>
-  ![Screenshot 2026 05 02 192514](/images/Screenshot-2026-05-02-192514.png)
-</Frame>
+    <Frame>
+      ![Screenshot 2026 05 02 192514](/images/Screenshot-2026-05-02-192514.png)
+    </Frame>
+  </Step>
 
-Ouvrez FlyHub et créez un compte. Votre profil de pilote commence au rang Cadet et enregistre l’XP, les vols, la distance et les performances à l’atterrissage.
+  <Step title="Choisissez votre mode de suivi">
+    Choisissez le mode qui correspond à votre configuration de simulateur :
 
-## Choisir votre mode de suivi
+    | Configuration | Mode à utiliser |
+    | --- | --- |
+    | PC avec Microsoft Flight Simulator | Télémétrie en ligne |
+    | PC avec X-Plane 12 | Télémétrie en ligne après installation du plugin |
+    | Xbox ou PlayStation | Manuel / hors ligne |
+    | PC sans télémétrie | Manuel / hors ligne |
 
-Choisissez le mode qui correspond à votre configuration de simulateur :
+    <Frame>
+      ![Tracking Method](/images/tracking-method.png)
+    </Frame>
 
-Pour la comparaison complète, consultez [Méthodes de suivi](/fr/tracking-methods).
+    Pour la comparaison complète, consultez [Méthodes de suivi](/fr/tracking-methods).
+  </Step>
 
-| Configuration | Mode à utiliser |
-| --- | --- |
-| PC avec Microsoft Flight Simulator | Télémétrie en ligne |
-| PC avec X-Plane 12 | Télémétrie en ligne après installation du plugin |
-| Xbox ou PlayStation | Manuel / hors ligne |
-| PC sans télémétrie | Manuel / hors ligne |
+  <Step title="Installez l’application de bureau">
+    L’application de bureau est recommandée aux pilotes PC, car elle connecte FlyHub au simulateur. Microsoft Flight Simulator utilise SimConnect. X-Plane utilise le plugin FlyHub.
 
-<Frame>
-  ![Tracking Method](/images/tracking-method.png)
-</Frame>
+    Les pilotes sur console peuvent passer cette étape et terminer leurs vols manuellement. Voir [Installer l’application de bureau](/fr/installing-desktop).
+  </Step>
 
-## Installer l’application de bureau
+  <Step title="Réservez un vol">
+    1. Ouvrez les [Horaires des vols](/fr/schedules) ou [Mes vols](/fr/my-flights).
+    2. Choisissez une route.
+    3. Sélectionnez un appareil si FlyHub vous le demande.
+    4. Réservez le vol.
+    5. Vérifiez qu’il apparaît dans Mes vols.
 
-L’application de bureau est recommandée aux pilotes PC, car elle connecte FlyHub au simulateur. Microsoft Flight Simulator utilise SimConnect. X-Plane utilise le plugin FlyHub.
+    <Frame>
+      ![My Flights](/images/my-flights.png)
+    </Frame>
+  </Step>
 
-Les pilotes sur console peuvent toujours utiliser FlyHub en terminant les vols manuellement, en mode hors ligne.
+  <Step title="Démarrez avant le départ">
+    Démarrez le vol dans FlyHub avant de partir. Pour la télémétrie en ligne, apparaissez à l’aéroport de départ et gardez FlyHub ouvert pendant le vol.
+  </Step>
 
-## Réserver un vol
-
-1. Ouvrez Horaires des vols ou Mes vols.
-2. Choisissez une route.
-3. Sélectionnez un appareil si FlyHub vous le demande.
-4. Réservez le vol.
-5. Vérifiez qu’il apparaît dans Mes vols
-   <Frame>
-     ![My Flights](/images/my-flights.png)
-   </Frame>
-
-## Démarrer avant le départ
-
-Démarrez le vol dans FlyHub avant de partir. Pour la télémétrie en ligne, apparaissez à l’aéroport de départ et gardez FlyHub ouvert pendant le vol.
-
-## Terminer après l’arrivée
-
-Après l’atterrissage et le roulage jusqu’au parking, fermez le vol dans FlyHub. FlyHub enregistre l’entrée dans votre carnet de vol, calcule votre score et vous accorde de l’XP.
+  <Step title="Terminez après l’arrivée">
+    Après l’atterrissage et le roulage jusqu’au parking, fermez le vol dans FlyHub. FlyHub enregistre l’entrée dans votre carnet de vol, calcule votre score et vous accorde de l’XP. Voir [Score et XP](/fr/scoring-xp).
+  </Step>
+</Steps>
 
 ## Erreurs fréquentes au premier vol
 
+<Warning>
 - Démarrer le vol dans le simulateur sans lancer la réservation dans FlyHub.
 - Installer le plugin X-Plane sans redémarrer X-Plane.
 - Fermer le simulateur avant de fermer le vol dans FlyHub.
 - Utiliser le mode hors ligne alors que la télémétrie en ligne était prévue.
+</Warning>
+
+## Étapes suivantes
+
+<CardGroup cols={2}>
+  <Card title="Générer un OFP SimBrief" icon="file-text" href="/fr/simbrief-ofp-generation">
+    Planifiez le carburant et la charge de votre réservation.
+  </Card>
+  <Card title="Essayer le Mode Carrière" icon="briefcase" href="/fr/career-mode">
+    Faites-vous embaucher, volez un planning et construisez votre carrière de pilote.
+  </Card>
+</CardGroup>

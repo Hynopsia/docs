@@ -1,15 +1,19 @@
 ---
 title: "Perfil y bitácora"
 description: "Entiende el perfil de Vuelo Libre, el XP, las estadísticas de carrera, el pasaporte, las habilitaciones de tipo, los logros, las insignias fijadas y las entradas de vuelo."
+icon: "book-open"
+sidebarTitle: "Perfil y bitácora"
 ---
 
 Tu perfil de Vuelo Libre es tu registro de piloto.
 
 Úsalo para revisar tu XP, tu rango, tus estadísticas, tus insignias, tus habilitaciones de tipo, tus logros, tu pasaporte y cada entrada completada de la bitácora de Vuelo Libre.
 
+<Note>
 El Modo Carrera tiene un perfil y una bitácora separados para cada partida de carrera. Esta página explica el perfil normal de Vuelo Libre.
 
 Para la selección de partidas y la forma en que los perfiles, las estadísticas, el Pasaporte, las habilitaciones y los logros de carrera se mantienen separados, consulta [Partidas de carrera](/es/career-saves) y [Perfil de carrera](/es/career-profile).
+</Note>
 
 <Frame>
   ![Screenshot 2026 05 02 205444](/images/Screenshot-2026-05-02-205444.png)
@@ -68,7 +72,9 @@ Para los detalles de puntuación, consulta [Puntuación y XP](/es/scoring-xp).
 
 La pestaña Estadísticas de carrera es una página de analítica de Vuelo Libre.
 
+<Info>
 No es el progreso del Modo Carrera. Es una vista detallada de las estadísticas de tu historial de Vuelo Libre.
+</Info>
 
 Las Estadísticas de carrera pueden mostrar:
 
@@ -147,11 +153,11 @@ Los requisitos pueden incluir:
 - Puntuación mínima en los últimos 10 vuelos.
 - Puntuación promedio en los últimos 30 vuelos.
 
-Si una habilitación está marcada como en entrenamiento, has empezado el progreso, pero todavía no la has obtenido.
-
-Si una habilitación está marcada como actual, está obtenida y sigue vigente.
-
-Si una habilitación está marcada como vencida, la obtuviste antes, pero necesitas otro vuelo reciente que califique para recuperar la vigencia.
+| Estado | Significado |
+| --- | --- |
+| En entrenamiento | Empezaste a progresar pero todavía no la obtuviste. |
+| Vigente | La obtuviste y sigue siendo válida. |
+| Vencida | La obtuviste antes, pero necesitas otro vuelo reciente que califique para recuperar la vigencia. |
 
 ## Fijar insignias de habilitaciones de tipo
 
@@ -159,12 +165,21 @@ Puedes fijar en tu perfil las habilitaciones de tipo que has obtenido.
 
 Para fijar una habilitación de tipo:
 
-1. Abre tu Perfil.
-2. Haz clic en **Habilitaciones de tipo**.
-3. Busca una habilitación de tipo obtenida.
-4. Haz clic en **Fijar**.
+<Steps>
+  <Step title="Abre Habilitaciones de tipo">
+    Abre tu Perfil y haz clic en **Habilitaciones de tipo**.
+  </Step>
+  <Step title="Busca una habilitación obtenida">
+    Busca una habilitación de tipo obtenida.
+  </Step>
+  <Step title="Haz clic en Fijar">
+    Haz clic en **Fijar**.
+  </Step>
+</Steps>
 
+<Info>
 Puedes fijar hasta 8 habilitaciones de tipo.
+</Info>
 
 Las habilitaciones de tipo fijadas aparecen en el resumen del perfil para que otros pilotos vean rápidamente las aeronaves que quieres mostrar.
 
@@ -199,10 +214,17 @@ Puedes fijar en tu perfil las insignias de logros completados.
 
 Para fijar un logro:
 
-1. Abre tu Perfil.
-2. Haz clic en **Logros**.
-3. Busca una insignia completada.
-4. Haz clic en **Fijar**.
+<Steps>
+  <Step title="Abre Logros">
+    Abre tu Perfil y haz clic en **Logros**.
+  </Step>
+  <Step title="Busca una insignia completada">
+    Busca una insignia completada.
+  </Step>
+  <Step title="Haz clic en Fijar">
+    Haz clic en **Fijar**.
+  </Step>
+</Steps>
 
 Las insignias de logros fijadas aparecen en el resumen del perfil.
 
@@ -245,11 +267,17 @@ Algunos ejemplos de insignias:
 
 Para revisar un vuelo completado:
 
-1. Abre tu Perfil.
-2. Desplázate hasta Bitácora.
-3. Haz clic en la entrada de vuelo que quieres revisar.
-
-Se abre la página de detalle del vuelo.
+<Steps>
+  <Step title="Abre tu Perfil">
+    Abre tu Perfil.
+  </Step>
+  <Step title="Baja hasta la Bitácora">
+    Baja hasta la sección Bitácora.
+  </Step>
+  <Step title="Haz clic en un vuelo">
+    Haz clic en el vuelo que quieras revisar. Se abre la página de detalle del vuelo.
+  </Step>
+</Steps>
 
 ## Página de detalle del vuelo
 
@@ -313,12 +341,15 @@ En los vuelos en línea, puede mostrar:
 - Gráfico de análisis del aterrizaje.
 - Contexto de telemetría registrado.
 
+<Note>
 Los vuelos sin conexión no tienen telemetría completa porque FlyHub no recibió datos en vivo del simulador. Aun así pueden mostrar información de puntuación sin conexión, tiempos basados en check-ins y los datos del informe final cuando están disponibles.
+</Note>
 
 ## Eliminar entradas de la bitácora
 
 Puedes eliminar tus propias entradas de la bitácora de Vuelo Libre.
 
+<Warning>
 Reglas importantes:
 
 - Puedes eliminar hasta 5 entradas por mes.
@@ -327,6 +358,7 @@ Reglas importantes:
 - La eliminación no puede deshacerse por el usuario.
 
 Elimina con cuidado.
+</Warning>
 
 ## Preguntas comunes
 
@@ -349,3 +381,20 @@ Una habilitación de tipo puede vencer si no has volado esa habilitación recien
 ### ¿Por qué mis insignias no aparecen en el perfil principal?
 
 Abre Logros o Habilitaciones de tipo y fija las insignias que quieres mostrar.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Puntuación y XP" icon="star" href="/es/scoring-xp">
+    Cómo se calculan la puntuación y la XP de cada vuelo.
+  </Card>
+  <Card title="Clasificación" icon="trophy" href="/es/leaderboard">
+    Compara tus estadísticas de Vuelo Libre con otros pilotos.
+  </Card>
+  <Card title="Tours" icon="map" href="/es/tours">
+    Gana insignias de tours para tus Logros.
+  </Card>
+  <Card title="Perfil de Carrera" icon="id-card" href="/es/career-profile">
+    Tu historial separado del Modo Carrera.
+  </Card>
+</CardGroup>

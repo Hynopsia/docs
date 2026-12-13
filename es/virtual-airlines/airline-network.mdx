@@ -1,9 +1,9 @@
 ---
 title: Red del perfil de aerolínea
 description: Explora los aeropuertos, las rutas abiertas y la flota posicionada de una aerolínea.
+icon: "route"
+sidebarTitle: "Red"
 ---
-
-# Perfil de aerolínea: Red
 
 La pestaña **Red** es un mapa visual de solo lectura de la red operativa de la aerolínea. Muestra los aeropuertos que FlyHub puede ubicar en el mapa, las conexiones abiertas y las aeronaves posicionadas en esos aeropuertos.
 
@@ -19,12 +19,26 @@ El mapa puede marcar la **Base principal**, el **Hub** y el código corto de la 
 
 ## Explorar un aeropuerto
 
-1. Busca por código de aeropuerto, nombre, municipio, país, matrícula de aeronave, tipo de aeronave o nombre de aeronave.
-2. Selecciona una estación de la lista o un marcador del mapa.
-3. Revisa los detalles del aeropuerto, sus conexiones y las aeronaves posicionadas allí en este momento.
-4. Selecciona una conexión para enfocar el aeropuerto opuesto.
-5. Usa **Rutas** para mostrar u ocultar las líneas de ruta, y **Flota** para controlar los detalles de las aeronaves en el mapa.
-6. Usa **Ajustar red** para volver a la vista completa de la red.
+<Steps>
+  <Step title="Busca">
+    Busca por código de aeropuerto, nombre, municipio, país, matrícula de aeronave, tipo de aeronave o nombre de aeronave.
+  </Step>
+  <Step title="Selecciona una estación">
+    Selecciona una estación de la lista o un marcador del mapa.
+  </Step>
+  <Step title="Revisa el aeropuerto">
+    Revisa los detalles del aeropuerto, sus conexiones y las aeronaves posicionadas allí en este momento.
+  </Step>
+  <Step title="Sigue una conexión">
+    Selecciona una conexión para enfocar el aeropuerto opuesto.
+  </Step>
+  <Step title="Ajusta el mapa">
+    Usa **Rutas** para mostrar u ocultar las líneas de ruta, y **Flota** para controlar los detalles de las aeronaves en el mapa.
+  </Step>
+  <Step title="Restablece la vista">
+    Usa **Ajustar red** para volver a la vista completa de la red.
+  </Step>
+</Steps>
 
 Esta pestaña no crea, edita, suspende, importa ni reserva rutas. Selecciona [Despacho](/es/virtual-airlines/dispatch) cuando quieras operar un vuelo.
 
@@ -37,3 +51,17 @@ El perfil de un grupo puede agregar rutas de sus aerolíneas operadoras y usar l
 Si la aerolínea no tiene aeropuertos de red que se puedan mostrar en el mapa, la página explica que los aeropuertos agregados en la administración aparecerán aquí. Si un aeropuerto no tiene aeronaves ni conexiones abiertas, su panel de detalles lo indica. Si una búsqueda no tiene resultados, limpia la búsqueda.
 
 El mapa público es un resumen de la red de la aerolínea. Si el perfil no se puede cargar, vuelve a **Mis aerolíneas** o recarga la página.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Despacho" icon="send" href="/es/virtual-airlines/dispatch">
+    Elige una operación de la aerolínea, aeronave, ruta y carga de pago.
+  </Card>
+  <Card title="Gestionar red" icon="route" href="/es/virtual-airlines/manage-network">
+    Crea y gestiona horarios de rutas.
+  </Card>
+  <Card title="Resumen del perfil de aerolínea" icon="building-2" href="/es/virtual-airlines/airline-overview">
+    La página pública de una aerolínea.
+  </Card>
+</CardGroup>

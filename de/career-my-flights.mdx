@@ -1,6 +1,8 @@
 ---
 title: Career-Meine Flüge und aktiver Flug
 description: Starte Career-Dispatches, wähle den Tracking-Modus, schließe aktive Flüge ab und prüfe die Ergebnisse im Career-Flugbuch.
+icon: "list-checks"
+sidebarTitle: "Meine Flüge"
 ---
 
 Unter Career-Meine Flüge werden gesperrte Career-Einsätze fliegbar.
@@ -11,13 +13,21 @@ Der Career-Aktive Flug ist der Ort, an dem du den gewählten Career-Dispatch sta
 
 Career-Einsätze folgen meist diesem Weg:
 
-1. Der Dispatch erstellt oder übernimmt Arbeit.
-2. Der Dispatch trägt die Arbeit in den Kalender ein.
-3. Der Kalender plant die Einsätze.
-4. Der Kalender sperrt den Dienstplan.
-5. Gesperrte Einsätze erscheinen unter Career-Meine Flüge.
+<Steps>
+  <Step title="Dispatch">
+    Der Dispatch erstellt oder übernimmt Arbeit und trägt sie in den Kalender ein.
+  </Step>
+  <Step title="Kalender">
+    Der Kalender plant die Einsätze und sperrt den Dienstplan.
+  </Step>
+  <Step title="Meine Flüge">
+    Gesperrte Einsätze erscheinen unter Career-Meine Flüge.
+  </Step>
+</Steps>
 
+<Tip>
 Ist ein Flug noch nicht in Career-Meine Flüge, prüfe zuerst Dispatch und Kalender.
+</Tip>
 
 ## Career-Meine Flüge
 
@@ -44,19 +54,26 @@ Das schützt den Career-Dienstplan und hält Standort, Bezahlung und Einsatzstat
 
 Einen Career-Dispatch abzubrechen ist kein beiläufiges Entfernen einer Buchung.
 
-Ein Career-Abbruch kann eine Strafe auslösen, etwa eine Kosten auf Basis der Vertragsstunden.
-
-Brich nur ab, wenn du sicher bist, dass du den Einsatz nicht fliegen kannst.
+<Warning>
+Ein Career-Abbruch kann eine Strafe auslösen, etwa Kosten auf Basis der Vertragsstunden. Brich nur ab, wenn du sicher bist, dass du den Einsatz nicht fliegen kannst.
+</Warning>
 
 ## Einen Career-Flug starten
 
-1. Öffne Career-Meine Flüge.
-2. Klappe den Dispatch bei Bedarf auf.
-3. Prüfe Route und Flugzeug.
-4. Erzeuge oder prüfe bei Bedarf das OFP.
-5. Klicke auf **Flug starten**.
-6. Wähle **Online-Tracking** oder **Offline-Nachbesprechung**.
-7. FlyHub öffnet den Career-Aktiven Flug.
+<Steps>
+  <Step title="Dispatch öffnen">
+    Öffne Career-Meine Flüge und klappe den Dispatch bei Bedarf auf.
+  </Step>
+  <Step title="Flug prüfen">
+    Prüfe Route und Flugzeug. Erzeuge oder prüfe bei Bedarf das OFP.
+  </Step>
+  <Step title="Flug starten">
+    Klicke auf **Flug starten**.
+  </Step>
+  <Step title="Tracking-Modus wählen">
+    Wähle **Online-Tracking** oder **Offline-Nachbesprechung**. FlyHub öffnet den Career-Aktiven Flug.
+  </Step>
+</Steps>
 
 Hat das Dispatch-Flugzeug gespeicherte SimBrief-Profile für Zellen, fragt FlyHub beim Erzeugen des OFP im Career-Aktiven Flug, ob Standard oder ein gespeichertes Profil genutzt werden soll. Siehe [SimBrief-Zellenprofile](/de/simbrief-custom-profiles).
 
@@ -75,7 +92,9 @@ Sie kann zeigen:
 - Tracking-Steuerung.
 - Offline-Missionsfeld bei der Offline-Nachbesprechung.
 
+<Info>
 Ist der Flug mit **Prüfkapitän an Bord** markiert, ist es dein Liniencheck. Der Flug muss mehr als 9,0/10 erreichen, damit er abgenommen wird.
+</Info>
 
 Career-Flüge nutzen die gemeinsamen Tracking-Systeme von FlyHub:
 
@@ -110,7 +129,9 @@ Erfasse während des Flugs die nötigen Check-ins:
 - Landung.
 - Geparkt.
 
+<Note>
 Nutze UTC-Zeiten. Pflicht-Checkpoints können die Pünktlichkeit beeinflussen.
+</Note>
 
 Nachdem **Geparkt** erfasst wurde, öffne die Nachbesprechung, trage die Endergebnisse ein und sende sie ab.
 
@@ -150,3 +171,20 @@ Die Ergebnisse von Career-Flügen findest du unter:
 - Zu weit vom Startflughafen entfernt starten.
 - In der Offline-Nachbesprechung Ortszeit statt UTC verwenden.
 - Einen Dispatch abbrechen, ohne die Strafe zu prüfen.
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Karriere-Kalender" icon="calendar-days" href="/de/career-calendar">
+    Plane Einsätze und sperre deinen Dienstplan.
+  </Card>
+  <Card title="Karriere-Dispatch" icon="route" href="/de/career-dispatch">
+    Erstelle und reiche die Arbeit ein, die in Meine Flüge landet.
+  </Card>
+  <Card title="Career-Wertungseffekte" icon="star" href="/de/career-scoring-effects">
+    Was deine Wertung mit Gehalt, Reputation und Checks macht.
+  </Card>
+  <Card title="Tracking-Methoden" icon="radio-tower" href="/de/tracking-methods">
+    Online-Tracking oder Offline-Nachbesprechung.
+  </Card>
+</CardGroup>

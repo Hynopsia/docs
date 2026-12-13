@@ -1,17 +1,25 @@
 ---
 title: Financeiro da companhia
 description: Confira a posição de caixa, os resultados mensais, os voos pagos, os custos fixos, o ponto de equilíbrio e o histórico de transações de uma companhia aérea virtual.
+icon: "landmark"
+sidebarTitle: "Financeiro"
 ---
-
-# Gerenciar companhia: Financeiro
 
 **Financeiro** é uma visão somente leitura do caixa da sua companhia, dos resultados dos voos, dos compromissos recorrentes, das previsões e do histórico de transações. Ele não oferece controles para pagamentos manuais, ajustes ou edições de acertos.
 
 ## Abrir Financeiro
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil dela e selecione **Gerenciar companhia**.
-3. Selecione **Financeiro**.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra o perfil dela e selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra o Financeiro">
+    Selecione **Financeiro**.
+  </Step>
+</Steps>
 
 O Financeiro está disponível para membros ativos da companhia ou do grupo com acesso financeiro. Proprietários, gerentes e equipe financeira normalmente têm acesso. Operações, Frota, Horários, Pilotos, Rede, Despacho e funções apenas de piloto não recebem acesso financeiro por padrão.
 
@@ -31,7 +39,9 @@ A visão geral também mostra:
 - **Caixa dura**, **Custos fixos por dia**, **Ponto de equilíbrio** e a **Previsão de caixa** no painel lateral;
 - aquilo que a companhia paga: aeronaves arrendadas, estações de aeroporto, horários, programas e contratos de arrendamento.
 
+<Note>
 As previsões assumem que os últimos 30 dias de voo e os custos fixos de hoje permanecem os mesmos. São estimativas de planejamento, não receitas garantidas.
+</Note>
 
 ### Números compartilhados com Programas
 
@@ -60,7 +70,9 @@ Em **Ponto de equilíbrio**, o Financeiro indica o que fazer em seguida: quantos
 
 Os custos fixos são arrendamentos de aeronaves, estações e hubs de aeroporto, taxas de horários e taxas de programas. Não há custos de pessoal. O Financeiro mostra o valor realmente cobrado, já com os descontos de standby, e, quando algo está em standby, também mostra quanto o standby economiza e o preço cheio.
 
+<Warning>
 Eles são cobrados do caixa da companhia todas as noites às **00:10 UTC**, mesmo quando o saldo já está abaixo de zero. Um horário só é cobrado nos dias de operação UTC dele. Quando as taxas de arrendamento ou de estações de aeroporto ainda vão ser cobradas, a página mostra uma estimativa ao preço cheio.
+</Warning>
 
 Tudo o que fica parado por 14 dias ou mais paga menos até voar de novo: horários e estações de aeroporto pagam 25% (nunca o aeroporto base), e aeronaves arrendadas pagam 40%. Estações de aeroporto com menos de 3 voos de entrada ou saída em 30 dias pagam 50%. Elas ainda podem ser voadas. Veja [Preços de standby](/pt-BR/virtual-airlines/manage-programs).
 
@@ -101,4 +113,11 @@ Se a página continuar falhando, recarregue a área de gestão e siga a instruç
 
 O Financeiro responde para onde foi o dinheiro da companhia; ele não decide se uma rota é atraente para você. Compare o líquido dos voos com os custos fixos por dia (arrendamentos, estações de aeroporto, taxas de horários, taxas de programas), as aberturas de rotas e a reserva de 30 dias. Um voo lucrativo ainda pode estar dentro de uma companhia que perde caixa no total, quando os compromissos fixos são grandes demais.
 
-Leia [Economia e precificação de passagens das Companhias Aéreas Virtuais](/pt-BR/virtual-airlines/economy-and-pricing) antes de interpretar um acerto e [Do Despacho ao Acerto](/pt-BR/virtual-airlines/flight-lifecycle) para entender por que a carga e a pontuação finais reconhecidas podem ser diferentes da cotação inicial do Despacho.
+<CardGroup cols={2}>
+  <Card title="Economia e preço das passagens em companhias aéreas virtuais" icon="coins" href="/pt-BR/virtual-airlines/economy-and-pricing">
+    Leia antes de interpretar uma liquidação.
+  </Card>
+  <Card title="Do despacho à liquidação" icon="route" href="/pt-BR/virtual-airlines/flight-lifecycle">
+    Por que a carga reconhecida final e a pontuação podem diferir da primeira cotação do Despacho.
+  </Card>
+</CardGroup>

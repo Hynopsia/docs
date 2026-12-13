@@ -1,6 +1,8 @@
 ---
 title: "Desktop-App installieren"
 description: "Installiere FlyHub Desktop für Simulator-Telemetrie, Overlay-Unterstützung und Flugwiederherstellung."
+icon: "monitor-down"
+sidebarTitle: "Desktop-App installieren"
 ---
 
 FlyHub Desktop ist die empfohlene Begleit-App für PC-Piloten. Sie läuft neben deinem Simulator und übernimmt Telemetrie, das Tracking aktiver Flüge, Overlay-Hinweise und Wiederherstellungs-Snapshots.
@@ -10,22 +12,34 @@ FlyHub Desktop ist die empfohlene Begleit-App für PC-Piloten. Sie läuft neben 
 Installiere FlyHub Desktop, wenn du Folgendes nutzt:
 
 - Microsoft Flight Simulator 2020 oder 2024 auf dem PC.
+- Prepar3D auf dem PC.
 - X-Plane 12 auf dem PC.
 - Das Overlay im Simulator.
 - Automatisches Flugtracking.
 - Absturz-Wiederherstellung für aktive Flüge.
 
+<Info>
 Konsolen-Piloten können FlyHub ohne Desktop-Telemetrie nutzen, indem sie Flüge manuell abschließen.
+</Info>
 
 ## Wo du sie herunterlädst
 
 Lade FlyHub Desktop über dein FlyHub-Konto herunter.
 
-1. Gehe zu [flyhub.app](https://flyhub.app).
-2. Melde dich bei deinem FlyHub-Konto an.
-3. Öffne das Dashboard.
-4. Lade FlyHub Desktop über das Dashboard herunter.
-5. Installiere es auf demselben PC, auf dem du deinen Simulator nutzt.
+<Steps>
+  <Step title="flyhub.app öffnen">
+    Öffne [flyhub.app](https://flyhub.app).
+  </Step>
+  <Step title="Anmelden">
+    Melde dich bei deinem FlyHub-Konto an.
+  </Step>
+  <Step title="Dashboard öffnen">
+    Öffne das Dashboard und lade FlyHub Desktop dort herunter.
+  </Step>
+  <Step title="Installieren">
+    Installiere es auf demselben PC, auf dem du deinen Simulator nutzt.
+  </Step>
+</Steps>
 
 Du kannst FlyHub auch über Flightsim.to herunterladen:
 
@@ -45,22 +59,42 @@ Wenn ein Update verfügbar ist, lädt die App es herunter und wendet es für dic
 
 Microsoft Flight Simulator verbindet sich über SimConnect. Ein separates Simulator-Plugin ist nicht nötig.
 
-1. Starte Microsoft Flight Simulator.
-2. Öffne FlyHub Desktop.
-3. Buche und starte einen Flug in FlyHub.
-4. Spawne am Abflughafen.
-5. Lass FlyHub während des Fluges geöffnet.
+<Steps>
+  <Step title="Simulator starten">
+    Starte Microsoft Flight Simulator.
+  </Step>
+  <Step title="FlyHub Desktop öffnen">
+    Öffne FlyHub Desktop.
+  </Step>
+  <Step title="Flug buchen und starten">
+    Buche und starte einen Flug in FlyHub.
+  </Step>
+  <Step title="Am Abflughafen spawnen">
+    Spawne am Abflughafen.
+  </Step>
+  <Step title="FlyHub geöffnet lassen">
+    Lass FlyHub während des Fluges geöffnet.
+  </Step>
+</Steps>
 
 ## X-Plane
 
 X-Plane benötigt das FlyHub-Plugin.
 
-1. Öffne FlyHub Desktop.
-2. Gehe zu Einstellungen.
-3. Finde den Bereich X-Plane-Plugin.
-4. Wähle deinen X-Plane-Ordner.
-5. Installiere oder aktualisiere das Plugin.
-6. Starte X-Plane neu.
+<Steps>
+  <Step title="Einstellungen öffnen">
+    Öffne FlyHub Desktop und gehe zu Einstellungen.
+  </Step>
+  <Step title="Bereich X-Plane-Plugin finden">
+    Finde den Bereich X-Plane-Plugin und wähle deinen X-Plane-Ordner.
+  </Step>
+  <Step title="Plugin installieren">
+    Installiere oder aktualisiere das Plugin.
+  </Step>
+  <Step title="X-Plane neu starten">
+    Starte X-Plane neu.
+  </Step>
+</Steps>
 
 Die vollständige Anleitung zu Einrichtung und Fehlerbehebung findest du unter [X-Plane-Plugin](/de/x-plane-plugin).
 
@@ -70,4 +104,26 @@ Die Desktop-App kann während des Fluges ein Overlay anzeigen. Das Overlay kann 
 
 ## Wiederherstellungs-Snapshots
 
+<Warning>
 Wenn dein Simulator während eines Online-Fluges abstürzt, bietet FlyHub die Wiederherstellung eventuell für eine begrenzte Zeit an. Öffne FlyHub schnell erneut und suche auf dem Dashboard oder in Meine Flüge nach Flug wiederherstellen.
+</Warning>
+
+Den kompletten Ablauf der Wiederherstellung findest du unter [Wiederherstellungs-Assistent](/de/recovery-wizard).
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Tracking-Methoden" icon="radio-tower" href="/de/tracking-methods">
+    Wähle zwischen Online-Telemetrie und manuellem Tracking.
+  </Card>
+  <Card title="MSFS einrichten" icon="monitor" href="/de/msfs-setup">
+    Verbinde FlyHub Desktop mit Microsoft Flight Simulator.
+  </Card>
+  <Card title="X-Plane-Plugin" icon="plug" href="/de/x-plane-plugin">
+    Installiere das X-Plane-Plugin und behebe Probleme.
+  </Card>
+  <Card title="Dein erster Flug" icon="rocket" href="/de/getting-started">
+    Buche und fliege deinen ersten FlyHub-Flug.
+  </Card>
+</CardGroup>
+

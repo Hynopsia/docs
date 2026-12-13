@@ -1,11 +1,15 @@
 ---
 title: "Plugin X-Plane"
 description: "Installez, mettez à jour et dépannez le plugin de télémétrie FlyHub pour X-Plane 12."
+icon: "puzzle"
+sidebarTitle: "Plugin X-Plane"
 ---
 
 X-Plane a besoin du plugin de télémétrie FlyHub pour le suivi en ligne.
 
+<Note>
 Microsoft Flight Simulator n’a pas besoin de ce plugin. MSFS utilise SimConnect.
+</Note>
 
 <Frame>
   ![Configuration du plugin](/images/plugin-config.png)
@@ -19,16 +23,24 @@ Sans le plugin, FlyHub ne peut pas effectuer le suivi télémétrique en ligne c
 
 ## Installer le plugin
 
-1. Ouvrez FlyHub Desktop.
-2. Allez dans Paramètres.
-3. Sélectionnez Simulateur.
-4. Repérez Plugin X-Plane 12.
-5. Cliquez sur Sélectionner X-Plane.
-6. Choisissez le dossier racine de X-Plane.
-7. Cliquez sur Installer.
-8. Redémarrez X-Plane.
+<Steps>
+  <Step title="Ouvrez les paramètres Simulateur">
+    Ouvrez FlyHub Desktop, allez dans Paramètres et sélectionnez Simulateur.
+  </Step>
+  <Step title="Sélectionnez votre dossier X-Plane">
+    Repérez Plugin X-Plane 12, cliquez sur Sélectionner X-Plane et choisissez le dossier racine de X-Plane.
 
-Choisissez le dossier principal de X-Plane. Il doit contenir l’exécutable de X-Plane ou le dossier `Resources`.
+    <Tip>
+    Choisissez le dossier principal de X-Plane. Il doit contenir l’exécutable de X-Plane ou le dossier `Resources`.
+    </Tip>
+  </Step>
+  <Step title="Installez">
+    Cliquez sur Installer.
+  </Step>
+  <Step title="Redémarrez X-Plane">
+    Redémarrez X-Plane.
+  </Step>
+</Steps>
 
 ## Mettre à jour le plugin
 
@@ -36,13 +48,21 @@ FlyHub vérifie la version installée du plugin lorsque votre chemin X-Plane est
 
 Si une mise à jour est disponible :
 
-1. Ouvrez Paramètres.
-2. Sélectionnez Simulateur.
-3. Repérez Plugin X-Plane 12.
-4. Cliquez sur Mettre à jour.
-5. Redémarrez X-Plane.
+<Steps>
+  <Step title="Ouvrez les paramètres Simulateur">
+    Ouvrez Paramètres et sélectionnez Simulateur.
+  </Step>
+  <Step title="Mettez à jour">
+    Repérez Plugin X-Plane 12 et cliquez sur Mettre à jour.
+  </Step>
+  <Step title="Redémarrez X-Plane">
+    Redémarrez X-Plane.
+  </Step>
+</Steps>
 
+<Warning>
 Redémarrer X-Plane est nécessaire, car le simulateur charge les plugins au démarrage.
+</Warning>
 
 ## Vérifier manuellement les mises à jour
 
@@ -54,23 +74,37 @@ Utilisez-le pour vérifier si votre plugin installé est à jour.
 
 Utilisez Modifier le chemin si vous avez déplacé X-Plane ou sélectionné le mauvais dossier.
 
-1. Ouvrez Paramètres.
-2. Sélectionnez Simulateur.
-3. Cliquez sur Modifier le chemin.
-4. Sélectionnez le bon dossier racine de X-Plane.
-5. Installez ou mettez à jour à nouveau le plugin si nécessaire.
+<Steps>
+  <Step title="Ouvrez les paramètres Simulateur">
+    Ouvrez Paramètres et sélectionnez Simulateur.
+  </Step>
+  <Step title="Modifiez le chemin">
+    Cliquez sur Modifier le chemin et sélectionnez le bon dossier racine de X-Plane.
+  </Step>
+  <Step title="Réinstallez si nécessaire">
+    Installez ou mettez à jour à nouveau le plugin si nécessaire.
+  </Step>
+</Steps>
 
 ## Vérifier le plugin dans X-Plane
 
-1. Démarrez X-Plane.
-2. Ouvrez le menu Plugins de X-Plane.
-3. Ouvrez Plugin Admin.
-4. Recherchez FlyHub Telemetry.
+<Steps>
+  <Step title="Démarrez X-Plane">
+    Démarrez X-Plane.
+  </Step>
+  <Step title="Ouvrez Plugin Admin">
+    Ouvrez le menu Plugins de X-Plane, puis Plugin Admin.
+  </Step>
+  <Step title="Trouvez FlyHub Telemetry">
+    Recherchez FlyHub Telemetry.
+  </Step>
+</Steps>
 
 S’il apparaît et est activé, FlyHub devrait pouvoir utiliser la télémétrie de X-Plane.
 
 ## Si l’installation échoue
 
+<Check>
 Essayez ces solutions :
 
 - Fermez X-Plane avant d’installer ou de mettre à jour le plugin.
@@ -78,6 +112,7 @@ Essayez ces solutions :
 - Si X-Plane est installé dans Program Files, lancez FlyHub Desktop en tant qu’administrateur.
 - Vérifiez que le dossier de X-Plane est accessible en écriture.
 - Réessayez l’installation.
+</Check>
 
 ## Si FlyHub indique que le plugin est absent
 
@@ -88,17 +123,38 @@ Essayez ces solutions :
 
 ## Si FlyHub indique qu’une mise à jour est nécessaire
 
-1. Allez dans Paramètres \> Simulateur.
+1. Allez dans Paramètres > Simulateur.
 2. Cliquez sur Mettre à jour dans la section Plugin X-Plane 12.
 3. Redémarrez X-Plane.
 4. Relancez votre vol FlyHub.
 
+<Warning>
 FlyHub peut bloquer le suivi en ligne de X-Plane lorsque le plugin est absent ou obsolète. Cela protège le vol contre une télémétrie incomplète.
+</Warning>
 
 ## Remarque sur le pare-feu
 
+<Tip>
 Le plugin communique localement avec FlyHub Desktop. Si la télémétrie n’apparaît pas, vérifiez que le pare-feu Windows ou votre antivirus ne bloque pas X-Plane ni FlyHub Desktop.
+</Tip>
 
 ## Utiliser X-Plane sur un autre PC
 
 Le plugin peut aussi envoyer la télémétrie vers FlyHub Desktop installé sur un autre PC. Consultez [Configuration en réseau](/fr/networked-setup).
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Suivi en ligne" icon="radio-tower" href="/fr/online-tracking">
+    Le fonctionnement du suivi télémétrique en direct.
+  </Card>
+  <Card title="Paramètres du simulateur" icon="joystick" href="/fr/settings-simulator">
+    Tous les outils simulateur de l'application dans un seul onglet.
+  </Card>
+  <Card title="Scanner de scènerie" icon="scan-search" href="/fr/scenery-scanner">
+    Analysez vos scènes X-Plane installées.
+  </Card>
+  <Card title="Configuration en réseau" icon="network" href="/fr/networked-setup">
+    Utilisez X-Plane et FlyHub Desktop sur des PC différents.
+  </Card>
+</CardGroup>

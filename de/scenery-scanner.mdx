@@ -1,6 +1,8 @@
 ---
 title: "Scenery Scanner"
 description: "Scanne installierte Simulator-Szenerien und füge verschlüsselte oder fehlende Flughäfen manuell hinzu."
+icon: "scan-search"
+sidebarTitle: "Scenery Scanner"
 ---
 
 Der Scenery Scanner scannt deine installierten Simulator-Szenerie-Pakete und zeigt sie auf einer Weltkarte.
@@ -13,18 +15,28 @@ Er unterstützt Microsoft Flight Simulator 2020, Microsoft Flight Simulator 2024
   ![Scenery Scanner 1](/images/scenery-scanner-1.png)
 </Frame>
 
-1. Öffne FlyHub Desktop.
-2. Gehe zu Einstellungen.
-3. Wähle Simulator.
-4. Suche den Scenery Scanner.
-5. Klicke auf Öffnen.
+<Steps>
+  <Step title="Simulator-Einstellungen öffnen">
+    Öffne FlyHub Desktop, gehe zu Einstellungen und wähle Simulator.
+  </Step>
+  <Step title="Scanner öffnen">
+    Suche den Scenery Scanner und klicke auf Öffnen.
+  </Step>
+</Steps>
 
 ## Szenerien scannen
 
-1. Öffne den Scenery Scanner.
-2. Klicke auf Szenerien scannen.
-3. Warte, bis FlyHub die unterstützten Simulatoren gescannt hat.
-4. Prüfe die Karte und die Ergebniszahlen.
+<Steps>
+  <Step title="Scan starten">
+    Öffne den Scenery Scanner und klicke auf Szenerien scannen.
+  </Step>
+  <Step title="Warten">
+    Warte, bis FlyHub die unterstützten Simulatoren gescannt hat.
+  </Step>
+  <Step title="Ergebnisse prüfen">
+    Prüfe die Karte und die Ergebniszahlen.
+  </Step>
+</Steps>
 
 Nach dem Scannen kann FlyHub Szenerie-Pakete nach Simulator anzeigen. Du kannst die Karte nach Alle, MSFS 2020, MSFS 2024, X-Plane 12 oder Manuell filtern.
 
@@ -36,25 +48,40 @@ Nach dem Scannen kann FlyHub Szenerie-Pakete nach Simulator anzeigen. Du kannst 
 
 Manche Microsoft-Flight-Simulator-Szenerien lassen sich nicht wie normale Szenerien scannen.
 
+<Info>
 Szenerien aus dem Marketplace und manche Standard-Szenerie-Pakete können verschlüsselt sein. Ist ein Paket verschlüsselt, kann FlyHub seine Dateien nicht direkt lesen. Das ist normal und bedeutet nicht, dass die Szenerie defekt ist.
+</Info>
 
 Kann FlyHub einen Flughafen nicht scannen, weil er verschlüsselt oder versteckt ist, füge ihn manuell über seinen ICAO-Code hinzu.
 
 ## Manuellen Flughafen hinzufügen
 
-1. Öffne den Scenery Scanner.
-2. Klicke auf Hinzufügen.
-3. Gib den vierstelligen ICAO-Code ein, zum Beispiel `KJFK` oder `EGLL`.
-4. Klicke auf Flughafen hinzufügen.
+<Steps>
+  <Step title="Auf Hinzufügen klicken">
+    Öffne den Scenery Scanner und klicke auf Hinzufügen.
+  </Step>
+  <Step title="ICAO-Code eingeben">
+    Gib den vierstelligen ICAO-Code ein, zum Beispiel `KJFK` oder `EGLL`.
+  </Step>
+  <Step title="Flughafen hinzufügen">
+    Klicke auf Flughafen hinzufügen.
+  </Step>
+</Steps>
 
+<Note>
 FlyHub speichert manuelle Einträge auf deinem Computer. Sie bleiben verfügbar, nachdem du die App geschlossen und wieder geöffnet hast.
+</Note>
 
 ## Manuellen Flughafen entfernen
 
-1. Öffne den Scenery Scanner.
-2. Klicke auf Hinzufügen, um die manuellen Einträge anzuzeigen.
-3. Finde den Flughafen-Chip.
-4. Klicke auf das X am Chip.
+<Steps>
+  <Step title="Manuelle Einträge anzeigen">
+    Öffne den Scenery Scanner und klicke auf Hinzufügen, um die manuellen Einträge anzuzeigen.
+  </Step>
+  <Step title="Flughafen entfernen">
+    Finde den Flughafen-Chip und klicke auf das X am Chip.
+  </Step>
+</Steps>
 
 ## Eigene Simulator-Pfade hinzufügen
 
@@ -64,12 +91,20 @@ FlyHub speichert manuelle Einträge auf deinem Computer. Sie bleiben verfügbar,
 
 Nutze eigene Pfade, wenn dein Simulator in einem nicht standardmäßigen Ordner installiert ist oder FlyHub ihn nicht automatisch gefunden hat.
 
-1. Öffne den Scenery Scanner.
-2. Klicke auf Pfade.
-3. Wähle den Simulatortyp.
-4. Klicke auf Durchsuchen.
-5. Wähle den Ordner.
-6. Führe Szenerien scannen erneut aus.
+<Steps>
+  <Step title="Pfade öffnen">
+    Öffne den Scenery Scanner und klicke auf Pfade.
+  </Step>
+  <Step title="Simulator wählen">
+    Wähle den Simulatortyp.
+  </Step>
+  <Step title="Ordner auswählen">
+    Klicke auf Durchsuchen und wähle den Ordner.
+  </Step>
+  <Step title="Erneut scannen">
+    Führe Szenerien scannen erneut aus.
+  </Step>
+</Steps>
 
 ## Welchen Ordner soll ich wählen?
 
@@ -79,18 +114,28 @@ Nutze eigene Pfade, wenn dein Simulator in einem nicht standardmäßigen Ordner 
 | MSFS 2024 | Der Packages-Ordner, der Community und Official enthält. |
 | X-Plane 12 | Der Hauptordner von X-Plane. |
 
+<Warning>
 Wähle bei X-Plane den Hauptordner von X-Plane und nicht nur `Custom Scenery`.
+</Warning>
 
 ## Eigenen Pfad entfernen
 
-1. Öffne den Scenery Scanner.
-2. Klicke auf Pfade.
-3. Finde den gespeicherten Pfad.
-4. Klicke auf das Löschsymbol daneben.
-5. Scanne bei Bedarf erneut.
+<Steps>
+  <Step title="Pfade öffnen">
+    Öffne den Scenery Scanner und klicke auf Pfade.
+  </Step>
+  <Step title="Pfad löschen">
+    Finde den gespeicherten Pfad und klicke auf das Löschsymbol daneben.
+  </Step>
+  <Step title="Bei Bedarf neu scannen">
+    Scanne bei Bedarf erneut.
+  </Step>
+</Steps>
 
 ## Scan-Ergebnisse
 
 Die Karte zeigt Szenerie-Pakete, die FlyHub erkennen und bekannten Flughäfen zuordnen konnte.
 
+<Note>
 Erscheint ein Paket im Scan, aber nicht auf der Karte, konnte FlyHub es möglicherweise keiner gültigen Flughafenkoordinate zuordnen.
+</Note>

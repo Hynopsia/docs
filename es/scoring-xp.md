@@ -1,6 +1,8 @@
 ---
 title: Puntuación y XP
 description: Aprende cómo FlyHub puntúa los vuelos, aplica penalizaciones, otorga XP y clasifica a los pilotos en los modos de seguimiento en línea y sin conexión.
+icon: "star"
+sidebarTitle: "Puntuación y XP"
 ---
 
 FlyHub usa la puntuación para medir qué tan seguro y realista fue un vuelo.
@@ -113,23 +115,26 @@ En la comunidad de simulación, un aterrizaje "butter" (una toma tan suave que c
 
 ### Qué sale mal con un aterrizaje Butter
 
-1. **Gastas pista mientras flotas**
-   Una toma muy suave normalmente significa que mantienes el flare y la aeronave flota justo sobre la pista. A velocidades típicas de aproximación de un avión comercial, recorres unos 70 m (230 ft) cada segundo. Unos pocos segundos de flotación pueden llevar la toma cientos de metros más allá de la zona de toma. Las distancias de aterrizaje publicadas asumen un flare y una toma normales, así que cada metro que flotas sale de tu margen de seguridad. Las salidas de pista y los excesos de carrera están entre los tipos de accidentes de aviones comerciales más comunes, y los aterrizajes largos y flotados son una causa bien conocida.
-
-2. **La aeronave tarda en "saber" que ha aterrizado**
-   Los spoilers de tierra, los frenos automáticos y el empuje inverso dependen de que la aeronave detecte que está en tierra (sensores de peso sobre las ruedas y aceleración de las ruedas). Una toma apenas perceptible puede retrasar esa detección. Hasta que se desplieguen los spoilers, las alas siguen generando sustentación, así que las ruedas soportan menos peso, la frenada es más débil y la aeronave tiene más probabilidades de deslizarse o rebotar.
-
-3. **Menos agarre en pistas mojadas o contaminadas**
-   En una pista mojada, una toma positiva empuja los neumáticos a través de la película de agua para que agarren el pavimento. Una toma suave deja que los neumáticos floten sobre el agua, lo que aumenta el riesgo de hidroplaneo. Los manuales de entrenamiento de los fabricantes de aeronaves recomiendan específicamente una toma firme en pistas mojadas y contaminadas.
-
-4. **Peor control con viento cruzado y ráfagas**
-   Flotar con viento cruzado da más tiempo al viento para empujar la aeronave lateralmente o desviarla de la línea central. Poner las ruedas firmemente en el suelo permite que los neumáticos y la dirección de la rueda de morro asuman el control direccional.
-
-5. **Mayor riesgo de golpe de cola y rebotes**
-   Alargar el flare significa levantar más el morro mientras la velocidad se pierde. Eso aumenta el riesgo de un golpe de cola, y una toma tardía y suave con las alas todavía sustentando a menudo se convierte en un rebote.
-
-6. **Una toma firme no es una toma dura**
-   Los aviones comerciales están diseñados para soportar tomas positivas normales en cada vuelo. Una toma firme está muy dentro de los límites de diseño de la aeronave y no la daña. Las inspecciones estructurales solo entran en juego con impactos mucho mayores, que FlyHub puntúa en las bandas Severa y Estructural.
+<AccordionGroup>
+  <Accordion title="Consumes pista mientras flotas">
+    Una toma muy suave normalmente significa que mantienes el flare y la aeronave flota justo sobre la pista. A velocidades típicas de aproximación de un avión comercial, recorres unos 70 m (230 ft) cada segundo. Unos pocos segundos de flotación pueden llevar la toma cientos de metros más allá de la zona de toma. Las distancias de aterrizaje publicadas asumen un flare y una toma normales, así que cada metro que flotas sale de tu margen de seguridad. Las salidas de pista y los excesos de carrera están entre los tipos de accidentes de aviones comerciales más comunes, y los aterrizajes largos y flotados son una causa bien conocida.
+  </Accordion>
+  <Accordion title='La aeronave tarda en "saber" que aterrizó'>
+    Los spoilers de tierra, los frenos automáticos y el empuje inverso dependen de que la aeronave detecte que está en tierra (sensores de peso sobre las ruedas y aceleración de las ruedas). Una toma apenas perceptible puede retrasar esa detección. Hasta que se desplieguen los spoilers, las alas siguen generando sustentación, así que las ruedas soportan menos peso, la frenada es más débil y la aeronave tiene más probabilidades de deslizarse o rebotar.
+  </Accordion>
+  <Accordion title="Menos agarre en pistas mojadas o contaminadas">
+    En una pista mojada, una toma positiva empuja los neumáticos a través de la película de agua para que agarren el pavimento. Una toma suave deja que los neumáticos floten sobre el agua, lo que aumenta el riesgo de hidroplaneo. Los manuales de entrenamiento de los fabricantes de aeronaves recomiendan específicamente una toma firme en pistas mojadas y contaminadas.
+  </Accordion>
+  <Accordion title="Peor control con viento cruzado y ráfagas">
+    Flotar con viento cruzado da más tiempo al viento para empujar la aeronave lateralmente o desviarla de la línea central. Poner las ruedas firmemente en el suelo permite que los neumáticos y la dirección de la rueda de morro asuman el control direccional.
+  </Accordion>
+  <Accordion title="Más riesgo de tailstrike y de rebotes">
+    Alargar el flare significa levantar más el morro mientras la velocidad se pierde. Eso aumenta el riesgo de un golpe de cola, y una toma tardía y suave con las alas todavía sustentando a menudo se convierte en un rebote.
+  </Accordion>
+  <Accordion title="Un aterrizaje firme no es un aterrizaje duro">
+    Los aviones comerciales están diseñados para soportar tomas positivas normales en cada vuelo. Una toma firme está muy dentro de los límites de diseño de la aeronave y no la daña. Las inspecciones estructurales solo entran en juego con impactos mucho mayores, que FlyHub puntúa en las bandas Severa y Estructural.
+  </Accordion>
+</AccordionGroup>
 
 Los pasajeros sí disfrutan de un aterrizaje suave, y FlyHub no castiga las tomas suaves pero positivas: todo lo que va de 1.05 G a 1.40 G obtiene un 10 completo. Lo que no premia es perseguir el número más suave posible a costa de la pista, la frenada y el control.
 
@@ -143,10 +148,12 @@ Los pasajeros sí disfrutan de un aterrizaje suave, y FlyHub no castiga las toma
 
 ### Cómo aterrizar en el rango objetivo
 
+<Tip>
 - Vuela una aproximación estable y apunta a los marcadores de la zona de toma, no a la toma más suave.
 - Usa el flare para detener el descenso, no para evitar que la aeronave toque la pista. Una vez fijada la actitud, deja que la aeronave se asiente en la pista.
 - No mantengas la aeronave fuera de la pista para perder los últimos pies por minuto.
 - En pistas mojadas, pistas cortas o con viento cruzado y ráfagas, planifica una toma deliberadamente firme.
+</Tip>
 
 ## Puntuación de pista
 
@@ -187,7 +194,11 @@ Estas revisiones están pensadas para detectar un uso inseguro de la pista, no p
 
 Cuando FlyHub puede hacer coincidir el título de la aeronave del simulador con un perfil de aeronave publicado, aplica los límites de esa aeronave. Esto hace que las revisiones sean más realistas que usar un único límite genérico para todos los aviones.
 
-La coincidencia de la aeronave usa la información que reporta el simulador. Si FlyHub no puede hacer coincidir la aeronave con certeza, estas revisiones adicionales por aeronave se omiten. Tu vuelo no recibe penalización por un límite que FlyHub no puede verificar.
+La identificación de la aeronave usa la información de aeronave que informa el simulador.
+
+<Note>
+Si FlyHub no puede identificar la aeronave con seguridad, se omiten estos controles adicionales específicos de la aeronave. Tu vuelo no se penaliza por un límite que FlyHub no puede verificar.
+</Note>
 
 ### Configuración de flaps
 
@@ -250,7 +261,9 @@ FlyHub solo puede aplicar penalizaciones basadas en el OFP cuando los datos nece
 
 El OFP puede estar en kilogramos o en libras. FlyHub convierte los valores del OFP para que coincidan con la telemetría del simulador antes de compararlos.
 
+<Note>
 Si a FlyHub le falta un campo requerido del OFP, las unidades del OFP no están claras o la muestra de telemetría no está disponible, FlyHub omite esa penalización específica en lugar de adivinar.
+</Note>
 
 Las revisiones basadas en el OFP incluyen:
 
@@ -339,7 +352,9 @@ FlyHub busca el valor del OFP en este orden:
 2. Combustible planificado de despegue.
 3. Combustible planificado en plataforma menos combustible de rodaje.
 
+<Note>
 La penalización es por cargar de menos. FlyHub no penaliza a un piloto por cargar más que el combustible mínimo o planificado de despegue.
+</Note>
 
 El informe del vuelo puede mostrar:
 
@@ -374,7 +389,9 @@ Landing fuel: 700 kg
 Result: insufficient fuel reserves
 ```
 
+<Warning>
 Las reservas de combustible insuficientes se tratan como un problema grave de gestión de combustible. Cuando aplica, descuenta 2.00 puntos de la puntuación del vuelo.
+</Warning>
 
 El informe del vuelo puede mostrar:
 
@@ -438,7 +455,8 @@ La penalización por puntualidad en la salida tiene un máximo de 2.50 puntos.
 
 Ejemplo:
 
-```text
+<CodeGroup>
+```text A tiempo
 Planned OUT: 1930Z
 Actual departure: 1944Z
 Deviation: 14 minutes
@@ -446,7 +464,7 @@ Scored minutes: 0 minutes
 Penalty: 0.00 points
 ```
 
-```text
+```text Tarde
 Planned OUT: 1930Z
 Actual departure: 1946Z
 Late departure: 16 minutes
@@ -454,13 +472,14 @@ Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
 
-```text
+```text Temprano
 Planned OUT: 1930Z
 Actual departure: 1914Z
 Early departure: 16 minutes
 Scored minutes: 1 minute
 Penalty: 0.05 points
 ```
+</CodeGroup>
 
 El informe del vuelo puede mostrar:
 
@@ -472,7 +491,9 @@ El informe del vuelo puede mostrar:
 - Penalización por minuto.
 - Penalización máxima por puntualidad en la salida.
 
+<Info>
 Esta penalización es solo del Modo Carrera. No se aplica al seguimiento normal de Vuelo Libre.
+</Info>
 
 ### Marcadores de eventos operacionales
 
@@ -556,7 +577,9 @@ Las penalizaciones por rebote dependen de cuántos rebotes se detectaron y de la
 
 ## Detección de accidentes
 
+<Warning>
 La detección de accidentes fuerza la puntuación del vuelo y el XP a 0.
+</Warning>
 
 FlyHub puede tratar un vuelo como accidente cuando el aterrizaje o los datos del vuelo muestran un comportamiento inseguro grave, como:
 
@@ -599,7 +622,9 @@ La penalización por línea central se calcula solo más allá de la tolerancia 
 
 En el informe del vuelo, un banner de condiciones indica con palabras sencillas lo que hizo más difícil el aterrizaje, como viento cruzado, cizalladura o pista resbaladiza. Cuando se aplicó la indulgencia, dice **Puntuación más flexible** y muestra la tolerancia de línea central más amplia, la toma más firme permitida y los puntos ahorrados. Si tu aterrizaje fue limpio de todos modos, indica que no hizo falta ayuda. Los datos brutos de viento, superficie de pista y activadores están en **Datos técnicos**.
 
+<Note>
 Esto no borra el vuelo inseguro. Las salidas de pista, los excesos de carrera, los golpes de la aeronave, los accidentes y las infracciones de los límites de viento de la aeronave siguen evaluándose normalmente.
+</Note>
 
 ## Revisión de la puntuación en línea
 
@@ -663,7 +688,9 @@ Puede incluir:
 - Problemas operacionales.
 - Cualquier información de apoyo que pida el flujo del vuelo.
 
+<Warning>
 El informe debe coincidir con lo que realmente pasó. Ingresar un informe perfecto para cada vuelo no protegerá automáticamente la puntuación si los tiempos, los puntos de control o la plausibilidad de la ruta no tienen sentido.
+</Warning>
 
 ### Multiplicador de XP sin conexión
 
@@ -750,4 +777,23 @@ Estas son las razones más comunes por las que un vuelo puntúa más bajo de lo 
 - Omitir registros sin conexión.
 - Ingresar datos del informe sin conexión que no coinciden con la ruta o los tiempos.
 
+<Tip>
 La mejor forma de mejorar tu puntuación es volar el procedimiento completo de forma limpia: planifica el vuelo, usa el modo de seguimiento correcto, vuela estable, gestiona los sistemas de la aeronave, aterriza en la zona de toma, mantente en la pista y revisa el informe del vuelo después.
+</Tip>
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Tu perfil y bitácora" icon="book-open" href="/es/profile-logbook">
+    Abre un vuelo y revisa su informe.
+  </Card>
+  <Card title="Modo manual y sin conexión" icon="clipboard-check" href="/es/manual-mode">
+    Seguimiento sin conexión y check-ins paso a paso.
+  </Card>
+  <Card title="Clasificación" icon="trophy" href="/es/leaderboard">
+    Mira cómo se clasifican tu XP y tus puntuaciones.
+  </Card>
+  <Card title="OFP de SimBrief" icon="file-text" href="/es/simbrief-ofp-generation">
+    Genera el OFP que se usa para los controles de peso y combustible.
+  </Card>
+</CardGroup>

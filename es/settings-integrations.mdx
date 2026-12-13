@@ -1,6 +1,8 @@
 ---
 title: "Integraciones"
 description: "Conecta VATSIM, IVAO y Navigraph con FlyHub."
+icon: "plug"
+sidebarTitle: "Integraciones"
 ---
 
 <Frame>
@@ -9,7 +11,9 @@ description: "Conecta VATSIM, IVAO y Navigraph con FlyHub."
 
 La pestaña Integraciones conecta FlyHub con redes de vuelo y proveedores de datos de navegación.
 
+<Note>
 Después de cambiar tu ID de VATSIM o IVAO, haz clic en Guardar cambios.
+</Note>
 
 ## Integración con VATSIM
 
@@ -19,13 +23,21 @@ Cuando FlyHub detecta que volaste en línea en VATSIM con el CID correspondiente
 
 ### Agregar tu CID de VATSIM
 
-1. Abre Ajustes.
-2. Selecciona Integraciones.
-3. Busca CID de VATSIM.
-4. Escribe tu ID de cliente de VATSIM.
-5. Haz clic en Guardar cambios.
+<Steps>
+  <Step title="Abre Integraciones">
+    Abre Ajustes y selecciona Integraciones.
+  </Step>
+  <Step title="Introduce tu VATSIM Client ID">
+    Busca VATSIM CID y escribe tu VATSIM Client ID.
+  </Step>
+  <Step title="Guarda">
+    Haz clic en Guardar cambios.
+  </Step>
+</Steps>
 
+<Warning>
 Ingresa solo el ID numérico. No escribas tu indicativo de llamada.
+</Warning>
 
 ## Integración con IVAO
 
@@ -35,13 +47,21 @@ Cuando FlyHub detecta que volaste en línea en IVAO con el VID correspondiente, 
 
 ### Agregar tu VID de IVAO
 
-1. Abre Ajustes.
-2. Selecciona Integraciones.
-3. Busca VID de IVAO.
-4. Escribe tu ID virtual de IVAO.
-5. Haz clic en Guardar cambios.
+<Steps>
+  <Step title="Abre Integraciones">
+    Abre Ajustes y selecciona Integraciones.
+  </Step>
+  <Step title="Introduce tu IVAO Virtual ID">
+    Busca IVAO VID y escribe tu IVAO Virtual ID.
+  </Step>
+  <Step title="Guarda">
+    Haz clic en Guardar cambios.
+  </Step>
+</Steps>
 
+<Warning>
 Ingresa solo el ID numérico. No escribas tu indicativo de llamada.
+</Warning>
 
 ## Reglas de la bonificación de red
 
@@ -57,28 +77,44 @@ La vinculación actual de Navigraph puede mostrar el estado de la cuenta y los a
 
 ## Vincular Navigraph
 
-1. Abre Ajustes.
-2. Selecciona Integraciones.
-3. Busca Navigraph.
-4. Haz clic en Vincular.
-5. Haz clic en Abrir Navigraph.
-6. Inicia sesión en la página de Navigraph.
-7. Autoriza FlyHub.
-8. Vuelve a FlyHub y espera a que se actualice el estado.
+<Steps>
+  <Step title="Busca Navigraph">
+    Abre Ajustes, selecciona Integraciones y busca Navigraph.
+  </Step>
+  <Step title="Empieza a vincular">
+    Haz clic en Vincular y luego en Abrir Navigraph.
+  </Step>
+  <Step title="Inicia sesión y autoriza">
+    Inicia sesión en la página de Navigraph y autoriza a FlyHub.
+  </Step>
+  <Step title="Vuelve a FlyHub">
+    Vuelve a FlyHub y espera a que se actualice el estado.
+  </Step>
+</Steps>
 
+<Tip>
 Si el estado de la vinculación parece incorrecto, haz clic en el botón de actualizar en la sección de Navigraph.
+</Tip>
 
 ## Consejo para iniciar sesión
 
+<Tip>
 Si un inicio de sesión de Google, Apple, Microsoft u otro OAuth no funciona dentro de FlyHub Desktop, usa tu correo electrónico y contraseña de Navigraph.
 
 Esto es un problema de la ventana de inicio de sesión de Navigraph, no de la cuenta de FlyHub. El inicio de sesión con correo y contraseña debería seguir funcionando.
+</Tip>
 
 ## Desvincular Navigraph
 
-1. Abre Ajustes.
-2. Selecciona Integraciones.
-3. Busca Navigraph.
-4. Haz clic en Desvincular.
+<Steps>
+  <Step title="Busca Navigraph">
+    Abre Ajustes, selecciona Integraciones y busca Navigraph.
+  </Step>
+  <Step title="Desvincula">
+    Haz clic en Desvincular.
+  </Step>
+</Steps>
 
+<Warning>
 Después de desvincular, las funciones que dependen solo de Navigraph dejarán de funcionar hasta que vuelvas a vincularlo.
+</Warning>

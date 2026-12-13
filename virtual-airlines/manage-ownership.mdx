@@ -1,17 +1,25 @@
 ---
 title: Manage Airline Ownership
 description: Manage the airline plan, website connections, Discord notifications, and permanent retirement.
+icon: "key-round"
+sidebarTitle: "Ownership"
 ---
-
-# Manage Airline: Ownership
 
 **Ownership** is the management area for the airline plan, website connections, Discord notifications, and permanent retirement. Plan and retirement controls are owner-only; connection and notification controls are available to owners and managers with the required Integrations access. It is not a page for transferring ownership or managing pilots.
 
 ## Open Ownership
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Ownership**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Ownership">
+    Select **Ownership**.
+  </Step>
+</Steps>
 
 Only the current owner can manage the plan or retire the airline. Owners and managers with Integrations access can manage website connections and Discord notifications. The founder is the person who originally created the airline; FlyHub does not provide a self-service ownership transfer, co-owner system, or owner-recovery action.
 
@@ -37,7 +45,9 @@ Use the action on the page to start the monthly plan. Payment opens the external
 
 The billing portal can provide a payment-method update and other account controls. FlyHub may not show a separate cancellation button inside Ownership. If the plan belongs to another payer, contact FlyHub Support; this is a billing-account issue, not an ownership transfer.
 
+<Warning>
 If the plan status does not update immediately, wait for the confirmation to finish and reload Ownership. Do not start another checkout while one is already pending.
+</Warning>
 
 ## Website connections
 
@@ -51,9 +61,13 @@ Website connections let an approved external site read selected airline informat
 - copy the secret once;
 - revoke a key.
 
-You can have up to 10 active keys. Each key can read 5,000 rows an hour, and all keys of one airline share a ceiling of 15,000 rows an hour, so adding keys does not raise how much the airline can read. The secret is shown only once, so save it before closing the dialog. Store it on your website's server, never in browser code, public source code, or Discord. A revoked key stops working immediately, cannot be restored from Ownership, and does not work for a closed airline.
+You can have up to 10 active keys. Each key can read 5,000 rows an hour, and all keys of one airline share a ceiling of 15,000 rows an hour, so adding keys does not raise how much the airline can read.
 
-For the complete endpoint catalog, response shapes, scopes, pagination rules, and safe key-rotation pattern, see [Virtual Airlines API Reference](./api-reference). For Discord event types, payloads, retries, and troubleshooting, see [Virtual Airlines Webhooks](./webhooks).
+<Warning>
+The secret is shown only once, so save it before closing the dialog. Store it on your website's server, never in browser code, public source code, or Discord. A revoked key stops working immediately, cannot be restored from Ownership, and does not work for a closed airline.
+</Warning>
+
+For the complete endpoint catalog, response shapes, scopes, pagination rules, and safe key-rotation pattern, see [Virtual Airlines API Reference](/virtual-airlines/api-reference). For Discord event types, payloads, retries, and troubleshooting, see [Virtual Airlines Webhooks](/virtual-airlines/webhooks).
 
 ## Discord notifications
 
@@ -71,7 +85,11 @@ Removing a destination stops future deliveries and cannot be undone. Integration
 
 ## Permanently retire an airline
 
-Retirement is irreversible from FlyHub. Read the complete impact summary before continuing. Depending on whether you are retiring an independent airline or an operating airline, the summary can include:
+<Warning>
+Retirement is irreversible from FlyHub. Read the complete impact summary before continuing.
+</Warning>
+
+Depending on whether you are retiring an independent airline or an operating airline, the summary can include:
 
 - routes and schedules that will close;
 - leased aircraft that will be returned;
@@ -110,4 +128,21 @@ If billing, an integration, or a retirement summary cannot load, use **Retry** o
 
 ## Cancellation and preserved records
 
-Overdue payments have seven days of grace. Scheduled cancellation retains coverage until its effective end. At 20 or fewer active members, the free plan remains available. Above 20 without coverage, every airline in the group is suspended and new reservations and admissions are blocked; existing members, pending applications, balances, reputation, history, and accepted reservations remain under their normal rules. See [the full billing guide](./billing) before changing the plan.
+Overdue payments have seven days of grace. Scheduled cancellation retains coverage until its effective end. At 20 or fewer active members, the free plan remains available. Above 20 without coverage, every airline in the group is suspended and new reservations and admissions are blocked; existing members, pending applications, balances, reputation, history, and accepted reservations remain under their normal rules. See [the full billing guide](/virtual-airlines/billing) before changing the plan.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Plans and billing" icon="credit-card" href="/virtual-airlines/billing">
+    Free capacity, Growth, groups, and cancellation.
+  </Card>
+  <Card title="API Reference" icon="code" href="/virtual-airlines/api-reference">
+    Read airline data from your own tools.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/virtual-airlines/webhooks">
+    Discord notifications for airline activity.
+  </Card>
+  <Card title="Group" icon="network" href="/virtual-airlines/manage-group">
+    Operating airlines under one shared employer.
+  </Card>
+</CardGroup>

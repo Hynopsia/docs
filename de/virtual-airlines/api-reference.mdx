@@ -1,9 +1,9 @@
 ---
 title: Virtuelle Airlines API-Referenz
 description: Verbinde eine Airline-Website, ein Dashboard oder ein privates Tool mit der schreibgeschützten API für virtuelle Airlines.
+icon: "plug"
+sidebarTitle: "API-Referenz"
 ---
-
-# Virtuelle Airlines API-Referenz
 
 Diese Seite richtet sich an Inhaber und Manager von Airlines sowie an alle, die eine Airline-Website, ein Dashboard, eine Kaderseite oder ein privates Tool bauen.
 
@@ -11,15 +11,31 @@ Die API für virtuelle Airlines erlaubt einer freigegebenen Integration, ausgew�
 
 Die API ist so gebaut, dass sie leicht verständlich und sicher zu integrieren ist. Jeder API-Schlüssel gehört zu genau einer Airline, jeder Schlüssel hat ausdrückliche schreibgeschützte Bereiche, Listenergebnisse sind seitenweise aufgeteilt, und Antworten enthalten nur die Kennungen, die eine Integration braucht.
 
-Die Endpunkt-Links unten öffnen interaktive Anfragebeispiele und Referenzen der Antwortfelder. Nutze einen Schlüssel nur mit den Bereichen, die deine Integration braucht, und veröffentliche Zugangsdaten niemals auf einer öffentlichen Seite.
+Die Endpunkt-Links unten öffnen interaktive Anfragebeispiele und Referenzen der Antwortfelder.
+
+<Warning>
+Nutze einen Schlüssel nur mit den Bereichen, die deine Integration braucht, und veröffentliche Zugangsdaten niemals auf einer öffentlichen Seite.
+</Warning>
 
 ## Hier starten
 
-1. Der Airline-Inhaber öffnet **Airline verwalten → Eigentum → Integrationen**.
-2. Erstelle einen API-Schlüssel mit aussagekräftigem Namen, dem kleinsten Satz an Bereichen, den die Integration braucht, und optional einem Ablaufdatum.
-3. Kopiere das Geheimnis sofort. FlyHub zeigt es nur einmal an.
-4. Speichere es auf dem Server deiner Website oder deines Dienstes. Lege es niemals in browserseitiges JavaScript, in ein öffentliches Repository, in ein Embed oder in eine Discord-Nachricht.
-5. Rufe den öffentlichen Endpunkt auf und übergib den Schlüssel im Header `Authorization`.
+<Steps>
+  <Step title="Integrationen öffnen">
+    Der Airline-Inhaber öffnet **Airline verwalten → Eigentum → Integrationen**.
+  </Step>
+  <Step title="Schlüssel erstellen">
+    Erstelle einen API-Schlüssel mit aussagekräftigem Namen, dem kleinsten Satz an Bereichen, den die Integration braucht, und optional einem Ablaufdatum.
+  </Step>
+  <Step title="Geheimnis kopieren">
+    Kopiere das Geheimnis sofort. FlyHub zeigt es nur einmal an.
+  </Step>
+  <Step title="Serverseitig speichern">
+    Speichere es auf dem Server deiner Website oder deines Dienstes. Lege es niemals in browserseitiges JavaScript, in ein öffentliches Repository, in ein Embed oder in eine Discord-Nachricht.
+  </Step>
+  <Step title="API aufrufen">
+    Rufe den öffentlichen Endpunkt auf und übergib den Schlüssel im Header `Authorization`.
+  </Step>
+</Steps>
 
 Die öffentliche API-Basis lautet:
 
@@ -41,7 +57,9 @@ curl --fail-with-body \
   "https://flyhub.app/api/v1/va/airline"
 ```
 
+<Warning>
 Die Variable `${FHVA_API_KEY}` sollte nur in der Serverumgebung deiner Integration existieren. Eine Seite, die im Browser läuft, sollte deinen Server aufrufen, und dein Server sollte FlyHub aufrufen.
+</Warning>
 
 ## Bewusst schreibgeschützt
 
@@ -55,9 +73,11 @@ Sende den Schlüssel als Bearer-Zugangsdaten:
 Authorization: Bearer fhva_live_<public-part>_<secret-part>
 ```
 
+<Warning>
 API-Schlüssel von FlyHub beginnen mit `fhva_live_`. Behandle den vollständigen Wert wie ein Geheimnis.
 
 Das Geheimnis wird nur in der erfolgreichen Antwort zurückgegeben, die den Schlüssel erstellt. Geht es verloren, erstelle einen Ersatzschlüssel und widerrufe den alten.
+</Warning>
 
 Die Airline ergibt sich aus dem Schlüssel. Es gibt keinen Abfrageparameter `airlineId`, und ein Aufrufer kann mit einem Schlüssel für eine Airline keine andere Airline lesen.
 
@@ -87,7 +107,11 @@ Gib einem Schlüssel nur die Bereiche, die er braucht. Bereiche können nicht in
 | `statistics:read` | `statistics`, `insights` | Gesamtsummen der Airline, Piloten, Flotte, Flugpläne, Beiträge und Zuverlässigkeit; monatliche Aktivität, Top-Flughäfen, -Routen und -Flugzeuge sowie Aufschlüsselungen nach Netzwerk, Simulator und Landung. |
 | `finance:read` | `finance`, zusätzlich `economics` bei `flights`, `profit` bei `routes` und die Rentabilitätssäule bei `reputation` | Umsatz, Kosten, Nettoergebnis, Marge, Aufschlüsselungen von Erlösen und Kosten, tägliche oder monatliche Ergebnisse, aktuelles Bargeld und eine Gewinn- und Verlustrechnung pro Airline in einer Gruppe; mit zusätzlich `flights:read` auch Umsatz, Kosten, Nettoergebnis und Zeile für Zeile die Aufschlüsselung jedes Flugs. Freiwillig: Gewähre ihn nur, wenn du deine Finanzen öffentlich machen willst. |
 
-Die verfügbaren Bereichsnamen werden auf dem Integrationsbildschirm unter Eigentum angezeigt. Ein Schlüssel kann einen oder mehrere Bereiche enthalten, bis zu allen sieben. Kein Schlüssel erhält `finance:read`, außer ein Inhaber setzt beim Erstellen des Schlüssels den Haken.
+Die verfügbaren Bereichsnamen werden auf dem Integrationsbildschirm unter Eigentum angezeigt. Ein Schlüssel kann einen oder mehrere Bereiche enthalten, bis zu allen sieben.
+
+<Note>
+Kein Schlüssel erhält `finance:read`, außer ein Inhaber setzt beim Erstellen des Schlüssels den Haken.
+</Note>
 
 ## Gemeinsame Anfrageparameter
 
@@ -731,7 +755,11 @@ Die öffentliche API bietet nicht:
 - Eigentumsänderungen oder Stilllegung von Airlines;
 - allgemeine benutzerdefinierte Webhooks, Ereigniswiederholung, Zustellungsverlauf oder einen Endpunkt für Webhook-Signaturen.
 
-Nutze für diese Aktionen die eigenen Bildschirme von FlyHub. Die nächste Seite, [Virtuelle Airlines Webhooks](./webhooks), beschreibt die unterstützte Discord-Benachrichtigungsintegration.
+Nutze für diese Aktionen die eigenen Bildschirme von FlyHub. Die nächste Seite, Webhooks für virtuelle Airlines, beschreibt die unterstützte Discord-Benachrichtigungsintegration.
+
+<Card title="Webhooks für virtuelle Airlines" icon="webhook" href="/de/virtual-airlines/webhooks" horizontal>
+  Die unterstützte Discord-Benachrichtigungsintegration.
+</Card>
 
 ## Checkliste für die Integration
 

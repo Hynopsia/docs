@@ -1,9 +1,9 @@
 ---
 title: Calendário das Companhias aéreas virtuais
 description: Planeje os voos das Companhias aéreas virtuais no seu calendário operacional.
+icon: "calendar-days"
+sidebarTitle: "Calendário"
 ---
-
-# Calendário
 
 O Calendário da VA mostra a sua própria escala de Companhias aéreas virtuais. Use-o para colocar voos reservados elegíveis em dias de operação, revisar voos anteriores e abrir a visão de mapa da sua rede planejada.
 
@@ -22,10 +22,20 @@ Use os controles de histórico para mostrar os últimos 7 dias, 30 dias, 6 meses
 
 ## Agendar um voo
 
-1. Encontre um voo na lista sem data.
-2. Arraste-o para um dia de operação ou use a ação de data disponível.
-3. Revise a data em UTC e a rota.
-4. Abra Meus voos quando estiver pronto para operá-lo.
+<Steps>
+  <Step title="Encontre o voo">
+    Encontre um voo na lista sem data.
+  </Step>
+  <Step title="Posicione o voo">
+    Arraste-o para um dia de operação ou use a ação de data disponível.
+  </Step>
+  <Step title="Revise">
+    Revise a data em UTC e a rota.
+  </Step>
+  <Step title="Voe">
+    Abra Meus voos quando estiver pronto para operá-lo.
+  </Step>
+</Steps>
 
 Você pode arrastar um voo de volta para **Sem data** para remover a data planejada. As alterações são aplicadas imediatamente no calendário; se o salvamento falhar, a posição anterior é restaurada.
 
@@ -43,3 +53,17 @@ Você pode arrastar um voo de volta para **Sem data** para remover a data planej
 O calendário pode aparecer vazio quando você não tem voos reservados nem histórico concluído no intervalo selecionado. Uma rota também pode estar ausente quando as informações do aeroporto não estão disponíveis.
 
 Se uma mudança de data falhar, espere a posição original voltar e tente novamente. Se o mapa não estiver disponível, continue usando a lista do calendário e recarregue depois. Siga a instrução de recuperação exibida pela página.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Meus voos das companhias virtuais" icon="plane-takeoff" href="/pt-BR/virtual-airlines/my-flights">
+    Inicie, acompanhe, recupere e finalize seus voos de VA.
+  </Card>
+  <Card title="Despacho de companhias aéreas virtuais" icon="send" href="/pt-BR/virtual-airlines/dispatch">
+    Escolha uma operação da companhia, aeronave, rota e carga.
+  </Card>
+  <Card title="Do despacho à liquidação" icon="route" href="/pt-BR/virtual-airlines/flight-lifecycle">
+    Acompanhe um voo da cotação ao resultado validado.
+  </Card>
+</CardGroup>

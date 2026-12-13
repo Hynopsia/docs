@@ -1,6 +1,8 @@
 ---
 title: Mis vuelos de Carrera y vuelo activo
 description: Inicia los despachos de Carrera, elige el modo de seguimiento, completa los vuelos activos y revisa los resultados de la bitácora de Carrera.
+icon: "list-checks"
+sidebarTitle: "Mis vuelos"
 ---
 
 Mis vuelos de Carrera es donde las asignaciones bloqueadas de Carrera se vuelven volables.
@@ -11,13 +13,21 @@ El vuelo activo de Carrera es donde inicias, sigues, terminas o cancelas el desp
 
 Las asignaciones de Carrera normalmente siguen este camino:
 
-1. El Despacho crea o acepta trabajo.
-2. El Despacho pasa el trabajo al Calendario.
-3. El Calendario programa las asignaciones.
-4. El Calendario bloquea la programación.
-5. Las asignaciones bloqueadas aparecen en Mis vuelos de Carrera.
+<Steps>
+  <Step title="Despacho">
+    Despacho crea o acepta trabajo y luego lo registra en el Calendario.
+  </Step>
+  <Step title="Calendario">
+    El Calendario programa las asignaciones y bloquea la programación.
+  </Step>
+  <Step title="Mis vuelos">
+    Las asignaciones bloqueadas aparecen en Mis vuelos de Carrera.
+  </Step>
+</Steps>
 
+<Tip>
 Si un vuelo todavía no aparece en Mis vuelos de Carrera, revisa primero el Despacho y el Calendario.
+</Tip>
 
 ## Mis vuelos de Carrera
 
@@ -44,19 +54,26 @@ Esto protege la programación de la Carrera y mantiene coherentes la ubicación,
 
 Cancelar un despacho de Carrera no es simplemente quitar una reserva casual.
 
-La cancelación de Carrera puede aplicar una penalización, incluido un costo basado en las horas del contrato.
-
-Cancela solo cuando estés seguro de que no puedes volar la asignación.
+<Warning>
+Cancelar en Carrera puede aplicar una penalización, incluido un costo basado en las horas del contrato. Cancela solo cuando estés seguro de que no puedes volar la asignación.
+</Warning>
 
 ## Iniciar un vuelo de Carrera
 
-1. Abre Mis vuelos de Carrera.
-2. Expande el despacho si hace falta.
-3. Revisa la ruta y el avión.
-4. Genera o revisa el OFP si hace falta.
-5. Haz clic en Iniciar vuelo.
-6. Elige Seguimiento en línea o Informe sin conexión.
-7. FlyHub abre el Vuelo activo de Carrera.
+<Steps>
+  <Step title="Abre el despacho">
+    Abre Mis vuelos de Carrera y expande el despacho si hace falta.
+  </Step>
+  <Step title="Revisa el vuelo">
+    Revisa la ruta y la aeronave. Genera o revisa el OFP si hace falta.
+  </Step>
+  <Step title="Inicia el vuelo">
+    Haz clic en Iniciar vuelo.
+  </Step>
+  <Step title="Elige un modo de seguimiento">
+    Elige Seguimiento en línea o Debrief sin conexión. FlyHub abre el Vuelo activo de Carrera.
+  </Step>
+</Steps>
 
 Si el avión del despacho tiene perfiles personalizados de célula guardados en SimBrief, FlyHub te pregunta si quieres usar Predeterminado o un perfil guardado al generar el OFP en el Vuelo activo de Carrera. Consulta [Perfiles personalizados de célula de SimBrief](/es/simbrief-custom-profiles).
 
@@ -75,7 +92,9 @@ Puede mostrar:
 - Controles de seguimiento.
 - Panel de misión sin conexión cuando usas el Informe sin conexión.
 
+<Info>
 Si el vuelo está marcado como **Comandante instructor a bordo**, es tu vuelo de chequeo en línea. El vuelo debe obtener más de 9.0/10 para quedar aprobado.
+</Info>
 
 Los vuelos de Carrera usan los sistemas compartidos de seguimiento de FlyHub:
 
@@ -110,7 +129,9 @@ Durante el vuelo, registra los reportes requeridos:
 - Aterrizaje.
 - Estacionado.
 
+<Note>
 Usa horas UTC. Los puntos de control obligatorios pueden afectar la puntualidad.
+</Note>
 
 Después de registrar Estacionado, abre el informe, ingresa los resultados finales y envíalo.
 
@@ -150,3 +171,20 @@ Puedes revisar los resultados de los vuelos de Carrera en:
 - Iniciar demasiado lejos del aeropuerto de origen.
 - Usar hora local en lugar de UTC en el Informe sin conexión.
 - Cancelar un despacho sin revisar la penalización.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Calendario de Carrera" icon="calendar-days" href="/es/career-calendar">
+    Programa asignaciones y bloquea tu programación.
+  </Card>
+  <Card title="Despacho de Carrera" icon="route" href="/es/career-dispatch">
+    Crea y registra el trabajo que llega a Mis vuelos.
+  </Card>
+  <Card title="Efectos del puntaje en Carrera" icon="star" href="/es/career-scoring-effects">
+    Qué hace tu puntaje con el pago, la reputación y los chequeos.
+  </Card>
+  <Card title="Métodos de seguimiento" icon="radio-tower" href="/es/tracking-methods">
+    Seguimiento en línea o Debrief sin conexión.
+  </Card>
+</CardGroup>

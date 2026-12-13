@@ -1,9 +1,9 @@
 ---
 title: Du Dispatch au règlement
 description: Suivez un vol Virtual Airlines depuis le devis et la réservation jusqu'à la validation, la récupération, la notation et les finances.
+icon: "refresh-cw"
+sidebarTitle: "Cycle de vie d'un vol"
 ---
-
-# Du Dispatch au règlement
 
 Un vol Virtual Airlines suit un cycle de vie. Le chiffre que vous voyez dans Dispatch est une prévision pour une opportunité précise ; le chiffre dans Finances est le résultat enregistré une fois le vol validé. Connaître les étapes vous aide à comprendre pourquoi un vol réservé peut encore changer, échouer ou se régler différemment de son premier aperçu.
 
@@ -22,7 +22,7 @@ Un vol Virtual Airlines suit un cycle de vie. Le chiffre que vous voyez dans Dis
 
 ## 1. Devis et blocage de marché
 
-Lorsque vous ouvrez [Dispatch](./dispatch), FlyHub combine :
+Lorsque vous ouvrez [Dispatch](/fr/virtual-airlines/dispatch), FlyHub combine :
 
 - la compagnie et votre adhésion ;
 - la source de la route ou de l'activité ;
@@ -35,7 +35,9 @@ Lorsque vous ouvrez [Dispatch](./dispatch), FlyHub combine :
 
 Le résultat est un devis : un instantané de ce que l'opération peut supporter maintenant. Il peut comprendre le nombre de passagers, le poids de fret, le carburant, la masse sans carburant, la masse au décollage et les informations financières attendues.
 
+<Note>
 Le blocage de marché est temporaire. Si une autre opération engage de la demande, si l'avion change d'état, si le marché hebdomadaire bascule ou si le blocage expire, un devis actualisé peut différer.
+</Note>
 
 ## 2. La réservation fige les choix importants
 
@@ -47,7 +49,7 @@ Les limites de réservation sont volontairement plus strictes que certains aper�
 
 ## 3. Préparer et démarrer
 
-Dans [Mes vols](./my-flights), examinez l'opération avant de la démarrer :
+Dans [Mes vols](/fr/virtual-airlines/my-flights), examinez l'opération avant de la démarrer :
 
 - la compagnie et la compagnie d'exploitation ;
 - la route et l'avion ;
@@ -65,7 +67,9 @@ Le vol est évalué par rapport à la réservation. Respectez la route et l'avio
 
 L'accélération du temps est un choix de politique, et non un moyen de supprimer des coûts. Lorsqu'elle est autorisée, les coûts restent et les gains et XP positifs sont réduits. Lorsqu'elle est interdite, un résultat peut être traité comme invalide, sans règlement normal ni XP, et l'avion reste à sa position d'origine.
 
+<Info>
 Les jours d'exploitation et plusieurs fenêtres horaires utilisent l'UTC. Un passage à minuit local peut donc appartenir à un autre jour d'exploitation que celui affiché sur votre ordinateur.
+</Info>
 
 ## 5. Achèvement et charge utile reconnue
 
@@ -101,7 +105,7 @@ D'autres résultats peuvent apparaître :
 | Clôturé | L'opération n'est plus ouverte. Cela peut inclure un résultat terminé, rejeté, annulé, abandonné ou expiré. |
 | MAYDAY | Une clôture d'urgence irréversible. Elle n'accorde ni score normal, ni XP, ni progression, ni règlement. |
 
-Clôturé ne signifie pas toujours réussi. Les gestionnaires doivent utiliser [Opérations](./manage-operations) et le résultat du vol pour comprendre ce qui s'est réellement passé.
+Clôturé ne signifie pas toujours réussi. Les gestionnaires doivent utiliser [Opérations](/fr/virtual-airlines/manage-operations) et le résultat du vol pour comprendre ce qui s'est réellement passé.
 
 ## 7. Règlement
 
@@ -125,7 +129,7 @@ Un vol interrompu bloque son avion jusqu'à ce que le pilote reprenne ou que le 
 Un vol rejeté affecte aussi l'avion :
 
 - **Crash** : débit de FH$1,000,000, 10 points d'usure sur chaque système et immobilisation de 24 heures.
-- **Triche** : aucune paie, aucun XP et aucune usure ; l'avion reste là où il était avant le vol.
+- **Infraction aux règles** (par exemple un glissement, une téléportation ou une accélération du temps que la compagnie ne permet pas) : aucune paie, aucun XP et aucune usure ; l'avion reste là où il était avant le vol.
 - **Autres rejets** : aucune paie ni XP ; l'avion est enregistré à l'endroit où il a réellement atterri, lorsqu'il est connu.
 
 Les vols réguliers et programmés déplacent généralement l'avion vers la destination de l'opération après un achèvement valide. Les vols libres le font aussi, sauf si la compagnie autorise les vols libres à démarrer n'importe où sans déplacer l'avion ; il reste alors stationné là où il était. Certains flux d'événements et de charters conservent la position enregistrée selon leurs règles d'activité. La position affichée par FlyHub après le règlement fait foi ; ne supposez pas manuellement que chaque opération spéciale se comporte comme une route programmée.
@@ -141,14 +145,18 @@ Vérifiez dans cet ordre :
 5. La ventilation du règlement dans Finances ou dans le registre économique.
 6. Si le marché ou une charge récurrente a changé depuis le premier devis.
 
+<Warning>
 Ne réservez pas un doublon pendant que Mes vols ou Finances se rafraîchissent encore. Rechargez la page et utilisez d'abord son action de récupération.
+</Warning>
 
 ## À lire ensuite
 
-- [Fonctionnement de Virtual Airlines](./how-virtual-airlines-works)
-- [Économie et tarification Virtual Airlines](./economy-and-pricing)
-- [Dispatch](./dispatch)
-- [Mes vols](./my-flights)
-- [Calendrier](./calendar)
-- [Gérer la compagnie : Finances](./manage-finance)
-- [Gérer la compagnie : Opérations](./manage-operations)
+<CardGroup cols={2}>
+  <Card title="Fonctionnement de Virtual Airlines" icon="book-open" href="/fr/virtual-airlines/how-virtual-airlines-works" />
+  <Card title="Économie et tarification Virtual Airlines" icon="coins" href="/fr/virtual-airlines/economy-and-pricing" />
+  <Card title="Dispatch" icon="send" href="/fr/virtual-airlines/dispatch" />
+  <Card title="Mes vols" icon="plane-takeoff" href="/fr/virtual-airlines/my-flights" />
+  <Card title="Calendrier" icon="calendar" href="/fr/virtual-airlines/calendar" />
+  <Card title="Gérer la compagnie : Finances" icon="wallet" href="/fr/virtual-airlines/manage-finance" />
+  <Card title="Gérer la compagnie : Opérations" icon="clipboard-check" href="/fr/virtual-airlines/manage-operations" />
+</CardGroup>

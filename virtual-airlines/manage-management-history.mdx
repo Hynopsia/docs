@@ -1,17 +1,25 @@
 ---
 title: Manage Airline Management History
 description: Review and filter the administrative history of a Virtual Airline.
+icon: "clock"
+sidebarTitle: "Management history"
 ---
-
-# Manage Airline: Management History
 
 **Management history** is a read-only record of administrative and system changes affecting an airline. Use it to understand what changed, when it changed, who or what initiated it, and why a reason was recorded.
 
 ## Open Management history
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Management history** in the management header.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open the history">
+    Select **Management history** in the management header.
+  </Step>
+</Steps>
 
 Management history is available to active members of the relevant group with history access. Owners, Managers, and Pilots Managers normally receive it. Custom roles depend on their assigned access. This is not the same as the **Audit** label sometimes used in People, and it is not a flight or finance history.
 
@@ -49,7 +57,9 @@ The **Management activity** chart summarizes the last 30 days by People, Operati
 
 The history list shows 20 entries per page. Use **Previous** and **Next** to browse the available record. Search text and action filters have a practical length limit, and the activity chart is limited to its recent 30-day window.
 
+<Note>
 The list may take a short time to reflect a new change. The page does not provide an export to CSV, JSON, or PDF, and it has no edit, delete, review, or recovery action for a history entry.
+</Note>
 
 ## Groups and scope
 
@@ -60,3 +70,17 @@ Some management data is shared at group level while operating airlines keep thei
 During the initial load, the page shows placeholder rows. If no entries match the current filters, clear or broaden the filters. If there is no history yet, the same empty state can appear.
 
 If the page cannot load, return to Manage airline and open it again or reload the page. There is currently no dedicated history retry button. Follow the recovery instruction shown by the page.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Management overview" icon="layout-dashboard" href="/virtual-airlines/manage-overview">
+    Monitor risks, resources, and next actions.
+  </Card>
+  <Card title="People" icon="users" href="/virtual-airlines/manage-people">
+    Applications, roster, and staff roles.
+  </Card>
+  <Card title="Operations" icon="clipboard-check" href="/virtual-airlines/manage-operations">
+    Monitor flights and review results.
+  </Card>
+</CardGroup>

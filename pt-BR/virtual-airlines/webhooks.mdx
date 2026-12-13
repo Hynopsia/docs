@@ -1,9 +1,9 @@
 ---
 title: Webhooks de companhias aéreas virtuais
 description: Envie notificações de atividade da companhia para o Discord e entenda cada evento, cada payload e cada regra de entrega.
+icon: "webhook"
+sidebarTitle: "Webhooks do Discord"
 ---
-
-# Webhooks de companhias aéreas virtuais
 
 Os webhooks das companhias aéreas virtuais enviam atividades selecionadas da companhia para um canal do Discord. Eles são úteis para uma sala de operações, a comunidade de pilotos, a equipe de gestão ou um feed de atividade ao vivo da companhia.
 
@@ -21,19 +21,37 @@ Com um destino no Discord, uma companhia pode anunciar:
 - mudanças na frota e nos horários;
 - anúncios publicados pela companhia.
 
-Se você precisar de um site, de um painel ou de um serviço privado para ler os dados da companhia, use a [Referência da API de companhias aéreas virtuais](./api-reference). Webhooks são notificações, não um substituto para a API.
+<Tip>
+Se você precisar de um site, de um painel ou de um serviço privado para ler os dados da companhia, use a [Referência da API de companhias aéreas virtuais](/pt-BR/virtual-airlines/api-reference). Webhooks são notificações, não um substituto para a API.
+</Tip>
 
 ## Configurar um destino no Discord
 
 No FlyHub:
 
-1. Abra a companhia em **Companhias**.
-2. Abra **Gerenciar companhia**.
-3. Selecione **Propriedade**.
-4. Abra **Integrações** e escolha a opção de webhook do Discord.
-5. Dê ao destino um nome que deixe claro para os gestores para onde ele vai, como `Sala de operações` ou `Anúncios para pilotos`.
-6. Cole uma URL de webhook do Discord e escolha um ou mais tipos de evento.
-7. Salve e use **Testar** antes de depender dele para as operações.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra a companhia em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra Propriedade">
+    Selecione **Propriedade**.
+  </Step>
+  <Step title="Abra Integrações">
+    Abra **Integrações** e escolha a opção de webhook do Discord.
+  </Step>
+  <Step title="Dê um nome ao destino">
+    Dê ao destino um nome que mostre aos gestores para onde ele vai, como `Sala de operações` ou `Avisos aos pilotos`.
+  </Step>
+  <Step title="Adicione a URL e os eventos">
+    Cole uma URL de webhook do Discord e escolha um ou mais tipos de evento.
+  </Step>
+  <Step title="Salve e teste">
+    Salve e use **Testar** antes de depender dele nas operações.
+  </Step>
+</Steps>
 
 Somente o proprietário da companhia ou um gestor com acesso a Integrações pode criar, listar, editar, testar, pausar, retomar ou remover destinos.
 
@@ -59,7 +77,9 @@ As regras exatas são:
 
 O FlyHub rejeita domínios parecidos, URLs HTTP, endereços locais, redirecionamentos e endpoints externos arbitrários. Isso mantém as notificações limitadas ao destino do Discord que você escolheu.
 
+<Warning>
 Trate uma URL de webhook do Discord como uma senha. Quem obtiver a URL completa pode postar nesse destino do Discord. Depois de criado, o FlyHub mostra aos gestores apenas uma prévia, como `discord.com/api/webhooks/…123456`.
+</Warning>
 
 Uma companhia pode ter até 10 destinos ativos ou pausados. Um destino removido ou desativado automaticamente não conta para esse limite de ativos, mas não pode ser restaurado; crie um novo destino em Integrações.
 
@@ -202,7 +222,9 @@ Falhas repetidas de entrega podem desativar um destino automaticamente. Um desti
 
 ### Tolerância a duplicatas
 
+<Note>
 As notificações não são um fluxo com entrega exatamente uma vez garantida. O seu fluxo de trabalho no Discord deve tolerar uma duplicata ocasional e não deve tratar a chegada de uma mensagem como prova de que um voo ou uma ação de associação deu certo; use os detalhes do evento e a API do FlyHub quando precisar verificar o estado.
+</Note>
 
 ## O que conta como um envio bem-sucedido
 
@@ -250,7 +272,7 @@ As notificações do Discord não oferecem:
 - registros privados completos de contas;
 - entrega exatamente uma vez garantida.
 
-Para dados estruturados que você mesmo busca, use os seis recursos somente leitura da [Referência da API de companhias aéreas virtuais](./api-reference). Para notificações da comunidade em tempo real, use o Discord como o destino de webhook suportado.
+Para dados estruturados que você mesmo busca, use os endpoints somente leitura da [Referência da API de companhias aéreas virtuais](/pt-BR/virtual-airlines/api-reference). Para notificações da comunidade em tempo real, use o Discord como o destino de webhook suportado.
 
 ## Checklist de segurança
 
@@ -261,3 +283,17 @@ Para dados estruturados que você mesmo busca, use os seis recursos somente leit
 - Teste em um canal privado de operações antes de usar um canal público da comunidade.
 - Trate `disabled` como um problema de configuração ou de saúde da entrega, e não como motivo para contornar as proteções.
 - Lembre-se de que as notificações podem conter nomes de exibição de pilotos, informações de rota, pontuações, detalhes de aeronaves e resultados financeiros líquidos. Escolha o público do canal do Discord de acordo com isso.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Referência da API das Companhias aéreas virtuais" icon="code" href="/pt-BR/virtual-airlines/api-reference">
+    Leia os dados da companhia com as suas próprias ferramentas.
+  </Card>
+  <Card title="Propriedade da companhia" icon="key-round" href="/pt-BR/virtual-airlines/manage-ownership">
+    O plano da companhia, as integrações e a aposentadoria.
+  </Card>
+  <Card title="Pagamento de pilotos e competição" icon="trophy" href="/pt-BR/virtual-airlines/competition">
+    Carteira do piloto, desafios, a Copa semanal e duelos.
+  </Card>
+</CardGroup>

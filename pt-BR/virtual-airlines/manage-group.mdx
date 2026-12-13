@@ -1,17 +1,25 @@
 ---
 title: Grupo da companhia
 description: Organize um grupo de companhias operadoras sob um mesmo empregador compartilhado.
+icon: "boxes"
+sidebarTitle: "Grupo da companhia"
 ---
-
-# Gerenciar companhia: Grupo
 
 Um grupo de companhias permite que você opere várias companhias sob um mesmo empregador. O grupo compartilha a escala de pilotos, as candidaturas, as funções da equipe, as políticas, os aeroportos e o caixa. Cada companhia operadora mantém a própria identidade, código ICAO, indicativo de chamada, aeroporto base, frota, rotas, horários e desempenho.
 
 ## Abrir Grupo
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil dela e selecione **Gerenciar companhia**.
-3. Selecione **Grupo**.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra o perfil dela e selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra o Grupo">
+    Selecione **Grupo**.
+  </Step>
+</Steps>
 
 A gestão de grupo exige acesso de grupo. Proprietários podem criar e encerrar companhias operadoras. Gerentes normalmente podem criá-las, mas não podem encerrar uma delas sem a autoridade de propriedade necessária. Outras funções não recebem a gestão de grupo por padrão.
 
@@ -23,14 +31,30 @@ Use **Gerenciar identidade** para abrir as configurações de identidade de uma 
 
 ## Adicionar uma companhia operadora
 
-1. Selecione **Adicionar companhia operadora**.
-2. Se esta for a primeira companhia operadora, informe o nome do grupo, o nome curto e o identificador do grupo.
-3. Informe o nome, o nome curto, o identificador, o código ICAO, o indicativo de chamada e o resumo da nova companhia.
-4. Escolha um aeroporto base na rede compartilhada de aeroportos.
-5. Aguarde a verificação de disponibilidade do ICAO e resolva qualquer aviso.
-6. Revise os dados e envie o formulário.
+<Steps>
+  <Step title="Comece">
+    Selecione **Adicionar companhia operadora**.
+  </Step>
+  <Step title="Dê um nome ao grupo">
+    Se esta for a primeira companhia operadora, informe o nome do grupo, o nome curto e o identificador do grupo.
+  </Step>
+  <Step title="Descreva a companhia">
+    Informe o nome, o nome curto, o identificador, o código ICAO, o indicativo de chamada e o resumo da nova companhia.
+  </Step>
+  <Step title="Escolha um aeroporto principal">
+    Escolha um aeroporto principal na rede de aeroportos compartilhada.
+  </Step>
+  <Step title="Confira o código ICAO">
+    Aguarde a verificação de disponibilidade do ICAO e resolva qualquer aviso.
+  </Step>
+  <Step title="Envie">
+    Revise os detalhes e envie o formulário.
+  </Step>
+</Steps>
 
+<Info>
 O grupo precisa de pelo menos **FH$100.000** em caixa da companhia para adicionar uma companhia, e um grupo pode ter até **16 companhias**. As duas regras são verificadas pelo servidor, e quando **Adicionar companhia operadora** está indisponível, a página explica o motivo, incluindo quanto caixa você tem.
+</Info>
 
 A nova companhia precisa de uma identidade única, um código ICAO válido de três caracteres, um aeroporto válido da rede compartilhada e um resumo. Alguns códigos que representam companhias reais podem exigir aprovação. A página não abre automaticamente o perfil da nova companhia depois da criação; recarregue Grupo e selecione-a na lista.
 
@@ -48,7 +72,9 @@ Somente o proprietário pode encerrar uma companhia operadora. Antes de confirma
 - o histórico de voos concluídos continua disponível;
 - o empregador compartilhado, a escala, os pilotos, os aeroportos, o caixa e as políticas continuam ativos.
 
+<Warning>
 O encerramento exige a frase de confirmação exata e não pode ser desfeito pela página.
+</Warning>
 
 ## Estados vazios e recuperação
 
@@ -59,3 +85,17 @@ Se o Grupo não carregar, recarregue a página ou entre novamente a partir de Ge
 ## O que o Grupo não faz
 
 A página atual de Grupo não oferece controles para dissolver um grupo, transferir a propriedade, unir grupos, editar o caixa compartilhado, editar a rede compartilhada de aeroportos ou restaurar uma companhia operadora encerrada. Use as páginas de gestão específicas para as funções disponíveis em outros lugares.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Planos e cobrança de VA" icon="credit-card" href="/pt-BR/virtual-airlines/billing">
+    Capacidade gratuita, Growth, grupos e cancelamento.
+  </Card>
+  <Card title="Propriedade da companhia" icon="key-round" href="/pt-BR/virtual-airlines/manage-ownership">
+    O plano da companhia, as integrações e a aposentadoria.
+  </Card>
+  <Card title="Identidade e perfil da companhia" icon="id-card" href="/pt-BR/virtual-airlines/manage-identity-profile">
+    Identidade, marca e políticas voltadas aos pilotos.
+  </Card>
+</CardGroup>

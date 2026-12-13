@@ -1,6 +1,8 @@
 ---
 title: Career My Flights and Active Flight
 description: Start Career dispatches, choose tracking mode, complete active flights, and review Career logbook outcomes.
+icon: "list-checks"
+sidebarTitle: "My Flights"
 ---
 
 Career My Flights is where locked Career assignments become flyable.
@@ -11,13 +13,21 @@ Career Active Flight is where you start, track, finish, or cancel the selected C
 
 Career assignments usually follow this path:
 
-1. Dispatch creates or accepts work.
-2. Dispatch files the work to Calendar.
-3. Calendar schedules the assignments.
-4. Calendar locks the roster.
-5. Locked assignments appear in Career My Flights.
+<Steps>
+  <Step title="Dispatch">
+    Dispatch creates or accepts work, then files the work to Calendar.
+  </Step>
+  <Step title="Calendar">
+    Calendar schedules the assignments and locks the roster.
+  </Step>
+  <Step title="My Flights">
+    Locked assignments appear in Career My Flights.
+  </Step>
+</Steps>
 
+<Tip>
 If a flight is not in Career My Flights yet, check Dispatch and Calendar first.
+</Tip>
 
 ## Career My Flights
 
@@ -44,19 +54,26 @@ This protects the career roster and keeps location, pay, and assignment state co
 
 Cancelling a Career dispatch is not just removing a casual booking.
 
-Career cancellation can apply a penalty, including a cost based on contract hours.
-
-Cancel only when you are sure you cannot fly the assignment.
+<Warning>
+Career cancellation can apply a penalty, including a cost based on contract hours. Cancel only when you are sure you cannot fly the assignment.
+</Warning>
 
 ## Starting a Career flight
 
-1. Open Career My Flights.
-2. Expand the dispatch if needed.
-3. Review the route and aircraft.
-4. Generate or review the OFP if needed.
-5. Click Start Flight.
-6. Choose Online Tracking or Offline Debrief.
-7. FlyHub opens Career Active Flight.
+<Steps>
+  <Step title="Open the dispatch">
+    Open Career My Flights and expand the dispatch if needed.
+  </Step>
+  <Step title="Review the flight">
+    Review the route and aircraft. Generate or review the OFP if needed.
+  </Step>
+  <Step title="Start the flight">
+    Click Start Flight.
+  </Step>
+  <Step title="Choose a tracking mode">
+    Choose Online Tracking or Offline Debrief. FlyHub opens Career Active Flight.
+  </Step>
+</Steps>
 
 If the dispatch aircraft has saved SimBrief custom airframe profiles, FlyHub asks whether to use Default or a saved profile when you generate the OFP in Career Active Flight. See [SimBrief Custom Airframe Profiles](/simbrief-custom-profiles).
 
@@ -75,7 +92,9 @@ It can show:
 - Tracking controls.
 - Offline mission panel when using Offline Debrief.
 
+<Info>
 If the flight is tagged **Check captain on board**, it is your line check ride. The flight must score greater than 9.0/10 to be signed off.
+</Info>
 
 Career flights use FlyHub's shared tracking systems:
 
@@ -110,7 +129,9 @@ During the flight, record the required check-ins:
 - Landing.
 - Parked.
 
+<Note>
 Use UTC times. Mandatory checkpoints can affect punctuality.
+</Note>
 
 After parked is recorded, open the debrief, enter the final results, and submit.
 
@@ -150,3 +171,20 @@ You can review Career flight outcomes in:
 - Starting too far from the origin airport.
 - Using local time instead of UTC in Offline Debrief.
 - Cancelling a dispatch without checking the penalty.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Career Calendar" icon="calendar-days" href="/career-calendar">
+    Schedule assignments and lock your roster.
+  </Card>
+  <Card title="Career Dispatch" icon="route" href="/career-dispatch">
+    Create and file the work that reaches My Flights.
+  </Card>
+  <Card title="Career Scoring Effects" icon="star" href="/career-scoring-effects">
+    What your score does to pay, reputation and checks.
+  </Card>
+  <Card title="Tracking Methods" icon="radio-tower" href="/tracking-methods">
+    Online Tracking or Offline Debrief.
+  </Card>
+</CardGroup>

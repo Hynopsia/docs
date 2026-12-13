@@ -1,17 +1,25 @@
 ---
 title: Finanzas de la aerolínea
 description: Revisa la posición de efectivo, los resultados mensuales, los vuelos pagados, los costos fijos, el punto de equilibrio y el historial de transacciones de una aerolínea virtual.
+icon: "landmark"
+sidebarTitle: "Finanzas"
 ---
-
-# Gestionar aerolínea: Finanzas
 
 **Finanzas** es una vista de solo lectura de la posición de efectivo de tu aerolínea, los resultados de vuelos, los compromisos recurrentes, los pronósticos y el historial de transacciones. No ofrece controles para pagos manuales, ajustes o ediciones de liquidaciones.
 
 ## Abrir Finanzas
 
-1. Abre una aerolínea activa desde **Aerolíneas**.
-2. Abre su perfil y selecciona **Gestionar aerolínea**.
-3. Selecciona **Finanzas**.
+<Steps>
+  <Step title="Abre la aerolínea">
+    Abre una aerolínea activa desde **Aerolíneas**.
+  </Step>
+  <Step title="Entra en la gestión">
+    Abre su perfil y selecciona **Gestionar aerolínea**.
+  </Step>
+  <Step title="Abre Finanzas">
+    Selecciona **Finanzas**.
+  </Step>
+</Steps>
 
 Finanzas está disponible para los miembros activos de la aerolínea o del grupo con acceso financiero. Los dueños, gerentes y el personal de finanzas normalmente tienen acceso. Los roles de operaciones, flota, horarios, pilotos, red, despachador y solo piloto no reciben acceso financiero por defecto.
 
@@ -31,7 +39,9 @@ El resumen también muestra:
 - **El efectivo dura**, **Costos fijos por día**, **Punto de equilibrio** y el **Pronóstico de efectivo** en el panel lateral;
 - en qué paga la aerolínea: aeronaves arrendadas, estaciones en aeropuertos, horarios, programas y contratos de arrendamiento.
 
+<Note>
 Los pronósticos suponen que los últimos 30 días de vuelo y los costos fijos de hoy se mantienen igual. Son estimaciones para planificar, no ingresos garantizados.
+</Note>
 
 ### Cifras compartidas con Programas
 
@@ -60,7 +70,9 @@ Debajo de **Punto de equilibrio**, Finanzas indica qué hacer a continuación: c
 
 Los costos fijos son los arrendamientos de aeronaves, las estaciones y hubs en aeropuertos, las cuotas de horarios y las cuotas de programas. No hay costos de personal. Finanzas muestra lo que realmente se cobra, después de los descuentos por reserva en espera, y cuando algo está en reserva también muestra cuánto ahorra y el precio completo.
 
+<Warning>
 Se cobran del efectivo de la aerolínea cada noche a las **00:10 UTC**, incluso cuando el saldo ya está por debajo de cero. Un horario solo se cobra en sus días de operación UTC. Cuando todavía falta cobrar cuotas de arrendamiento o de estaciones en aeropuertos, la página muestra una estimación al precio completo.
+</Warning>
 
 Todo lo que lleve inactivo 14 días o más cobra menos hasta que vuelva a volar: los horarios y las estaciones en aeropuertos pagan el 25% (nunca el aeropuerto base), y las aeronaves arrendadas pagan el 40%. Las estaciones en aeropuertos con menos de 3 vuelos de entrada o salida en 30 días pagan el 50%. Aun así pueden volar. Consulta [Precios en reserva](/es/virtual-airlines/manage-programs).
 
@@ -101,4 +113,11 @@ Si la página sigue fallando, vuelve a cargar el espacio de gestión y sigue la 
 
 Finanzas responde a dónde fue el dinero de la aerolínea; no decide si una ruta te conviene. Compara el neto de cada vuelo con los costos fijos por día (arrendamientos, estaciones en aeropuertos, cuotas de horarios y cuotas de programas), las aperturas de rutas y la reserva de 30 días. Un vuelo rentable puede estar dentro de una aerolínea que pierde efectivo en general si sus compromisos fijos son demasiado grandes.
 
-Lee [Economía y precios de aerolíneas virtuales](/es/virtual-airlines/economy-and-pricing) antes de interpretar una liquidación, y [Del despacho a la liquidación](/es/virtual-airlines/flight-lifecycle) para entender por qué la carga y la puntuación finales reconocidas pueden diferir de la cotización inicial del despacho.
+<CardGroup cols={2}>
+  <Card title="Economía y precios de los billetes" icon="coins" href="/es/virtual-airlines/economy-and-pricing">
+    Léelo antes de interpretar una liquidación.
+  </Card>
+  <Card title="Del despacho a la liquidación" icon="route" href="/es/virtual-airlines/flight-lifecycle">
+    Por qué la carga de pago reconocida final y la puntuación pueden diferir de la primera cotización de Despacho.
+  </Card>
+</CardGroup>

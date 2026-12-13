@@ -1,6 +1,8 @@
 ---
 title: "Carte en direct"
 description: "Suivez le trafic FlyHub en direct, filtrez les vols et intégrez une carte de compagnie sur votre site."
+icon: "radar"
+sidebarTitle: "Carte en direct"
 ---
 
 La carte en direct affiche le trafic FlyHub actif sur une carte du monde.
@@ -81,7 +83,9 @@ Ils affichent :
 - La trajectoire, lorsqu'il existe assez de points.
 - Les libellés de la route et des balises du plan de vol (OFP), lorsqu'ils sont disponibles.
 
+<Note>
 Si la télémétrie devient obsolète, le vol peut disparaître de la carte jusqu'à sa prochaine mise à jour.
+</Note>
 
 ## Vols hors ligne
 
@@ -97,7 +101,9 @@ Les vols hors ligne peuvent afficher :
 - La distance restante.
 - La phase en cours, lorsqu'elle est disponible.
 
+<Note>
 Les marqueurs hors ligne se déplacent différemment des marqueurs en ligne, car leur position est estimée.
+</Note>
 
 ## Couches de la carte
 
@@ -161,16 +167,30 @@ Omettez un filtre pour inclure tous les vols concernés par ce filtre. Sans para
 
 Les filtres se combinent : `airline=FHW&airport=EGLL` n'affiche que les vols FHW au départ ou à destination de EGLL. Le filtre de compagnie correspond au code OACI de la compagnie du vol, et non à un préfixe d'indicatif. Le paramètre de suivi concerne la télémétrie en ligne ou la progression hors ligne, et non VATSIM ou IVAO.
 
-Pour modifier le trafic affiché, changez l'URL `src` de l'iframe. Ces filtres contrôlent uniquement l'affichage du trafic public ; ils n'accordent pas accès à des données privées et ne nécessitent pas de clé API.
+Pour modifier le trafic affiché, changez l'URL `src` de l'iframe.
+
+<Info>
+Ces filtres contrôlent uniquement l'affichage du trafic public ; ils n'accordent pas accès à des données privées et ne nécessitent pas de clé API.
+</Info>
 
 La carte se rafraîchit automatiquement. Le lien **FlyHub** ouvre la carte en direct complète du site dans un nouvel onglet.
 
 ### Une carte vide ou une intégration qui ne se charge pas
 
-- **Aucun vol en direct ne correspond à ces filtres :** il n'y a peut-être aucun vol actif pour la compagnie choisie, ou les autres filtres les excluent. Supprimez ou élargissez les paramètres de filtre dans l'URL de l'iframe.
-- **Vous attendez l'ensemble du réseau de routes :** la carte en direct affiche les vols actuellement suivis. Elle n'affiche pas chaque route programmée lorsque personne ne la vole.
-- **Intégration vide ou rognée :** utilisez l'URL `/embed/live-map` et augmentez la hauteur de l'élément HTML. La page habituelle `/live-map` et les autres pages de FlyHub ne peuvent pas être intégrées.
-- **Votre site bloque les intégrations externes :** vérifiez que ses paramètres d'intégration autorisent le contenu provenant de `https://flyhub.app`.
+<AccordionGroup>
+  <Accordion title="Aucun vol en direct ne correspond à ces filtres">
+    Il n'y a peut-être aucun vol actif pour la compagnie choisie, ou les autres filtres les excluent. Supprimez ou élargissez les paramètres de filtre dans l'URL de l'iframe.
+  </Accordion>
+  <Accordion title="Vous attendez l'ensemble du réseau de routes">
+    La carte en direct affiche les vols actuellement suivis. Elle n'affiche pas chaque route programmée lorsque personne ne la vole.
+  </Accordion>
+  <Accordion title="Intégration vide ou rognée">
+    Utilisez l'URL `/embed/live-map` et augmentez la hauteur de l'élément HTML. La page habituelle `/live-map` et les autres pages de FlyHub ne peuvent pas être intégrées.
+  </Accordion>
+  <Accordion title="Votre site bloque les intégrations externes">
+    Vérifiez que ses paramètres d'intégration autorisent le contenu provenant de `https://flyhub.app`.
+  </Accordion>
+</AccordionGroup>
 
 ## Comportement de rafraîchissement
 
@@ -182,7 +202,26 @@ Si un vol sélectionné disparaît ou devient obsolète, FlyHub efface la sélec
 
 ## Erreurs courantes
 
+<Warning>
 - Attendre de la télémétrie réelle pour les vols hors ligne.
 - Faire une recherche alors qu'une fiche de vol est sélectionnée.
 - Supposer que chaque vol actif est public ou visible.
 - Attendre qu'un vol en ligne obsolète reste sur la carte indéfiniment.
+</Warning>
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Suivi en ligne" icon="radio-tower" href="/fr/online-tracking">
+    Comment la télémétrie place votre vol sur la carte.
+  </Card>
+  <Card title="Mode manuel et hors ligne" icon="pencil" href="/fr/manual-mode">
+    Comment les vols hors ligne estiment leur progression.
+  </Card>
+  <Card title="Vol actif" icon="plane" href="/fr/active-flight">
+    Suivez et terminez votre vol en cours.
+  </Card>
+  <Card title="Événements réseau" icon="calendar-clock" href="/fr/network-events">
+    Les événements VATSIM et IVAO et la détection du réseau.
+  </Card>
+</CardGroup>

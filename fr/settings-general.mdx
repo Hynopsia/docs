@@ -1,6 +1,8 @@
 ---
 title: "Paramètres généraux"
 description: "Profil, gestion du plan, valeurs par défaut de SimBrief, mode de suivi, fermeture dans la barre d'état et Discord Rich Presence."
+icon: "sliders-horizontal"
+sidebarTitle: "Paramètres généraux"
 ---
 
 L'onglet Général contrôle votre profil public, les valeurs par défaut de SimBrief et le comportement de base de l'application de bureau.
@@ -13,23 +15,40 @@ L'onglet Général contrôle votre profil public, les valeurs par défaut de Sim
 
 Votre photo de profil apparaît partout dans FlyHub.
 
-1. Ouvrez les Paramètres.
-2. Allez dans Général.
-3. Cliquez sur votre avatar ou sur le petit bouton appareil photo.
-4. Choisissez une image sur votre ordinateur.
-5. Attendez la fin du téléversement.
+<Steps>
+  <Step title="Ouvrez les paramètres Général">
+    Ouvrez les Paramètres et allez dans Général.
+  </Step>
+  <Step title="Cliquez sur votre avatar">
+    Cliquez sur votre avatar ou sur le petit bouton appareil photo.
+  </Step>
+  <Step title="Choisissez une image">
+    Choisissez une image sur votre ordinateur.
+  </Step>
+  <Step title="Attendez le téléversement">
+    Attendez la fin du téléversement.
+  </Step>
+</Steps>
 
+<Note>
 Les types d'image acceptés sont PNG, JPEG, WEBP et GIF. Le fichier doit faire 5 Mo maximum.
+</Note>
 
 ## Modifier votre nom d'utilisateur
 
 Votre nom d'utilisateur est votre nom d'affichage public.
 
-1. Ouvrez les Paramètres.
-2. Allez dans Général.
-3. Repérez Nom d'utilisateur.
-4. Saisissez le nom que vous voulez utiliser.
-5. Cliquez sur Enregistrer les modifications.
+<Steps>
+  <Step title="Ouvrez les paramètres Général">
+    Ouvrez les Paramètres et allez dans Général.
+  </Step>
+  <Step title="Saisissez un nouveau nom">
+    Repérez Nom d'utilisateur et saisissez le nom que vous voulez utiliser.
+  </Step>
+  <Step title="Enregistrez">
+    Cliquez sur Enregistrer les modifications.
+  </Step>
+</Steps>
 
 Les noms d'utilisateur doivent être uniques. Si un autre pilote utilise déjà ce nom, choisissez-en un autre.
 
@@ -41,7 +60,11 @@ Les noms d'utilisateur doivent être uniques. Si un autre pilote utilise déjà 
 
 Si vous avez un plan payant, le bouton Gérer le plan apparaît en haut des Paramètres.
 
-Utilisez Gérer le plan pour ouvrir la page de votre compte FlyHub dans un navigateur. Vous pouvez y consulter votre licence Captain ou gérer un ancien abonnement existant. Captain est un achat unique : il n'y a donc aucun renouvellement à résilier. Consultez [Tarifs et plans](/fr/pricing-plans).
+Utilisez Gérer le plan pour ouvrir la page de votre compte FlyHub dans un navigateur. Vous pouvez y consulter votre licence Captain ou gérer un ancien abonnement existant. Consultez [Tarifs et plans](/fr/pricing-plans).
+
+<Info>
+Captain est un achat unique : il n'y a donc aucun renouvellement à résilier.
+</Info>
 
 ## Unités SimBrief
 
@@ -60,7 +83,9 @@ L'identifiant pilote SimBrief est votre identifiant utilisateur SimBrief numéri
 
 Vous pouvez le saisir manuellement dans les Paramètres, mais FlyHub peut aussi le remplir automatiquement. Lorsque vous générez un OFP depuis Mes vols et que vous vous connectez avec succès à SimBrief via l'intégration de FlyHub, FlyHub lit l'identifiant pilote dans le nouvel OFP et l'enregistre dans votre profil.
 
+<Tip>
 Si le champ est vide, vous pouvez quand même générer un OFP. Assurez-vous de vous connecter pendant le processus SimBrief afin que le plan soit rattaché à votre compte SimBrief.
+</Tip>
 
 Consultez [Générer un OFP SimBrief](/fr/simbrief-ofp-generation) pour le guide complet étape par étape.
 
@@ -89,7 +114,9 @@ Lorsque Fermer dans la barre d'état est activé :
 
 Pour quitter complètement FlyHub, faites un clic droit sur l'icône de la barre d'état et choisissez Quitter.
 
+<Tip>
 Si FlyHub semble ne pas s'ouvrir, vérifiez d'abord la barre d'état système. Il est peut-être déjà en cours d'exécution.
+</Tip>
 
 ## Discord Rich Presence
 
@@ -97,8 +124,15 @@ Discord Rich Presence affiche sur votre profil Discord ce que vous faites dans F
 
 Cette option est activée par défaut. Pour la désactiver ou la réactiver :
 
-1. Ouvrez les Paramètres.
-2. Sélectionnez **Application**.
-3. Passez **Discord Rich Presence** sur désactivé ou activé.
+<Steps>
+  <Step title="Ouvrez les paramètres Application">
+    Ouvrez les Paramètres et sélectionnez **Application**.
+  </Step>
+  <Step title="Basculez l'option">
+    Passez **Discord Rich Presence** sur désactivé ou activé.
+  </Step>
+</Steps>
 
+<Note>
 Le changement s'applique immédiatement. Aucun besoin de cliquer sur Enregistrer les modifications.
+</Note>

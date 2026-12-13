@@ -1,9 +1,9 @@
 ---
 title: "Profil de compagnie : réseau"
 description: Explorez les aéroports d'une compagnie, ses routes ouvertes et sa flotte positionnée.
+icon: "route"
+sidebarTitle: "Réseau"
 ---
-
-# Profil de compagnie : réseau
 
 L'onglet **Réseau** est une carte visuelle en lecture seule du réseau d'exploitation de la compagnie. Il affiche les aéroports que FlyHub peut placer sur la carte, les liaisons ouvertes et les avions positionnés sur ces aéroports.
 
@@ -19,12 +19,26 @@ La carte peut repérer la **Base d'attache**, le **Hub** et le code court propre
 
 ## Explorer un aéroport
 
-1. Recherchez par code d'aéroport, nom, commune, pays, immatriculation d'avion, type d'avion ou nom d'avion.
-2. Sélectionnez une station dans la liste ou un repère sur la carte.
-3. Examinez les détails de l'aéroport, ses liaisons et les avions positionnés à cet endroit.
-4. Sélectionnez une liaison pour centrer la carte sur l'aéroport opposé.
-5. Utilisez **Routes** pour afficher ou masquer les lignes de route, et **Flotte** pour contrôler les détails des avions sur la carte.
-6. Utilisez **Ajuster le réseau** pour revenir à la vue complète du réseau.
+<Steps>
+  <Step title="Rechercher">
+    Recherchez par code d'aéroport, nom, commune, pays, immatriculation d'avion, type d'avion ou nom d'avion.
+  </Step>
+  <Step title="Choisir une station">
+    Sélectionnez une station dans la liste ou un repère sur la carte.
+  </Step>
+  <Step title="Examiner l'aéroport">
+    Examinez les détails de l'aéroport, ses liaisons et les avions positionnés à cet endroit.
+  </Step>
+  <Step title="Suivre une liaison">
+    Sélectionnez une liaison pour centrer la carte sur l'aéroport opposé.
+  </Step>
+  <Step title="Ajuster la carte">
+    Utilisez **Routes** pour afficher ou masquer les lignes de route, et **Flotte** pour contrôler les détails des avions sur la carte.
+  </Step>
+  <Step title="Réinitialiser la vue">
+    Utilisez **Ajuster le réseau** pour revenir à la vue complète du réseau.
+  </Step>
+</Steps>
 
 Cet onglet ne crée, ne modifie, ne suspend, n'importe et ne réserve aucune route. Sélectionnez [Dispatch](/fr/virtual-airlines/dispatch) lorsque vous voulez opérer un vol.
 
@@ -37,3 +51,17 @@ Le profil d'un groupe peut regrouper les routes des compagnies d'exploitation to
 Si la compagnie n'a aucun aéroport du réseau pouvant être placé sur la carte, la page l'explique : les aéroports ajoutés dans la gestion apparaîtront ici. Si un aéroport n'a ni avion ni liaison ouverte, son panneau de détails l'indique. Si une recherche ne donne rien, effacez-la.
 
 La carte publique est un résumé du réseau de la compagnie. Si le profil ne se charge pas, revenez à **Mes compagnies** ou rechargez la page.
+
+## Voir aussi
+
+<CardGroup cols={2}>
+  <Card title="Dispatch" icon="send" href="/fr/virtual-airlines/dispatch">
+    Choisissez une opération, un avion, une route et une charge.
+  </Card>
+  <Card title="Gérer le réseau" icon="route" href="/fr/virtual-airlines/manage-network">
+    Créez et gérez les horaires des routes.
+  </Card>
+  <Card title="Profil de compagnie : vue d'ensemble" icon="building-2" href="/fr/virtual-airlines/airline-overview">
+    La page d'accueil publique d'une compagnie.
+  </Card>
+</CardGroup>

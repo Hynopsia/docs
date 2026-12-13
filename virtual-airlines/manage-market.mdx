@@ -1,17 +1,25 @@
 ---
 title: Manage Airline Market Audit
 description: Review weekly demand, route health, and reputation for a Virtual Airline.
+icon: "chart-column"
+sidebarTitle: "Market audit"
 ---
-
-# Manage Airline: Market Audit
 
 The management workspace separates **Network** from **Market audit**. Network manages route schedules; Market audit helps you understand passenger and cargo demand, route health, airport pressure, and reputation. Market audit is a read-only analysis view.
 
 ## Open Market audit
 
-1. Open an active airline from **Airlines**.
-2. Open its profile and select **Manage airline**.
-3. Select **Market audit**.
+<Steps>
+  <Step title="Open the airline">
+    Open an active airline from **Airlines**.
+  </Step>
+  <Step title="Enter management">
+    Open its profile and select **Manage airline**.
+  </Step>
+  <Step title="Open Market audit">
+    Select **Market audit**.
+  </Step>
+</Steps>
 
 Market audit is available to active airline members with network-management visibility. Financial contribution figures are shown only when your role also has finance access.
 
@@ -47,7 +55,9 @@ Select a route to see its status, the reason in plain numbers, a suggested next 
 | **On track** | Nothing in the numbers calls for a change. | None. |
 | **Not flown yet** | The route has no weekly numbers. | Complete a flight on it. |
 
+<Note>
 A status is guidance only; it does not edit a route, change a schedule, or reserve demand automatically.
+</Note>
 
 ### Airport demand
 
@@ -59,13 +69,13 @@ Each pool opens through the week: 3/7 on Monday, a day more each day, and all of
 - **Taken**: what all airlines have booked this week;
 - **Open now**: what can still be booked today.
 
-See [Daily release](./economy-and-pricing#daily-release) for an example.
+See [Daily release](/virtual-airlines/economy-and-pricing#daily-release) for an example.
 
 Use the airport search to find an airport by code, name, or city. The page can show a radial chart and a directional table for the selected airport.
 
 ### Reputation
 
-The reputation view can show overall reputation out of 10, recent periods, and change over time. Reputation moves every Monday toward a target built from flight quality (40%), reliability (20%), 90-day profit margin (15%), activity (10%) and track record (15%), and climbs only in weeks the airline flies. Higher reputation means better fares. See [Reputation ceiling](./manage-programs#reputation-ceiling).
+The reputation view can show overall reputation out of 10, recent periods, and change over time. Reputation moves every Monday toward a target built from flight quality (40%), reliability (20%), 90-day profit margin (15%), activity (10%) and track record (15%), and climbs only in weeks the airline flies. Higher reputation means better fares. See [Reputation ceiling](/virtual-airlines/manage-programs#reputation-ceiling).
 
 Reliability, operations, passenger experience, and community strength are side indicators on a 0–100 scale. They do not change the reputation score. If no reputation history exists, the view explains that no history is available yet.
 
@@ -80,7 +90,7 @@ Use the current view controls to:
 - search airports;
 - open a route or airport detail.
 
-Market audit does not open or close routes, set prices, reserve demand, or suspend flights. Use [Network](./manage-network) for schedule changes and [Finance](./manage-finance) for the financial ledger.
+Market audit does not open or close routes, set prices, reserve demand, or suspend flights. Use [Network](/virtual-airlines/manage-network) for schedule changes and [Finance](/virtual-airlines/manage-finance) for the financial ledger.
 
 ## Weekly market and groups
 
@@ -104,4 +114,11 @@ If Market audit cannot load, select **Try again** or reload the management page.
 
 Demand is finite and directional. A high-demand airport can still have a weak route if the airline's price, frequency, aircraft size, condition, or reputation does not fit the available customers. Use the audit to find the reason, then make changes in Network, Fleet, Airports, or the operating policy.
 
-[Virtual Airlines Economy and Ticket Pricing](./economy-and-pricing) explains the demand funnel and price trade-offs. [Airline Reputation and Progression](./reputation-and-progress) explains why reputation changes pricing tolerance and demand without becoming a direct cash multiplier.
+<CardGroup cols={2}>
+  <Card title="Economy and Ticket Pricing" icon="coins" href="/virtual-airlines/economy-and-pricing">
+    The demand funnel and price trade-offs.
+  </Card>
+  <Card title="Airline Reputation and Progression" icon="trending-up" href="/virtual-airlines/reputation-and-progress">
+    Why reputation changes pricing tolerance and demand without becoming a direct cash multiplier.
+  </Card>
+</CardGroup>

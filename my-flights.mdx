@@ -1,6 +1,8 @@
 ---
 title: "My Flights"
 description: "Manage your Free Flight queue, start flights, recover interrupted flights, reorder dispatches, and cancel bookings."
+icon: "list-checks"
+sidebarTitle: "My Flights"
 ---
 
 My Flights is your Free Flight dispatch queue.
@@ -56,17 +58,26 @@ Use Find Flights to open Schedules and book a route.
 
 ## Starting a flight
 
-1. Open My Flights.
-2. Find the first upcoming booking.
-3. Expand the row if needed.
-4. Click Start Flight.
-5. Choose Online or Offline if FlyHub asks.
-6. Optionally save the choice as your default tracking mode.
-7. FlyHub activates the booking and opens Active Flight.
+<Steps>
+  <Step title="Find the first upcoming booking">
+    Open My Flights and find the first upcoming booking. Expand the row if needed.
+  </Step>
+  <Step title="Click Start Flight">
+    Click **Start Flight**.
+  </Step>
+  <Step title="Choose a tracking mode">
+    Choose Online or Offline if FlyHub asks. Optionally save the choice as your default tracking mode.
 
-If you already saved a default tracking mode, FlyHub can use that mode directly.
+    If you already saved a default tracking mode, FlyHub can use that mode directly.
+  </Step>
+  <Step title="Continue in Active Flight">
+    FlyHub activates the booking and opens [Active Flight](/active-flight).
+  </Step>
+</Steps>
 
+<Tip>
 Generate the SimBrief OFP from Active Flight after the booking opens. If the aircraft has saved SimBrief custom airframe profiles, FlyHub asks whether to use Default or one of your saved profiles before generating the OFP. See [SimBrief Custom Airframe Profiles](/simbrief-custom-profiles).
+</Tip>
 
 ## Online vs offline start
 
@@ -96,19 +107,31 @@ Recover Flight opens the Recovery Wizard and attempts to continue the interrupte
 
 Restart from Beginning clears the recovery state, moves the booking back to upcoming, and lets you start again from the beginning.
 
+<Warning>
 Recovery snapshots expire after a limited time. See [Recovery Wizard](/recovery-wizard).
+</Warning>
 
 ## Reordering flights
 
 Premium users can reorder the Free Flight queue.
 
-1. Click Reorder.
-2. Drag bookings into the order you want.
-3. Click Save.
+<Steps>
+  <Step title="Click Reorder">
+    Click **Reorder**.
+  </Step>
+  <Step title="Drag bookings">
+    Drag bookings into the order you want.
+  </Step>
+  <Step title="Click Save">
+    Click **Save**.
+  </Step>
+</Steps>
 
 Free users may see a premium message when trying to reorder.
 
+<Note>
 Some VIP chain bookings must stay in their chain order.
+</Note>
 
 ## Clear All
 
@@ -116,19 +139,29 @@ Clear All removes your visible Free Flight queue.
 
 It is not available while active tracking is recording.
 
+<Warning>
 Use it only when you are sure you want to remove the queued flights.
+</Warning>
 
 ## Cancel Dispatch
 
 Use Cancel Dispatch to remove one booking.
 
-1. Expand the booking.
-2. Click Cancel Dispatch.
-3. Confirm the cancellation.
+<Steps>
+  <Step title="Expand the booking">
+    Expand the booking row.
+  </Step>
+  <Step title="Click Cancel Dispatch">
+    Click **Cancel Dispatch**.
+  </Step>
+  <Step title="Confirm">
+    Confirm the cancellation. The booking is removed from the visible queue.
+  </Step>
+</Steps>
 
-The booking is removed from the visible queue.
-
+<Note>
 VIP chains may require cancelling the whole chain instead of one leg.
+</Note>
 
 ## Booking badges
 
@@ -146,8 +179,27 @@ Badges explain where the booking came from and whether it has special rules.
 
 ## Common mistakes
 
+<Warning>
 - Trying to start a later flight before finishing the current one.
 - Cancelling a VIP chain without realizing the whole chain may be affected.
 - Clearing the queue when you meant to cancel only one dispatch.
 - Starting offline when you wanted online telemetry.
 - Forgetting to recover before the recovery window expires.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Active Flight" icon="plane" href="/active-flight">
+    What happens after you start a booking.
+  </Card>
+  <Card title="Calendar" icon="calendar-days" href="/calendar">
+    Schedule bookings on specific days.
+  </Card>
+  <Card title="Recovery Wizard" icon="rotate-ccw" href="/recovery-wizard">
+    Continue an interrupted online flight.
+  </Card>
+  <Card title="Tracking Methods" icon="radio-tower" href="/tracking-methods">
+    Online vs offline tracking.
+  </Card>
+</CardGroup>

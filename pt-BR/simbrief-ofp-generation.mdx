@@ -1,6 +1,8 @@
 ---
 title: "Gerar um OFP do SimBrief"
 description: "Gere um OFP em Meus voos e deixe o FlyHub salvar o seu ID de piloto do SimBrief."
+icon: "file-text"
+sidebarTitle: "OFP do SimBrief"
 ---
 
 O FlyHub pode gerar um OFP do SimBrief a partir de Meus voos.
@@ -17,28 +19,43 @@ Confirme que você tem:
 
 ## Gerar o OFP
 
-1. Abra o FlyHub Desktop.
-2. Vá em Meus voos.
-3. Abra o voo que você quer planejar.
-4. Escolha a opção de gerar SimBrief ou OFP.
-   <Frame>
-     ![Ofp](/images/ofp.png)
-   </Frame>
-5. Entre no SimBrief quando a janela do SimBrief abrir.
-   <Frame>
-     ![Captura de tela 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
-   </Frame>
-   <Frame>
-     ![Captura de tela 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
-   </Frame>
-   <Frame>
-     ![Captura de tela 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
-   </Frame>
-6. Revise o plano gerado.
-   <Frame>
-     ![Captura de tela 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
-   </Frame>
-7. Salve ou volte ao FlyHub quando o fluxo estiver concluído.
+<Steps>
+  <Step title="Abra o voo">
+    Abra o FlyHub Desktop, vá em Meus voos e abra o voo que você quer planejar.
+  </Step>
+  <Step title="Comece a geração do OFP">
+    Escolha a opção de gerar SimBrief ou OFP.
+
+    <Frame>
+      ![Ofp](/images/ofp.png)
+    </Frame>
+  </Step>
+  <Step title="Entre no SimBrief">
+    Entre no SimBrief quando a janela do SimBrief abrir.
+
+    <Frame>
+      ![Captura de tela 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
+    </Frame>
+
+    <Frame>
+      ![Captura de tela 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
+    </Frame>
+
+    <Frame>
+      ![Captura de tela 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
+    </Frame>
+  </Step>
+  <Step title="Revise o plano">
+    Revise o plano gerado.
+
+    <Frame>
+      ![Captura de tela 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
+    </Frame>
+  </Step>
+  <Step title="Finalize">
+    Salve ou volte ao FlyHub quando o fluxo estiver concluído.
+  </Step>
+</Steps>
 
 Depois que o OFP é gerado, o FlyHub salva os dados do OFP na reserva.
 
@@ -57,7 +74,9 @@ Alguns códigos de aeronave não têm um tipo próprio no SimBrief. Para esses c
 | `B74D` (747-400 doméstico) | `B744` |
 | `C130` (C-130 Hercules) | `C30J` |
 
+<Note>
 Sua reserva mantém o código original da aeronave.
+</Note>
 
 Escolha um perfil salvo para usar o ID interno da aeronave desse SimBrief. Isso é útil para variantes de aeronave, como Fenix A320 CFM, ToLiss A320 IAE, variantes do PMDG 737 ou outras configurações específicas do simulador.
 
@@ -73,20 +92,30 @@ Isso funciona porque o OFP gerado contém o ID de usuário do SimBrief. O FlyHub
 
 Se o SimBrief ou a Navigraph abrir uma janela de login dentro do FlyHub Desktop, use seu login com e-mail e senha.
 
+<Warning>
 Os métodos de login com Google, Apple, Microsoft ou outros OAuth podem falhar dentro da janela de login do app desktop. O login com e-mail e senha costuma funcionar.
 
 Este é um problema da janela de login da Navigraph, não do FlyHub.
+</Warning>
 
 ## Se a geração do OFP não ficar vinculada à sua conta
 
 Tente o seguinte:
 
-1. Abra as Configurações.
-2. Vá em Geral.
-3. Confira o ID de piloto do SimBrief.
-4. Se estiver vazio, gere o OFP novamente e certifique-se de entrar durante o fluxo do SimBrief.
-5. Se necessário, digite manualmente o seu ID numérico de piloto do SimBrief.
-6. Clique em Salvar alterações.
+<Steps>
+  <Step title="Confira seu ID de piloto">
+    Abra as Configurações, vá em Geral e confira o ID de piloto do SimBrief.
+  </Step>
+  <Step title="Gere de novo se estiver vazio">
+    Se estiver vazio, gere o OFP novamente e certifique-se de entrar durante o fluxo do SimBrief.
+  </Step>
+  <Step title="Digite manualmente, se necessário">
+    Se necessário, digite manualmente o seu ID numérico de piloto do SimBrief.
+  </Step>
+  <Step title="Salve">
+    Clique em Salvar alterações.
+  </Step>
+</Steps>
 
 ## Unidades usadas na geração do OFP
 
@@ -97,3 +126,20 @@ Escolha Quilogramas (KGS) ou Libras (LBS) antes de gerar um OFP se quiser que o 
 <Frame>
   ![Captura de tela 2026 05 02 201923](/images/Screenshot-2026-05-02-201923.png)
 </Frame>
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Perfis personalizados de aeronave do SimBrief" icon="sliders" href="/pt-BR/simbrief-custom-profiles">
+    Use a aeronave exata do seu simulador no OFP.
+  </Card>
+  <Card title="Configurações gerais" icon="sliders-horizontal" href="/pt-BR/settings-general">
+    Unidades do SimBrief e ID de piloto.
+  </Card>
+  <Card title="Meus voos" icon="list-checks" href="/pt-BR/my-flights">
+    Encontre e inicie seus voos reservados.
+  </Card>
+  <Card title="Voo ativo" icon="gauge" href="/pt-BR/active-flight">
+    O que você vê depois que um voo é iniciado.
+  </Card>
+</CardGroup>

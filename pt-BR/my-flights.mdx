@@ -1,6 +1,8 @@
 ---
 title: "Meus voos"
 description: "Gerencie sua fila do Voo Livre, inicie voos, recupere voos interrompidos, reordene despachos e cancele reservas."
+icon: "list-checks"
+sidebarTitle: "Meus voos"
 ---
 
 Meus voos é a sua fila de despacho do Voo Livre.
@@ -56,17 +58,26 @@ Use Buscar voos para abrir Horários e reservar uma rota.
 
 ## Iniciando um voo
 
-1. Abra Meus voos.
-2. Encontre a primeira reserva futura.
-3. Expanda a linha se necessário.
-4. Clique em Iniciar voo.
-5. Escolha Online ou Offline se a FlyHub perguntar.
-6. Opcionalmente, salve a escolha como seu modo de rastreamento padrão.
-7. A FlyHub ativa a reserva e abre o Voo ativo.
+<Steps>
+  <Step title="Encontre a primeira reserva futura">
+    Abra Meus voos e encontre a primeira reserva futura. Expanda a linha se necessário.
+  </Step>
+  <Step title="Clique em Iniciar voo">
+    Clique em **Iniciar voo**.
+  </Step>
+  <Step title="Escolha o modo de rastreamento">
+    Escolha Online ou Offline se a FlyHub perguntar. Opcionalmente, salve a escolha como seu modo de rastreamento padrão.
 
-Se você já tiver salvo um modo de rastreamento padrão, a FlyHub pode usar esse modo diretamente.
+    Se você já tiver salvo um modo de rastreamento padrão, a FlyHub pode usar esse modo diretamente.
+  </Step>
+  <Step title="Continue no Voo ativo">
+    A FlyHub ativa a reserva e abre o [Voo ativo](/pt-BR/active-flight).
+  </Step>
+</Steps>
 
+<Tip>
 Gere o OFP do SimBrief a partir do Voo ativo depois que a reserva for aberta. Se a aeronave tiver perfis personalizados de célula salvos no SimBrief, a FlyHub pergunta se você quer usar o Padrão ou um dos seus perfis salvos antes de gerar o OFP. Veja [Perfis personalizados de aeronave no SimBrief](/pt-BR/simbrief-custom-profiles).
+</Tip>
 
 ## Início online ou offline
 
@@ -96,19 +107,31 @@ Recuperar voo abre o Assistente de recuperação e tenta continuar o voo interro
 
 Reiniciar do início limpa o estado de recuperação, devolve a reserva para os próximos voos e permite começar de novo do início.
 
+<Warning>
 Os pontos de recuperação expiram após um tempo limitado. Veja [Assistente de recuperação](/pt-BR/recovery-wizard).
+</Warning>
 
 ## Reordenando voos
 
 Usuários premium podem reordenar a fila do Voo Livre.
 
-1. Clique em Reordenar.
-2. Arraste as reservas para a ordem desejada.
-3. Clique em Salvar.
+<Steps>
+  <Step title="Clique em Reordenar">
+    Clique em **Reordenar**.
+  </Step>
+  <Step title="Arraste as reservas">
+    Arraste as reservas para a ordem desejada.
+  </Step>
+  <Step title="Clique em Salvar">
+    Clique em **Salvar**.
+  </Step>
+</Steps>
 
 Usuários gratuitos podem ver uma mensagem premium ao tentar reordenar.
 
+<Note>
 Algumas reservas de cadeias VIP precisam manter a ordem da cadeia.
+</Note>
 
 ## Limpar tudo
 
@@ -116,19 +139,29 @@ Limpar tudo remove sua fila visível do Voo Livre.
 
 Não fica disponível enquanto o rastreamento ativo está gravando.
 
+<Warning>
 Use apenas quando tiver certeza de que quer remover os voos da fila.
+</Warning>
 
 ## Cancelar despacho
 
 Use Cancelar despacho para remover uma reserva.
 
-1. Expanda a reserva.
-2. Clique em Cancelar despacho.
-3. Confirme o cancelamento.
+<Steps>
+  <Step title="Expanda a reserva">
+    Expanda a linha da reserva.
+  </Step>
+  <Step title="Clique em Cancelar despacho">
+    Clique em **Cancelar despacho**.
+  </Step>
+  <Step title="Confirme">
+    Confirme o cancelamento. A reserva é removida da fila visível.
+  </Step>
+</Steps>
 
-A reserva é removida da fila visível.
-
+<Note>
 Cadeias VIP podem exigir o cancelamento da cadeia inteira, em vez de uma única etapa.
+</Note>
 
 ## Selos de reserva
 
@@ -146,8 +179,27 @@ Os selos explicam de onde veio a reserva e se ela tem regras especiais.
 
 ## Erros comuns
 
+<Warning>
 - Tentar iniciar um voo posterior antes de terminar o atual.
 - Cancelar uma cadeia VIP sem perceber que a cadeia inteira pode ser afetada.
 - Limpar a fila quando queria cancelar apenas um despacho.
 - Iniciar offline quando queria telemetria online.
 - Esquecer de recuperar o voo antes que a janela de recuperação expire.
+</Warning>
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Voo ativo" icon="plane" href="/pt-BR/active-flight">
+    O que acontece depois que você inicia uma reserva.
+  </Card>
+  <Card title="Calendário" icon="calendar-days" href="/pt-BR/calendar">
+    Agende reservas em dias específicos.
+  </Card>
+  <Card title="Assistente de recuperação" icon="rotate-ccw" href="/pt-BR/recovery-wizard">
+    Continue um voo online interrompido.
+  </Card>
+  <Card title="Métodos de rastreamento" icon="radio-tower" href="/pt-BR/tracking-methods">
+    Rastreamento online ou offline.
+  </Card>
+</CardGroup>

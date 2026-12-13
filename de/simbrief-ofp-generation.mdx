@@ -1,6 +1,8 @@
 ---
 title: "SimBrief-OFP erstellen"
 description: "Erstelle einen OFP in Meine Flüge und lass FlyHub deine SimBrief-Pilot-ID speichern."
+icon: "file-text"
+sidebarTitle: "SimBrief-OFP"
 ---
 
 FlyHub kann einen SimBrief-OFP aus Meine Flüge heraus erstellen.
@@ -17,28 +19,43 @@ Stelle sicher, dass du Folgendes hast:
 
 ## OFP erstellen
 
-1. Öffne FlyHub Desktop.
-2. Gehe zu Meine Flüge.
-3. Öffne den Flug, den du planen willst.
-4. Wähle die Option SimBrief oder OFP erstellen.
-   <Frame>
-     ![OFP](/images/ofp.png)
-   </Frame>
-5. Melde dich bei SimBrief an, wenn sich das SimBrief-Fenster öffnet.
-   <Frame>
-     ![Screenshot 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
-   </Frame>
-   <Frame>
-     ![Screenshot 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
-   </Frame>
-   <Frame>
-     ![Screenshot 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
-   </Frame>
-6. Prüfe den erzeugten Plan.
-   <Frame>
-     ![Screenshot 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
-   </Frame>
-7. Speichere oder kehre zu FlyHub zurück, wenn der Ablauf abgeschlossen ist.
+<Steps>
+  <Step title="Flug öffnen">
+    Öffne FlyHub Desktop, gehe zu Meine Flüge und öffne den Flug, den du planen willst.
+  </Step>
+  <Step title="OFP-Erstellung starten">
+    Wähle die Option SimBrief oder OFP erstellen.
+
+    <Frame>
+      ![OFP](/images/ofp.png)
+    </Frame>
+  </Step>
+  <Step title="Bei SimBrief anmelden">
+    Melde dich bei SimBrief an, wenn sich das SimBrief-Fenster öffnet.
+
+    <Frame>
+      ![Screenshot 2026 05 02 201723](/images/Screenshot-2026-05-02-201723.png)
+    </Frame>
+
+    <Frame>
+      ![Screenshot 2026 05 02 201755](/images/Screenshot-2026-05-02-201755.png)
+    </Frame>
+
+    <Frame>
+      ![Screenshot 2026 05 02 201834](/images/Screenshot-2026-05-02-201834.png)
+    </Frame>
+  </Step>
+  <Step title="Plan prüfen">
+    Prüfe den erzeugten Plan.
+
+    <Frame>
+      ![Screenshot 2026 05 02 201851](/images/Screenshot-2026-05-02-201851.png)
+    </Frame>
+  </Step>
+  <Step title="Abschließen">
+    Speichere oder kehre zu FlyHub zurück, wenn der Ablauf abgeschlossen ist.
+  </Step>
+</Steps>
 
 Nachdem der OFP erstellt ist, speichert FlyHub die OFP-Daten bei der Buchung.
 
@@ -57,7 +74,9 @@ Einige Flugzeugcodes haben keinen eigenen SimBrief-Typ. Für diese sendet FlyHub
 | `B74D` (747-400 Inlandsversion) | `B744` |
 | `C130` (C-130 Hercules) | `C30J` |
 
+<Note>
 Deine Buchung behält den ursprünglichen Flugzeugcode.
+</Note>
 
 Wähle ein gespeichertes Profil, um stattdessen die Interne ID dieser SimBrief-Airframe zu verwenden. Das ist nützlich für Flugzeugvarianten wie Fenix A320 CFM, ToLiss A320 IAE, PMDG-737-Varianten oder andere simulatorspezifische Setups.
 
@@ -73,27 +92,54 @@ Das funktioniert, weil der erzeugte OFP die SimBrief-Benutzer-ID enthält. FlyHu
 
 Öffnet sich in FlyHub Desktop ein Anmeldefenster von SimBrief oder Navigraph, nutze deine Anmeldung mit E-Mail und Passwort.
 
+<Warning>
 Google, Apple, Microsoft oder andere OAuth-Anmeldemethoden können im Anmeldefenster der Desktop-App fehlschlagen. Die Anmeldung mit E-Mail und Passwort funktioniert meist.
 
 Das ist ein Problem des Navigraph-Anmeldefensters, kein FlyHub-Problem.
+</Warning>
 
 ## Wenn die OFP-Erstellung nicht mit deinem Konto verknüpft wird
 
 Versuche Folgendes:
 
-1. Öffne Einstellungen.
-2. Gehe zu Allgemein.
-3. Prüfe die SimBrief-Pilot-ID.
-4. Ist sie leer, erstelle den OFP erneut und melde dich im SimBrief-Ablauf an.
-5. Trage bei Bedarf deine numerische SimBrief-Pilot-ID manuell ein.
-6. Klicke auf Änderungen speichern.
+<Steps>
+  <Step title="Pilot-ID prüfen">
+    Öffne Einstellungen, gehe zu Allgemein und prüfe die SimBrief-Pilot-ID.
+  </Step>
+  <Step title="Bei leerem Feld neu erstellen">
+    Ist sie leer, erstelle den OFP erneut und melde dich im SimBrief-Ablauf an.
+  </Step>
+  <Step title="Bei Bedarf manuell eintragen">
+    Trage bei Bedarf deine numerische SimBrief-Pilot-ID manuell ein.
+  </Step>
+  <Step title="Speichern">
+    Klicke auf Änderungen speichern.
+  </Step>
+</Steps>
 
 ## Einheiten für die OFP-Erstellung
 
-FlyHub nutzt deine SimBrief-Einheiten aus Einstellungen \> Allgemein.
+FlyHub nutzt deine SimBrief-Einheiten aus Einstellungen > Allgemein.
 
 Wähle Kilogramm (KGS) oder Pfund (LBS), bevor du einen OFP erstellst, wenn der Plan ein bestimmtes Einheitensystem verwenden soll.
 
 <Frame>
   ![Screenshot 2026 05 02 201923](/images/Screenshot-2026-05-02-201923.png)
 </Frame>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Eigene SimBrief-Airframe-Profile" icon="sliders" href="/de/simbrief-custom-profiles">
+    Nutze für den OFP genau die Airframe aus deinem Simulator.
+  </Card>
+  <Card title="Allgemeine Einstellungen" icon="sliders-horizontal" href="/de/settings-general">
+    SimBrief-Einheiten und Pilot-ID.
+  </Card>
+  <Card title="Meine Flüge" icon="list-checks" href="/de/my-flights">
+    Finde und starte deine gebuchten Flüge.
+  </Card>
+  <Card title="Aktiver Flug" icon="gauge" href="/de/active-flight">
+    Was du siehst, sobald ein Flug gestartet ist.
+  </Card>
+</CardGroup>

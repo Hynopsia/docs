@@ -1,6 +1,8 @@
 ---
 title: Career Onboarding
 description: Create your Career pilot, choose difficulty, pick a starter airline, complete the interview, choose a base, and sign your first contract.
+icon: "user-plus"
+sidebarTitle: "Create your pilot"
 ---
 
 Career onboarding creates the Career pilot and starting conditions for the selected save.
@@ -13,14 +15,29 @@ Every new save starts onboarding from scratch. To create one, open **Home**, cho
 
 During onboarding you:
 
-1. Create your Career pilot.
-2. Choose nationality and pilot identity.
-3. Choose a difficulty.
-4. Pick one starter airline offer.
-5. Choose a training path or aircraft family.
-6. Complete the interview.
-7. Choose a valid base.
-8. Sign the first contract.
+<Steps>
+  <Step title="Create your Career pilot">
+    Create your Career pilot and choose nationality and pilot identity.
+  </Step>
+  <Step title="Choose a difficulty">
+    See [Difficulty](#difficulty).
+  </Step>
+  <Step title="Pick a starter airline">
+    Pick one starter airline offer. See [Starter airline](#starter-airline).
+  </Step>
+  <Step title="Choose a training path">
+    Choose a training path or aircraft family. See [Training path](#training-path).
+  </Step>
+  <Step title="Complete the interview">
+    See [Interview](#interview).
+  </Step>
+  <Step title="Choose a base">
+    Choose a valid base. See [Base selection](#base-selection).
+  </Step>
+  <Step title="Sign your first contract">
+    See [First contract](#first-contract).
+  </Step>
+</Steps>
 
 After onboarding, the selected save has an employer, base, contract, and first path into dispatch. Its Career logbook, stats, Passport, finances, ratings, achievements, calendar, and progression are separate from your other saves.
 
@@ -40,7 +57,9 @@ Difficulty also affects the quality of starter airlines available at the beginni
 - Normal is more balanced.
 - Hard starts with fewer options and stricter progression.
 
+<Tip>
 Choose the difficulty based on how much pressure you want. Hard is meant to make money, reputation, and training decisions matter more.
+</Tip>
 
 ## Starter airline
 
@@ -69,7 +88,9 @@ This determines the aircraft family your starter training is built around. If yo
 
 The interview is part of the hiring flow.
 
+<Warning>
 Interviews use 10 questions and have a 48-hour window once opened.
+</Warning>
 
 For starter onboarding, the interview does not normally block you from starting Career Mode, but the score can affect the pay level of the offer.
 
@@ -91,9 +112,10 @@ Your base affects where your career starts and can matter for dispatch, commutin
 
 The first contract depends on your type-rating state.
 
-If you already hold the selected Career type rating, you may enter as a First Officer.
-
-If you do not hold the type rating, you may begin as an FO Trainee.
+| Your type rating | Where you may start |
+| --- | --- |
+| You already hold the selected Career type rating | First Officer |
+| You do not hold the type rating | FO Trainee |
 
 Training contracts usually pay less than normal employment. They can include sponsored support, such as housing support, depending on the offer.
 
@@ -115,3 +137,20 @@ After the first contract is signed:
 - Opening an interview and letting the window expire.
 - Choosing a base without thinking about where you want to fly from.
 - Expecting full dispatch before training or contract requirements are complete.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Career Saves" icon="save" href="/career-saves">
+    How save slots and switching work.
+  </Card>
+  <Card title="Career Dashboard" icon="layout-dashboard" href="/career-dashboard">
+    Your command center after signing.
+  </Card>
+  <Card title="Type ratings and training" icon="graduation-cap" href="/career-type-ratings-training">
+    How your first training contract works.
+  </Card>
+  <Card title="Base and location" icon="map-pin" href="/career-base-location">
+    Why your base choice matters.
+  </Card>
+</CardGroup>

@@ -1,19 +1,21 @@
 ---
 title: "航班时刻"
 description: "搜索当前官方航线、预订航班、生成行程，并建议缺失的近期航线。"
+icon: "calendar-search"
+sidebarTitle: "航班时刻"
 ---
 
 <iframe src="https://www.youtube.com/embed/2-IlgTrcdRw" title="YouTube video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
 <iframe src="https://www.youtube.com/embed/JtnQWu_GHqM" title="YouTube video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
-# 航班时刻
-
 航班时刻是自由飞行的主要页面，用来查看当前官方航空公司的航线。
 
 你可以在这里手动搜索航线、生成行程，并提交需要审核的缺失近期航线。
 
-本页面面向自由飞行模式。职业模式有自己的签派流程。
+<Note>
+本页面面向自由飞行模式。职业模式有自己的[签派流程](/zh-CN/career-dispatch)。
+</Note>
 
 ## 模式
 
@@ -38,7 +40,9 @@ description: "搜索当前官方航线、预订航班、生成行程，并建议
 
 付费用户可以预订所有处于活跃状态的 FlyHub 官方航空公司。
 
+<Info>
 航班时刻只使用 FlyHub 官方航空公司名单中的航空公司。如果你想飞名单之外的航空公司，付费用户可以使用 [手动飞行](/zh-CN/manual-flights)。
+</Info>
 
 ## 手动预订概览
 
@@ -117,15 +121,23 @@ description: "搜索当前官方航线、预订航班、生成行程，并建议
 
 ## 手动预订步骤
 
-1. 打开航班时刻。
-2. 选择手动预订。
-3. 选择航空公司、机型、出发机场、到达机场、距离或飞行时间筛选条件。
-4. 点击搜索航线。
-5. 查看航线结果。
-6. 点击你想飞的航线上的预订。
-7. 如果该航线有多种机型，选择你要驾驶的机型。
-8. 确认预订。
-9. 准备好开始时，打开我的飞行。
+<Steps>
+  <Step title="打开手动预订">
+    打开航班时刻，然后选择 **手动预订**。
+  </Step>
+  <Step title="设置筛选条件">
+    选择航空公司、机型、出发机场、到达机场、距离或飞行时间筛选条件。
+  </Step>
+  <Step title="搜索航线">
+    点击 **搜索航线**，然后查看航线结果。
+  </Step>
+  <Step title="预订航线">
+    点击你想飞的航线上的 **预订**。如果该航线有多种机型，选择你要驾驶的机型，然后确认预订。
+  </Step>
+  <Step title="从我的飞行开始飞行">
+    准备好开始时，打开[我的飞行](/zh-CN/my-flights)。
+  </Step>
+</Steps>
 
 ## 航线结果
 
@@ -178,7 +190,9 @@ description: "搜索当前官方航线、预订航班、生成行程，并建议
 
 使用往返航线类型时，请输入枢纽机场。
 
+<Warning>
 往返行程必须是偶数航段，因为每条去程都需要一条回程。
+</Warning>
 
 ### 避免往返重复
 
@@ -234,20 +248,26 @@ description: "搜索当前官方航线、预订航班、生成行程，并建议
 
 ## 自动排程步骤
 
-1. 打开航班时刻。
-2. 选择自动排程。
-3. 选择航段数量。
-4. 选择随机、连续或往返。
-5. 如有需要，设置起始机场、终点机场或枢纽机场。
-6. 选择航空公司。
-7. 如果想限制机队，选择机型。
-8. 设置距离和飞行时间范围。
-9. 如有需要，添加机场规则。
-10. 如有需要，选择场景偏好。
-11. 点击生成行程。
-12. 在地图和列表中查看生成的航段。
-13. 为仍需选择机型的航段选择机型。
-14. 点击保存到我的飞行。
+<Steps>
+  <Step title="打开自动排程">
+    打开航班时刻，然后选择 **自动排程**。
+  </Step>
+  <Step title="设定行程形式">
+    选择航段数量，并选择随机、连续或往返。如有需要，设置起始机场、终点机场或枢纽机场。
+  </Step>
+  <Step title="选择航空公司和机型">
+    选择航空公司。如果想限制机队，选择机型。
+  </Step>
+  <Step title="设置范围和规则">
+    设置距离和飞行时间范围。如有需要，添加机场规则并选择场景偏好。
+  </Step>
+  <Step title="生成并查看">
+    点击 **生成行程**，然后在地图和列表中查看生成的航段。
+  </Step>
+  <Step title="保存到我的飞行">
+    为仍需选择机型的航段选择机型，然后点击 **保存到我的飞行**。
+  </Step>
+</Steps>
 
 ## 保存行程
 
@@ -269,29 +289,54 @@ description: "搜索当前官方航线、预订航班、生成行程，并建议
 - 该航空公司已经在 FlyHub 官方名单中。
 - 最新数据更新中缺少该航线。
 
-不要用航班时刻建议来提交较早的航线。
-
-较早的航线应该放在 [历史航线](/zh-CN/historical-routes) 中。
+<Warning>
+不要用航班时刻建议来提交较早的航线。较早的航线应该放在 [历史航线](/zh-CN/historical-routes) 中。
 
 不要为不在 FlyHub 官方名单中的航空公司提交航班时刻建议。想飞名单之外航空公司的付费用户，应该使用 [手动飞行](/zh-CN/manual-flights)。
+</Warning>
 
 ## 建议航线步骤
 
-1. 点击建议航线。
-2. 输入航空公司 ICAO。
-3. 输入航班号。
-4. 输入出发地 ICAO。
-5. 输入目的地 ICAO。
-6. 输入一个或多个机型。
-7. 如果有证明链接，请添加。
-8. 提交建议。
-
-管理员会先审核建议，然后它们才会出现在 FlyHub 中。
+<Steps>
+  <Step title="点击建议航线">
+    点击 **建议航线**。
+  </Step>
+  <Step title="输入航线">
+    输入航空公司 ICAO、航班号、出发地 ICAO 和目的地 ICAO。
+  </Step>
+  <Step title="添加机型和证明">
+    输入一个或多个机型。如果有证明链接，请添加。
+  </Step>
+  <Step title="提交">
+    提交建议。管理员会先审核建议，然后它们才会出现在 FlyHub 中。
+  </Step>
+</Steps>
 
 ## 常见错误
+
+<Warning>
 
 - 在航班时刻中建议较早的航线，而不是使用历史航线。
 - 为不在 FlyHub 官方名单中的航空公司建议航线。
 - 保存生成的行程前忘记选择机型。
 - 往返航线类型使用了奇数航段。
 - 把出发、到达或枢纽机场同时设为排除项。
+
+</Warning>
+
+## 相关内容
+
+<CardGroup cols={2}>
+  <Card title="Weather Scout" icon="cloud-sun" href="/zh-CN/weather-scout">
+    根据实时天气寻找航线。
+  </Card>
+  <Card title="我的航班" icon="list-checks" href="/zh-CN/my-flights">
+    开始你已预订的航班。
+  </Card>
+  <Card title="历史航线" icon="history" href="/zh-CN/historical-routes">
+    飞行已经停运的航线。
+  </Card>
+  <Card title="场景扫描器" icon="scan-search" href="/zh-CN/scenery-scanner">
+    优先选择你已安装场景的机场。
+  </Card>
+</CardGroup>

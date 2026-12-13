@@ -1,0 +1,18 @@
+---
+title: "Incompatible Aircraft"
+sidebarTitle: "Incompatible aircraft"
+description: "Aircraft that FlyHub cannot track reliably, and why."
+icon: "circle-slash"
+---
+
+A few aircraft don't report their data the standard way, so FlyHub can't read them reliably. Flights in these aircraft may track wrong values, score incorrectly, or not track at all.
+
+| Aircraft | Simulator | Why it doesn't work |
+| --- | --- | --- |
+| Flight Factor A320 | X-Plane 12 | The developer abandoned it, and it doesn't report several important values through the standard X-Plane datarefs. That conflicts with how FlyHub reads aircraft data. |
+
+<Tip>
+If you only have one of these aircraft, you can still log flights with [Manual and Offline Mode](/manual-mode).
+</Tip>
+
+Found another aircraft that tracks badly? Report it in the [FlyHub Discord](https://discord.com/invite/87FYbV7EjZ) with your simulator, the aircraft and what went wrong.

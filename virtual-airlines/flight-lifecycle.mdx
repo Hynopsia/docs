@@ -1,9 +1,9 @@
 ---
 title: From Dispatch to Settlement
 description: Follow a Virtual Airlines flight from quote and booking through validation, recovery, scoring, and finance.
+icon: "refresh-cw"
+sidebarTitle: "Flight lifecycle"
 ---
-
-# From Dispatch to Settlement
 
 A Virtual Airlines flight has a lifecycle. The number you see in Dispatch is a forecast for a specific opportunity; the number in Finance is the recorded result after the flight has been validated. Knowing the stages helps you understand why a booked flight can still change, fail, or settle differently from its first preview.
 
@@ -22,7 +22,7 @@ A Virtual Airlines flight has a lifecycle. The number you see in Dispatch is a f
 
 ## 1. Quote and market hold
 
-When you open [Dispatch](./dispatch), FlyHub combines:
+When you open [Dispatch](/virtual-airlines/dispatch), FlyHub combines:
 
 - the airline and your membership;
 - the route or activity source;
@@ -35,7 +35,9 @@ When you open [Dispatch](./dispatch), FlyHub combines:
 
 The result is a quote: a snapshot of what the operation can support now. It can include passenger count, cargo weight, fuel, zero-fuel weight, takeoff weight, and expected financial information.
 
+<Note>
 The market hold is temporary. If another operation commits demand, the aircraft changes state, the weekly market rolls over, or the hold expires, a refreshed quote can differ.
+</Note>
 
 ## 2. Booking freezes the important choices
 
@@ -47,7 +49,7 @@ Booking limits are deliberately stricter than some quote or scheduler previews. 
 
 ## 3. Prepare and start
 
-In [My Flights](./my-flights), review the operation before starting:
+In [My Flights](/virtual-airlines/my-flights), review the operation before starting:
 
 - airline and operating airline;
 - route and aircraft;
@@ -65,7 +67,9 @@ The flight is evaluated against the booking. Keep the route and aircraft consist
 
 Time acceleration is a policy choice, not a way to remove cost. When it is allowed, costs remain and positive earnings and XP are reduced. When it is prohibited, a result can be treated as invalid, with no normal settlement or XP and the aircraft left in its original position.
 
+<Info>
 Operating days and several time windows use UTC. A local midnight crossing can therefore belong to a different operating day than the one on your computer.
+</Info>
 
 ## 5. Completion and recognized payload
 
@@ -101,7 +105,7 @@ Other results can include:
 | Closed | The operation is no longer open. It may include a completed, rejected, cancelled, abandoned, or expired result. |
 | MAYDAY | An irreversible emergency close. It grants no normal score, XP, progression, or settlement. |
 
-Closed does not always mean successful. Managers should use [Operations](./manage-operations) and the flight result to understand what actually happened.
+Closed does not always mean successful. Managers should use [Operations](/virtual-airlines/manage-operations) and the flight result to understand what actually happened.
 
 ## 7. Settlement
 
@@ -125,7 +129,7 @@ An interrupted flight holds its aircraft until the pilot resumes or the flight i
 A rejected flight also affects the aircraft:
 
 - **Crash** — FH$1,000,000 charge, 10 wear points on every system, and a 24-hour grounding.
-- **Cheating** — no pay, XP, or wear; the aircraft stays where it was before the flight.
+- **Rule breach** (for example slewing, teleporting or time acceleration the airline does not allow) — no pay, XP, or wear; the aircraft stays where it was before the flight.
 - **Other rejections** — no pay or XP; the aircraft is recorded where it actually landed, when known.
 
 Normal and scheduled flights generally move the aircraft to the operation's destination after a valid completion. Free flights do too, unless the airline lets Free Flights start anywhere without moving the aircraft; then it stays parked where it was. Some event and charter flows keep the stored position according to their activity rules. The position shown by FlyHub after settlement is authoritative; do not manually assume that every special operation behaves like a scheduled route.
@@ -141,14 +145,18 @@ Check in this order:
 5. The settlement breakdown in Finance or the economy record.
 6. Whether the market or a recurring charge changed after the first quote.
 
+<Warning>
 Do not book a duplicate while My Flights or Finance is still refreshing. Reload the page and use its recovery action first.
+</Warning>
 
 ## Read next
 
-- [How Virtual Airlines Works](./how-virtual-airlines-works)
-- [Virtual Airlines Economy and Ticket Pricing](./economy-and-pricing)
-- [Dispatch](./dispatch)
-- [My Flights](./my-flights)
-- [Calendar](./calendar)
-- [Manage Airline: Finance](./manage-finance)
-- [Manage Airline: Operations](./manage-operations)
+<CardGroup cols={2}>
+  <Card title="How Virtual Airlines Works" icon="book-open" href="/virtual-airlines/how-virtual-airlines-works" />
+  <Card title="Virtual Airlines Economy and Ticket Pricing" icon="coins" href="/virtual-airlines/economy-and-pricing" />
+  <Card title="Dispatch" icon="send" href="/virtual-airlines/dispatch" />
+  <Card title="My Flights" icon="plane-takeoff" href="/virtual-airlines/my-flights" />
+  <Card title="Calendar" icon="calendar" href="/virtual-airlines/calendar" />
+  <Card title="Manage Airline: Finance" icon="wallet" href="/virtual-airlines/manage-finance" />
+  <Card title="Manage Airline: Operations" icon="clipboard-check" href="/virtual-airlines/manage-operations" />
+</CardGroup>

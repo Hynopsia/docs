@@ -1,11 +1,11 @@
 ---
 title: Calendario de carrera
 description: Programa las asignaciones de Carrera, bloquea tu rol, entiende los bonos por puntualidad y pasa los vuelos aceptados a Mis vuelos de Carrera.
+icon: "calendar-days"
+sidebarTitle: "Calendario"
 ---
 
-El Calendario de carrera es la página de planificación del rol.
-
-Después de que el Despacho registre las asignaciones, el Calendario es donde las colocas en fechas y bloqueas el rol.
+El Calendario de Carrera es la página de planificación de tu programación. Después de que Despacho registra las asignaciones, en el Calendario las colocas en fechas y bloqueas la programación.
 
 ## Para qué sirve el Calendario
 
@@ -20,22 +20,34 @@ Usa el Calendario para:
 
 ## Flujo normal
 
-1. Registra las asignaciones desde el Despacho.
-2. Abre el Calendario.
-3. Arrastra los vuelos pendientes hasta hoy o hasta una fecha futura.
-4. Usa Asignar automáticamente si quieres que FlyHub distribuya los vuelos editables.
-5. Asegúrate de que cada vuelo obligatorio tenga una fecha.
-6. Haz clic en Completar rol.
-7. Abre Mis vuelos.
-8. Inicia los vuelos de Carrera desde Mis vuelos.
+<Steps>
+  <Step title="Registra las asignaciones">
+    Registra las asignaciones desde el Despacho.
+  </Step>
+  <Step title="Abre el Calendario">
+    Abre el Calendario.
+  </Step>
+  <Step title="Coloca los vuelos en fechas">
+    Arrastra los vuelos pendientes a hoy o a una fecha futura. Usa **Asignar automáticamente** si quieres que FlyHub reparta los vuelos editables.
+  </Step>
+  <Step title="Revisa cada fecha">
+    Asegúrate de que cada vuelo obligatorio tenga una fecha.
+  </Step>
+  <Step title="Bloquea la programación">
+    Haz clic en **Completar programación**.
+  </Step>
+  <Step title="Vuela desde Mis vuelos">
+    Abre Mis vuelos e inicia los vuelos de Carrera desde ahí.
+  </Step>
+</Steps>
 
 ## Bloqueo del rol
 
-Completar el rol bloquea el plan.
+Completar la programación bloquea el plan. Los vuelos bloqueados pueden pasar a Mis vuelos de Carrera y quedar listos para volar.
 
-Los vuelos bloqueados pueden pasar a Mis vuelos de Carrera y volverse volables.
-
+<Warning>
 Una vez bloqueado el rol, las asignaciones no siempre se pueden reorganizar. Revisa las fechas antes de confirmar.
+</Warning>
 
 ## Reglas de fechas
 
@@ -48,9 +60,9 @@ Una vez bloqueado el rol, las asignaciones no siempre se pueden reorganizar. Rev
 
 El Calendario de carrera puede mostrar una regla de bono por puntualidad.
 
-Para ganar el bono en efectivo, vuela la asignación en la fecha programada.
-
-Volar fuera de horario puede completar el vuelo, pero puede hacerte perder el bono por puntualidad.
+<Tip>
+Para ganar el bono en efectivo, vuela la asignación en la fecha programada. Volar fuera de horario puede completar el vuelo igualmente, pero puedes perder el bono por puntualidad.
+</Tip>
 
 ## Errores comunes
 
@@ -60,3 +72,20 @@ Volar fuera de horario puede completar el vuelo, pero puede hacerte perder el bo
 - Esperar que las asignaciones no bloqueadas del Calendario aparezcan en Mis vuelos.
 - Volar en la fecha equivocada y perder el bono por puntualidad.
 - Intentar reorganizar vuelos después de que estén bloqueados.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Despacho" icon="route" href="/es/career-dispatch">
+    Genera y registra asignaciones.
+  </Card>
+  <Card title="Mis vuelos de Carrera" icon="plane" href="/es/career-my-flights">
+    Inicia tus vuelos de Carrera bloqueados.
+  </Card>
+  <Card title="Tablón de solicitudes" icon="gavel" href="/es/career-bid-board">
+    Ordena las líneas de ruta mensuales.
+  </Card>
+  <Card title="Líneas de servicio" icon="list-ordered" href="/es/career-duty-lines">
+    Trabajo de varios tramos planificado para ti.
+  </Card>
+</CardGroup>

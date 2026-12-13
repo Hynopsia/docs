@@ -1,11 +1,15 @@
 ---
 title: "Simulator-Overlay"
 description: "Zeige FlyHub-Landenachrichten und Hinweise zum Abschließen des Flugs direkt im Simulator."
+icon: "layers"
+sidebarTitle: "Simulator-Overlay"
 ---
 
 Das Simulator-Overlay ist das kleine FlyHub-Overlay im Simulator, das während Simulatorflügen angezeigt wird.
 
-Es unterscheidet sich vom Stream-Overlay. Das Simulator-Overlay ist für dich während des Fliegens da. Das Stream-Overlay ist für OBS oder die Zuschauer deines Streams.
+<Note>
+Es unterscheidet sich vom [Stream-Overlay](/de/stream-overlay). Das Simulator-Overlay ist für dich während des Fliegens da. Das Stream-Overlay ist für OBS oder die Zuschauer deines Streams.
+</Note>
 
 <Frame>
   ![Overlay Landung](/images/overlay-landing.png)
@@ -24,11 +28,17 @@ So beendest du einen Flug, ohne das Simulatorfenster zu verlassen.
 
 ## Ein- oder ausschalten
 
-1. Öffne FlyHub Desktop.
-2. Gehe zu Einstellungen.
-3. Wähle Simulator.
-4. Suche Simulator-Overlay.
-5. Schalte den Schalter ein oder aus.
+<Steps>
+  <Step title="Einstellungen öffnen">
+    Öffne FlyHub Desktop und gehe zu Einstellungen.
+  </Step>
+  <Step title="Simulator wählen">
+    Wähle Simulator und suche Simulator-Overlay.
+  </Step>
+  <Step title="Schalter umlegen">
+    Schalte den Schalter ein oder aus.
+  </Step>
+</Steps>
 
 ## Wann du es verwendest
 
@@ -42,14 +52,41 @@ Nutze das Simulator-Overlay, wenn:
 
 Probiere diese Schritte:
 
-1. Stelle sicher, dass FlyHub Desktop geöffnet ist.
-2. Stelle sicher, dass der Schalter für das Simulator-Overlay aktiviert ist.
-3. Starte deinen Simulator.
-4. Bringe das Simulatorfenster nach vorne.
-5. Starte oder setze deinen FlyHub-Flug fort.
+<Steps>
+  <Step title="FlyHub Desktop öffnen">
+    Stelle sicher, dass FlyHub Desktop geöffnet ist.
+  </Step>
+  <Step title="Schalter prüfen">
+    Stelle sicher, dass der Schalter für das Simulator-Overlay aktiviert ist.
+  </Step>
+  <Step title="Simulator starten">
+    Starte deinen Simulator.
+  </Step>
+  <Step title="Simulatorfenster nach vorne holen">
+    Bringe das Simulatorfenster nach vorne.
+  </Step>
+  <Step title="Flug starten oder fortsetzen">
+    Starte oder setze deinen FlyHub-Flug fort.
+  </Step>
+</Steps>
 
+<Tip>
 Das Overlay hängt sich an das Simulatorfenster. Wurde der Simulator gerade neu gestartet, gib FlyHub ein paar Sekunden, um ihn erneut zu erkennen.
+</Tip>
 
 ## Simulator-Unterstützung
 
+<Info>
 Das Simulator-Overlay ist für die Desktop-App und unterstützte Simulatorfenster gebaut. Es ist kein reines Web-Feature.
+</Info>
+
+## Verwandte Seiten
+
+<CardGroup cols={2}>
+  <Card title="Stream-Overlay" icon="monitor-up" href="/de/stream-overlay">
+    Browserquellen-Overlay für OBS, Streamlabs und deine Zuschauer.
+  </Card>
+  <Card title="Simulator-Einstellungen" icon="joystick" href="/de/settings-simulator">
+    Alle Simulator-Tools der Desktop-App in einem Tab.
+  </Card>
+</CardGroup>

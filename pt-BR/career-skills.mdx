@@ -1,11 +1,15 @@
 ---
 title: Gráfico da Carreira e habilidades do piloto
 description: Ganhe pontos de habilidade voando, gaste-os com o dinheiro da sua Carreira e desenvolva seu piloto em sete disciplinas.
+icon: "git-fork"
+sidebarTitle: "Árvore de habilidades"
 ---
 
 O **Gráfico da Carreira** é a árvore de habilidades do seu piloto. Cada voo de Carreira gera progresso rumo a **pontos de habilidade**. Você gasta esses pontos, junto com o dinheiro da sua Carreira, para treinar habilidades que deixam seu piloto melhor no trabalho: mais salário, menos fadiga, treinamento mais barato, promoções mais rápidas e muito mais.
 
+<Note>
 As habilidades nunca mudam a forma como um voo é avaliado. Elas mudam o que acontece ao redor do seu voo.
+</Note>
 
 Abra pelo **Carreira → Gráfico da Carreira** na barra lateral. Um selo ao lado do item do menu mostra quantos pontos você tem prontos para gastar.
 
@@ -17,7 +21,9 @@ O progresso de XP acompanha o seu XP de Carreira ou as suas horas de Carreira, o
 
 Algumas habilidades também dão XP bônus em certos voos. Esse bônus é somado por cima, seja o progresso baseado em XP ou em horas, e conta apenas para os pontos de habilidade, não para os rankings.
 
+<Info>
 Pontos não podem ser comprados. O dinheiro é o segundo custo de toda habilidade, então você também precisa ganhar e guardar dinheiro da Carreira para continuar crescendo.
+</Info>
 
 ## Lendo o Gráfico da Carreira
 
@@ -44,9 +50,17 @@ Passe o mouse sobre qualquer habilidade para destacar o caminho das habilidades 
 
 ## Treinando uma habilidade
 
-1. Clique em uma habilidade. Um cartão se abre ao lado dela com o que a habilidade faz, o bônus que você tem agora, o bônus que você vai ganhar e todos os requisitos, com um tick ou um cadeado.
-2. Pressione e **segure** o botão até ele encher. Segurar evita que uma habilidade cara seja treinada por engano. Solte antes do fim para cancelar.
-3. O nível é treinado na hora: os pontos e o dinheiro são gastos e o novo bônus vale a partir do seu próximo voo ou da sua próxima folha de pagamento.
+<Steps>
+  <Step title="Abra o cartão da habilidade">
+    Clique em uma habilidade. Um cartão se abre ao lado dela com o que a habilidade faz, o bônus que você tem agora, o bônus que você vai ganhar e todos os requisitos, com um tick ou um cadeado.
+  </Step>
+  <Step title="Segure para treinar">
+    Pressione e **segure** o botão até ele encher. Segurar evita que uma habilidade cara seja treinada por engano. Solte antes do fim para cancelar.
+  </Step>
+  <Step title="Use o novo bônus">
+    O nível é treinado na hora: os pontos e o dinheiro são gastos e o novo bônus vale a partir do seu próximo voo ou da sua próxima folha de pagamento.
+  </Step>
+</Steps>
 
 Uma habilidade pode exigir qualquer um destes itens antes de ser treinada:
 
@@ -367,6 +381,21 @@ Abre quando você chega a **Primeiro Oficial Sênior**.
 
 **Maestria: Participações em companhias aéreas**. Compre até três participações em companhias aéreas que pagam dividendo mensal, começando no mês seguinte à compra.
 
+## Voando no console
+
+Voos no console usam o Debrief offline, que não consegue ler do simulador o vento cruzado, a força G no toque, a estabilidade da aproximação nem as condições da pista. Essas habilidades continuam funcionando para você, só com um pouco mais de voo:
+
+| Habilidade | Como os voos no console a desbloqueiam | Benefício no console |
+| --- | --- | --- |
+| **Técnica de vento cruzado** | Cada 10 voos offline limpos (9,0 ou mais) contam como 1 pouso com vento cruzado | Uma pequena parte do XP de vento cruzado em todo voo offline limpo |
+| **Controle do toque** | Cada 2 voos offline com nota 9,5 ou mais contam como 1 toque suave | Igual para todos: bônus de reputação em voos com nota 9,5 ou mais |
+| **Aproximação estabilizada** | Cada 2 voos offline limpos sem aproximação instável nem arremetida contam como 1 aproximação estável | O bônus completo de XP nesses voos |
+| **Condições adversas** | Cada 10 voos offline limpos contam como 1 pouso em condições ruins | Uma pequena parte do adicional de periculosidade em todo voo offline limpo |
+
+<Note>
+Voos offline só contam quando o FlyHub confia no debrief, então horários e checkpoints que não batem não rendem nada aqui.
+</Note>
+
 ## Conexões cruzadas
 
 | Conexão cruzada | Liga | O que você ganha |
@@ -386,14 +415,23 @@ Abre quando você chega a **Primeiro Oficial Sênior**.
 
 ## Perguntas frequentes
 
-**As habilidades tornam os voos mais fáceis de pontuar?** Não. A pontuação continua a mesma. As habilidades mudam salário, custos, fadiga e regras da Carreira.
-
-**Posso desfazer uma habilidade ou recuperar meus pontos?** Não. As habilidades treinadas são permanentes para aquele save de Carreira, então planeje as faixas que você quer antes.
-
-**Escolhi um lado de um par OU. Posso trocar?** Não. A outra habilidade do par continua bloqueada para aquele save.
-
-**Por que uma habilidade está cinza mesmo eu tendo os pontos?** Abra o cartão dela. O requisito com cadeado é o que está faltando: a habilidade abaixo, o nível, um requisito de voo, seu cargo ou seu saldo.
-
-**Os XP bônus das habilidades contam nos rankings?** Não. Eles contam apenas para os pontos de habilidade.
-
-**O que acontece com minhas habilidades e participações se eu resetar minha Carreira?** Elas são resetadas junto com o save, como o resto do seu progresso de Carreira.
+<AccordionGroup>
+  <Accordion title="As habilidades tornam os voos mais fáceis de pontuar?">
+    Não. A pontuação continua a mesma. As habilidades mudam salário, custos, fadiga e regras da Carreira.
+  </Accordion>
+  <Accordion title="Posso desfazer uma habilidade ou recuperar meus pontos?">
+    Não. As habilidades treinadas são permanentes para aquele save de Carreira, então planeje as faixas que você quer antes.
+  </Accordion>
+  <Accordion title="Escolhi um lado de um par OU. Posso trocar?">
+    Não. A outra habilidade do par continua bloqueada para aquele save.
+  </Accordion>
+  <Accordion title="Por que uma habilidade está cinza mesmo eu tendo os pontos?">
+    Abra o cartão dela. O requisito com cadeado é o que está faltando: a habilidade abaixo, o nível, um requisito de voo, seu cargo ou seu saldo.
+  </Accordion>
+  <Accordion title="Os XP bônus das habilidades contam nos rankings?">
+    Não. Eles contam apenas para os pontos de habilidade.
+  </Accordion>
+  <Accordion title="O que acontece com minhas habilidades e participações se eu resetar minha Carreira?">
+    Elas são resetadas junto com o save, como o resto do seu progresso de Carreira.
+  </Accordion>
+</AccordionGroup>

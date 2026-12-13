@@ -1,9 +1,9 @@
 ---
 title: "Virtuelle Airlines: Meine Flüge"
 description: Starte, verfolge, stelle wieder her und schließe deine Flüge für virtuelle Airlines ab.
+icon: "list-checks"
+sidebarTitle: "Meine Flüge"
 ---
-
-# Meine Flüge
 
 **Meine Flüge** ist die Betriebsliste für deine Flüge bei virtuellen Airlines. Die VA-Ansicht nutzt denselben Arbeitsbereich wie der Rest von FlyHub, hält aber Airline, Route, Flugzeug und Aktivitätskontext bei jedem Einsatz bereit.
 
@@ -20,11 +20,23 @@ Die Warteschlange kann außerdem Wetter und den Airline-Kontext des Einsatzes ze
 
 ## Flug starten oder fortsetzen
 
-1. Öffne den Flug aus der Warteschlange.
-2. Prüfe Route, Flugzeug, Nutzlast und Betriebstag.
-3. Erzeuge, importiere oder gib den operativen Flugplan ein.
-4. Wähle **Online-Tracking** oder **Offline-Nachbereitung**.
-5. Wähle **Starten** oder **Fortsetzen** und folge dem Flugablauf.
+<Steps>
+  <Step title="Flug öffnen">
+    Öffne den Flug aus der Warteschlange.
+  </Step>
+  <Step title="Prüfen">
+    Prüfe Route, Flugzeug, Nutzlast und Betriebstag.
+  </Step>
+  <Step title="Flugplan vorbereiten">
+    Erzeuge, importiere oder gib den operativen Flugplan ein.
+  </Step>
+  <Step title="Tracking wählen">
+    Wähle **Online-Tracking** oder **Offline-Nachbereitung**.
+  </Step>
+  <Step title="Starten">
+    Wähle **Starten** oder **Fortsetzen** und folge dem Flugablauf.
+  </Step>
+</Steps>
 
 Online-Tracking verbindet den Einsatz mit dem unterstützten Telemetrie-Ablauf. Offline-Nachbereitung erlaubt es dir, das Ergebnis nach dem Flug einzutragen. Welche Steuerelemente verfügbar sind, hängt vom Flugstatus und der Tracking-Methode ab.
 
@@ -42,7 +54,9 @@ Ein operativer Flugplan für die nächste Buchung läuft nach zwei Stunden ab, w
 
 Schließe den Flug erst ab, wenn er vollständig beendet ist und die nötigen Informationen erfasst wurden. Wenn du einen Einsatz abbrichst oder schließt, prüfe das Ergebnis, das FlyHub anzeigt, bevor du einen neuen startest.
 
+<Warning>
 **MAYDAY** ist eine Notfallaktion. Sie ist unumkehrbar und liefert für diesen Einsatz keine Flugwertung, keine Erfahrungspunkte, keinen Fortschritt und keine Abrechnung. Nutze sie nur, wenn der Flug wirklich nicht weitergehen kann.
+</Warning>
 
 ## Grenzen und Fehlersuche
 
@@ -57,4 +71,11 @@ Schlägt eine Aktion fehl, lass den Flug offen und prüfe seinen aktuellen Zusta
 
 Nach dem Abschließen beginnt die Validierung. Das garantiert keine erfolgreiche Abrechnung sofort. FlyHub prüft Route, Flugzeug, Zeit, Nutzlast, Betriebswertung und die Einhaltung der Regeln. Ein angenommenes Ergebnis wird einmal im Airline-Kontobuch abgerechnet. Ein ungültiges oder Notfallergebnis kann ohne die übliche Wertung, Erfahrung oder Airline-Abrechnung geschlossen werden.
 
-Den vollständigen Ablauf findest du unter [Vom Dispatch bis zur Abrechnung](./flight-lifecycle). Den Unterschied zwischen anerkannter Nutzlast, Umsatz, Kosten und Cashflow der Airline erklärt [Wirtschaft und Ticketpreise bei virtuellen Airlines](./economy-and-pricing).
+<CardGroup cols={2}>
+  <Card title="Vom Dispatch bis zur Abrechnung" icon="route" href="/de/virtual-airlines/flight-lifecycle">
+    Der vollständige Ablauf eines Flugs.
+  </Card>
+  <Card title="Wirtschaft und Ticketpreise" icon="coins" href="/de/virtual-airlines/economy-and-pricing">
+    Anerkannte Nutzlast, Umsatz, Kosten und Cashflow der Airline.
+  </Card>
+</CardGroup>

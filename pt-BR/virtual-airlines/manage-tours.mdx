@@ -1,9 +1,9 @@
 ---
 title: Tours da companhia
 description: Crie, publique e mantenha tours estruturados de várias etapas para uma companhia aérea virtual.
+icon: "map"
+sidebarTitle: "Tours"
 ---
-
-# Gerenciar companhia: Tours
 
 Use **Tours** em Gerenciar companhia para criar percursos estruturados para os seus pilotos. Um tour é uma coleção de etapas de voo com uma ordem definida, uma companhia operadora, uma janela de disponibilidade e aeronaves elegíveis.
 
@@ -11,9 +11,17 @@ A gestão de Tours é separada do painel de [Tours](/pt-BR/virtual-airlines/tour
 
 ## Abrir a gestão de Tours
 
-1. Abra uma companhia ativa em **Companhias**.
-2. Abra o perfil dela e selecione **Gerenciar companhia**.
-3. Selecione **Tours**.
+<Steps>
+  <Step title="Abra a companhia">
+    Abra uma companhia ativa em **Companhias**.
+  </Step>
+  <Step title="Entre na gestão">
+    Abra o perfil dela e selecione **Gerenciar companhia**.
+  </Step>
+  <Step title="Abra Tours">
+    Selecione **Tours**.
+  </Step>
+</Steps>
 
 Em um grupo, os tours são gerenciados a partir da companhia principal. Cada tour é atribuído a uma única companhia operadora ativa do grupo. A companhia operadora determina a identidade e a frota usadas no tour. Depois que um tour é salvo pela primeira vez, a escolha da companhia operadora não pode ser alterada.
 
@@ -37,17 +45,39 @@ Um cartão de tour pode mostrar o banner, o distintivo, o código da companhia o
 
 Selecione **Criar tour** para abrir o **Editor de tours**. Para alterar um tour existente, selecione **Editar tour** no cartão dele. Preencha as seções obrigatórias antes de salvar:
 
-1. Escolha a companhia operadora ativa.
-2. Informe o título e a descrição do tour.
-3. Adicione a arte do distintivo e do banner.
-4. Adicione e organize as etapas de voo.
-5. Escolha a regra de conclusão.
-6. Defina as datas de início e de expiração, se quiser.
-7. Selecione os tipos de aeronave permitidos para o tour.
-8. Revise o mapa e o resumo de publicação.
-9. Selecione **Salvar rascunho**.
+<Steps>
+  <Step title="Escolha a companhia operadora">
+    Escolha a companhia operadora ativa.
+  </Step>
+  <Step title="Dê um nome">
+    Informe o título e a descrição do tour.
+  </Step>
+  <Step title="Adicione as artes">
+    Adicione as artes do distintivo e do banner.
+  </Step>
+  <Step title="Monte as etapas">
+    Adicione e organize as etapas de voo.
+  </Step>
+  <Step title="Escolha a regra de conclusão">
+    Escolha a regra de conclusão.
+  </Step>
+  <Step title="Defina as datas">
+    Defina datas opcionais de início e de expiração.
+  </Step>
+  <Step title="Escolha as aeronaves">
+    Selecione os tipos de aeronave permitidos no tour.
+  </Step>
+  <Step title="Revise">
+    Revise o mapa e o resumo de publicação.
+  </Step>
+  <Step title="Salve">
+    Selecione **Salvar rascunho**.
+  </Step>
+</Steps>
 
+<Note>
 Embora a ação se chame **Salvar rascunho**, o formulário atual não salva um tour incompleto. Ele exige um título válido, a arte, a companhia operadora, pelo menos um tipo de aeronave, etapas completas e datas válidas quando uma janela de datas for usada.
+</Note>
 
 ## Montar a rota
 
@@ -95,7 +125,9 @@ O formulário fornece um texto alternativo padrão para a arte do tour. O editor
 
 A data de início é opcional. Sem ela, o tour fica disponível quando for publicado. A data de expiração também é opcional, mas, quando usada, precisa ser posterior à data de início. Um tour sem expiração continua aberto até ser arquivado ou atingir outro estado final.
 
+<Warning>
 Depois que um tour publicado passa da data de expiração, a biblioteca o mostra como **Encerrado**. Os pilotos não podem mais se inscrever nem voar as etapas. Escolha a data de expiração com cuidado: um tour publicado não pode ser editado.
+</Warning>
 
 Escolha uma regra de conclusão:
 
@@ -133,7 +165,11 @@ Arquive um tour ativo quando ele não deve mais aceitar novo progresso. Arquivar
 
 ### Excluir um rascunho
 
-Somente rascunhos podem ser excluídos pelo espaço de trabalho de gestão. Revise a confirmação com cuidado: a exclusão não tem desfazer na página. Tours publicados, arquivados ou concluídos usam os controles de ciclo de vida em vez da exclusão de rascunho.
+<Warning>
+Somente rascunhos podem ser excluídos pelo espaço de trabalho de gestão. Revise a confirmação com cuidado: a exclusão não tem desfazer na página.
+</Warning>
+
+Tours publicados, arquivados ou concluídos usam os controles de ciclo de vida em vez da exclusão de rascunho.
 
 Se uma companhia operadora for encerrada, os tours dela podem ser arquivados automaticamente. O grupo e a companhia principal continuam separados do ciclo de vida de tours dessa companhia operadora.
 
@@ -157,3 +193,17 @@ Se uma lista, a pesquisa de aeroportos, o envio de imagem, o salvamento, a publi
 - **Perfil público → Tours e prêmios** mostra os tours publicados e as conquistas ativas da companhia.
 
 A gestão de Tours define o percurso e as suas regras. Ela não substitui o Despacho, não exibe a lista de pilotos nem um relatório de progresso, nem concede uma recompensa manualmente.
+
+## Relacionados
+
+<CardGroup cols={2}>
+  <Card title="Tours das Companhias aéreas virtuais" icon="map" href="/pt-BR/virtual-airlines/tours">
+    Séries ordenadas de rotas entre companhias.
+  </Card>
+  <Card title="Recompensas da companhia" icon="award" href="/pt-BR/virtual-airlines/manage-rewards">
+    Postos da companhia, conquistas e acesso a aeronaves.
+  </Card>
+  <Card title="Tours do perfil da companhia" icon="map" href="/pt-BR/virtual-airlines/airline-tours">
+    Tours publicados pela companhia e o seu progresso.
+  </Card>
+</CardGroup>

@@ -1,6 +1,8 @@
 ---
 title: "Anuncios de cabina"
 description: "Configura los anuncios de cabina automáticos, crea paquetes de sonido personalizados y controla la reproducción desde la barra lateral de Vuelo activo."
+icon: "megaphone"
+sidebarTitle: "Anuncios de cabina"
 ---
 
 Los anuncios de cabina son una función de escritorio que reproduce audio de megafonía al estilo de una aerolínea durante un vuelo con seguimiento. FlyHub observa tu vuelo activo, la telemetría del simulador, la aeronave seleccionada, el código de la aerolínea, el tipo de operación, el estado de GSX cuando está disponible y tus ajustes de anuncios para elegir qué reproducir a continuación.
@@ -27,7 +29,9 @@ Formatos de audio admitidos:
 | `.wav` | Admitido. Los archivos grandes ocupan más espacio en disco. |
 | `.mp3` | Admitido por el reproductor de audio de la aplicación de escritorio. |
 
+<Note>
 FlyHub ignora los archivos no admitidos, demasiado grandes, situados fuera de la carpeta seleccionada o sin un nombre de anuncio conocido. Cada archivo de audio debe pesar 50 MB o menos.
+</Note>
 
 ## Activar los anuncios
 
@@ -37,21 +41,35 @@ Primero, asegúrate de que los anuncios de cabina estén activados en los ajuste
   ![Ajustes de anuncios](/images/settings-announcements.png)
 </Frame>
 
-1. Abre FlyHub Desktop.
-2. Inicia o abre un vuelo activo.
-3. Abre la barra lateral derecha de la página Vuelo activo.
-4. Abre el panel Anuncios de cabina.
-   <Frame>
-     ![Overlay 3](/images/overlay-3.png)
-   </Frame>
-5. Activa Anuncios de cabina.
-   <Frame>
-     ![Overlay 4](/images/overlay-4.png)
-   </Frame>
-6. Abre la pestaña Archivos y selecciona tu carpeta raíz de anuncios si usas un paquete personalizado.
-7. Abre la pestaña Audio y elige el dispositivo de salida y el volumen.
+<Steps>
+  <Step title="Abre un vuelo activo">
+    Abre FlyHub Desktop e inicia o abre un vuelo activo.
+  </Step>
+  <Step title="Abre el panel de Anuncios de cabina">
+    Abre la barra lateral derecha en la página Vuelo activo y luego abre el panel de Anuncios de cabina.
 
+    <Frame>
+      ![Overlay 3](/images/overlay-3.png)
+    </Frame>
+  </Step>
+  <Step title="Activa los Anuncios de cabina">
+    Activa Anuncios de cabina.
+
+    <Frame>
+      ![Overlay 4](/images/overlay-4.png)
+    </Frame>
+  </Step>
+  <Step title="Selecciona la carpeta de tu paquete">
+    Abre la pestaña Archivos y selecciona tu carpeta raíz de anuncios si usas un paquete personalizado.
+  </Step>
+  <Step title="Elige la salida de audio">
+    Abre la pestaña Audio y elige el dispositivo de salida y el volumen.
+  </Step>
+</Steps>
+
+<Info>
 Si no seleccionas ninguna carpeta personalizada, FlyHub usa la carpeta de anuncios incluida.
+</Info>
 
 ## Uso del overlay
 
@@ -59,13 +77,27 @@ Los anuncios de cabina se pueden gestionar desde la barra lateral de Vuelo activ
 
 Flujo recomendado:
 
-1. Inicia el vuelo activo en FlyHub Desktop.
-2. Abre el overlay del simulador si lo usas para ver el estado dentro del simulador.
-3. Mantén Anuncios de cabina activado en la barra lateral de Vuelo activo.
-4. Usa la barra lateral para cambiar de paquete, forzar fases, previsualizar archivos o detener la reproducción.
-5. Usa el overlay para seguir el vuelo de forma pasiva.
+<Steps>
+  <Step title="Inicia el vuelo activo">
+    Inicia el vuelo activo en FlyHub Desktop.
+  </Step>
+  <Step title="Abre el overlay">
+    Abre el overlay del simulador si lo usas para ver el estado dentro del simulador.
+  </Step>
+  <Step title="Mantén los anuncios activados">
+    Mantén Anuncios de cabina activado en la barra lateral de Vuelo activo.
+  </Step>
+  <Step title="Ajusta desde la barra lateral">
+    Usa la barra lateral para cambiar de paquete, forzar fases, previsualizar archivos o detener la reproducción.
+  </Step>
+  <Step title="Controla desde el overlay">
+    Usa el overlay para seguir el vuelo de forma pasiva.
+  </Step>
+</Steps>
 
+<Note>
 El overlay no sustituye a la barra lateral de anuncios. La barra lateral es donde están el escaneo de archivos, la selección de dispositivo, la reproducción manual, los interruptores por anuncio, los ajustes finos y la configuración de GSX.
+</Note>
 
 Desde el overlay puedes controlar la reproducción básica.
 
@@ -121,7 +153,9 @@ GSX no sustituye la lógica normal de vuelo. Solo ofrece a FlyHub señales de em
 
 X-Plane no tiene un equivalente a GSX.
 
+<Tip>
 Algunas aeronaves no exponen datarefs de luces o de cabina fiables. Si el embarque automático no arranca en X-Plane, usa los controles manuales del panel de la barra lateral de Anuncios de cabina.
+</Tip>
 
 ## Barra lateral de Vuelo activo
 
@@ -143,7 +177,9 @@ Usa Estado para ver y controlar la sesión de anuncios actual.
 | Esperando a | Muestra por qué el siguiente anuncio automático todavía no se ha disparado. |
 | Próximos | Muestra los próximos anuncios y los saltados. |
 
+<Tip>
 Usa los controles de fase manuales cuando la telemetría o los datos de la aeronave estén incompletos.
+</Tip>
 
 ### Pestaña Audio
 
@@ -263,29 +299,33 @@ Selecciona la carpeta que contiene los paquetes que quieres que FlyHub escanee.
 
 Selecciones correctas:
 
-```text
+<CodeGroup>
+```text Anuncios
 Announcements/
   PAX/
   AAL/
   UAE_Cargo/
 ```
 
-```text
+```text Mis paquetes de cabina de FlyHub
 My FlyHub Cabin Packs/
   PAX/
   VIP/
   DAL/
 ```
 
-```text
+```text Paquete simple
 Simple Pack/
   BoardingWelcome.ogg
   SafetyBriefing.ogg
 ```
+</CodeGroup>
 
 Si tu descarga sigue el patrón de estilo Fenix `Any folder name/Announcements/AIRLINE`, selecciona la carpeta `Announcements`.
 
+<Warning>
 No selecciones una carpeta que esté un nivel más arriba, a menos que quieras que FlyHub escanee todo lo que hay debajo.
+</Warning>
 
 ### Estructura recomendada
 
@@ -371,7 +411,9 @@ Si no se encuentra ningún archivo coincidente, FlyHub omite ese anuncio.
 
 Ejemplo: un vuelo de pasajeros de Emirates con `UAE_PAX`, `UAE` y `PAX` instalados usa primero `UAE_PAX`, luego `UAE` y después `PAX`.
 
+<Note>
 Ejemplo: un vuelo de carga de Emirates con `UAE_Cargo`, `UAE`, `PAX` y `Cargo` instalados usa primero `UAE_Cargo`, luego `Cargo`. No usa automáticamente `UAE` ni `PAX`, porque se asume que esos paquetes contienen lenguaje de cabina de pasajeros. Si de verdad quieres ese audio para el vuelo, selecciona el paquete manualmente.
+</Note>
 
 ### Fuentes del contexto del vuelo
 
@@ -635,16 +677,29 @@ La selección manual de fase marca como completados los anuncios anteriores para
 
 ## Crear un paquete
 
-1. Crea o elige una carpeta raíz. `Announcements` es habitual, pero la carpeta puede tener cualquier nombre.
-2. Dentro, crea una carpeta para tu paquete, como `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX` o `UAE_Cargo`.
-3. Añade archivos usando los nombres exactos de anuncio de la tabla de arriba.
-4. Usa `.ogg`, `.wav` o `.mp3`.
-5. Mantén cada archivo por debajo de 50 MB.
-6. Abre Vuelo activo \> Anuncios de cabina \> Archivos.
-7. Selecciona la carpeta raíz que contiene tus carpetas de paquete.
-8. Haz clic en Volver a escanear.
-9. Usa Previsualizar para probar los archivos.
-10. Elige el paquete en la pestaña Anuncios o deja activada la selección automática.
+<Steps>
+  <Step title="Crea una carpeta raíz">
+    Crea o elige una carpeta raíz. `Announcements` es habitual, pero la carpeta puede tener cualquier nombre.
+  </Step>
+  <Step title="Crea una carpeta de paquete">
+    Dentro, crea una carpeta para tu paquete, como `PAX`, `Cargo`, `VIP`, `AAL`, `UAE_PAX` o `UAE_Cargo`.
+  </Step>
+  <Step title="Agrega archivos de audio">
+    Agrega archivos con los nombres exactos de los anuncios de la tabla anterior. Usa `.ogg`, `.wav` o `.mp3`, y mantén cada archivo por debajo de 50 MB.
+  </Step>
+  <Step title="Abre la pestaña Archivos">
+    Abre Vuelo activo \> Anuncios de cabina \> Archivos.
+  </Step>
+  <Step title="Selecciona la carpeta raíz y vuelve a escanear">
+    Selecciona la carpeta raíz que contiene tus carpetas de paquetes y luego haz clic en Volver a escanear.
+  </Step>
+  <Step title="Escucha tus archivos">
+    Usa Previsualizar para probar los archivos.
+  </Step>
+  <Step title="Elige el paquete">
+    Elige el paquete en la pestaña Anuncios o deja activada la selección automática.
+  </Step>
+</Steps>
 
 Para un paquete personal sencillo, puedes prescindir de las carpetas de paquete y colocar los archivos directamente en la raíz seleccionada:
 
@@ -657,9 +712,8 @@ My Cabin Pack/
 
 Para paquetes reutilizables, las carpetas son mejores porque FlyHub puede emparejarlas automáticamente.
 
-Paquete mínimo útil:
-
-```text
+<CodeGroup>
+```text Paquete mínimo útil
 Announcements/
   PAX/
     BoardingWelcome.ogg
@@ -668,9 +722,7 @@ Announcements/
     DisembarkStarted.ogg
 ```
 
-Paquete de aerolínea de pasajeros:
-
-```text
+```text Paquete de aerolínea de pasajeros
 Announcements/
   AAL_PAX/
     BoardingWelcome.ogg
@@ -687,9 +739,7 @@ Announcements/
     DisembarkStarted.ogg
 ```
 
-Paquete de carga:
-
-```text
+```text Paquete de carga
 Announcements/
   FDX_Cargo/
     BoardingWelcome.ogg
@@ -699,6 +749,7 @@ Announcements/
     AfterLanding.ogg
     DisarmDoors.ogg
 ```
+</CodeGroup>
 
 ## Solución de problemas
 
@@ -726,3 +777,14 @@ Announcements/
 - Mantén los nombres de archivo sencillos y exactos.
 - Prefiere archivos `.ogg` codificados como audio Ogg/Vorbis real.
 - Usa `[mute]` de forma intencionada cuando un paquete de carga o VIP deba suprimir un evento que sonaría poco realista en esa operación.
+
+## Relacionado
+
+<CardGroup cols={2}>
+  <Card title="Vuelo activo" icon="plane-takeoff" href="/es/active-flight">
+    La página donde vive la barra lateral de Anuncios de cabina.
+  </Card>
+  <Card title="Overlay del simulador" icon="layers" href="/es/simulator-overlay">
+    Controles rápidos de reproducción dentro del simulador.
+  </Card>
+</CardGroup>

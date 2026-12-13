@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "FlyHub Wiki",
-  "description": "User guides, troubleshooting, and simulator setup for FlyHub pilots.",
+  "description": "Guides for FlyHub pilots: Free Flight, Career Mode, Virtual Airlines, simulator setup and troubleshooting for MSFS and X-Plane.",
   "seo": {
     "metatags": {
       "canonical": "https://docs.flyhub.app"
@@ -42,1172 +42,1976 @@
   "navbar": {
     "links": [
       {
-        "label": "FlyHub",
-        "href": "https://flyhub.app"
+        "label": "Support",
+        "href": "https://discord.com/invite/87FYbV7EjZ"
       }
-    ]
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open FlyHub",
+      "href": "https://flyhub.app"
+    }
   },
   "navigation": {
     "languages": [
       {
         "language": "en",
-        "groups": [
+        "tabs": [
           {
-            "group": "Introduction",
-            "pages": [
-              "index",
-              "game-modes",
-              "getting-started",
-              "installing-desktop",
-              "simbrief-ofp-generation",
-              "simbrief-custom-profiles"
+            "tab": "Guides",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Get started",
+                "icon": "rocket",
+                "pages": [
+                  "index",
+                  "game-modes",
+                  "getting-started",
+                  "installing-desktop",
+                  "pricing-plans"
+                ]
+              },
+              {
+                "group": "Free Flight",
+                "icon": "plane-takeoff",
+                "pages": [
+                  "free-flight-mode",
+                  "dashboard",
+                  "schedules",
+                  "my-flights",
+                  "active-flight",
+                  "calendar",
+                  "manual-flights",
+                  "historical-routes",
+                  "vip-ops",
+                  "tours",
+                  "network-events",
+                  "weather-scout",
+                  "live-map"
+                ]
+              },
+              {
+                "group": "Scoring and progress",
+                "icon": "trophy",
+                "pages": [
+                  "scoring-xp",
+                  "leaderboard",
+                  "profile-logbook"
+                ]
+              },
+              {
+                "group": "Tracking your flight",
+                "icon": "radio-tower",
+                "pages": [
+                  "tracking-methods",
+                  "online-tracking",
+                  "manual-mode",
+                  "recovery-wizard"
+                ]
+              },
+              {
+                "group": "Flight planning",
+                "icon": "route",
+                "pages": [
+                  "simbrief-ofp-generation",
+                  "simbrief-custom-profiles"
+                ]
+              },
+              {
+                "group": "Simulator setup",
+                "icon": "monitor-cog",
+                "pages": [
+                  "msfs-setup",
+                  "x-plane-plugin",
+                  "networked-setup",
+                  "scenery-scanner",
+                  "incompatible-aircraft"
+                ]
+              },
+              {
+                "group": "Desktop app",
+                "icon": "app-window",
+                "pages": [
+                  "settings",
+                  "settings-general",
+                  "settings-simulator",
+                  "settings-integrations",
+                  "simulator-overlay",
+                  "stream-overlay",
+                  "cabin-announcements"
+                ]
+              },
+              {
+                "group": "Help",
+                "icon": "life-buoy",
+                "pages": [
+                  "faq"
+                ]
+              }
             ]
           },
           {
-            "group": "Pricing and Plans",
-            "pages": [
-              "pricing-plans"
+            "tab": "Career Mode",
+            "icon": "briefcase",
+            "groups": [
+              {
+                "group": "Start here",
+                "icon": "flag",
+                "pages": [
+                  "career-mode",
+                  "career-onboarding",
+                  "career-game-loop",
+                  "career-saves",
+                  "career-dashboard"
+                ]
+              },
+              {
+                "group": "Your airline",
+                "icon": "building-2",
+                "pages": [
+                  "career-company",
+                  "career-airline-profile",
+                  "career-base-location",
+                  "career-contracts"
+                ]
+              },
+              {
+                "group": "Flying the line",
+                "icon": "plane",
+                "pages": [
+                  "career-dispatch",
+                  "career-duty-lines",
+                  "career-bid-board",
+                  "career-reserve",
+                  "career-jumpseat",
+                  "career-historical-operations",
+                  "career-calendar",
+                  "career-my-flights"
+                ]
+              },
+              {
+                "group": "Progression",
+                "icon": "trending-up",
+                "pages": [
+                  "career-ranks-promotions",
+                  "career-reputation",
+                  "career-skills",
+                  "career-type-ratings-training",
+                  "career-scoring-effects",
+                  "career-leaderboards",
+                  "career-profile"
+                ]
+              },
+              {
+                "group": "Pay and money",
+                "icon": "wallet",
+                "pages": [
+                  "career-economy-tiers",
+                  "career-finance",
+                  "career-payroll-ledger",
+                  "career-pension"
+                ]
+              },
+              {
+                "group": "Rest and rules",
+                "icon": "bed",
+                "pages": [
+                  "career-fatigue",
+                  "career-pilot-life",
+                  "career-compliance"
+                ]
+              },
+              {
+                "group": "Changing jobs",
+                "icon": "arrow-right-left",
+                "pages": [
+                  "career-job-market",
+                  "career-applications-offers"
+                ]
+              },
+              {
+                "group": "Reference",
+                "icon": "library",
+                "pages": [
+                  "settings-career-mode",
+                  "career-troubleshooting",
+                  "career-glossary"
+                ]
+              }
             ]
           },
           {
-            "group": "Scoring and XP",
-            "pages": [
-              "scoring-xp"
+            "tab": "Virtual Airlines",
+            "icon": "users",
+            "groups": [
+              {
+                "group": "Start here",
+                "icon": "flag",
+                "pages": [
+                  "virtual-airlines/index",
+                  "virtual-airlines/how-virtual-airlines-works",
+                  "virtual-airlines/quickstart",
+                  "virtual-airlines/find-airlines",
+                  "virtual-airlines/airlines"
+                ]
+              },
+              {
+                "group": "Flying for an airline",
+                "icon": "plane",
+                "pages": [
+                  "virtual-airlines/dashboard",
+                  "virtual-airlines/dispatch",
+                  "virtual-airlines/my-flights",
+                  "virtual-airlines/flight-lifecycle",
+                  "virtual-airlines/charters",
+                  "virtual-airlines/cargo-operations",
+                  "virtual-airlines/tours",
+                  "virtual-airlines/events",
+                  "virtual-airlines/calendar",
+                  "virtual-airlines/competition",
+                  "virtual-airlines/inbox",
+                  "virtual-airlines/community"
+                ]
+              },
+              {
+                "group": "Airline profile pages",
+                "icon": "id-card",
+                "expanded": false,
+                "pages": [
+                  "virtual-airlines/airline-overview",
+                  "virtual-airlines/airline-flights",
+                  "virtual-airlines/airline-network",
+                  "virtual-airlines/airline-fleet",
+                  "virtual-airlines/airline-pilots",
+                  "virtual-airlines/airline-tours",
+                  "virtual-airlines/airline-awards"
+                ]
+              },
+              {
+                "group": "Running an airline",
+                "icon": "crown",
+                "pages": [
+                  "virtual-airlines/owner-quickstart",
+                  "virtual-airlines/billing",
+                  "virtual-airlines/manage-overview",
+                  {
+                    "group": "Network and operations",
+                    "icon": "network",
+                    "expanded": false,
+                    "pages": [
+                      "virtual-airlines/manage-network",
+                      "virtual-airlines/manage-market",
+                      "virtual-airlines/manage-airports",
+                      "virtual-airlines/manage-operations",
+                      "virtual-airlines/manage-tours"
+                    ]
+                  },
+                  {
+                    "group": "Fleet",
+                    "icon": "plane",
+                    "expanded": false,
+                    "pages": [
+                      "virtual-airlines/manage-fleet",
+                      "virtual-airlines/manage-maintenance"
+                    ]
+                  },
+                  {
+                    "group": "People and rewards",
+                    "icon": "users-round",
+                    "expanded": false,
+                    "pages": [
+                      "virtual-airlines/manage-people",
+                      "virtual-airlines/manage-rewards",
+                      "virtual-airlines/manage-programs",
+                      "virtual-airlines/manage-group"
+                    ]
+                  },
+                  {
+                    "group": "Money and ownership",
+                    "icon": "landmark",
+                    "expanded": false,
+                    "pages": [
+                      "virtual-airlines/manage-finance",
+                      "virtual-airlines/manage-ownership",
+                      "virtual-airlines/manage-identity-profile",
+                      "virtual-airlines/manage-audit",
+                      "virtual-airlines/manage-management-history"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "How it works",
+                "icon": "book-marked",
+                "pages": [
+                  "virtual-airlines/economy-and-pricing",
+                  "virtual-airlines/reputation-and-progress",
+                  "virtual-airlines/glossary",
+                  "virtual-airlines/troubleshooting"
+                ]
+              }
             ]
           },
           {
-            "group": "Cabin Announcements",
-            "pages": [
-              "cabin-announcements"
-            ]
-          },
-          {
-            "group": "Free Flight Mode",
-            "pages": [
-              "free-flight-mode",
-              "dashboard",
-              "schedules",
-              "weather-scout",
-              "network-events",
-              "historical-routes",
-              "manual-flights",
-              "vip-ops",
-              "calendar",
-              "my-flights",
-              "tours",
-              "live-map",
-              "leaderboard",
-              "active-flight",
-              "profile-logbook"
-            ]
-          },
-          {
-            "group": "Tracking Methods",
-            "pages": [
-              "tracking-methods",
-              "online-tracking",
-              "manual-mode",
-              "recovery-wizard"
-            ]
-          },
-          {
-            "group": "Career Mode",
-            "pages": [
-              "career-mode",
-              "career-saves",
-              "career-onboarding",
-              "career-game-loop",
-              "career-economy-tiers",
-              "career-ranks-promotions",
-              "career-reputation",
-              "career-contracts",
-              "career-type-ratings-training",
-              "career-compliance",
-              "career-fatigue",
-              "career-payroll-ledger",
-              "career-dashboard",
-              "career-company",
-              "career-airline-profile",
-              "career-base-location",
-              "career-dispatch",
-              "career-duty-lines",
-              "career-historical-operations",
-              "career-bid-board",
-              "career-reserve",
-              "career-jumpseat",
-              "career-calendar",
-              "career-my-flights",
-              "career-scoring-effects",
-              "career-finance",
-              "career-pension",
-              "career-pilot-life",
-              "career-job-market",
-              "career-applications-offers",
-              "career-skills",
-              "career-leaderboards",
-              "career-profile",
-              "career-troubleshooting",
-              "career-glossary",
-              "settings-career-mode"
-            ]
-          },
-          {
-            "group": "Desktop Settings",
-            "pages": [
-              "settings",
-              "settings-general",
-              "simbrief-custom-profiles",
-              "settings-integrations",
-              "settings-simulator",
-              "scenery-scanner",
-              "simulator-overlay",
-              "stream-overlay",
-              "x-plane-plugin",
-              "msfs-setup",
-              "networked-setup"
-            ]
-          },
-          {
-            "group": "Virtual Airlines",
-            "pages": [
-              "virtual-airlines/index",
-              "virtual-airlines/quickstart",
-              "virtual-airlines/owner-quickstart",
-              "virtual-airlines/billing",
-              "virtual-airlines/troubleshooting",
-              "virtual-airlines/airline-awards",
-              "virtual-airlines/airline-fleet",
-              "virtual-airlines/airline-flights",
-              "virtual-airlines/airline-network",
-              "virtual-airlines/airline-overview",
-              "virtual-airlines/airline-pilots",
-              "virtual-airlines/airline-tours",
-              "virtual-airlines/airlines",
-              "virtual-airlines/api-reference",
-              "virtual-airlines/calendar",
-              "virtual-airlines/charters",
-              "virtual-airlines/community",
-              "virtual-airlines/competition",
-              "virtual-airlines/dashboard",
-              "virtual-airlines/dispatch",
-              "virtual-airlines/economy-and-pricing",
-              "virtual-airlines/cargo-operations",
-              "virtual-airlines/events",
-              "virtual-airlines/find-airlines",
-              "virtual-airlines/flight-lifecycle",
-              "virtual-airlines/glossary",
-              "virtual-airlines/how-virtual-airlines-works",
-              "virtual-airlines/inbox",
-              "virtual-airlines/manage-airports",
-              "virtual-airlines/manage-audit",
-              "virtual-airlines/manage-finance",
-              "virtual-airlines/manage-fleet",
-              "virtual-airlines/manage-group",
-              "virtual-airlines/manage-identity-profile",
-              "virtual-airlines/manage-maintenance",
-              "virtual-airlines/manage-management-history",
-              "virtual-airlines/manage-market",
-              "virtual-airlines/manage-network",
-              "virtual-airlines/manage-operations",
-              "virtual-airlines/manage-overview",
-              "virtual-airlines/manage-ownership",
-              "virtual-airlines/manage-people",
-              "virtual-airlines/manage-programs",
-              "virtual-airlines/manage-rewards",
-              "virtual-airlines/manage-tours",
-              "virtual-airlines/my-flights",
-              "virtual-airlines/reputation-and-progress",
-              "virtual-airlines/tours",
-              "virtual-airlines/webhooks"
-            ]
-          },
-          {
-            "group": "Virtual Airlines Integrations",
-            "openapi": {
-              "source": "virtual-airlines/openapi.json",
-              "directory": "virtual-airlines/api"
-            }
-          },
-          {
-            "group": "Non-Compatible Planes",
-            "pages": [
-              "list"
-            ]
-          },
-          {
-            "group": "Help",
-            "pages": [
-              "faq"
+            "tab": "Developers",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "Airline API",
+                "icon": "plug",
+                "pages": [
+                  "virtual-airlines/api-reference",
+                  "virtual-airlines/webhooks"
+                ]
+              },
+              {
+                "group": "API endpoints",
+                "icon": "braces",
+                "openapi": {
+                  "source": "virtual-airlines/openapi.json",
+                  "directory": "virtual-airlines/api"
+                }
+              }
             ]
           }
         ]
       },
       {
         "language": "es",
-        "groups": [
+        "tabs": [
           {
-            "group": "Introducción",
-            "pages": [
-              "es/index",
-              "es/game-modes",
-              "es/getting-started",
-              "es/installing-desktop",
-              "es/simbrief-ofp-generation",
-              "es/simbrief-custom-profiles"
+            "tab": "Guías",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Primeros pasos",
+                "icon": "rocket",
+                "pages": [
+                  "es/index",
+                  "es/game-modes",
+                  "es/getting-started",
+                  "es/installing-desktop",
+                  "es/pricing-plans"
+                ]
+              },
+              {
+                "group": "Vuelo libre",
+                "icon": "plane-takeoff",
+                "pages": [
+                  "es/free-flight-mode",
+                  "es/dashboard",
+                  "es/schedules",
+                  "es/my-flights",
+                  "es/active-flight",
+                  "es/calendar",
+                  "es/manual-flights",
+                  "es/historical-routes",
+                  "es/vip-ops",
+                  "es/tours",
+                  "es/network-events",
+                  "es/weather-scout",
+                  "es/live-map"
+                ]
+              },
+              {
+                "group": "Puntuación y progreso",
+                "icon": "trophy",
+                "pages": [
+                  "es/scoring-xp",
+                  "es/leaderboard",
+                  "es/profile-logbook"
+                ]
+              },
+              {
+                "group": "Seguimiento del vuelo",
+                "icon": "radio-tower",
+                "pages": [
+                  "es/tracking-methods",
+                  "es/online-tracking",
+                  "es/manual-mode",
+                  "es/recovery-wizard"
+                ]
+              },
+              {
+                "group": "Planificación del vuelo",
+                "icon": "route",
+                "pages": [
+                  "es/simbrief-ofp-generation",
+                  "es/simbrief-custom-profiles"
+                ]
+              },
+              {
+                "group": "Configuración del simulador",
+                "icon": "monitor-cog",
+                "pages": [
+                  "es/msfs-setup",
+                  "es/x-plane-plugin",
+                  "es/networked-setup",
+                  "es/scenery-scanner",
+                  "es/incompatible-aircraft"
+                ]
+              },
+              {
+                "group": "App de escritorio",
+                "icon": "app-window",
+                "pages": [
+                  "es/settings",
+                  "es/settings-general",
+                  "es/settings-simulator",
+                  "es/settings-integrations",
+                  "es/simulator-overlay",
+                  "es/stream-overlay",
+                  "es/cabin-announcements"
+                ]
+              },
+              {
+                "group": "Ayuda",
+                "icon": "life-buoy",
+                "pages": [
+                  "es/faq"
+                ]
+              }
             ]
           },
           {
-            "group": "Precios y planes",
-            "pages": [
-              "es/pricing-plans"
+            "tab": "Modo Carrera",
+            "icon": "briefcase",
+            "groups": [
+              {
+                "group": "Empieza aquí",
+                "icon": "flag",
+                "pages": [
+                  "es/career-mode",
+                  "es/career-onboarding",
+                  "es/career-game-loop",
+                  "es/career-saves",
+                  "es/career-dashboard"
+                ]
+              },
+              {
+                "group": "Tu aerolínea",
+                "icon": "building-2",
+                "pages": [
+                  "es/career-company",
+                  "es/career-airline-profile",
+                  "es/career-base-location",
+                  "es/career-contracts"
+                ]
+              },
+              {
+                "group": "Volar en línea",
+                "icon": "plane",
+                "pages": [
+                  "es/career-dispatch",
+                  "es/career-duty-lines",
+                  "es/career-bid-board",
+                  "es/career-reserve",
+                  "es/career-jumpseat",
+                  "es/career-historical-operations",
+                  "es/career-calendar",
+                  "es/career-my-flights"
+                ]
+              },
+              {
+                "group": "Progreso",
+                "icon": "trending-up",
+                "pages": [
+                  "es/career-ranks-promotions",
+                  "es/career-reputation",
+                  "es/career-skills",
+                  "es/career-type-ratings-training",
+                  "es/career-scoring-effects",
+                  "es/career-leaderboards",
+                  "es/career-profile"
+                ]
+              },
+              {
+                "group": "Sueldo y dinero",
+                "icon": "wallet",
+                "pages": [
+                  "es/career-economy-tiers",
+                  "es/career-finance",
+                  "es/career-payroll-ledger",
+                  "es/career-pension"
+                ]
+              },
+              {
+                "group": "Descanso y normas",
+                "icon": "bed",
+                "pages": [
+                  "es/career-fatigue",
+                  "es/career-pilot-life",
+                  "es/career-compliance"
+                ]
+              },
+              {
+                "group": "Cambiar de empleo",
+                "icon": "arrow-right-left",
+                "pages": [
+                  "es/career-job-market",
+                  "es/career-applications-offers"
+                ]
+              },
+              {
+                "group": "Referencia",
+                "icon": "library",
+                "pages": [
+                  "es/settings-career-mode",
+                  "es/career-troubleshooting",
+                  "es/career-glossary"
+                ]
+              }
             ]
           },
           {
-            "group": "Puntuación y XP",
-            "pages": [
-              "es/scoring-xp"
+            "tab": "Aerolíneas virtuales",
+            "icon": "users",
+            "groups": [
+              {
+                "group": "Empieza aquí",
+                "icon": "flag",
+                "pages": [
+                  "es/virtual-airlines/index",
+                  "es/virtual-airlines/how-virtual-airlines-works",
+                  "es/virtual-airlines/quickstart",
+                  "es/virtual-airlines/find-airlines",
+                  "es/virtual-airlines/airlines"
+                ]
+              },
+              {
+                "group": "Volar para una aerolínea",
+                "icon": "plane",
+                "pages": [
+                  "es/virtual-airlines/dashboard",
+                  "es/virtual-airlines/dispatch",
+                  "es/virtual-airlines/my-flights",
+                  "es/virtual-airlines/flight-lifecycle",
+                  "es/virtual-airlines/charters",
+                  "es/virtual-airlines/cargo-operations",
+                  "es/virtual-airlines/tours",
+                  "es/virtual-airlines/events",
+                  "es/virtual-airlines/calendar",
+                  "es/virtual-airlines/competition",
+                  "es/virtual-airlines/inbox",
+                  "es/virtual-airlines/community"
+                ]
+              },
+              {
+                "group": "Páginas del perfil de aerolínea",
+                "icon": "id-card",
+                "expanded": false,
+                "pages": [
+                  "es/virtual-airlines/airline-overview",
+                  "es/virtual-airlines/airline-flights",
+                  "es/virtual-airlines/airline-network",
+                  "es/virtual-airlines/airline-fleet",
+                  "es/virtual-airlines/airline-pilots",
+                  "es/virtual-airlines/airline-tours",
+                  "es/virtual-airlines/airline-awards"
+                ]
+              },
+              {
+                "group": "Dirigir una aerolínea",
+                "icon": "crown",
+                "pages": [
+                  "es/virtual-airlines/owner-quickstart",
+                  "es/virtual-airlines/billing",
+                  "es/virtual-airlines/manage-overview",
+                  {
+                    "group": "Red y operaciones",
+                    "icon": "network",
+                    "expanded": false,
+                    "pages": [
+                      "es/virtual-airlines/manage-network",
+                      "es/virtual-airlines/manage-market",
+                      "es/virtual-airlines/manage-airports",
+                      "es/virtual-airlines/manage-operations",
+                      "es/virtual-airlines/manage-tours"
+                    ]
+                  },
+                  {
+                    "group": "Flota",
+                    "icon": "plane",
+                    "expanded": false,
+                    "pages": [
+                      "es/virtual-airlines/manage-fleet",
+                      "es/virtual-airlines/manage-maintenance"
+                    ]
+                  },
+                  {
+                    "group": "Personas y recompensas",
+                    "icon": "users-round",
+                    "expanded": false,
+                    "pages": [
+                      "es/virtual-airlines/manage-people",
+                      "es/virtual-airlines/manage-rewards",
+                      "es/virtual-airlines/manage-programs",
+                      "es/virtual-airlines/manage-group"
+                    ]
+                  },
+                  {
+                    "group": "Dinero y propiedad",
+                    "icon": "landmark",
+                    "expanded": false,
+                    "pages": [
+                      "es/virtual-airlines/manage-finance",
+                      "es/virtual-airlines/manage-ownership",
+                      "es/virtual-airlines/manage-identity-profile",
+                      "es/virtual-airlines/manage-audit",
+                      "es/virtual-airlines/manage-management-history"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Cómo funciona",
+                "icon": "book-marked",
+                "pages": [
+                  "es/virtual-airlines/economy-and-pricing",
+                  "es/virtual-airlines/reputation-and-progress",
+                  "es/virtual-airlines/glossary",
+                  "es/virtual-airlines/troubleshooting"
+                ]
+              }
             ]
           },
           {
-            "group": "Anuncios de cabina",
-            "pages": [
-              "es/cabin-announcements"
-            ]
-          },
-          {
-            "group": "Modo Vuelo libre",
-            "pages": [
-              "es/free-flight-mode",
-              "es/dashboard",
-              "es/schedules",
-              "es/weather-scout",
-              "es/network-events",
-              "es/historical-routes",
-              "es/manual-flights",
-              "es/vip-ops",
-              "es/calendar",
-              "es/my-flights",
-              "es/tours",
-              "es/live-map",
-              "es/leaderboard",
-              "es/active-flight",
-              "es/profile-logbook"
-            ]
-          },
-          {
-            "group": "Métodos de seguimiento",
-            "pages": [
-              "es/tracking-methods",
-              "es/online-tracking",
-              "es/manual-mode",
-              "es/recovery-wizard"
-            ]
-          },
-          {
-            "group": "Modo Carrera",
-            "pages": [
-              "es/career-mode",
-              "es/career-saves",
-              "es/career-onboarding",
-              "es/career-game-loop",
-              "es/career-economy-tiers",
-              "es/career-ranks-promotions",
-              "es/career-reputation",
-              "es/career-contracts",
-              "es/career-type-ratings-training",
-              "es/career-compliance",
-              "es/career-fatigue",
-              "es/career-payroll-ledger",
-              "es/career-dashboard",
-              "es/career-company",
-              "es/career-airline-profile",
-              "es/career-base-location",
-              "es/career-dispatch",
-              "es/career-duty-lines",
-              "es/career-historical-operations",
-              "es/career-bid-board",
-              "es/career-reserve",
-              "es/career-jumpseat",
-              "es/career-calendar",
-              "es/career-my-flights",
-              "es/career-scoring-effects",
-              "es/career-finance",
-              "es/career-pension",
-              "es/career-pilot-life",
-              "es/career-job-market",
-              "es/career-applications-offers",
-              "es/career-skills",
-              "es/career-leaderboards",
-              "es/career-profile",
-              "es/career-troubleshooting",
-              "es/career-glossary",
-              "es/settings-career-mode"
-            ]
-          },
-          {
-            "group": "Ajustes de escritorio",
-            "pages": [
-              "es/settings",
-              "es/settings-general",
-              "es/simbrief-custom-profiles",
-              "es/settings-integrations",
-              "es/settings-simulator",
-              "es/scenery-scanner",
-              "es/simulator-overlay",
-              "es/stream-overlay",
-              "es/x-plane-plugin",
-              "es/msfs-setup",
-              "es/networked-setup"
-            ]
-          },
-          {
-            "group": "Aerolíneas virtuales",
-            "pages": [
-              "es/virtual-airlines/index",
-              "es/virtual-airlines/quickstart",
-              "es/virtual-airlines/owner-quickstart",
-              "es/virtual-airlines/billing",
-              "es/virtual-airlines/troubleshooting",
-              "es/virtual-airlines/airline-awards",
-              "es/virtual-airlines/airline-fleet",
-              "es/virtual-airlines/airline-flights",
-              "es/virtual-airlines/airline-network",
-              "es/virtual-airlines/airline-overview",
-              "es/virtual-airlines/airline-pilots",
-              "es/virtual-airlines/airline-tours",
-              "es/virtual-airlines/airlines",
-              "es/virtual-airlines/api-reference",
-              "es/virtual-airlines/calendar",
-              "es/virtual-airlines/charters",
-              "es/virtual-airlines/community",
-              "es/virtual-airlines/competition",
-              "es/virtual-airlines/dashboard",
-              "es/virtual-airlines/dispatch",
-              "es/virtual-airlines/economy-and-pricing",
-              "es/virtual-airlines/cargo-operations",
-              "es/virtual-airlines/events",
-              "es/virtual-airlines/find-airlines",
-              "es/virtual-airlines/flight-lifecycle",
-              "es/virtual-airlines/glossary",
-              "es/virtual-airlines/how-virtual-airlines-works",
-              "es/virtual-airlines/inbox",
-              "es/virtual-airlines/manage-airports",
-              "es/virtual-airlines/manage-audit",
-              "es/virtual-airlines/manage-finance",
-              "es/virtual-airlines/manage-fleet",
-              "es/virtual-airlines/manage-group",
-              "es/virtual-airlines/manage-identity-profile",
-              "es/virtual-airlines/manage-maintenance",
-              "es/virtual-airlines/manage-management-history",
-              "es/virtual-airlines/manage-market",
-              "es/virtual-airlines/manage-network",
-              "es/virtual-airlines/manage-operations",
-              "es/virtual-airlines/manage-overview",
-              "es/virtual-airlines/manage-ownership",
-              "es/virtual-airlines/manage-people",
-              "es/virtual-airlines/manage-programs",
-              "es/virtual-airlines/manage-rewards",
-              "es/virtual-airlines/manage-tours",
-              "es/virtual-airlines/my-flights",
-              "es/virtual-airlines/reputation-and-progress",
-              "es/virtual-airlines/tours",
-              "es/virtual-airlines/webhooks"
-            ]
-          },
-          {
-            "group": "Integraciones de aerolíneas virtuales",
-            "openapi": {
-              "source": "virtual-airlines/openapi.json",
-              "directory": "es/virtual-airlines/api"
-            }
-          },
-          {
-            "group": "Aeronaves no compatibles",
-            "pages": [
-              "es/list"
-            ]
-          },
-          {
-            "group": "Ayuda",
-            "pages": [
-              "es/faq"
+            "tab": "Desarrolladores",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "API de aerolíneas",
+                "icon": "plug",
+                "pages": [
+                  "es/virtual-airlines/api-reference",
+                  "es/virtual-airlines/webhooks"
+                ]
+              },
+              {
+                "group": "Endpoints de la API",
+                "icon": "braces",
+                "openapi": {
+                  "source": "virtual-airlines/openapi.json",
+                  "directory": "es/virtual-airlines/api"
+                }
+              }
             ]
           }
         ]
       },
       {
         "language": "de",
-        "groups": [
+        "tabs": [
           {
-            "group": "Einführung",
-            "pages": [
-              "de/index",
-              "de/game-modes",
-              "de/getting-started",
-              "de/installing-desktop",
-              "de/simbrief-ofp-generation",
-              "de/simbrief-custom-profiles"
+            "tab": "Anleitungen",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Erste Schritte",
+                "icon": "rocket",
+                "pages": [
+                  "de/index",
+                  "de/game-modes",
+                  "de/getting-started",
+                  "de/installing-desktop",
+                  "de/pricing-plans"
+                ]
+              },
+              {
+                "group": "Freier Flug",
+                "icon": "plane-takeoff",
+                "pages": [
+                  "de/free-flight-mode",
+                  "de/dashboard",
+                  "de/schedules",
+                  "de/my-flights",
+                  "de/active-flight",
+                  "de/calendar",
+                  "de/manual-flights",
+                  "de/historical-routes",
+                  "de/vip-ops",
+                  "de/tours",
+                  "de/network-events",
+                  "de/weather-scout",
+                  "de/live-map"
+                ]
+              },
+              {
+                "group": "Wertung und Fortschritt",
+                "icon": "trophy",
+                "pages": [
+                  "de/scoring-xp",
+                  "de/leaderboard",
+                  "de/profile-logbook"
+                ]
+              },
+              {
+                "group": "Flug-Tracking",
+                "icon": "radio-tower",
+                "pages": [
+                  "de/tracking-methods",
+                  "de/online-tracking",
+                  "de/manual-mode",
+                  "de/recovery-wizard"
+                ]
+              },
+              {
+                "group": "Flugplanung",
+                "icon": "route",
+                "pages": [
+                  "de/simbrief-ofp-generation",
+                  "de/simbrief-custom-profiles"
+                ]
+              },
+              {
+                "group": "Simulator einrichten",
+                "icon": "monitor-cog",
+                "pages": [
+                  "de/msfs-setup",
+                  "de/x-plane-plugin",
+                  "de/networked-setup",
+                  "de/scenery-scanner",
+                  "de/incompatible-aircraft"
+                ]
+              },
+              {
+                "group": "Desktop-App",
+                "icon": "app-window",
+                "pages": [
+                  "de/settings",
+                  "de/settings-general",
+                  "de/settings-simulator",
+                  "de/settings-integrations",
+                  "de/simulator-overlay",
+                  "de/stream-overlay",
+                  "de/cabin-announcements"
+                ]
+              },
+              {
+                "group": "Hilfe",
+                "icon": "life-buoy",
+                "pages": [
+                  "de/faq"
+                ]
+              }
             ]
           },
           {
-            "group": "Preise und Tarife",
-            "pages": [
-              "de/pricing-plans"
+            "tab": "Karrieremodus",
+            "icon": "briefcase",
+            "groups": [
+              {
+                "group": "Hier starten",
+                "icon": "flag",
+                "pages": [
+                  "de/career-mode",
+                  "de/career-onboarding",
+                  "de/career-game-loop",
+                  "de/career-saves",
+                  "de/career-dashboard"
+                ]
+              },
+              {
+                "group": "Deine Airline",
+                "icon": "building-2",
+                "pages": [
+                  "de/career-company",
+                  "de/career-airline-profile",
+                  "de/career-base-location",
+                  "de/career-contracts"
+                ]
+              },
+              {
+                "group": "Im Liniendienst",
+                "icon": "plane",
+                "pages": [
+                  "de/career-dispatch",
+                  "de/career-duty-lines",
+                  "de/career-bid-board",
+                  "de/career-reserve",
+                  "de/career-jumpseat",
+                  "de/career-historical-operations",
+                  "de/career-calendar",
+                  "de/career-my-flights"
+                ]
+              },
+              {
+                "group": "Fortschritt",
+                "icon": "trending-up",
+                "pages": [
+                  "de/career-ranks-promotions",
+                  "de/career-reputation",
+                  "de/career-skills",
+                  "de/career-type-ratings-training",
+                  "de/career-scoring-effects",
+                  "de/career-leaderboards",
+                  "de/career-profile"
+                ]
+              },
+              {
+                "group": "Gehalt und Geld",
+                "icon": "wallet",
+                "pages": [
+                  "de/career-economy-tiers",
+                  "de/career-finance",
+                  "de/career-payroll-ledger",
+                  "de/career-pension"
+                ]
+              },
+              {
+                "group": "Ruhezeiten und Regeln",
+                "icon": "bed",
+                "pages": [
+                  "de/career-fatigue",
+                  "de/career-pilot-life",
+                  "de/career-compliance"
+                ]
+              },
+              {
+                "group": "Jobwechsel",
+                "icon": "arrow-right-left",
+                "pages": [
+                  "de/career-job-market",
+                  "de/career-applications-offers"
+                ]
+              },
+              {
+                "group": "Nachschlagen",
+                "icon": "library",
+                "pages": [
+                  "de/settings-career-mode",
+                  "de/career-troubleshooting",
+                  "de/career-glossary"
+                ]
+              }
             ]
           },
           {
-            "group": "Wertung und XP",
-            "pages": [
-              "de/scoring-xp"
+            "tab": "Virtuelle Airlines",
+            "icon": "users",
+            "groups": [
+              {
+                "group": "Hier starten",
+                "icon": "flag",
+                "pages": [
+                  "de/virtual-airlines/index",
+                  "de/virtual-airlines/how-virtual-airlines-works",
+                  "de/virtual-airlines/quickstart",
+                  "de/virtual-airlines/find-airlines",
+                  "de/virtual-airlines/airlines"
+                ]
+              },
+              {
+                "group": "Für eine Airline fliegen",
+                "icon": "plane",
+                "pages": [
+                  "de/virtual-airlines/dashboard",
+                  "de/virtual-airlines/dispatch",
+                  "de/virtual-airlines/my-flights",
+                  "de/virtual-airlines/flight-lifecycle",
+                  "de/virtual-airlines/charters",
+                  "de/virtual-airlines/cargo-operations",
+                  "de/virtual-airlines/tours",
+                  "de/virtual-airlines/events",
+                  "de/virtual-airlines/calendar",
+                  "de/virtual-airlines/competition",
+                  "de/virtual-airlines/inbox",
+                  "de/virtual-airlines/community"
+                ]
+              },
+              {
+                "group": "Airline-Profilseiten",
+                "icon": "id-card",
+                "expanded": false,
+                "pages": [
+                  "de/virtual-airlines/airline-overview",
+                  "de/virtual-airlines/airline-flights",
+                  "de/virtual-airlines/airline-network",
+                  "de/virtual-airlines/airline-fleet",
+                  "de/virtual-airlines/airline-pilots",
+                  "de/virtual-airlines/airline-tours",
+                  "de/virtual-airlines/airline-awards"
+                ]
+              },
+              {
+                "group": "Eine Airline führen",
+                "icon": "crown",
+                "pages": [
+                  "de/virtual-airlines/owner-quickstart",
+                  "de/virtual-airlines/billing",
+                  "de/virtual-airlines/manage-overview",
+                  {
+                    "group": "Netz und Betrieb",
+                    "icon": "network",
+                    "expanded": false,
+                    "pages": [
+                      "de/virtual-airlines/manage-network",
+                      "de/virtual-airlines/manage-market",
+                      "de/virtual-airlines/manage-airports",
+                      "de/virtual-airlines/manage-operations",
+                      "de/virtual-airlines/manage-tours"
+                    ]
+                  },
+                  {
+                    "group": "Flotte",
+                    "icon": "plane",
+                    "expanded": false,
+                    "pages": [
+                      "de/virtual-airlines/manage-fleet",
+                      "de/virtual-airlines/manage-maintenance"
+                    ]
+                  },
+                  {
+                    "group": "Personal und Belohnungen",
+                    "icon": "users-round",
+                    "expanded": false,
+                    "pages": [
+                      "de/virtual-airlines/manage-people",
+                      "de/virtual-airlines/manage-rewards",
+                      "de/virtual-airlines/manage-programs",
+                      "de/virtual-airlines/manage-group"
+                    ]
+                  },
+                  {
+                    "group": "Finanzen und Eigentum",
+                    "icon": "landmark",
+                    "expanded": false,
+                    "pages": [
+                      "de/virtual-airlines/manage-finance",
+                      "de/virtual-airlines/manage-ownership",
+                      "de/virtual-airlines/manage-identity-profile",
+                      "de/virtual-airlines/manage-audit",
+                      "de/virtual-airlines/manage-management-history"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "So funktioniert es",
+                "icon": "book-marked",
+                "pages": [
+                  "de/virtual-airlines/economy-and-pricing",
+                  "de/virtual-airlines/reputation-and-progress",
+                  "de/virtual-airlines/glossary",
+                  "de/virtual-airlines/troubleshooting"
+                ]
+              }
             ]
           },
           {
-            "group": "Kabinendurchsagen",
-            "pages": [
-              "de/cabin-announcements"
-            ]
-          },
-          {
-            "group": "Freier-Flug-Modus",
-            "pages": [
-              "de/free-flight-mode",
-              "de/dashboard",
-              "de/schedules",
-              "de/weather-scout",
-              "de/network-events",
-              "de/historical-routes",
-              "de/manual-flights",
-              "de/vip-ops",
-              "de/calendar",
-              "de/my-flights",
-              "de/tours",
-              "de/live-map",
-              "de/leaderboard",
-              "de/active-flight",
-              "de/profile-logbook"
-            ]
-          },
-          {
-            "group": "Tracking-Methoden",
-            "pages": [
-              "de/tracking-methods",
-              "de/online-tracking",
-              "de/manual-mode",
-              "de/recovery-wizard"
-            ]
-          },
-          {
-            "group": "Karrieremodus",
-            "pages": [
-              "de/career-mode",
-              "de/career-saves",
-              "de/career-onboarding",
-              "de/career-game-loop",
-              "de/career-economy-tiers",
-              "de/career-ranks-promotions",
-              "de/career-reputation",
-              "de/career-contracts",
-              "de/career-type-ratings-training",
-              "de/career-compliance",
-              "de/career-fatigue",
-              "de/career-payroll-ledger",
-              "de/career-dashboard",
-              "de/career-company",
-              "de/career-airline-profile",
-              "de/career-base-location",
-              "de/career-dispatch",
-              "de/career-duty-lines",
-              "de/career-historical-operations",
-              "de/career-bid-board",
-              "de/career-reserve",
-              "de/career-jumpseat",
-              "de/career-calendar",
-              "de/career-my-flights",
-              "de/career-scoring-effects",
-              "de/career-finance",
-              "de/career-pension",
-              "de/career-pilot-life",
-              "de/career-job-market",
-              "de/career-applications-offers",
-              "de/career-skills",
-              "de/career-leaderboards",
-              "de/career-profile",
-              "de/career-troubleshooting",
-              "de/career-glossary",
-              "de/settings-career-mode"
-            ]
-          },
-          {
-            "group": "Desktop-Einstellungen",
-            "pages": [
-              "de/settings",
-              "de/settings-general",
-              "de/simbrief-custom-profiles",
-              "de/settings-integrations",
-              "de/settings-simulator",
-              "de/scenery-scanner",
-              "de/simulator-overlay",
-              "de/stream-overlay",
-              "de/x-plane-plugin",
-              "de/msfs-setup",
-              "de/networked-setup"
-            ]
-          },
-          {
-            "group": "Virtuelle Airlines",
-            "pages": [
-              "de/virtual-airlines/index",
-              "de/virtual-airlines/quickstart",
-              "de/virtual-airlines/owner-quickstart",
-              "de/virtual-airlines/billing",
-              "de/virtual-airlines/troubleshooting",
-              "de/virtual-airlines/airline-awards",
-              "de/virtual-airlines/airline-fleet",
-              "de/virtual-airlines/airline-flights",
-              "de/virtual-airlines/airline-network",
-              "de/virtual-airlines/airline-overview",
-              "de/virtual-airlines/airline-pilots",
-              "de/virtual-airlines/airline-tours",
-              "de/virtual-airlines/airlines",
-              "de/virtual-airlines/api-reference",
-              "de/virtual-airlines/calendar",
-              "de/virtual-airlines/charters",
-              "de/virtual-airlines/community",
-              "de/virtual-airlines/competition",
-              "de/virtual-airlines/dashboard",
-              "de/virtual-airlines/dispatch",
-              "de/virtual-airlines/economy-and-pricing",
-              "de/virtual-airlines/cargo-operations",
-              "de/virtual-airlines/events",
-              "de/virtual-airlines/find-airlines",
-              "de/virtual-airlines/flight-lifecycle",
-              "de/virtual-airlines/glossary",
-              "de/virtual-airlines/how-virtual-airlines-works",
-              "de/virtual-airlines/inbox",
-              "de/virtual-airlines/manage-airports",
-              "de/virtual-airlines/manage-audit",
-              "de/virtual-airlines/manage-finance",
-              "de/virtual-airlines/manage-fleet",
-              "de/virtual-airlines/manage-group",
-              "de/virtual-airlines/manage-identity-profile",
-              "de/virtual-airlines/manage-maintenance",
-              "de/virtual-airlines/manage-management-history",
-              "de/virtual-airlines/manage-market",
-              "de/virtual-airlines/manage-network",
-              "de/virtual-airlines/manage-operations",
-              "de/virtual-airlines/manage-overview",
-              "de/virtual-airlines/manage-ownership",
-              "de/virtual-airlines/manage-people",
-              "de/virtual-airlines/manage-programs",
-              "de/virtual-airlines/manage-rewards",
-              "de/virtual-airlines/manage-tours",
-              "de/virtual-airlines/my-flights",
-              "de/virtual-airlines/reputation-and-progress",
-              "de/virtual-airlines/tours",
-              "de/virtual-airlines/webhooks"
-            ]
-          },
-          {
-            "group": "Integrationen für virtuelle Airlines",
-            "openapi": {
-              "source": "virtual-airlines/openapi.json",
-              "directory": "de/virtual-airlines/api"
-            }
-          },
-          {
-            "group": "Nicht kompatible Flugzeuge",
-            "pages": [
-              "de/list"
-            ]
-          },
-          {
-            "group": "Hilfe",
-            "pages": [
-              "de/faq"
+            "tab": "Entwickler",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "Airline-API",
+                "icon": "plug",
+                "pages": [
+                  "de/virtual-airlines/api-reference",
+                  "de/virtual-airlines/webhooks"
+                ]
+              },
+              {
+                "group": "API-Endpunkte",
+                "icon": "braces",
+                "openapi": {
+                  "source": "virtual-airlines/openapi.json",
+                  "directory": "de/virtual-airlines/api"
+                }
+              }
             ]
           }
         ]
       },
       {
         "language": "fr",
-        "groups": [
+        "tabs": [
           {
-            "group": "Introduction",
-            "pages": [
-              "fr/index",
-              "fr/game-modes",
-              "fr/getting-started",
-              "fr/installing-desktop",
-              "fr/simbrief-ofp-generation",
-              "fr/simbrief-custom-profiles"
+            "tab": "Guides",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Bien démarrer",
+                "icon": "rocket",
+                "pages": [
+                  "fr/index",
+                  "fr/game-modes",
+                  "fr/getting-started",
+                  "fr/installing-desktop",
+                  "fr/pricing-plans"
+                ]
+              },
+              {
+                "group": "Vol libre",
+                "icon": "plane-takeoff",
+                "pages": [
+                  "fr/free-flight-mode",
+                  "fr/dashboard",
+                  "fr/schedules",
+                  "fr/my-flights",
+                  "fr/active-flight",
+                  "fr/calendar",
+                  "fr/manual-flights",
+                  "fr/historical-routes",
+                  "fr/vip-ops",
+                  "fr/tours",
+                  "fr/network-events",
+                  "fr/weather-scout",
+                  "fr/live-map"
+                ]
+              },
+              {
+                "group": "Score et progression",
+                "icon": "trophy",
+                "pages": [
+                  "fr/scoring-xp",
+                  "fr/leaderboard",
+                  "fr/profile-logbook"
+                ]
+              },
+              {
+                "group": "Suivi du vol",
+                "icon": "radio-tower",
+                "pages": [
+                  "fr/tracking-methods",
+                  "fr/online-tracking",
+                  "fr/manual-mode",
+                  "fr/recovery-wizard"
+                ]
+              },
+              {
+                "group": "Préparation du vol",
+                "icon": "route",
+                "pages": [
+                  "fr/simbrief-ofp-generation",
+                  "fr/simbrief-custom-profiles"
+                ]
+              },
+              {
+                "group": "Configuration du simulateur",
+                "icon": "monitor-cog",
+                "pages": [
+                  "fr/msfs-setup",
+                  "fr/x-plane-plugin",
+                  "fr/networked-setup",
+                  "fr/scenery-scanner",
+                  "fr/incompatible-aircraft"
+                ]
+              },
+              {
+                "group": "Application de bureau",
+                "icon": "app-window",
+                "pages": [
+                  "fr/settings",
+                  "fr/settings-general",
+                  "fr/settings-simulator",
+                  "fr/settings-integrations",
+                  "fr/simulator-overlay",
+                  "fr/stream-overlay",
+                  "fr/cabin-announcements"
+                ]
+              },
+              {
+                "group": "Aide",
+                "icon": "life-buoy",
+                "pages": [
+                  "fr/faq"
+                ]
+              }
             ]
           },
           {
-            "group": "Tarifs et formules",
-            "pages": [
-              "fr/pricing-plans"
+            "tab": "Mode Carrière",
+            "icon": "briefcase",
+            "groups": [
+              {
+                "group": "Commencer ici",
+                "icon": "flag",
+                "pages": [
+                  "fr/career-mode",
+                  "fr/career-onboarding",
+                  "fr/career-game-loop",
+                  "fr/career-saves",
+                  "fr/career-dashboard"
+                ]
+              },
+              {
+                "group": "Votre compagnie",
+                "icon": "building-2",
+                "pages": [
+                  "fr/career-company",
+                  "fr/career-airline-profile",
+                  "fr/career-base-location",
+                  "fr/career-contracts"
+                ]
+              },
+              {
+                "group": "Voler en ligne",
+                "icon": "plane",
+                "pages": [
+                  "fr/career-dispatch",
+                  "fr/career-duty-lines",
+                  "fr/career-bid-board",
+                  "fr/career-reserve",
+                  "fr/career-jumpseat",
+                  "fr/career-historical-operations",
+                  "fr/career-calendar",
+                  "fr/career-my-flights"
+                ]
+              },
+              {
+                "group": "Progression",
+                "icon": "trending-up",
+                "pages": [
+                  "fr/career-ranks-promotions",
+                  "fr/career-reputation",
+                  "fr/career-skills",
+                  "fr/career-type-ratings-training",
+                  "fr/career-scoring-effects",
+                  "fr/career-leaderboards",
+                  "fr/career-profile"
+                ]
+              },
+              {
+                "group": "Salaire et argent",
+                "icon": "wallet",
+                "pages": [
+                  "fr/career-economy-tiers",
+                  "fr/career-finance",
+                  "fr/career-payroll-ledger",
+                  "fr/career-pension"
+                ]
+              },
+              {
+                "group": "Repos et règles",
+                "icon": "bed",
+                "pages": [
+                  "fr/career-fatigue",
+                  "fr/career-pilot-life",
+                  "fr/career-compliance"
+                ]
+              },
+              {
+                "group": "Changer d’emploi",
+                "icon": "arrow-right-left",
+                "pages": [
+                  "fr/career-job-market",
+                  "fr/career-applications-offers"
+                ]
+              },
+              {
+                "group": "Référence",
+                "icon": "library",
+                "pages": [
+                  "fr/settings-career-mode",
+                  "fr/career-troubleshooting",
+                  "fr/career-glossary"
+                ]
+              }
             ]
           },
           {
-            "group": "Score et XP",
-            "pages": [
-              "fr/scoring-xp"
+            "tab": "Compagnies virtuelles",
+            "icon": "users",
+            "groups": [
+              {
+                "group": "Commencer ici",
+                "icon": "flag",
+                "pages": [
+                  "fr/virtual-airlines/index",
+                  "fr/virtual-airlines/how-virtual-airlines-works",
+                  "fr/virtual-airlines/quickstart",
+                  "fr/virtual-airlines/find-airlines",
+                  "fr/virtual-airlines/airlines"
+                ]
+              },
+              {
+                "group": "Voler pour une compagnie",
+                "icon": "plane",
+                "pages": [
+                  "fr/virtual-airlines/dashboard",
+                  "fr/virtual-airlines/dispatch",
+                  "fr/virtual-airlines/my-flights",
+                  "fr/virtual-airlines/flight-lifecycle",
+                  "fr/virtual-airlines/charters",
+                  "fr/virtual-airlines/cargo-operations",
+                  "fr/virtual-airlines/tours",
+                  "fr/virtual-airlines/events",
+                  "fr/virtual-airlines/calendar",
+                  "fr/virtual-airlines/competition",
+                  "fr/virtual-airlines/inbox",
+                  "fr/virtual-airlines/community"
+                ]
+              },
+              {
+                "group": "Pages du profil de compagnie",
+                "icon": "id-card",
+                "expanded": false,
+                "pages": [
+                  "fr/virtual-airlines/airline-overview",
+                  "fr/virtual-airlines/airline-flights",
+                  "fr/virtual-airlines/airline-network",
+                  "fr/virtual-airlines/airline-fleet",
+                  "fr/virtual-airlines/airline-pilots",
+                  "fr/virtual-airlines/airline-tours",
+                  "fr/virtual-airlines/airline-awards"
+                ]
+              },
+              {
+                "group": "Diriger une compagnie",
+                "icon": "crown",
+                "pages": [
+                  "fr/virtual-airlines/owner-quickstart",
+                  "fr/virtual-airlines/billing",
+                  "fr/virtual-airlines/manage-overview",
+                  {
+                    "group": "Réseau et opérations",
+                    "icon": "network",
+                    "expanded": false,
+                    "pages": [
+                      "fr/virtual-airlines/manage-network",
+                      "fr/virtual-airlines/manage-market",
+                      "fr/virtual-airlines/manage-airports",
+                      "fr/virtual-airlines/manage-operations",
+                      "fr/virtual-airlines/manage-tours"
+                    ]
+                  },
+                  {
+                    "group": "Flotte",
+                    "icon": "plane",
+                    "expanded": false,
+                    "pages": [
+                      "fr/virtual-airlines/manage-fleet",
+                      "fr/virtual-airlines/manage-maintenance"
+                    ]
+                  },
+                  {
+                    "group": "Équipe et récompenses",
+                    "icon": "users-round",
+                    "expanded": false,
+                    "pages": [
+                      "fr/virtual-airlines/manage-people",
+                      "fr/virtual-airlines/manage-rewards",
+                      "fr/virtual-airlines/manage-programs",
+                      "fr/virtual-airlines/manage-group"
+                    ]
+                  },
+                  {
+                    "group": "Finances et propriété",
+                    "icon": "landmark",
+                    "expanded": false,
+                    "pages": [
+                      "fr/virtual-airlines/manage-finance",
+                      "fr/virtual-airlines/manage-ownership",
+                      "fr/virtual-airlines/manage-identity-profile",
+                      "fr/virtual-airlines/manage-audit",
+                      "fr/virtual-airlines/manage-management-history"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Fonctionnement",
+                "icon": "book-marked",
+                "pages": [
+                  "fr/virtual-airlines/economy-and-pricing",
+                  "fr/virtual-airlines/reputation-and-progress",
+                  "fr/virtual-airlines/glossary",
+                  "fr/virtual-airlines/troubleshooting"
+                ]
+              }
             ]
           },
           {
-            "group": "Annonces cabine",
-            "pages": [
-              "fr/cabin-announcements"
-            ]
-          },
-          {
-            "group": "Mode Vol libre",
-            "pages": [
-              "fr/free-flight-mode",
-              "fr/dashboard",
-              "fr/schedules",
-              "fr/weather-scout",
-              "fr/network-events",
-              "fr/historical-routes",
-              "fr/manual-flights",
-              "fr/vip-ops",
-              "fr/calendar",
-              "fr/my-flights",
-              "fr/tours",
-              "fr/live-map",
-              "fr/leaderboard",
-              "fr/active-flight",
-              "fr/profile-logbook"
-            ]
-          },
-          {
-            "group": "Méthodes de suivi",
-            "pages": [
-              "fr/tracking-methods",
-              "fr/online-tracking",
-              "fr/manual-mode",
-              "fr/recovery-wizard"
-            ]
-          },
-          {
-            "group": "Mode Carrière",
-            "pages": [
-              "fr/career-mode",
-              "fr/career-saves",
-              "fr/career-onboarding",
-              "fr/career-game-loop",
-              "fr/career-economy-tiers",
-              "fr/career-ranks-promotions",
-              "fr/career-reputation",
-              "fr/career-contracts",
-              "fr/career-type-ratings-training",
-              "fr/career-compliance",
-              "fr/career-fatigue",
-              "fr/career-payroll-ledger",
-              "fr/career-dashboard",
-              "fr/career-company",
-              "fr/career-airline-profile",
-              "fr/career-base-location",
-              "fr/career-dispatch",
-              "fr/career-duty-lines",
-              "fr/career-historical-operations",
-              "fr/career-bid-board",
-              "fr/career-reserve",
-              "fr/career-jumpseat",
-              "fr/career-calendar",
-              "fr/career-my-flights",
-              "fr/career-scoring-effects",
-              "fr/career-finance",
-              "fr/career-pension",
-              "fr/career-pilot-life",
-              "fr/career-job-market",
-              "fr/career-applications-offers",
-              "fr/career-skills",
-              "fr/career-leaderboards",
-              "fr/career-profile",
-              "fr/career-troubleshooting",
-              "fr/career-glossary",
-              "fr/settings-career-mode"
-            ]
-          },
-          {
-            "group": "Paramètres du bureau",
-            "pages": [
-              "fr/settings",
-              "fr/settings-general",
-              "fr/simbrief-custom-profiles",
-              "fr/settings-integrations",
-              "fr/settings-simulator",
-              "fr/scenery-scanner",
-              "fr/simulator-overlay",
-              "fr/stream-overlay",
-              "fr/x-plane-plugin",
-              "fr/msfs-setup",
-              "fr/networked-setup"
-            ]
-          },
-          {
-            "group": "Compagnies aériennes virtuelles",
-            "pages": [
-              "fr/virtual-airlines/index",
-              "fr/virtual-airlines/quickstart",
-              "fr/virtual-airlines/owner-quickstart",
-              "fr/virtual-airlines/billing",
-              "fr/virtual-airlines/troubleshooting",
-              "fr/virtual-airlines/airline-awards",
-              "fr/virtual-airlines/airline-fleet",
-              "fr/virtual-airlines/airline-flights",
-              "fr/virtual-airlines/airline-network",
-              "fr/virtual-airlines/airline-overview",
-              "fr/virtual-airlines/airline-pilots",
-              "fr/virtual-airlines/airline-tours",
-              "fr/virtual-airlines/airlines",
-              "fr/virtual-airlines/api-reference",
-              "fr/virtual-airlines/calendar",
-              "fr/virtual-airlines/charters",
-              "fr/virtual-airlines/community",
-              "fr/virtual-airlines/competition",
-              "fr/virtual-airlines/dashboard",
-              "fr/virtual-airlines/dispatch",
-              "fr/virtual-airlines/economy-and-pricing",
-              "fr/virtual-airlines/cargo-operations",
-              "fr/virtual-airlines/events",
-              "fr/virtual-airlines/find-airlines",
-              "fr/virtual-airlines/flight-lifecycle",
-              "fr/virtual-airlines/glossary",
-              "fr/virtual-airlines/how-virtual-airlines-works",
-              "fr/virtual-airlines/inbox",
-              "fr/virtual-airlines/manage-airports",
-              "fr/virtual-airlines/manage-audit",
-              "fr/virtual-airlines/manage-finance",
-              "fr/virtual-airlines/manage-fleet",
-              "fr/virtual-airlines/manage-group",
-              "fr/virtual-airlines/manage-identity-profile",
-              "fr/virtual-airlines/manage-maintenance",
-              "fr/virtual-airlines/manage-management-history",
-              "fr/virtual-airlines/manage-market",
-              "fr/virtual-airlines/manage-network",
-              "fr/virtual-airlines/manage-operations",
-              "fr/virtual-airlines/manage-overview",
-              "fr/virtual-airlines/manage-ownership",
-              "fr/virtual-airlines/manage-people",
-              "fr/virtual-airlines/manage-programs",
-              "fr/virtual-airlines/manage-rewards",
-              "fr/virtual-airlines/manage-tours",
-              "fr/virtual-airlines/my-flights",
-              "fr/virtual-airlines/reputation-and-progress",
-              "fr/virtual-airlines/tours",
-              "fr/virtual-airlines/webhooks"
-            ]
-          },
-          {
-            "group": "Intégrations des compagnies virtuelles",
-            "openapi": {
-              "source": "virtual-airlines/openapi.json",
-              "directory": "fr/virtual-airlines/api"
-            }
-          },
-          {
-            "group": "Avions non compatibles",
-            "pages": [
-              "fr/list"
-            ]
-          },
-          {
-            "group": "Aide",
-            "pages": [
-              "fr/faq"
+            "tab": "Développeurs",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "API des compagnies",
+                "icon": "plug",
+                "pages": [
+                  "fr/virtual-airlines/api-reference",
+                  "fr/virtual-airlines/webhooks"
+                ]
+              },
+              {
+                "group": "Endpoints de l’API",
+                "icon": "braces",
+                "openapi": {
+                  "source": "virtual-airlines/openapi.json",
+                  "directory": "fr/virtual-airlines/api"
+                }
+              }
             ]
           }
         ]
       },
       {
         "language": "pt-BR",
-        "groups": [
+        "tabs": [
           {
-            "group": "Introdução",
-            "pages": [
-              "pt-BR/index",
-              "pt-BR/game-modes",
-              "pt-BR/getting-started",
-              "pt-BR/installing-desktop",
-              "pt-BR/simbrief-ofp-generation",
-              "pt-BR/simbrief-custom-profiles"
+            "tab": "Guias",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Primeiros passos",
+                "icon": "rocket",
+                "pages": [
+                  "pt-BR/index",
+                  "pt-BR/game-modes",
+                  "pt-BR/getting-started",
+                  "pt-BR/installing-desktop",
+                  "pt-BR/pricing-plans"
+                ]
+              },
+              {
+                "group": "Voo livre",
+                "icon": "plane-takeoff",
+                "pages": [
+                  "pt-BR/free-flight-mode",
+                  "pt-BR/dashboard",
+                  "pt-BR/schedules",
+                  "pt-BR/my-flights",
+                  "pt-BR/active-flight",
+                  "pt-BR/calendar",
+                  "pt-BR/manual-flights",
+                  "pt-BR/historical-routes",
+                  "pt-BR/vip-ops",
+                  "pt-BR/tours",
+                  "pt-BR/network-events",
+                  "pt-BR/weather-scout",
+                  "pt-BR/live-map"
+                ]
+              },
+              {
+                "group": "Pontuação e progresso",
+                "icon": "trophy",
+                "pages": [
+                  "pt-BR/scoring-xp",
+                  "pt-BR/leaderboard",
+                  "pt-BR/profile-logbook"
+                ]
+              },
+              {
+                "group": "Rastreamento do voo",
+                "icon": "radio-tower",
+                "pages": [
+                  "pt-BR/tracking-methods",
+                  "pt-BR/online-tracking",
+                  "pt-BR/manual-mode",
+                  "pt-BR/recovery-wizard"
+                ]
+              },
+              {
+                "group": "Planejamento de voo",
+                "icon": "route",
+                "pages": [
+                  "pt-BR/simbrief-ofp-generation",
+                  "pt-BR/simbrief-custom-profiles"
+                ]
+              },
+              {
+                "group": "Configuração do simulador",
+                "icon": "monitor-cog",
+                "pages": [
+                  "pt-BR/msfs-setup",
+                  "pt-BR/x-plane-plugin",
+                  "pt-BR/networked-setup",
+                  "pt-BR/scenery-scanner",
+                  "pt-BR/incompatible-aircraft"
+                ]
+              },
+              {
+                "group": "App para desktop",
+                "icon": "app-window",
+                "pages": [
+                  "pt-BR/settings",
+                  "pt-BR/settings-general",
+                  "pt-BR/settings-simulator",
+                  "pt-BR/settings-integrations",
+                  "pt-BR/simulator-overlay",
+                  "pt-BR/stream-overlay",
+                  "pt-BR/cabin-announcements"
+                ]
+              },
+              {
+                "group": "Ajuda",
+                "icon": "life-buoy",
+                "pages": [
+                  "pt-BR/faq"
+                ]
+              }
             ]
           },
           {
-            "group": "Preços e planos",
-            "pages": [
-              "pt-BR/pricing-plans"
+            "tab": "Modo Carreira",
+            "icon": "briefcase",
+            "groups": [
+              {
+                "group": "Comece aqui",
+                "icon": "flag",
+                "pages": [
+                  "pt-BR/career-mode",
+                  "pt-BR/career-onboarding",
+                  "pt-BR/career-game-loop",
+                  "pt-BR/career-saves",
+                  "pt-BR/career-dashboard"
+                ]
+              },
+              {
+                "group": "Sua companhia",
+                "icon": "building-2",
+                "pages": [
+                  "pt-BR/career-company",
+                  "pt-BR/career-airline-profile",
+                  "pt-BR/career-base-location",
+                  "pt-BR/career-contracts"
+                ]
+              },
+              {
+                "group": "Voando na linha",
+                "icon": "plane",
+                "pages": [
+                  "pt-BR/career-dispatch",
+                  "pt-BR/career-duty-lines",
+                  "pt-BR/career-bid-board",
+                  "pt-BR/career-reserve",
+                  "pt-BR/career-jumpseat",
+                  "pt-BR/career-historical-operations",
+                  "pt-BR/career-calendar",
+                  "pt-BR/career-my-flights"
+                ]
+              },
+              {
+                "group": "Progressão",
+                "icon": "trending-up",
+                "pages": [
+                  "pt-BR/career-ranks-promotions",
+                  "pt-BR/career-reputation",
+                  "pt-BR/career-skills",
+                  "pt-BR/career-type-ratings-training",
+                  "pt-BR/career-scoring-effects",
+                  "pt-BR/career-leaderboards",
+                  "pt-BR/career-profile"
+                ]
+              },
+              {
+                "group": "Salário e dinheiro",
+                "icon": "wallet",
+                "pages": [
+                  "pt-BR/career-economy-tiers",
+                  "pt-BR/career-finance",
+                  "pt-BR/career-payroll-ledger",
+                  "pt-BR/career-pension"
+                ]
+              },
+              {
+                "group": "Descanso e regras",
+                "icon": "bed",
+                "pages": [
+                  "pt-BR/career-fatigue",
+                  "pt-BR/career-pilot-life",
+                  "pt-BR/career-compliance"
+                ]
+              },
+              {
+                "group": "Mudar de emprego",
+                "icon": "arrow-right-left",
+                "pages": [
+                  "pt-BR/career-job-market",
+                  "pt-BR/career-applications-offers"
+                ]
+              },
+              {
+                "group": "Referência",
+                "icon": "library",
+                "pages": [
+                  "pt-BR/settings-career-mode",
+                  "pt-BR/career-troubleshooting",
+                  "pt-BR/career-glossary"
+                ]
+              }
             ]
           },
           {
-            "group": "Pontuação e XP",
-            "pages": [
-              "pt-BR/scoring-xp"
+            "tab": "Companhias aéreas virtuais",
+            "icon": "users",
+            "groups": [
+              {
+                "group": "Comece aqui",
+                "icon": "flag",
+                "pages": [
+                  "pt-BR/virtual-airlines/index",
+                  "pt-BR/virtual-airlines/how-virtual-airlines-works",
+                  "pt-BR/virtual-airlines/quickstart",
+                  "pt-BR/virtual-airlines/find-airlines",
+                  "pt-BR/virtual-airlines/airlines"
+                ]
+              },
+              {
+                "group": "Voar por uma companhia",
+                "icon": "plane",
+                "pages": [
+                  "pt-BR/virtual-airlines/dashboard",
+                  "pt-BR/virtual-airlines/dispatch",
+                  "pt-BR/virtual-airlines/my-flights",
+                  "pt-BR/virtual-airlines/flight-lifecycle",
+                  "pt-BR/virtual-airlines/charters",
+                  "pt-BR/virtual-airlines/cargo-operations",
+                  "pt-BR/virtual-airlines/tours",
+                  "pt-BR/virtual-airlines/events",
+                  "pt-BR/virtual-airlines/calendar",
+                  "pt-BR/virtual-airlines/competition",
+                  "pt-BR/virtual-airlines/inbox",
+                  "pt-BR/virtual-airlines/community"
+                ]
+              },
+              {
+                "group": "Páginas do perfil da companhia",
+                "icon": "id-card",
+                "expanded": false,
+                "pages": [
+                  "pt-BR/virtual-airlines/airline-overview",
+                  "pt-BR/virtual-airlines/airline-flights",
+                  "pt-BR/virtual-airlines/airline-network",
+                  "pt-BR/virtual-airlines/airline-fleet",
+                  "pt-BR/virtual-airlines/airline-pilots",
+                  "pt-BR/virtual-airlines/airline-tours",
+                  "pt-BR/virtual-airlines/airline-awards"
+                ]
+              },
+              {
+                "group": "Gerenciar uma companhia",
+                "icon": "crown",
+                "pages": [
+                  "pt-BR/virtual-airlines/owner-quickstart",
+                  "pt-BR/virtual-airlines/billing",
+                  "pt-BR/virtual-airlines/manage-overview",
+                  {
+                    "group": "Malha e operações",
+                    "icon": "network",
+                    "expanded": false,
+                    "pages": [
+                      "pt-BR/virtual-airlines/manage-network",
+                      "pt-BR/virtual-airlines/manage-market",
+                      "pt-BR/virtual-airlines/manage-airports",
+                      "pt-BR/virtual-airlines/manage-operations",
+                      "pt-BR/virtual-airlines/manage-tours"
+                    ]
+                  },
+                  {
+                    "group": "Frota",
+                    "icon": "plane",
+                    "expanded": false,
+                    "pages": [
+                      "pt-BR/virtual-airlines/manage-fleet",
+                      "pt-BR/virtual-airlines/manage-maintenance"
+                    ]
+                  },
+                  {
+                    "group": "Pessoas e recompensas",
+                    "icon": "users-round",
+                    "expanded": false,
+                    "pages": [
+                      "pt-BR/virtual-airlines/manage-people",
+                      "pt-BR/virtual-airlines/manage-rewards",
+                      "pt-BR/virtual-airlines/manage-programs",
+                      "pt-BR/virtual-airlines/manage-group"
+                    ]
+                  },
+                  {
+                    "group": "Dinheiro e propriedade",
+                    "icon": "landmark",
+                    "expanded": false,
+                    "pages": [
+                      "pt-BR/virtual-airlines/manage-finance",
+                      "pt-BR/virtual-airlines/manage-ownership",
+                      "pt-BR/virtual-airlines/manage-identity-profile",
+                      "pt-BR/virtual-airlines/manage-audit",
+                      "pt-BR/virtual-airlines/manage-management-history"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Como funciona",
+                "icon": "book-marked",
+                "pages": [
+                  "pt-BR/virtual-airlines/economy-and-pricing",
+                  "pt-BR/virtual-airlines/reputation-and-progress",
+                  "pt-BR/virtual-airlines/glossary",
+                  "pt-BR/virtual-airlines/troubleshooting"
+                ]
+              }
             ]
           },
           {
-            "group": "Anúncios de cabine",
-            "pages": [
-              "pt-BR/cabin-announcements"
-            ]
-          },
-          {
-            "group": "Modo Voo livre",
-            "pages": [
-              "pt-BR/free-flight-mode",
-              "pt-BR/dashboard",
-              "pt-BR/schedules",
-              "pt-BR/weather-scout",
-              "pt-BR/network-events",
-              "pt-BR/historical-routes",
-              "pt-BR/manual-flights",
-              "pt-BR/vip-ops",
-              "pt-BR/calendar",
-              "pt-BR/my-flights",
-              "pt-BR/tours",
-              "pt-BR/live-map",
-              "pt-BR/leaderboard",
-              "pt-BR/active-flight",
-              "pt-BR/profile-logbook"
-            ]
-          },
-          {
-            "group": "Métodos de rastreamento",
-            "pages": [
-              "pt-BR/tracking-methods",
-              "pt-BR/online-tracking",
-              "pt-BR/manual-mode",
-              "pt-BR/recovery-wizard"
-            ]
-          },
-          {
-            "group": "Modo Carreira",
-            "pages": [
-              "pt-BR/career-mode",
-              "pt-BR/career-saves",
-              "pt-BR/career-onboarding",
-              "pt-BR/career-game-loop",
-              "pt-BR/career-economy-tiers",
-              "pt-BR/career-ranks-promotions",
-              "pt-BR/career-reputation",
-              "pt-BR/career-contracts",
-              "pt-BR/career-type-ratings-training",
-              "pt-BR/career-compliance",
-              "pt-BR/career-fatigue",
-              "pt-BR/career-payroll-ledger",
-              "pt-BR/career-dashboard",
-              "pt-BR/career-company",
-              "pt-BR/career-airline-profile",
-              "pt-BR/career-base-location",
-              "pt-BR/career-dispatch",
-              "pt-BR/career-duty-lines",
-              "pt-BR/career-historical-operations",
-              "pt-BR/career-bid-board",
-              "pt-BR/career-reserve",
-              "pt-BR/career-jumpseat",
-              "pt-BR/career-calendar",
-              "pt-BR/career-my-flights",
-              "pt-BR/career-scoring-effects",
-              "pt-BR/career-finance",
-              "pt-BR/career-pension",
-              "pt-BR/career-pilot-life",
-              "pt-BR/career-job-market",
-              "pt-BR/career-applications-offers",
-              "pt-BR/career-skills",
-              "pt-BR/career-leaderboards",
-              "pt-BR/career-profile",
-              "pt-BR/career-troubleshooting",
-              "pt-BR/career-glossary",
-              "pt-BR/settings-career-mode"
-            ]
-          },
-          {
-            "group": "Configurações do desktop",
-            "pages": [
-              "pt-BR/settings",
-              "pt-BR/settings-general",
-              "pt-BR/simbrief-custom-profiles",
-              "pt-BR/settings-integrations",
-              "pt-BR/settings-simulator",
-              "pt-BR/scenery-scanner",
-              "pt-BR/simulator-overlay",
-              "pt-BR/stream-overlay",
-              "pt-BR/x-plane-plugin",
-              "pt-BR/msfs-setup",
-              "pt-BR/networked-setup"
-            ]
-          },
-          {
-            "group": "Companhias aéreas virtuais",
-            "pages": [
-              "pt-BR/virtual-airlines/index",
-              "pt-BR/virtual-airlines/quickstart",
-              "pt-BR/virtual-airlines/owner-quickstart",
-              "pt-BR/virtual-airlines/billing",
-              "pt-BR/virtual-airlines/troubleshooting",
-              "pt-BR/virtual-airlines/airline-awards",
-              "pt-BR/virtual-airlines/airline-fleet",
-              "pt-BR/virtual-airlines/airline-flights",
-              "pt-BR/virtual-airlines/airline-network",
-              "pt-BR/virtual-airlines/airline-overview",
-              "pt-BR/virtual-airlines/airline-pilots",
-              "pt-BR/virtual-airlines/airline-tours",
-              "pt-BR/virtual-airlines/airlines",
-              "pt-BR/virtual-airlines/api-reference",
-              "pt-BR/virtual-airlines/calendar",
-              "pt-BR/virtual-airlines/charters",
-              "pt-BR/virtual-airlines/community",
-              "pt-BR/virtual-airlines/competition",
-              "pt-BR/virtual-airlines/dashboard",
-              "pt-BR/virtual-airlines/dispatch",
-              "pt-BR/virtual-airlines/economy-and-pricing",
-              "pt-BR/virtual-airlines/cargo-operations",
-              "pt-BR/virtual-airlines/events",
-              "pt-BR/virtual-airlines/find-airlines",
-              "pt-BR/virtual-airlines/flight-lifecycle",
-              "pt-BR/virtual-airlines/glossary",
-              "pt-BR/virtual-airlines/how-virtual-airlines-works",
-              "pt-BR/virtual-airlines/inbox",
-              "pt-BR/virtual-airlines/manage-airports",
-              "pt-BR/virtual-airlines/manage-audit",
-              "pt-BR/virtual-airlines/manage-finance",
-              "pt-BR/virtual-airlines/manage-fleet",
-              "pt-BR/virtual-airlines/manage-group",
-              "pt-BR/virtual-airlines/manage-identity-profile",
-              "pt-BR/virtual-airlines/manage-maintenance",
-              "pt-BR/virtual-airlines/manage-management-history",
-              "pt-BR/virtual-airlines/manage-market",
-              "pt-BR/virtual-airlines/manage-network",
-              "pt-BR/virtual-airlines/manage-operations",
-              "pt-BR/virtual-airlines/manage-overview",
-              "pt-BR/virtual-airlines/manage-ownership",
-              "pt-BR/virtual-airlines/manage-people",
-              "pt-BR/virtual-airlines/manage-programs",
-              "pt-BR/virtual-airlines/manage-rewards",
-              "pt-BR/virtual-airlines/manage-tours",
-              "pt-BR/virtual-airlines/my-flights",
-              "pt-BR/virtual-airlines/reputation-and-progress",
-              "pt-BR/virtual-airlines/tours",
-              "pt-BR/virtual-airlines/webhooks"
-            ]
-          },
-          {
-            "group": "Integrações de companhias aéreas virtuais",
-            "openapi": {
-              "source": "virtual-airlines/openapi.json",
-              "directory": "pt-BR/virtual-airlines/api"
-            }
-          },
-          {
-            "group": "Aeronaves não compatíveis",
-            "pages": [
-              "pt-BR/list"
-            ]
-          },
-          {
-            "group": "Ajuda",
-            "pages": [
-              "pt-BR/faq"
+            "tab": "Desenvolvedores",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "API de companhias",
+                "icon": "plug",
+                "pages": [
+                  "pt-BR/virtual-airlines/api-reference",
+                  "pt-BR/virtual-airlines/webhooks"
+                ]
+              },
+              {
+                "group": "Endpoints da API",
+                "icon": "braces",
+                "openapi": {
+                  "source": "virtual-airlines/openapi.json",
+                  "directory": "pt-BR/virtual-airlines/api"
+                }
+              }
             ]
           }
         ]
       },
       {
         "language": "cn",
-        "groups": [
+        "tabs": [
           {
-            "group": "简介",
-            "pages": [
-              "zh-CN/index",
-              "zh-CN/game-modes",
-              "zh-CN/getting-started",
-              "zh-CN/installing-desktop",
-              "zh-CN/simbrief-ofp-generation",
-              "zh-CN/simbrief-custom-profiles"
+            "tab": "指南",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "快速开始",
+                "icon": "rocket",
+                "pages": [
+                  "zh-CN/index",
+                  "zh-CN/game-modes",
+                  "zh-CN/getting-started",
+                  "zh-CN/installing-desktop",
+                  "zh-CN/pricing-plans"
+                ]
+              },
+              {
+                "group": "自由飞行",
+                "icon": "plane-takeoff",
+                "pages": [
+                  "zh-CN/free-flight-mode",
+                  "zh-CN/dashboard",
+                  "zh-CN/schedules",
+                  "zh-CN/my-flights",
+                  "zh-CN/active-flight",
+                  "zh-CN/calendar",
+                  "zh-CN/manual-flights",
+                  "zh-CN/historical-routes",
+                  "zh-CN/vip-ops",
+                  "zh-CN/tours",
+                  "zh-CN/network-events",
+                  "zh-CN/weather-scout",
+                  "zh-CN/live-map"
+                ]
+              },
+              {
+                "group": "评分与进度",
+                "icon": "trophy",
+                "pages": [
+                  "zh-CN/scoring-xp",
+                  "zh-CN/leaderboard",
+                  "zh-CN/profile-logbook"
+                ]
+              },
+              {
+                "group": "航班追踪",
+                "icon": "radio-tower",
+                "pages": [
+                  "zh-CN/tracking-methods",
+                  "zh-CN/online-tracking",
+                  "zh-CN/manual-mode",
+                  "zh-CN/recovery-wizard"
+                ]
+              },
+              {
+                "group": "飞行计划",
+                "icon": "route",
+                "pages": [
+                  "zh-CN/simbrief-ofp-generation",
+                  "zh-CN/simbrief-custom-profiles"
+                ]
+              },
+              {
+                "group": "模拟器设置",
+                "icon": "monitor-cog",
+                "pages": [
+                  "zh-CN/msfs-setup",
+                  "zh-CN/x-plane-plugin",
+                  "zh-CN/networked-setup",
+                  "zh-CN/scenery-scanner",
+                  "zh-CN/incompatible-aircraft"
+                ]
+              },
+              {
+                "group": "桌面应用",
+                "icon": "app-window",
+                "pages": [
+                  "zh-CN/settings",
+                  "zh-CN/settings-general",
+                  "zh-CN/settings-simulator",
+                  "zh-CN/settings-integrations",
+                  "zh-CN/simulator-overlay",
+                  "zh-CN/stream-overlay",
+                  "zh-CN/cabin-announcements"
+                ]
+              },
+              {
+                "group": "帮助",
+                "icon": "life-buoy",
+                "pages": [
+                  "zh-CN/faq"
+                ]
+              }
             ]
           },
           {
-            "group": "定价与方案",
-            "pages": [
-              "zh-CN/pricing-plans"
+            "tab": "职业生涯模式",
+            "icon": "briefcase",
+            "groups": [
+              {
+                "group": "从这里开始",
+                "icon": "flag",
+                "pages": [
+                  "zh-CN/career-mode",
+                  "zh-CN/career-onboarding",
+                  "zh-CN/career-game-loop",
+                  "zh-CN/career-saves",
+                  "zh-CN/career-dashboard"
+                ]
+              },
+              {
+                "group": "你的航空公司",
+                "icon": "building-2",
+                "pages": [
+                  "zh-CN/career-company",
+                  "zh-CN/career-airline-profile",
+                  "zh-CN/career-base-location",
+                  "zh-CN/career-contracts"
+                ]
+              },
+              {
+                "group": "执飞航线",
+                "icon": "plane",
+                "pages": [
+                  "zh-CN/career-dispatch",
+                  "zh-CN/career-duty-lines",
+                  "zh-CN/career-bid-board",
+                  "zh-CN/career-reserve",
+                  "zh-CN/career-jumpseat",
+                  "zh-CN/career-historical-operations",
+                  "zh-CN/career-calendar",
+                  "zh-CN/career-my-flights"
+                ]
+              },
+              {
+                "group": "成长",
+                "icon": "trending-up",
+                "pages": [
+                  "zh-CN/career-ranks-promotions",
+                  "zh-CN/career-reputation",
+                  "zh-CN/career-skills",
+                  "zh-CN/career-type-ratings-training",
+                  "zh-CN/career-scoring-effects",
+                  "zh-CN/career-leaderboards",
+                  "zh-CN/career-profile"
+                ]
+              },
+              {
+                "group": "薪酬与资金",
+                "icon": "wallet",
+                "pages": [
+                  "zh-CN/career-economy-tiers",
+                  "zh-CN/career-finance",
+                  "zh-CN/career-payroll-ledger",
+                  "zh-CN/career-pension"
+                ]
+              },
+              {
+                "group": "休息与规则",
+                "icon": "bed",
+                "pages": [
+                  "zh-CN/career-fatigue",
+                  "zh-CN/career-pilot-life",
+                  "zh-CN/career-compliance"
+                ]
+              },
+              {
+                "group": "换工作",
+                "icon": "arrow-right-left",
+                "pages": [
+                  "zh-CN/career-job-market",
+                  "zh-CN/career-applications-offers"
+                ]
+              },
+              {
+                "group": "参考",
+                "icon": "library",
+                "pages": [
+                  "zh-CN/settings-career-mode",
+                  "zh-CN/career-troubleshooting",
+                  "zh-CN/career-glossary"
+                ]
+              }
             ]
           },
           {
-            "group": "评分与 XP",
-            "pages": [
-              "zh-CN/scoring-xp"
+            "tab": "虚拟航空公司",
+            "icon": "users",
+            "groups": [
+              {
+                "group": "从这里开始",
+                "icon": "flag",
+                "pages": [
+                  "zh-CN/virtual-airlines/index",
+                  "zh-CN/virtual-airlines/how-virtual-airlines-works",
+                  "zh-CN/virtual-airlines/quickstart",
+                  "zh-CN/virtual-airlines/find-airlines",
+                  "zh-CN/virtual-airlines/airlines"
+                ]
+              },
+              {
+                "group": "为航空公司飞行",
+                "icon": "plane",
+                "pages": [
+                  "zh-CN/virtual-airlines/dashboard",
+                  "zh-CN/virtual-airlines/dispatch",
+                  "zh-CN/virtual-airlines/my-flights",
+                  "zh-CN/virtual-airlines/flight-lifecycle",
+                  "zh-CN/virtual-airlines/charters",
+                  "zh-CN/virtual-airlines/cargo-operations",
+                  "zh-CN/virtual-airlines/tours",
+                  "zh-CN/virtual-airlines/events",
+                  "zh-CN/virtual-airlines/calendar",
+                  "zh-CN/virtual-airlines/competition",
+                  "zh-CN/virtual-airlines/inbox",
+                  "zh-CN/virtual-airlines/community"
+                ]
+              },
+              {
+                "group": "航空公司主页",
+                "icon": "id-card",
+                "expanded": false,
+                "pages": [
+                  "zh-CN/virtual-airlines/airline-overview",
+                  "zh-CN/virtual-airlines/airline-flights",
+                  "zh-CN/virtual-airlines/airline-network",
+                  "zh-CN/virtual-airlines/airline-fleet",
+                  "zh-CN/virtual-airlines/airline-pilots",
+                  "zh-CN/virtual-airlines/airline-tours",
+                  "zh-CN/virtual-airlines/airline-awards"
+                ]
+              },
+              {
+                "group": "经营航空公司",
+                "icon": "crown",
+                "pages": [
+                  "zh-CN/virtual-airlines/owner-quickstart",
+                  "zh-CN/virtual-airlines/billing",
+                  "zh-CN/virtual-airlines/manage-overview",
+                  {
+                    "group": "航线网络与运营",
+                    "icon": "network",
+                    "expanded": false,
+                    "pages": [
+                      "zh-CN/virtual-airlines/manage-network",
+                      "zh-CN/virtual-airlines/manage-market",
+                      "zh-CN/virtual-airlines/manage-airports",
+                      "zh-CN/virtual-airlines/manage-operations",
+                      "zh-CN/virtual-airlines/manage-tours"
+                    ]
+                  },
+                  {
+                    "group": "机队",
+                    "icon": "plane",
+                    "expanded": false,
+                    "pages": [
+                      "zh-CN/virtual-airlines/manage-fleet",
+                      "zh-CN/virtual-airlines/manage-maintenance"
+                    ]
+                  },
+                  {
+                    "group": "人员与奖励",
+                    "icon": "users-round",
+                    "expanded": false,
+                    "pages": [
+                      "zh-CN/virtual-airlines/manage-people",
+                      "zh-CN/virtual-airlines/manage-rewards",
+                      "zh-CN/virtual-airlines/manage-programs",
+                      "zh-CN/virtual-airlines/manage-group"
+                    ]
+                  },
+                  {
+                    "group": "资金与所有权",
+                    "icon": "landmark",
+                    "expanded": false,
+                    "pages": [
+                      "zh-CN/virtual-airlines/manage-finance",
+                      "zh-CN/virtual-airlines/manage-ownership",
+                      "zh-CN/virtual-airlines/manage-identity-profile",
+                      "zh-CN/virtual-airlines/manage-audit",
+                      "zh-CN/virtual-airlines/manage-management-history"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "运作方式",
+                "icon": "book-marked",
+                "pages": [
+                  "zh-CN/virtual-airlines/economy-and-pricing",
+                  "zh-CN/virtual-airlines/reputation-and-progress",
+                  "zh-CN/virtual-airlines/glossary",
+                  "zh-CN/virtual-airlines/troubleshooting"
+                ]
+              }
             ]
           },
           {
-            "group": "客舱广播",
-            "pages": [
-              "zh-CN/cabin-announcements"
-            ]
-          },
-          {
-            "group": "自由飞行模式",
-            "pages": [
-              "zh-CN/free-flight-mode",
-              "zh-CN/dashboard",
-              "zh-CN/schedules",
-              "zh-CN/weather-scout",
-              "zh-CN/network-events",
-              "zh-CN/historical-routes",
-              "zh-CN/manual-flights",
-              "zh-CN/vip-ops",
-              "zh-CN/calendar",
-              "zh-CN/my-flights",
-              "zh-CN/tours",
-              "zh-CN/live-map",
-              "zh-CN/leaderboard",
-              "zh-CN/active-flight",
-              "zh-CN/profile-logbook"
-            ]
-          },
-          {
-            "group": "追踪方式",
-            "pages": [
-              "zh-CN/tracking-methods",
-              "zh-CN/online-tracking",
-              "zh-CN/manual-mode",
-              "zh-CN/recovery-wizard"
-            ]
-          },
-          {
-            "group": "职业生涯模式",
-            "pages": [
-              "zh-CN/career-mode",
-              "zh-CN/career-saves",
-              "zh-CN/career-onboarding",
-              "zh-CN/career-game-loop",
-              "zh-CN/career-economy-tiers",
-              "zh-CN/career-ranks-promotions",
-              "zh-CN/career-reputation",
-              "zh-CN/career-contracts",
-              "zh-CN/career-type-ratings-training",
-              "zh-CN/career-compliance",
-              "zh-CN/career-fatigue",
-              "zh-CN/career-payroll-ledger",
-              "zh-CN/career-dashboard",
-              "zh-CN/career-company",
-              "zh-CN/career-airline-profile",
-              "zh-CN/career-base-location",
-              "zh-CN/career-dispatch",
-              "zh-CN/career-duty-lines",
-              "zh-CN/career-historical-operations",
-              "zh-CN/career-bid-board",
-              "zh-CN/career-reserve",
-              "zh-CN/career-jumpseat",
-              "zh-CN/career-calendar",
-              "zh-CN/career-my-flights",
-              "zh-CN/career-scoring-effects",
-              "zh-CN/career-finance",
-              "zh-CN/career-pension",
-              "zh-CN/career-pilot-life",
-              "zh-CN/career-job-market",
-              "zh-CN/career-applications-offers",
-              "zh-CN/career-skills",
-              "zh-CN/career-leaderboards",
-              "zh-CN/career-profile",
-              "zh-CN/career-troubleshooting",
-              "zh-CN/career-glossary",
-              "zh-CN/settings-career-mode"
-            ]
-          },
-          {
-            "group": "桌面端设置",
-            "pages": [
-              "zh-CN/settings",
-              "zh-CN/settings-general",
-              "zh-CN/simbrief-custom-profiles",
-              "zh-CN/settings-integrations",
-              "zh-CN/settings-simulator",
-              "zh-CN/scenery-scanner",
-              "zh-CN/simulator-overlay",
-              "zh-CN/stream-overlay",
-              "zh-CN/x-plane-plugin",
-              "zh-CN/msfs-setup",
-              "zh-CN/networked-setup"
-            ]
-          },
-          {
-            "group": "虚拟航空公司",
-            "pages": [
-              "zh-CN/virtual-airlines/index",
-              "zh-CN/virtual-airlines/quickstart",
-              "zh-CN/virtual-airlines/owner-quickstart",
-              "zh-CN/virtual-airlines/billing",
-              "zh-CN/virtual-airlines/troubleshooting",
-              "zh-CN/virtual-airlines/airline-awards",
-              "zh-CN/virtual-airlines/airline-fleet",
-              "zh-CN/virtual-airlines/airline-flights",
-              "zh-CN/virtual-airlines/airline-network",
-              "zh-CN/virtual-airlines/airline-overview",
-              "zh-CN/virtual-airlines/airline-pilots",
-              "zh-CN/virtual-airlines/airline-tours",
-              "zh-CN/virtual-airlines/airlines",
-              "zh-CN/virtual-airlines/api-reference",
-              "zh-CN/virtual-airlines/calendar",
-              "zh-CN/virtual-airlines/charters",
-              "zh-CN/virtual-airlines/community",
-              "zh-CN/virtual-airlines/competition",
-              "zh-CN/virtual-airlines/dashboard",
-              "zh-CN/virtual-airlines/dispatch",
-              "zh-CN/virtual-airlines/economy-and-pricing",
-              "zh-CN/virtual-airlines/cargo-operations",
-              "zh-CN/virtual-airlines/events",
-              "zh-CN/virtual-airlines/find-airlines",
-              "zh-CN/virtual-airlines/flight-lifecycle",
-              "zh-CN/virtual-airlines/glossary",
-              "zh-CN/virtual-airlines/how-virtual-airlines-works",
-              "zh-CN/virtual-airlines/inbox",
-              "zh-CN/virtual-airlines/manage-airports",
-              "zh-CN/virtual-airlines/manage-audit",
-              "zh-CN/virtual-airlines/manage-finance",
-              "zh-CN/virtual-airlines/manage-fleet",
-              "zh-CN/virtual-airlines/manage-group",
-              "zh-CN/virtual-airlines/manage-identity-profile",
-              "zh-CN/virtual-airlines/manage-maintenance",
-              "zh-CN/virtual-airlines/manage-management-history",
-              "zh-CN/virtual-airlines/manage-market",
-              "zh-CN/virtual-airlines/manage-network",
-              "zh-CN/virtual-airlines/manage-operations",
-              "zh-CN/virtual-airlines/manage-overview",
-              "zh-CN/virtual-airlines/manage-ownership",
-              "zh-CN/virtual-airlines/manage-people",
-              "zh-CN/virtual-airlines/manage-programs",
-              "zh-CN/virtual-airlines/manage-rewards",
-              "zh-CN/virtual-airlines/manage-tours",
-              "zh-CN/virtual-airlines/my-flights",
-              "zh-CN/virtual-airlines/reputation-and-progress",
-              "zh-CN/virtual-airlines/tours",
-              "zh-CN/virtual-airlines/webhooks"
-            ]
-          },
-          {
-            "group": "虚拟航空公司集成",
-            "openapi": {
-              "source": "virtual-airlines/openapi.json",
-              "directory": "zh-CN/virtual-airlines/api"
-            }
-          },
-          {
-            "group": "不兼容的飞机",
-            "pages": [
-              "zh-CN/list"
-            ]
-          },
-          {
-            "group": "帮助",
-            "pages": [
-              "zh-CN/faq"
+            "tab": "开发者",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "航空公司 API",
+                "icon": "plug",
+                "pages": [
+                  "zh-CN/virtual-airlines/api-reference",
+                  "zh-CN/virtual-airlines/webhooks"
+                ]
+              },
+              {
+                "group": "API 端点",
+                "icon": "braces",
+                "openapi": {
+                  "source": "virtual-airlines/openapi.json",
+                  "directory": "zh-CN/virtual-airlines/api"
+                }
+              }
             ]
           }
         ]
       }
-    ]
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "FlyHub",
+          "icon": "globe",
+          "href": "https://flyhub.app"
+        },
+        {
+          "anchor": "Discord",
+          "icon": "message-circle",
+          "href": "https://discord.com/invite/87FYbV7EjZ"
+        },
+        {
+          "anchor": "Live map",
+          "icon": "radar",
+          "href": "https://flyhub.app/live-map"
+        }
+      ]
+    }
   },
   "redirects": [
     {
@@ -1221,6 +2025,73 @@
     {
       "source": "/virtual-airlines-draft/:slug*",
       "destination": "/virtual-airlines/:slug*"
+    },
+    {
+      "source": "/list",
+      "destination": "/incompatible-aircraft"
+    },
+    {
+      "source": "/virtual-airline-integrations",
+      "destination": "/virtual-airlines/api-reference"
+    },
+    {
+      "source": "/es/list",
+      "destination": "/es/incompatible-aircraft"
+    },
+    {
+      "source": "/es/virtual-airline-integrations",
+      "destination": "/es/virtual-airlines/api-reference"
+    },
+    {
+      "source": "/de/list",
+      "destination": "/de/incompatible-aircraft"
+    },
+    {
+      "source": "/de/virtual-airline-integrations",
+      "destination": "/de/virtual-airlines/api-reference"
+    },
+    {
+      "source": "/fr/list",
+      "destination": "/fr/incompatible-aircraft"
+    },
+    {
+      "source": "/fr/virtual-airline-integrations",
+      "destination": "/fr/virtual-airlines/api-reference"
+    },
+    {
+      "source": "/pt-BR/list",
+      "destination": "/pt-BR/incompatible-aircraft"
+    },
+    {
+      "source": "/pt-BR/virtual-airline-integrations",
+      "destination": "/pt-BR/virtual-airlines/api-reference"
+    },
+    {
+      "source": "/zh-CN/list",
+      "destination": "/zh-CN/incompatible-aircraft"
+    },
+    {
+      "source": "/zh-CN/virtual-airline-integrations",
+      "destination": "/zh-CN/virtual-airlines/api-reference"
     }
-  ]
+  ],
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity"
+    ]
+  },
+  "search": {
+    "prompt": "Search guides, settings and fixes..."
+  },
+  "footer": {
+    "socials": {
+      "website": "https://flyhub.app",
+      "discord": "https://discord.com/invite/87FYbV7EjZ",
+      "instagram": "https://www.instagram.com/flyhubapp/"
+    }
+  }
 }
