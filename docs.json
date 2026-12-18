@@ -240,7 +240,8 @@
                   "career-economy-tiers",
                   "career-finance",
                   "career-payroll-ledger",
-                  "career-pension"
+                  "career-pension",
+                  "career-landmarks"
                 ]
               },
               {
@@ -249,6 +250,9 @@
                 "pages": [
                   "career-fatigue",
                   "career-pilot-life",
+                  "career-crew-mail",
+                  "career-crew-room",
+                  "career-pets-flight-bag",
                   "career-compliance"
                 ]
               },
@@ -593,7 +597,8 @@
                   "es/career-economy-tiers",
                   "es/career-finance",
                   "es/career-payroll-ledger",
-                  "es/career-pension"
+                  "es/career-pension",
+                  "es/career-landmarks"
                 ]
               },
               {
@@ -602,6 +607,9 @@
                 "pages": [
                   "es/career-fatigue",
                   "es/career-pilot-life",
+                  "es/career-crew-mail",
+                  "es/career-crew-room",
+                  "es/career-pets-flight-bag",
                   "es/career-compliance"
                 ]
               },
@@ -946,7 +954,8 @@
                   "de/career-economy-tiers",
                   "de/career-finance",
                   "de/career-payroll-ledger",
-                  "de/career-pension"
+                  "de/career-pension",
+                  "de/career-landmarks"
                 ]
               },
               {
@@ -955,6 +964,9 @@
                 "pages": [
                   "de/career-fatigue",
                   "de/career-pilot-life",
+                  "de/career-crew-mail",
+                  "de/career-crew-room",
+                  "de/career-pets-flight-bag",
                   "de/career-compliance"
                 ]
               },
@@ -1299,7 +1311,8 @@
                   "fr/career-economy-tiers",
                   "fr/career-finance",
                   "fr/career-payroll-ledger",
-                  "fr/career-pension"
+                  "fr/career-pension",
+                  "fr/career-landmarks"
                 ]
               },
               {
@@ -1308,6 +1321,9 @@
                 "pages": [
                   "fr/career-fatigue",
                   "fr/career-pilot-life",
+                  "fr/career-crew-mail",
+                  "fr/career-crew-room",
+                  "fr/career-pets-flight-bag",
                   "fr/career-compliance"
                 ]
               },
@@ -1652,7 +1668,8 @@
                   "pt-BR/career-economy-tiers",
                   "pt-BR/career-finance",
                   "pt-BR/career-payroll-ledger",
-                  "pt-BR/career-pension"
+                  "pt-BR/career-pension",
+                  "pt-BR/career-landmarks"
                 ]
               },
               {
@@ -1661,6 +1678,9 @@
                 "pages": [
                   "pt-BR/career-fatigue",
                   "pt-BR/career-pilot-life",
+                  "pt-BR/career-crew-mail",
+                  "pt-BR/career-crew-room",
+                  "pt-BR/career-pets-flight-bag",
                   "pt-BR/career-compliance"
                 ]
               },
@@ -2005,7 +2025,8 @@
                   "zh-CN/career-economy-tiers",
                   "zh-CN/career-finance",
                   "zh-CN/career-payroll-ledger",
-                  "zh-CN/career-pension"
+                  "zh-CN/career-pension",
+                  "zh-CN/career-landmarks"
                 ]
               },
               {
@@ -2014,6 +2035,9 @@
                 "pages": [
                   "zh-CN/career-fatigue",
                   "zh-CN/career-pilot-life",
+                  "zh-CN/career-crew-mail",
+                  "zh-CN/career-crew-room",
+                  "zh-CN/career-pets-flight-bag",
                   "zh-CN/career-compliance"
                 ]
               },

@@ -569,6 +569,18 @@ Abzüge für instabilen Anflug können durch anhaltende Probleme ausgelöst werd
 
 Eine einzelne kleine Korrektur sollte nicht wie ein anhaltend instabiler Anflug behandelt werden. FlyHub sucht nach bedeutender Instabilität über den überwachten Teil des Anflugs.
 
+## Leichtflugzeuge
+
+Leichtflugzeuge werden anders geflogen als Verkehrsflugzeuge, deshalb gelten für sie eigene Regeln. Sie gelten im Freien Flug, im Karrieremodus und in Virtuellen Airlines für leichte Typen wie C172, PA28, SR22, DA40, DA42, DA62, Bonanza, Baron, TBM, King Air 350 und PC-6.
+
+| Regel | Leichtflugzeuge | Verkehrsflugzeuge |
+| --- | --- | --- |
+| Stabiler Anflug | Überwacht ab 500 Fuß über der Piste. | Überwacht ab 1.000 Fuß. |
+| Bester Aufsetzpunkt | Irgendwo zwischen den Pistennummern und dem ersten Drittel der Piste, bis etwa 450 m hinein. | Rund um die Aufsetzzonenmarkierungen. |
+| Lange Landung | Erst nach der Hälfte der Piste oder mit weniger als 450 m verbleibender Piste, je nachdem, was zuerst eintritt. | Hinter der Aufsetzzone. |
+
+Auf einer kurzen Piste wird ein Leichtflugzeug nie strenger bewertet, als ein Verkehrsflugzeug bewertet würde.
+
 ## Bounce-Bewertung
 
 FlyHub kann Bounces bei der Landung erkennen, wenn die Telemetrie zeigt, dass das Flugzeug aufsetzt, wieder abhebt und erneut aufsetzt.

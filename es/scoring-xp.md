@@ -569,6 +569,18 @@ Las penalizaciones por aproximación inestable pueden activarse por problemas so
 
 Una corrección pequeña y única no debe tratarse igual que una aproximación inestable sostenida. FlyHub busca inestabilidad significativa en la parte supervisada de la aproximación.
 
+## Aeronaves ligeras
+
+Las aeronaves ligeras se vuelan de forma distinta a los aviones de línea, así que tienen sus propias reglas. Se aplican en Vuelo Libre, Modo Carrera y Aerolíneas virtuales a tipos ligeros como el C172, PA28, SR22, DA40, DA42, DA62, Bonanza, Baron, TBM, King Air 350 y PC-6.
+
+| Regla | Aeronaves ligeras | Aviones de línea |
+| --- | --- | --- |
+| Aproximación estable | Supervisada desde 500 pies sobre la pista. | Supervisada desde 1,000 pies. |
+| Mejor toma de contacto | En cualquier punto desde los números de la pista hasta el primer tercio de la pista, hasta unos 450 m dentro. | Alrededor de las marcas de la zona de toma de contacto. |
+| Aterrizaje largo | Solo pasada la mitad de la pista, o con menos de 450 m de pista restante, lo que ocurra primero. | Pasada la zona de toma de contacto. |
+
+En una pista corta, una aeronave ligera nunca se juzga con más rigor que un avión de línea.
+
 ## Puntuación de rebotes
 
 FlyHub puede detectar rebotes en el aterrizaje cuando la telemetría muestra que la aeronave toca la pista, vuelve a elevarse y vuelve a tocarla.

@@ -42,7 +42,7 @@ FlyHub applique actuellement ces règles principales de fatigue :
 - Les rotations courtes ajoutent une fatigue supplémentaire uniquement lorsque le repos entre deux vols Carrière est très court.
 - La vitesse de simulation ajoute de la pression lorsqu'un grand service planifié est compressé en moins d'heures réelles suivies.
 - Un service récent lourd peut ajouter de la pression lorsque les 24 dernières heures contiennent une grande quantité de service réel ou planifié.
-- Le repos loin du vol Carrière retire la fatigue à un taux de base de 0.8 point par heure réelle, augmenté par les avantages d'hébergement et de repas.
+- Les 2 premières heures au sol après un vol sont une escale, pas du repos : elles retirent 0.4 point par heure pour tous les pilotes. Ensuite, le vrai repos retire la fatigue à un taux de base de 0.8 point par heure réelle, augmenté par l'hébergement, les repas et les compétences de récupération.
 
 ## Améliorations de récupération
 
@@ -58,7 +58,7 @@ Les bonus de récupération multiplient le taux de base. Un multiplicateur comme
 
 L'hébergement et les repas se multiplient entre eux. Les bonus de logement et d'hôtel ne se cumulent pas : votre lieu de repos détermine l'hébergement appliqué. Les hôtels premium fournis par l'employeur donnent le même bénéfice de récupération que les améliorations premium payées. Les avantages repas et hôtel payés s'appliquent pendant leurs périodes couvertes.
 
-Un hébergement premium plus des repas premium donnent **0.8 × 1.35 × 1.20 ≈ 1.30 point par heure**, au lieu de 0.80. Sans autre vol Carrière ni changement d'avantages, 15 points de fatigue sont éliminés en environ **11.5 heures**, contre **18.75 heures** au taux de base.
+Un hébergement premium plus des repas premium donnent **0.8 × 1.35 × 1.20 ≈ 1.30 point par heure**, au lieu de 0.80. Sans autre vol Carrière ni changement d'avantages, 15 points de fatigue sont éliminés en environ **13 heures**, contre environ **20 heures** au taux de base.
 
 Le logement, l'hôtel et les repas réunis atteignent au maximum ×1.80, et ils comptent toujours en entier. Les compétences de récupération (Planification de la récupération, Hôtel d'escale, Routine d'escale) se multiplient par-dessus. Toute récupération au-delà de ×1.80 compte pour moitié, jusqu'à ×2.00, ou ×2.20 avec Planification de la récupération au rang 2. Ainsi, un meilleur logement, un meilleur hôtel ou un meilleur plan de repas continue toujours d'aider, même pour un pilote disposant de toutes les compétences de récupération.
 
@@ -148,6 +148,10 @@ Les choix de Vie de pilote peuvent faciliter la récupération sans créer un se
 
 Pour la vue complète de l'argent et de la disponibilité, voir [Vie de pilote et opérations personnelles](/fr/career-pilot-life).
 
+### Escales et longues journées
+
+Le temps à la porte entre deux étapes vous repose à peine, quels que soient votre logement, votre hôtel ou vos compétences. La fatigue d'une longue journée d'étapes enchaînées s'accumule donc, et c'est la nuit suivante qu'un meilleur repos se voit : avec un bon repos vous commencez le matin frais, au taux de base vous pouvez le commencer déjà fatigué. Le tableau de bord indique combien d'heures plus tôt votre repos vous remet d'aplomb.
+
 ## Seuils de fatigue
 
 Les pénalités de fatigue sont progressives.
@@ -157,7 +161,7 @@ La déduction augmente légèrement à chaque point de fatigue au lieu de sauter
 | Pression de fatigue | Effet sur le score Carrière |
 | --- | --- |
 | 0-10 | Aucune pénalité |
-| 10-16 | Avertissement uniquement |
+| 10-16 | Aucune pénalité, mais vous êtes Fatigué : pas de bonus d’XP de repos sur ce vol (votre série en forme est conservée) |
 | 16 | -0.2 point |
 | 18 | -0.5 point |
 | 21 | -1.0 point |
@@ -224,8 +228,8 @@ Le repos entre les jours élimine entièrement la petite quantité de fatigue. L
 | Moment de la journée | Fatigue approx. |
 | --- | ---: |
 | Après le tronçon 1 | 1.5 |
-| Après le tronçon 3 | 3.8 |
-| Après le tronçon 6 | 7.3 |
+| Après le tronçon 3 | 4.4 |
+| Après le tronçon 6 | 8.8 |
 
 **Pénalité :** 0 point.
 
@@ -239,10 +243,10 @@ Une journée régionale chargée doit rester viable. La fatigue monte, mais elle
 
 | Moment de la journée | Fatigue approx. |
 | --- | ---: |
-| Après le tronçon 2 | 3.0 |
-| Après le tronçon 4 | 6.0 |
-| Après le tronçon 6 | 9.1 |
-| Après le tronçon 8 | 12.2 |
+| Après le tronçon 2 | 3.1 |
+| Après le tronçon 4 | 6.5 |
+| Après le tronçon 6 | 9.9 |
+| Après le tronçon 8 | 13.3 |
 
 **Pénalité :** 0 point.
 
@@ -256,12 +260,12 @@ C'est une journée exigeante : le pilote atteint la plage d'avertissement, mais 
 
 | Moment de la session | Fatigue approx. |
 | --- | ---: |
-| Après le tronçon 4 | 8.9 |
-| Après le tronçon 8 | 17.9 |
-| Après le tronçon 12 | 24.6 |
-| Après le tronçon 14 | 28.8 |
+| Après le tronçon 4 | 9.1 |
+| Après le tronçon 8 | 18.4 |
+| Après le tronçon 12 | 25.4 |
+| Après le tronçon 14 | 29.6 |
 
-**Pénalité :** Les vols suivants reçoivent des déductions de fatigue qui commencent petites et atteignent environ -2.3 points au dernier tronçon.
+**Pénalité :** Les vols suivants reçoivent des déductions de fatigue qui commencent petites et atteignent environ -2.5 points au dernier tronçon.
 
 C'est le genre de schéma que la fatigue est censée décourager : beaucoup de vols courts avec presque aucun repos entre eux.
 
@@ -274,10 +278,10 @@ C'est le genre de schéma que la fatigue est censée décourager : beaucoup de v
 | Jour | Repos avant le vol | Fatigue au départ | Fatigue après le vol | Pénalité |
 | --- | ---: | ---: | ---: | ---: |
 | 1 | - | 0.0 | 10.0 | 0 |
-| 2 | 10 h | 2.0 | 13.0 | 0 |
-| 3 | 10 h | 5.0 | 16.0 | 0 |
-| 4 | 10 h | 8.0 | 19.0 | 0 |
-| 5 | 10 h | 11.0 | 22.0 | 0 |
+| 2 | 10 h | 2.8 | 13.8 | 0 |
+| 3 | 10 h | 6.6 | 17.6 | 0 |
+| 4 | 10 h | 10.4 | 21.4 | 0 |
+| 5 | 10 h | 14.2 | 25.2 | 0 |
 
 **Résultat :** Aucune déduction de fatigue pendant la semaine de 5 jours.
 
@@ -311,8 +315,8 @@ La vitesse de simulation ajoute bien de la pression, car 14 heures planifiées s
 
 Si ces deux mêmes long-courriers à vitesse de simulation élevée sont enchaînés chaque jour au lieu d'être espacés, la fatigue est bien plus élevée :
 
-- Fatigue finale : environ 32.2.
-- Départs pénalisés : 3 sur 14.
+- Fatigue finale : environ 34.0.
+- Départs pénalisés : 4 sur 14.
 - Les vols suivants reçoivent des déductions qui passent de quelques dixièmes à presque -3 points.
 
 L'espacement compte. La vitesse de simulation est autorisée, mais enchaîner des services long-courriers compressés sans repos crée toujours de la fatigue.
@@ -338,6 +342,7 @@ C'est le type de charge de travail contre lequel le système de fatigue est con�
 - Le système est conçu pour créer des conséquences opérationnelles souples plutôt que des restrictions strictes.
 - La récupération de la fatigue repose entièrement sur le temps réel passé loin des vols Carrière.
 - Le système peut continuer à évoluer au fil de l'expansion du mode Carrière.
+- Le stress est séparé de la fatigue : il ne te fatigue jamais plus vite et ne te rend jamais Fatigué. Voir [Vie de pilote](/fr/career-pilot-life).
 </Note>
 
 ## Voir aussi

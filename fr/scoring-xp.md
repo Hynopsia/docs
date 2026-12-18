@@ -569,6 +569,18 @@ Des pénalités pour approche instable peuvent être déclenchées par des probl
 
 Une petite correction isolée ne doit pas être traitée de la même manière qu'une approche instable prolongée. FlyHub recherche une instabilité significative sur la partie surveillée de l'approche.
 
+## Avions légers
+
+Les avions légers ne se pilotent pas comme les avions de ligne, ils ont donc leurs propres règles. Elles s'appliquent en Vol libre, en Mode Carrière et dans les Compagnies virtuelles aux types légers comme le C172, le PA28, le SR22, le DA40, le DA42, le DA62, le Bonanza, le Baron, le TBM, le King Air 350 et le PC-6.
+
+| Règle | Avions légers | Avions de ligne |
+| --- | --- | --- |
+| Approche stable | Surveillée à partir de 500 pieds au-dessus de la piste. | Surveillée à partir de 1 000 pieds. |
+| Meilleur toucher | N'importe où entre les numéros de piste et le premier tiers de la piste, jusqu'à environ 450 m après le seuil. | Autour des marques de zone de toucher. |
+| Atterrissage long | Seulement au-delà de la moitié de la piste, ou avec moins de 450 m de piste restante, selon ce qui arrive en premier. | Au-delà de la zone de toucher. |
+
+Sur une piste courte, un avion léger n'est jamais jugé plus sévèrement que ne le serait un avion de ligne.
+
 ## Notation des rebonds
 
 FlyHub peut détecter les rebonds à l'atterrissage lorsque la télémétrie montre que l'avion touche la piste, redécolle, puis touche à nouveau.

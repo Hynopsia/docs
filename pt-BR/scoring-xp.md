@@ -569,6 +569,18 @@ As penalidades por aproximação instável podem ser disparadas por problemas su
 
 Uma única correção pequena não deve ser tratada da mesma forma que uma aproximação instável sustentada. O FlyHub procura instabilidade significativa ao longo da parte monitorada da aproximação.
 
+## Aeronaves leves
+
+Aeronaves leves são voadas de um jeito diferente dos aviões de linha, então têm as suas próprias regras. Elas valem no Voo Livre, no Modo Carreira e nas Companhias aéreas virtuais para tipos leves como C172, PA28, SR22, DA40, DA42, DA62, Bonanza, Baron, TBM, King Air 350 e PC-6.
+
+| Regra | Aeronaves leves | Aviões de linha |
+| --- | --- | --- |
+| Aproximação estável | Monitorada a partir de 500 pés acima da pista. | Monitorada a partir de 1,000 pés. |
+| Melhor toque | Em qualquer ponto entre os números da pista e o primeiro terço dela, até cerca de 450 m para dentro. | Perto das marcações da zona de toque. |
+| Pouso longo | Só depois da metade da pista, ou com menos de 450 m de pista restante, o que vier primeiro. | Depois da zona de toque. |
+
+Em uma pista curta, uma aeronave leve nunca é julgada com mais rigor do que um avião de linha seria.
+
 ## Pontuação de quicadas
 
 O FlyHub pode detectar quicadas no pouso quando a telemetria mostra a aeronave tocando, voltando a ficar no ar e tocando de novo.

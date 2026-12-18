@@ -569,6 +569,18 @@ Unstable approach penalties can be triggered by sustained problems such as:
 
 A single small correction should not be treated the same as a sustained unstable approach. FlyHub looks for meaningful instability over the monitored part of the approach.
 
+## Light aircraft
+
+Light aircraft are flown differently from airliners, so they have their own rules. They apply in Free Flight, Career Mode and Virtual Airlines to light types such as the C172, PA28, SR22, DA40, DA42, DA62, Bonanza, Baron, TBM, King Air 350 and PC-6.
+
+| Rule | Light aircraft | Airliners |
+| --- | --- | --- |
+| Stable approach | Monitored from 500 feet above the runway. | Monitored from 1,000 feet. |
+| Best touchdown | Anywhere from the runway numbers to the first third of the runway, up to about 450 m in. | Around the touchdown zone markers. |
+| Long landing | Only past half the runway, or with less than 450 m of runway left, whichever comes first. | Past the touchdown zone. |
+
+On a short strip, a light aircraft is never judged more strictly than an airliner would be.
+
 ## Bounce scoring
 
 FlyHub can detect landing bounces when telemetry shows the aircraft touching down, becoming airborne again, and touching down again.

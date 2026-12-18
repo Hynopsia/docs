@@ -42,7 +42,7 @@ FlyHub currently uses these main fatigue rules:
 - Short turns add extra fatigue only when the rest between Career flights is very short.
 - Sim rate adds pressure when a large scheduled duty is compressed into fewer real tracked hours.
 - Heavy recent duty can add pressure when the last 24 hours contain a large amount of real or scheduled duty.
-- Rest away from Career flying removes fatigue at a base rate of 0.8 points per real hour, increased by accommodation and meal benefits.
+- The first 2 hours on the ground after a flight are a turnaround, not rest: they remove 0.4 points per hour for every pilot. After that, real rest removes fatigue at a base rate of 0.8 points per real hour, increased by accommodation, meal benefits and recovery skills.
 
 ## Recovery upgrades
 
@@ -58,9 +58,9 @@ Recovery bonuses multiply the base rate. A multiplier such as ×1.62 means 62% f
 
 Accommodation and meals multiply together. Home and hotel bonuses do not stack: your resting location determines which accommodation applies. Employer-provided premium hotels give the same recovery benefit as paid premium upgrades. Paid meal and hotel benefits apply during their covered periods.
 
-Premium accommodation plus premium meals gives **0.8 × 1.35 × 1.20 ≈ 1.30 points/hour**, instead of 0.80. With no further Career flying or changes in benefits, 15 fatigue clears in roughly **11.5 hours**, compared with **18.75 hours** at the base rate.
+Premium accommodation plus premium meals gives **0.8 × 1.35 × 1.20 ≈ 1.30 points/hour**, instead of 0.80. With no further Career flying or changes in benefits, 15 fatigue clears in roughly **13 hours**, compared with about **20 hours** at the base rate.
 
-Home, hotel and meals together reach at most ×1.80, and they always count in full. Recovery skills (Recovery Planning, Layover Hotel, Layover Routine) multiply on top of that. Any recovery above ×1.80 counts at half its value, up to ×2.00, or ×2.20 with Recovery Planning rank 2. So a better home, hotel or meal plan never stops helping, even for a pilot with every recovery skill.
+Home, hotel and meals together reach at most ×1.80, and they always count in full. Recovery skills (Recovery Planning, Layover Hotel, Good Company) multiply on top of that. Any recovery above ×1.80 counts at half its value, up to ×2.00, or ×2.20 with Recovery Planning rank 2. So a better home, hotel or meal plan never stops helping, even for a pilot with every recovery skill.
 
 | Pilot | Basic rental, basic meals | Owned home, basic meals | Owned home, premium meals | Premium hotel, premium meals |
 | --- | ---: | ---: | ---: | ---: |
@@ -148,6 +148,10 @@ Pilot Life choices can make recovery easier without creating a second fatigue sy
 
 For the full money-and-readiness view, see [Pilot Life and Personal Operations](/career-pilot-life).
 
+### Turnarounds and long days
+
+Time at the gate between legs barely rests you, whatever your home, hotel or skills. Fatigue from a long day of back-to-back legs therefore adds up, and the night after it is where better rest shows: with a strong rest setup you start the next morning fresh, at the base rate you may start it already tired. The dashboard shows how many hours sooner your rest setup makes you fresh.
+
 ## Fatigue thresholds
 
 Fatigue penalties are gradual.
@@ -157,7 +161,7 @@ The deduction grows a little with every point of fatigue instead of jumping in w
 | Fatigue pressure | Career scoring effect |
 | --- | --- |
 | 0-10 | No penalty |
-| 10-16 | Warning only |
+| 10-16 | No penalty, but you count as Tired: no rested bonus XP on that flight (your Fit streak is kept) |
 | 16 | -0.2 points |
 | 18 | -0.5 points |
 | 21 | -1.0 point |
@@ -224,8 +228,8 @@ The rest between days fully clears the small amount of fatigue. Casual flying is
 | Point in day | Approx. fatigue |
 | --- | ---: |
 | After leg 1 | 1.5 |
-| After leg 3 | 3.8 |
-| After leg 6 | 7.3 |
+| After leg 3 | 4.4 |
+| After leg 6 | 8.8 |
 
 **Penalty:** 0 points.
 
@@ -239,10 +243,10 @@ A busy regional day should still be viable. Fatigue rises, but it stays below th
 
 | Point in day | Approx. fatigue |
 | --- | ---: |
-| After leg 2 | 3.0 |
-| After leg 4 | 6.0 |
-| After leg 6 | 9.1 |
-| After leg 8 | 12.2 |
+| After leg 2 | 3.1 |
+| After leg 4 | 6.5 |
+| After leg 6 | 9.9 |
+| After leg 8 | 13.3 |
 
 **Penalty:** 0 points.
 
@@ -256,12 +260,12 @@ This is a demanding day, so the pilot reaches the warning range, but the system 
 
 | Point in session | Approx. fatigue |
 | --- | ---: |
-| After leg 4 | 8.9 |
-| After leg 8 | 17.9 |
-| After leg 12 | 24.6 |
-| After leg 14 | 28.8 |
+| After leg 4 | 9.1 |
+| After leg 8 | 18.4 |
+| After leg 12 | 25.4 |
+| After leg 14 | 29.6 |
 
-**Penalty:** Later flights receive fatigue deductions that start small and grow to about -2.3 points by the last leg.
+**Penalty:** Later flights receive fatigue deductions that start small and grow to about -2.5 points by the last leg.
 
 This is the kind of pattern fatigue is meant to discourage: many short flights with almost no rest between them.
 
@@ -274,10 +278,10 @@ This is the kind of pattern fatigue is meant to discourage: many short flights w
 | Day | Rest before flight | Departure fatigue | Post-flight fatigue | Penalty |
 | --- | ---: | ---: | ---: | ---: |
 | 1 | - | 0.0 | 10.0 | 0 |
-| 2 | 10h | 2.0 | 13.0 | 0 |
-| 3 | 10h | 5.0 | 16.0 | 0 |
-| 4 | 10h | 8.0 | 19.0 | 0 |
-| 5 | 10h | 11.0 | 22.0 | 0 |
+| 2 | 10h | 2.8 | 13.8 | 0 |
+| 3 | 10h | 6.6 | 17.6 | 0 |
+| 4 | 10h | 10.4 | 21.4 | 0 |
+| 5 | 10h | 14.2 | 25.2 | 0 |
 
 **Result:** No fatigue deduction during the 5-day week.
 
@@ -311,8 +315,8 @@ Sim rate does add pressure because 14 scheduled hours are compressed into 3.5 re
 
 If those same two daily sim-rate long-hauls are flown back-to-back every day instead of spaced out, fatigue is much higher:
 
-- Final fatigue: about 32.2.
-- Penalized departures: 3 out of 14.
+- Final fatigue: about 34.0.
+- Penalized departures: 4 out of 14.
 - Later flights receive deductions that grow from a few tenths to nearly -3 points.
 
 Spacing matters. Sim rate is allowed, but stacking compressed long-haul duty with no rest still creates fatigue.
@@ -338,6 +342,7 @@ This is the type of workload the fatigue system is designed to push back against
 - The system is designed to create soft operational consequences rather than hard restrictions.
 - Fatigue recovery is entirely based on real-world time away from Career flights.
 - The system may continue evolving over time as Career Mode expands.
+- Stress is separate from fatigue: it never makes you tire faster or turns you Tired. See [Pilot Life](/career-pilot-life).
 </Note>
 
 ## Related

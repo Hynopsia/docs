@@ -42,7 +42,7 @@ FlyHub nutzt derzeit diese wichtigsten Ermüdungsregeln:
 - Kurze Wenden fügen nur dann zusätzliche Ermüdung hinzu, wenn die Pause zwischen Karriereflügen sehr kurz ist.
 - Die Sim-Rate erhöht den Druck, wenn ein großer geplanter Dienst in weniger real erfasste Stunden gepresst wird.
 - Hohe Dienstlast in letzter Zeit kann den Druck erhöhen, wenn die letzten 24 Stunden viel realen oder geplanten Dienst enthalten.
-- Ruhe abseits des Karrierefliegens baut Ermüdung mit einer Grundrate von 0,8 Punkten pro realer Stunde ab, erhöht durch Unterkunft und Verpflegungsvorteile.
+- Die ersten 2 Stunden am Boden nach einem Flug sind ein Turnaround, keine Ruhe: Sie bauen für jeden Piloten 0,4 Punkte pro Stunde ab. Danach baut echte Ruhe Ermüdung mit einer Grundrate von 0,8 Punkten pro realer Stunde ab, erhöht durch Unterkunft, Verpflegung und Erholungs-Skills.
 
 ## Erholungs-Verbesserungen
 
@@ -58,7 +58,7 @@ Erholungsboni multiplizieren die Grundrate. Ein Multiplikator wie ×1,62 bedeute
 
 Unterkunft und Mahlzeiten multiplizieren sich. Heim- und Hotelbonus stapeln sich nicht: Dein Ruheort bestimmt, welche Unterkunft gilt. Vom Arbeitgeber gestellte Premium-Hotels bringen denselben Erholungsvorteil wie bezahlte Premium-Upgrades. Bezahlte Verpflegungs- und Hotelvorteile gelten während ihrer abgedeckten Zeiträume.
 
-Premium-Unterkunft plus Premium-Mahlzeiten ergibt **0,8 × 1,35 × 1,20 ≈ 1,30 Punkte/Stunde** statt 0,80. Ohne weiteres Karrierefliegen und ohne Änderungen der Vorteile sind 15 Ermüdung in etwa **11,5 Stunden** abgebaut, verglichen mit **18,75 Stunden** bei der Grundrate.
+Premium-Unterkunft plus Premium-Mahlzeiten ergibt **0,8 × 1,35 × 1,20 ≈ 1,30 Punkte/Stunde** statt 0,80. Ohne weiteres Karrierefliegen und ohne Änderungen der Vorteile sind 15 Ermüdung in etwa **13 Stunden** abgebaut, verglichen mit etwa **20 Stunden** bei der Grundrate.
 
 Zuhause, Hotel und Verpflegung zusammen erreichen höchstens ×1,80 und zählen immer voll. Erholungsfertigkeiten (Erholungsplanung, Hotel auf Layover, Layover-Routine) multiplizieren sich darauf. Jede Erholung über ×1,80 zählt mit der Hälfte ihres Wertes bis zu ×2,00 oder mit Erholungsplanung Rang 2 bis ×2,20. Ein besseres Zuhause, Hotel oder Verpflegungsplan hilft also immer, selbst für einen Piloten mit jeder Erholungsfertigkeit.
 
@@ -148,6 +148,10 @@ Entscheidungen im Pilotenleben können die Erholung erleichtern, ohne ein zweite
 
 Die vollständige Übersicht zu Geld und Einsatzbereitschaft findest du unter [Pilotenleben und Persönliche Abläufe](/de/career-pilot-life).
 
+### Turnarounds und lange Tage
+
+Zeit am Gate zwischen Etappen erholt dich kaum, egal wie gut Zuhause, Hotel oder Skills sind. Ermüdung aus einem langen Tag mit vielen Etappen summiert sich deshalb, und in der Nacht danach zeigt sich bessere Erholung: Mit guter Erholung startest du frisch in den nächsten Morgen, mit der Grundrate eventuell schon müde. Das Dashboard zeigt, wie viele Stunden früher du dank deiner Erholung fit bist.
+
 ## Ermüdungsschwellen
 
 Ermüdungsabzüge sind schrittweise.
@@ -157,7 +161,7 @@ Der Abzug wächst mit jedem Punkt Ermüdung, statt bei ganzen Punkten zu springe
 | Ermüdungsdruck | Auswirkung auf die Karrierewertung |
 | --- | --- |
 | 0–10 | Kein Abzug |
-| 10–16 | Nur Warnung |
+| 10–16 | Kein Abzug, aber du giltst als Müde: kein Ausgeruht-Bonus-XP auf diesem Flug (deine Fit-Serie bleibt erhalten) |
 | 16 | −0,2 Punkte |
 | 18 | −0,5 Punkte |
 | 21 | −1,0 Punkt |
@@ -224,8 +228,8 @@ Die Ruhe zwischen den Tagen baut die kleine Ermüdung vollständig ab. Gelegentl
 | Zeitpunkt am Tag | Ungefähre Ermüdung |
 | --- | ---: |
 | Nach Etappe 1 | 1,5 |
-| Nach Etappe 3 | 3,8 |
-| Nach Etappe 6 | 7,3 |
+| Nach Etappe 3 | 4,4 |
+| Nach Etappe 6 | 8,8 |
 
 **Abzug:** 0 Punkte.
 
@@ -239,10 +243,10 @@ Ein voller Regionaltag sollte weiterhin machbar sein. Die Ermüdung steigt, blei
 
 | Zeitpunkt am Tag | Ungefähre Ermüdung |
 | --- | ---: |
-| Nach Etappe 2 | 3,0 |
-| Nach Etappe 4 | 6,0 |
-| Nach Etappe 6 | 9,1 |
-| Nach Etappe 8 | 12,2 |
+| Nach Etappe 2 | 3,1 |
+| Nach Etappe 4 | 6,5 |
+| Nach Etappe 6 | 9,9 |
+| Nach Etappe 8 | 13,3 |
 
 **Abzug:** 0 Punkte.
 
@@ -250,18 +254,18 @@ Das ist ein anspruchsvoller Tag, deshalb erreicht der Pilot den Warnbereich, abe
 
 ### Starkes Grinden mit kurzen Hops
 
-**Szenario:** 14 Flüge zu je 30 Minuten mit 10-Minuten-Wenden.
+**Szenario:** 14 dreißigminütige Flüge mit 10-Minuten-Wenden.
 
 **Ergebnis:**
 
 | Zeitpunkt in der Sitzung | Ungefähre Ermüdung |
 | --- | ---: |
-| Nach Etappe 4 | 8,9 |
-| Nach Etappe 8 | 17,9 |
-| Nach Etappe 12 | 24,6 |
-| Nach Etappe 14 | 28,8 |
+| Nach Etappe 4 | 9,1 |
+| Nach Etappe 8 | 18,4 |
+| Nach Etappe 12 | 25,4 |
+| Nach Etappe 14 | 29,6 |
 
-**Abzug:** Spätere Flüge erhalten Ermüdungsabzüge, die klein beginnen und bis etwa −2,3 Punkte bis zur letzten Etappe wachsen.
+**Abzug:** Spätere Flüge erhalten Ermüdungsabzüge, die klein beginnen und bis etwa −2,5 Punkte bis zur letzten Etappe wachsen.
 
 Genau dieses Muster soll die Ermüdung bremsen: viele kurze Flüge mit fast keiner Ruhe dazwischen.
 
@@ -274,10 +278,10 @@ Genau dieses Muster soll die Ermüdung bremsen: viele kurze Flüge mit fast kein
 | Tag | Ruhe vor dem Flug | Ermüdung bei Abflug | Ermüdung nach dem Flug | Abzug |
 | --- | ---: | ---: | ---: | ---: |
 | 1 | - | 0,0 | 10,0 | 0 |
-| 2 | 10 h | 2,0 | 13,0 | 0 |
-| 3 | 10 h | 5,0 | 16,0 | 0 |
-| 4 | 10 h | 8,0 | 19,0 | 0 |
-| 5 | 10 h | 11,0 | 22,0 | 0 |
+| 2 | 10 h | 2,8 | 13,8 | 0 |
+| 3 | 10 h | 6,6 | 17,6 | 0 |
+| 4 | 10 h | 10,4 | 21,4 | 0 |
+| 5 | 10 h | 14,2 | 25,2 | 0 |
 
 **Ergebnis:** Kein Ermüdungsabzug während der 5-Tage-Woche.
 
@@ -311,8 +315,8 @@ Die Sim-Rate erhöht den Druck, weil 14 geplante Stunden in 3,5 reale Stunden ge
 
 Werden dieselben zwei täglichen Langstreckenflüge mit Sim-Rate jeden Tag direkt hintereinander statt verteilt geflogen, liegt die Ermüdung deutlich höher:
 
-- Endermüdung: etwa 32,2.
-- Abzüge bei Abflügen: 3 von 14.
+- Endermüdung: etwa 34,0.
+- Abzüge bei Abflügen: 4 von 14.
 - Spätere Flüge erhalten Abzüge, die von wenigen Zehnteln bis nahe −3 Punkte wachsen.
 
 Der Abstand ist wichtig. Die Sim-Rate ist erlaubt, aber das Stapeln verdichteter Langstreckendienste ohne Ruhe erzeugt weiterhin Ermüdung.
@@ -338,6 +342,7 @@ Genau diese Art von Dienstlast soll das Ermüdungssystem zurückdrängen.
 - Das System soll weiche betriebliche Folgen erzeugen statt harter Einschränkungen.
 - Die Erholung von Ermüdung richtet sich ausschließlich nach der realen Zeit, die du abseits von Karriereflügen verbringst.
 - Das System kann sich mit der Zeit weiterentwickeln, während der Karrieremodus wächst.
+- Stress ist von Ermüdung getrennt: Er lässt dich nie schneller ermüden und macht dich nie Müde. Siehe [Pilotenleben](/de/career-pilot-life).
 </Note>
 
 ## Verwandte Seiten
